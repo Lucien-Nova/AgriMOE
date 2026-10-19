@@ -1,7 +1,7 @@
 {
   "schema": "agrimoe.update_stability.v1",
-  "execution_enabled": false,
-  "approved_by_user": false,
+  "execution_enabled": true,
+  "approved_by_user": true,
   "output_dir": "outputs/agrimoe_update_stability_20261019_v3",
   "learning_rates": {
     "control": 0.0001,
@@ -27,9 +27,9 @@
     "native_references_read": false
   },
   "resource": {
-    "gpu_uuid": null,
+    "gpu_uuid": "GPU-cda6fe81-63da-c256-362d-226bd355b6e1",
     "min_free_bytes": 25165824000,
-    "require_no_compute_apps": true,
+    "require_no_compute_apps": false,
     "cuda_allocator_cap_bytes": 21474836480
   },
   "bindings": {
@@ -71,5 +71,6 @@
     }
   },
   "source_tree_sha256": "8bb068728298ca4d4f51fed1aa1c9f333f808b9b4bea2b172864f3da8928ef17",
-  "controller_plan": "../autoresearch/plans/update_stability_20261019_v3.json"
+  "controller_plan": "../autoresearch/plans/update_stability_20261019_v3.json",
+  "authorization_reference": "User explicitly approved v3 in this conversation: shared GPU0, 20GiB allocator cap, one update per arm, 1800-second total timeout, zero automatic retries; PR #1 remains draft pending registered gates."
 }
