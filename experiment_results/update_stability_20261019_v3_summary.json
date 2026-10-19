@@ -1,0 +1,217 @@
+{
+  "experiment_id": "update_stability_20261019_v3",
+  "status": "COMPLETED_AND_CPU_AUDITED",
+  "metric": "sample-balanced crop-token negative log likelihood (nats); lower is better",
+  "scope": "Four previously consumed Train examples; one-step mechanism diagnostic, not Dev/Test or independent confirmation",
+  "source_commit": "f82e1663bb06f084fe8982f7954c7201b3c1f42d",
+  "controller_commit": "0e6a41ac85b4c3bb70f401d4fbe9af007f6d617c",
+  "config_sha256": "bf1efd1288f7297d8aa959e2bfd2a7d3740ee392040bc6ee103f0ef4089e9e6a",
+  "controller_plan_sha256": "46cefb73eb120b6831b71896f494c851d3ded11a6847b05574fe4ecf61cbad1b",
+  "results": {
+    "arms": {
+      "control": {
+        "before_crop_ce": 4.075058102607727,
+        "replay_crop_ce": 4.075058102607727,
+        "after_crop_ce": 4.954699024558067,
+        "delta": 0.8796409219503403
+      },
+      "candidate": {
+        "before_crop_ce": 4.075058102607727,
+        "replay_crop_ce": 4.075058102607727,
+        "after_crop_ce": 3.638660252094269,
+        "delta": -0.43639785051345825
+      }
+    },
+    "candidate_delta_advantage": 1.3160387724637985,
+    "supports_one_step_lr_sensitivity": true,
+    "promote": false,
+    "independent_confirmation": false
+  },
+  "per_source_correct_image_ce": {
+    "cddm": {
+      "control": {
+        "before_crop_ce": 3.857344150543213,
+        "after_crop_ce": 4.267715901136398,
+        "delta": 0.4103717505931854
+      },
+      "candidate": {
+        "before_crop_ce": 3.857344150543213,
+        "after_crop_ce": 3.718977451324463,
+        "delta": -0.13836669921875
+      },
+      "candidate_no_regression": true
+    },
+    "plantexpertvqa": {
+      "control": {
+        "before_crop_ce": 4.292772054672241,
+        "after_crop_ce": 5.641682147979736,
+        "delta": 1.3489100933074951
+      },
+      "candidate": {
+        "before_crop_ce": 4.292772054672241,
+        "after_crop_ce": 3.5583430528640747,
+        "delta": -0.7344290018081665
+      },
+      "candidate_no_regression": true
+    }
+  },
+  "condition_scores": {
+    "control": {
+      "before": {
+        "correct": 4.075058102607727,
+        "zero_visual": 3.832772582769394,
+        "wrong_visual": 3.88283209502697
+      },
+      "after": {
+        "correct": 4.954699024558067,
+        "zero_visual": 7.058522820472717,
+        "wrong_visual": 5.171254992485046
+      }
+    },
+    "candidate": {
+      "before": {
+        "correct": 4.075058102607727,
+        "zero_visual": 3.832772582769394,
+        "wrong_visual": 3.88283209502697
+      },
+      "after": {
+        "correct": 3.638660252094269,
+        "zero_visual": 3.5877066552639008,
+        "wrong_visual": 3.682287335395813
+      }
+    }
+  },
+  "actual_budget": {
+    "optimizer_updates": 2,
+    "backward_calls": 4,
+    "training_stage2_sample_forwards": 8,
+    "training_teacher_forced_sample_forwards": 16,
+    "pair_evaluation_stage2_sample_forwards": 56,
+    "pair_evaluation_teacher_forced_sample_forwards": 112,
+    "fresh_generations": 0
+  },
+  "replay_tolerance": {
+    "atol": 1e-05,
+    "rtol": 1e-05,
+    "overall_effect_threshold": 5.0750581026077274e-05
+  },
+  "diagnostic_effect_gate": {
+    "checks": {
+      "local_cpu_tests_passed": true,
+      "cpu_audit_passed": true,
+      "exact_budget": true,
+      "registered_lr_sensitivity": true,
+      "candidate_loss_decreases_beyond_tolerance": true,
+      "neither_source_regresses": true
+    },
+    "passed": true
+  },
+  "cpu_tests": {
+    "relevant_project_tests_passed": 54,
+    "controller_setup_tests_passed": 12
+  },
+  "cpu_audit": {
+    "status": "CPU_AUDIT_PASS",
+    "gpu_replayed": false,
+    "small_checkpoint_tensor_audit": true,
+    "full_frozen_base_audit": "runtime_only",
+    "promote": false
+  },
+  "update_diagnostics": {
+    "control": {
+      "backward_calls": 2,
+      "optimizer_updates": 1,
+      "grad_norm_before_clip": 102.61157989501953,
+      "grad_norm_after_clip": 1.0000000133299454,
+      "parameter_update_l2": 0.10645330881566949,
+      "relative_update_l2": 0.0013658517824328882,
+      "changed_element_fraction": 0.6584687334184762,
+      "parameter_dtypes": [
+        "torch.float32"
+      ],
+      "gradient_dtypes": [
+        "torch.float32"
+      ],
+      "optimizer_state_dtypes": [
+        "torch.float32"
+      ],
+      "frozen_invariant": true
+    },
+    "candidate": {
+      "backward_calls": 2,
+      "optimizer_updates": 1,
+      "grad_norm_before_clip": 102.61157989501953,
+      "grad_norm_after_clip": 1.0000000133299454,
+      "parameter_update_l2": 0.010645090594450771,
+      "relative_update_l2": 0.00013658209523356767,
+      "changed_element_fraction": 0.6584687334184762,
+      "parameter_dtypes": [
+        "torch.float32"
+      ],
+      "gradient_dtypes": [
+        "torch.float32"
+      ],
+      "optimizer_state_dtypes": [
+        "torch.float32"
+      ],
+      "frozen_invariant": true
+    }
+  },
+  "unused_parameter_tensors_per_arm": {
+    "control": 22,
+    "candidate": 22
+  },
+  "approx_worker_wall_seconds_from_file_mtimes": 318.911,
+  "evidence": {
+    "registration.json": {
+      "path": "outputs/agrimoe_update_stability_20261019_v3/registration.json",
+      "sha256": "bf1efd1288f7297d8aa959e2bfd2a7d3740ee392040bc6ee103f0ef4089e9e6a"
+    },
+    "provenance.json": {
+      "path": "outputs/agrimoe_update_stability_20261019_v3/provenance.json",
+      "sha256": "70c4daa25fa16ef812693d7e0b877696cc89703407ed18c438f53628badb40c4"
+    },
+    "measurements.json": {
+      "path": "outputs/agrimoe_update_stability_20261019_v3/measurements.json",
+      "sha256": "0f561b3aa9da1b2ebcbd39d6b7502bf5cd2b563ccce631224b56150856944ecf"
+    },
+    "actual_budget.json": {
+      "path": "outputs/agrimoe_update_stability_20261019_v3/actual_budget.json",
+      "sha256": "8e2c032798b305933c8d6e7bcc35b515f16e9bdea794782ee64e8e1f2dc4ce80"
+    },
+    "measurement_seal.json": {
+      "path": "outputs/agrimoe_update_stability_20261019_v3/measurement_seal.json",
+      "sha256": "d7fbef3357f8ae1d467cd16cfd77633d2283e748f0bfa4d26e1b83592d608f73"
+    },
+    "result.json": {
+      "path": "outputs/agrimoe_update_stability_20261019_v3/result.json",
+      "sha256": "2d9a50acb33fe20558182665675a652d932113beb37b0c3bd7abfc06c70ff1b1"
+    },
+    "completion_audit.json": {
+      "path": "outputs/agrimoe_update_stability_20261019_v3/completion_audit.json",
+      "sha256": "ac7feafb8c2d5b4451db7e505cec16f2745b00b14a9e8eb5916dd3f7599799ba"
+    },
+    "run.log": {
+      "path": "outputs/agrimoe_update_stability_20261019_v3/run.log",
+      "sha256": "e30696e3392243a01628a58b41ef59c822e52a4f6a48b6dc886f93b70f09dc72"
+    }
+  },
+  "checkpoint_hashes": {
+    "control.pt": "d2d040816f567e60d81855b515d05b55c668fe7433c79ee046e7847dcd159a35",
+    "candidate.pt": "71e2805a7a0f75788e20e0a24c97fa11bb71b0b9cc9e058dede0a9875ad76e39"
+  },
+  "pr": {
+    "url": "https://github.com/Lucien-Nova/AgriMOE/pull/1",
+    "draft": true,
+    "merged": false,
+    "last_observed_mergeable_state": "unstable",
+    "ci_details_api_http_status": 403,
+    "ci_pass_confirmed": false
+  },
+  "interpretation": "Lower learning rate improves same-batch one-step stability at this fixed parent. This does not establish sustained training stability, generalization, reliable visual grounding, or SOTA. Candidate zero-visual CE remains below correct-image CE.",
+  "formal_test_used": false,
+  "native_references_read": false,
+  "promote": false,
+  "claim_sota": false,
+  "additional_training_started": false
+}

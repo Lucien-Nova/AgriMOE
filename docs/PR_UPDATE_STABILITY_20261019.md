@@ -1,7 +1,7 @@
 # Draft PR: bounded single-step stability diagnostic
 
 Status: OPEN DRAFT PR — https://github.com/Lucien-Nova/AgriMOE/pull/1
-The experiment branch is pushed; main is unchanged and the effect gate remains not passed.
+The experiment branch is pushed; main is unchanged. The v3 diagnostic effect gate passes, but remote CI is not confirmed.
 Branch: `autoresearch/update-stability-20261019-v2`; proposed base: `main`.
 
 ## Scope
@@ -25,7 +25,7 @@ Inferred forward counts are explicitly marked as inferred, not independently aud
 
 Separate baseline-only measurement/replay validation from post-update summarization.
 Regression tests exercise the actual pre-update helper with four conditions and reject invalid replay.
-54 relevant CPU tests pass. No automatic GPU retry; v3 configuration is disabled and pending new approval.
+54 relevant CPU tests pass. No automatic retry was performed. After explicit new user approval, v3 ran successfully and passed independent CPU audit; see the v3 results below.
 
 ## Merge gates
 
@@ -34,7 +34,7 @@ Regression tests exercise the actual pre-update helper with four conditions and 
 - Candidate delta advantage exceeds registered tolerance.
 - Candidate correct-image loss decreases beyond tolerance; neither source regresses beyond tolerance.
 
-Current effect gate: NOT PASSED (no valid measurements). Keep as draft/unmerged.
+Current v3 diagnostic effect gate: PASSED. Remote CI mergeable_state is unstable and CI details return HTTP403, so keep as draft/unmerged until CI is confirmed.
 No weights, raw answers/predictions, references or credentials are included in this branch.
 
 ## Remote status
@@ -42,4 +42,19 @@ No weights, raw answers/predictions, references or credentials are included in t
 Initial push was blocked by missing credentials; authentication was subsequently configured and
 the branch was pushed with Draft PR #1 created. The historical failure report retains the remote
 status at experiment time. The controller repository still points to Karpathy upstream and has
-not been pushed there. No merge or additional GPU attempt has occurred.
+not been pushed there. No merge has occurred. The separately authorized v3 run completed; no additional training was started.
+
+## Authorized v3 result
+
+| Arm | Before crop CE | After | Delta |
+|---|---:|---:|---:|
+| LR1e-4 | 4.075058 | 4.954699 | +0.879641 |
+| LR1e-5 | 4.075058 | 3.638660 | -0.436398 |
+
+Both sources improve under LR1e-5; CPU_AUDIT_PASS, exact budget, frozen invariants,
+and registered diagnostic gates pass. This is four-example Train evidence, not SOTA or
+formal-model promotion. Candidate zero-visual CE (3.587707) remains lower than correct-image
+CE (3.638660), so reliable visual grounding is not established.
+
+Evidence: `experiment_results/update_stability_20261019_v3_summary.json` and
+`docs/AGRIMOE_UPDATE_STABILITY_METRICS_20261019_V3.md`.
