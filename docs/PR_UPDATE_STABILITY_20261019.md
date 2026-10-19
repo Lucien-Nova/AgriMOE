@@ -1,6 +1,7 @@
 # Draft PR: bounded single-step stability diagnostic
 
-Status: LOCAL DRAFT ONLY. No GitHub PR has been created.
+Status: OPEN DRAFT PR — https://github.com/Lucien-Nova/AgriMOE/pull/1
+The experiment branch is pushed; main is unchanged and the effect gate remains not passed.
 Branch: `autoresearch/update-stability-20261019-v2`; proposed base: `main`.
 
 ## Scope
@@ -38,5 +39,7 @@ No weights, raw answers/predictions, references or credentials are included in t
 
 ## Remote status
 
-GitHub CLI and credentials were unavailable. A local commit is not a PR or a successful push.
-The controller repository still points to Karpathy upstream and must not be pushed there.
+Initial push was blocked by missing credentials; authentication was subsequently configured and
+the branch was pushed with Draft PR #1 created. The historical failure report retains the remote
+status at experiment time. The controller repository still points to Karpathy upstream and has
+not been pushed there. No merge or additional GPU attempt has occurred.
