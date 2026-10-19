@@ -187,12 +187,17 @@ def test_mock_real_schema_source_and_single_cache_read(tmp_path, monkeypatch):
     selection = ModuleType("scripts.tune_agrimoe_adaptation_warmup_dev")
     selection.select_data = lambda c: (c["train"], c["calibration"])
     connection = ModuleType("scripts.tune_agrimoe_connector_alignment_v1")
-    connection.select_train = lambda pool: pool
+    selected_pools = []
+    connection.select_train = lambda pool: selected_pools.append(pool) or pool
     for module in (mmap, selection, connection):
         monkeypatch.setitem(sys.modules, module.__name__, module)
+    # `from scripts import ...` may use a parent attribute cached during collection.
+    monkeypatch.setattr(sys.modules["scripts"], "tune_agrimoe_connector_alignment_v1",
+                        connection, raising=False)
     monkeypatch.setattr(audit, "validate_cache", lambda c: None)
     report = audit.audit(config["path"])
     assert report["status"] == "AUDIT_PASS" and len(loads) == 1
+    assert len(selected_pools) == 1 and selected_pools[0] is train
     payload = audit.read(tmp_path / "outputs/diagnostic/rows.json")
     assert len(payload["rows"]) == 43
     assert all(r["stage2_task_id"] == 1 for r in payload["rows"])

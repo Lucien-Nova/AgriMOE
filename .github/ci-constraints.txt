@@ -1,0 +1,4 @@
+# Match the versions used for local CPU regression and the v3 research run.
+torch==2.7.1
+torchvision==0.22.1
+transformers==4.54.1

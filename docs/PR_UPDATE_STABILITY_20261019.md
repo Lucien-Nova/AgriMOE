@@ -34,7 +34,7 @@ Regression tests exercise the actual pre-update helper with four conditions and 
 - Candidate delta advantage exceeds registered tolerance.
 - Candidate correct-image loss decreases beyond tolerance; neither source regresses beyond tolerance.
 
-Current v3 diagnostic effect gate: PASSED. Remote CI mergeable_state is unstable and CI details return HTTP403, so keep as draft/unmerged until CI is confirmed.
+Current v3 diagnostic effect gate: PASSED. CI log access is now available. Import/dependency and mock-isolation repairs are on this branch, but full-suite portability remains blocked by historical assets absent from Git. Keep draft/unmerged until all required checks are genuinely satisfied.
 No weights, raw answers/predictions, references or credentials are included in this branch.
 
 ## Remote status
@@ -58,3 +58,7 @@ CE (3.638660), so reliable visual grounding is not established.
 
 Evidence: `experiment_results/update_stability_20261019_v3_summary.json` and
 `docs/AGRIMOE_UPDATE_STABILITY_METRICS_20261019_V3.md`.
+
+## CI portability follow-up
+
+See `docs/CI_PORTABILITY_20261019.md`. Focused regression: 73 passed; isolated full collection: 4,485 tests; diagnostic execution stopped at 824 passed / 10 failures requiring historical assets. No tests were removed, excluded or skipped. Remote full-suite rerun is pending, not claimed green.
