@@ -43,6 +43,7 @@ def bridge_with_boundary_flag(enabled: bool) -> QwenVisionLanguageBridge:
     bridge.language_model = TinyLanguageModel()
     bridge.tokenizer = BoundaryTokenizer()
     bridge.use_vision_boundaries = enabled
+    bridge.max_sequence_tokens = 1024
     return bridge
 
 

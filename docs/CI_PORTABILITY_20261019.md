@@ -60,3 +60,13 @@ Added PEFT to the development extras and pinned its tested 0.16.0 version in CI.
 Some sibling-script import errors occurred after broad ModuleNotFoundError fallback handlers;
 fix the missing underlying dependency before changing those historical scripts.
 This remote run was not a passing CI result; the next complete rerun is pending.
+
+## Full remote suite after dependency repair
+
+Run `39244476227`, source `8dac333`: **4,415 passed, 64 failed, 6 skipped**;
+there were no remaining missing-module errors. Existing skips were not added by this repair.
+The remaining failures include historical-asset/resource dependencies and two portable fixture defects:
+vision-boundary tests bypassed initialization but omitted max_sequence_tokens; the workspace-path
+assertion assumed the local clone name. Only fixtures were corrected, preserving boundary tensor
+assertions and exercising the existing resolver with three distinct temporary project directory names.
+No production model, scorer, resolver or frozen protocol was changed.

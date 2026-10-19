@@ -54,9 +54,19 @@ class TinyProgressiveModel(nn.Module):
         self.moe_controller = SimpleNamespace(router_locked=False, layers=router_layers)
 
 
-def test_workspace_prefixed_output_resolves_before_it_exists() -> None:
-    path = resolve_workspace_path("AgriMoE/outputs/not_created_w24")
-    assert path == WORKSPACE_ROOT / "AgriMoE/outputs/not_created_w24"
+@pytest.mark.parametrize("project_name", ["AgriMoE", "AgriMOE", "renamed-project"])
+def test_workspace_prefixed_output_resolves_before_it_exists(
+    tmp_path, monkeypatch, project_name
+) -> None:
+    from scripts import train_uft_r2s_w24_progressive_unfreeze as trainer
+
+    code_root = tmp_path / project_name
+    code_root.mkdir()
+    monkeypatch.setattr(trainer, "CODE_ROOT", code_root)
+    monkeypatch.setattr(trainer, "WORKSPACE_ROOT", tmp_path)
+    path = resolve_workspace_path(f"{project_name}/outputs/not_created_w24")
+    assert path == code_root / "outputs/not_created_w24"
+    assert not path.exists()
 
 
 def test_coverage_requires_explicit_modalities() -> None:
