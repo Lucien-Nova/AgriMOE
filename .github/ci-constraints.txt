@@ -2,3 +2,4 @@
 torch==2.7.1
 torchvision==0.22.1
 transformers==4.54.1
+peft==0.16.0

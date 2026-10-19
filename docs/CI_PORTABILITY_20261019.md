@@ -12,7 +12,7 @@ Actions log access now works with the updated credential; this is no longer a pe
 - Add an explicit local `scripts` package and invoke the complete suite with `python -m pytest`.
 - Declare runtime data/scoring dependencies and test extras consistently in pyproject.toml/setup.cfg.
 - Match the locally verified PyTorch 2.7.1 / torchvision 0.22.1 pair using CPU wheels;
-  constrain Transformers to the locally verified 4.54.1 in CI.
+  constrain Transformers to the locally verified 4.54.1 and PEFT to 0.16.0 in CI.
 - Disable GPU visibility and Hugging Face model downloads in hosted CPU CI.
 - Fix one test's mock isolation: `from scripts import ...` can reuse a parent-package attribute
   cached during collection, so replace/restore that attribute as well as sys.modules.
@@ -51,3 +51,12 @@ A further change needs an explicit design for portable synthetic unit fixtures v
 asset audits. Any asset-backed audit must retain its original checks and have an approved execution
 location/data scope; there is no approved hosted-CI upload of sealed Test/Native assets.
 No new GPU experiment was run for this CI repair.
+
+## Second remote collection check
+
+Run `39243961529` installed the tested CPU stack and project extras successfully,
+but revealed that the local GFM environment also supplied undeclared `peft`.
+Added PEFT to the development extras and pinned its tested 0.16.0 version in CI.
+Some sibling-script import errors occurred after broad ModuleNotFoundError fallback handlers;
+fix the missing underlying dependency before changing those historical scripts.
+This remote run was not a passing CI result; the next complete rerun is pending.
