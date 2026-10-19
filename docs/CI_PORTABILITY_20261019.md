@@ -70,3 +70,7 @@ vision-boundary tests bypassed initialization but omitted max_sequence_tokens; t
 assertion assumed the local clone name. Only fixtures were corrected, preserving boundary tensor
 assertions and exercising the existing resolver with three distinct temporary project directory names.
 No production model, scorer, resolver or frozen protocol was changed.
+
+After these fixture repairs, the expanded focused regression set passed **84 tests**.
+The latest complete remote result above belongs to the pre-fixture-fix commit; the new full
+rerun must be checked separately and is not claimed passing.

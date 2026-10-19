@@ -62,3 +62,5 @@ Evidence: `experiment_results/update_stability_20261019_v3_summary.json` and
 ## CI portability follow-up
 
 See `docs/CI_PORTABILITY_20261019.md`. Focused regression: 73 passed; isolated full collection: 4,485 tests; diagnostic execution stopped at 824 passed / 10 failures requiring historical assets. No tests were removed, excluded or skipped. Remote full-suite rerun is pending, not claimed green.
+
+Latest CI follow-up: missing PEFT is now declared and pinned to the tested version. Full remote run `39244476227` at `8dac333` reached 4,415 passed / 64 failed / 6 existing skips with no missing-module errors. Two portable fixture defects were then fixed without altering production code; expanded focused regression: 84 passed. Historical-asset audits remain unresolved; no full-suite success or merge is claimed.

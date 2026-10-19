@@ -7,7 +7,6 @@ import torch
 from torch import nn
 
 from scripts.train_uft_r2s_w24_progressive_unfreeze import (
-    WORKSPACE_ROOT,
     checkpoint_identity,
     configure_phase,
     coverage,
