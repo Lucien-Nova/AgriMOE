@@ -383,3 +383,38 @@ def test_all_missing_gradients_rejected():
     with pytest.raises(ValueError, match="missing/nonfinite active gradient"):
         runner.audited_update(model, optimizer, names, losses)
     assert not optimizer.state
+
+
+def test_real_pre_update_path_accepts_four_conditions_without_fake_after_state():
+    calls = []
+    rows = measurements()["control"]["before"]["correct"]
+
+    def evaluate(condition):
+        calls.append(condition)
+        return copy.deepcopy(rows)
+
+    before = runner.measure_before_update(evaluate, {"replay_atol": 1e-5, "replay_rtol": 1e-5})
+    assert calls == ["correct", "correct", "zero_visual", "wrong_visual"]
+    assert set(before) == set(runner.MEASUREMENT_ORDER)
+    assert "correct_replay" in before
+    after = {c: before[c] for c in runner.CONDITIONS}
+    result = runner.summarize(
+        {a: {"before": before, "after": after} for a in runner.ARMS},
+        {"replay_atol": 1e-5, "replay_rtol": 1e-5},
+    )
+    assert result["arms"]["control"]["delta"] == 0.0
+
+
+def test_real_pre_update_path_rejects_bad_replay_before_training():
+    rows = measurements()["control"]["before"]["correct"]
+    calls = []
+
+    def evaluate(condition):
+        result = copy.deepcopy(rows)
+        calls.append(condition)
+        if len(calls) == 2:
+            result[0]["matrix"][0][0] += 0.1
+        return result
+
+    with pytest.raises(ValueError, match="baseline replay differs"):
+        runner.measure_before_update(evaluate, {"replay_atol": 1e-5, "replay_rtol": 1e-5})

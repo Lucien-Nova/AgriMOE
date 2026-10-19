@@ -1,0 +1,48 @@
+{
+  "experiment_id": "update_stability_20261019_v2",
+  "status": "FAILED_BEFORE_OPTIMIZER",
+  "failure_type": "runner_contract_bug",
+  "error": "measurement conditions differ",
+  "root_cause": "Four-condition before-state including correct_replay was reused as three-condition after-state.",
+  "project_commit": "1121040cb7a87d7a7c23a8726b167fd490239858",
+  "controller_commit": "11aff2d1ca3e4d7b6336d499885f16bfe3904a72",
+  "config_sha256": "ee578c32890cd7b82c6b1aef2bb3875e1c779431ac23ac3541ce2aaa7eea5b5a",
+  "controller_plan_sha256": "5e4464216fa9f43633daf401014d0d453821ec22c895d77eac094f3cd39f8304",
+  "optimizer_updates": 0,
+  "optimizer_updates_evidence": "Frozen traceback stops in baseline check before optimizer construction.",
+  "performance_metrics": null,
+  "independent_cpu_completion_audit": null,
+  "inferred_completed_sample_forwards": {
+    "stage2": 16,
+    "teacher_forced_lm": 32
+  },
+  "count_provenance": "Inferred from frozen control flow and traceback, not independently persisted operation counters.",
+  "approx_launcher_wall_seconds_from_file_mtimes": 66.73,
+  "automatic_retry": false,
+  "merge_effect_gate_passed": false,
+  "merged": false,
+  "promote": false,
+  "claim_sota": false,
+  "formal_test_used": false,
+  "native_references_read": false,
+  "evidence": {
+    "registration.json": {
+      "path": "outputs/agrimoe_update_stability_20261019_v2/registration.json",
+      "sha256": "ee578c32890cd7b82c6b1aef2bb3875e1c779431ac23ac3541ce2aaa7eea5b5a"
+    },
+    "provenance.json": {
+      "path": "outputs/agrimoe_update_stability_20261019_v2/provenance.json",
+      "sha256": "6345cb74928fa2c39cf397e59643ff3283255d0fa0475da4cfb0e23bf87ae8da"
+    },
+    "run.log": {
+      "path": "outputs/agrimoe_update_stability_20261019_v2/run.log",
+      "sha256": "7d649ef065c45a6a26a09ed69a0349eb6a82a340cbbef9b14a6b7450277f58a6"
+    },
+    "failure.json": {
+      "path": "outputs/agrimoe_update_stability_20261019_v2/failure.json",
+      "sha256": "23e749d65d090b068dea81bf2a8d5c861e4248766fbdbd6bea3488d8f7dbf36b"
+    }
+  },
+  "next_action": "CPU-only regression fix; next GPU attempt requires new registration and approval.",
+  "github_status": "No PR created; GitHub credentials unavailable."
+}

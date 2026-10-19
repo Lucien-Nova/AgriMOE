@@ -237,32 +237,39 @@ def loss_from_rows(rows):
     return sum(values) / 2
 
 
+def validate_baseline(before, config):
+    require(set(before) == set(MEASUREMENT_ORDER), "baseline conditions differ")
+    for rows in before.values():
+        loss_from_rows(rows)
+    # Compare cells, not only means: opposite replay errors must not cancel.
+    for left, right in zip(before["correct"], before["correct_replay"]):
+        for a, b in zip(left["matrix"], right["matrix"]):
+            require(
+                all(
+                    math.isclose(x, y, abs_tol=config["replay_atol"], rel_tol=config["replay_rtol"])
+                    for x, y in zip(a, b)
+                ),
+                "baseline replay differs",
+            )
+
+
+def measure_before_update(evaluate, config):
+    before = {c: evaluate("correct" if c == "correct_replay" else c) for c in MEASUREMENT_ORDER}
+    validate_baseline(before, config)
+    return before
+
+
 def summarize(measurements, config):
     require(set(measurements) == set(ARMS), "measurement arms differ")
     result = {}
     for arm in ARMS:
         data = measurements[arm]
-        require(
-            set(data["before"]) == set(MEASUREMENT_ORDER) and set(data["after"]) == set(CONDITIONS),
-            "measurement conditions differ",
-        )
-        for phase in ("before", "after"):
-            for rows in data[phase].values():
-                loss_from_rows(rows)
+        validate_baseline(data["before"], config)
+        require(set(data["after"]) == set(CONDITIONS), "measurement conditions differ")
+        for rows in data["after"].values():
+            loss_from_rows(rows)
         before = loss_from_rows(data["before"]["correct"])
         replay = loss_from_rows(data["before"]["correct_replay"])
-        # Per-cell check: matching average loss must not hide opposing replay errors.
-        for left, right in zip(data["before"]["correct"], data["before"]["correct_replay"]):
-            for a, b in zip(left["matrix"], right["matrix"]):
-                require(
-                    all(
-                        math.isclose(
-                            x, y, abs_tol=config["replay_atol"], rel_tol=config["replay_rtol"]
-                        )
-                        for x, y in zip(a, b)
-                    ),
-                    "baseline replay differs",
-                )
         after = loss_from_rows(data["after"]["correct"])
         result[arm] = {
             "before_crop_ce": before,
@@ -407,9 +414,8 @@ def worker(config):
             )
             for s, r in zip(samples, records)
         ]
-        before = {c: evaluate("correct" if c == "correct_replay" else c) for c in MEASUREMENT_ORDER}
-        # Enforce replay before any update, not just at final scoring.
-        summarize({a: {"before": before, "after": before} for a in ARMS}, config)
+        # Baseline replay is checked before constructing an optimizer; no fake after-state.
+        before = measure_before_update(evaluate, config)
         optimizer = torch.optim.AdamW(
             [dict(model.named_parameters())[n] for n in active],
             lr=lr,
