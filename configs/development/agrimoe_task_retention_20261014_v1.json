@@ -1,0 +1,129 @@
+{
+  "schema": "agrimoe.task_retention.v1",
+  "training": {
+    "unique_train_count": 512,
+    "updates_per_arm": 64,
+    "micro_batch_size": 2,
+    "gradient_accumulation": 4,
+    "effective_batch_size": 8,
+    "exposures_per_arm": 512,
+    "learning_rate": 0.0001,
+    "weight_decay": 0.01,
+    "betas": [
+      0.9,
+      0.999
+    ],
+    "eps": 1e-08,
+    "max_grad_norm": 1.0,
+    "seed": 20261013,
+    "objective": "sample-balanced",
+    "stage2_auxiliary_weight": 0.0,
+    "regularizer_lifecycle_fixed": true,
+    "router_noise": 0.0,
+    "warmup_updates": 0,
+    "checkpoint_rule": "final_64_only"
+  },
+  "group_learning_rates": {
+    "joint": {
+      "bridge": 0.0001,
+      "lora": 0.0001,
+      "moe": 0.0001
+    },
+    "plant_weight2": {
+      "bridge": 0.0001,
+      "lora": 0.0001,
+      "moe": 0.0001
+    }
+  },
+  "gate": {
+    "macro_gain_ge": 0.02,
+    "paired_ci_lower_gt": 0.0,
+    "max_task_category_drop_ge": -0.02,
+    "micro_f1_gain_ge": 0.0,
+    "apply_to": [
+      "joint_vs_plant_weight2",
+      "frozen_parent_vs_plant_weight2"
+    ]
+  },
+  "scope": {
+    "development_only": true,
+    "previously_consumed": true,
+    "formal_test_used": false,
+    "native_references_read": false,
+    "candidate_only": true,
+    "promote": false
+  },
+  "parent_registration": {
+    "path": "configs/development/agrimoe_connector_alignment_20261013_v2.json",
+    "sha256": "2e28e3bc87b133b279a47a368bb76bcbaf54ffe5a28b930ed48d50f8563c8461"
+  },
+  "rollback_result": {
+    "path": "outputs/agrimoe_joint_group_rollback_20261013_v1/result.json",
+    "sha256": "fb5d8b360a1f58718e978bd5548428aa9f2fe8b3295e4d457c7955e6a61b6833"
+  },
+  "rollback_audit": {
+    "path": "outputs/agrimoe_joint_group_rollback_20261013_v1/completion_audit.json",
+    "sha256": "b49805cb27f7abe3f7be4f9ac2b6bb85db4c9df47eccb921a96271abe63e4897"
+  },
+  "code": {
+    "scripts/tune_agrimoe_task_retention_v1.py": {
+      "path": "scripts/tune_agrimoe_task_retention_v1.py",
+      "sha256": "8cd2df95de2d759a5d1285d522d96c60f3d4096d7776f2ac5dc21c287c6831ee"
+    },
+    "tests/test_tune_agrimoe_task_retention_v1.py": {
+      "path": "tests/test_tune_agrimoe_task_retention_v1.py",
+      "sha256": "6badbbd6e15cc9e7093ede633c16fa61fa46a1f57a7e4b23586541f9ba4f4f0e"
+    },
+    "scripts/audit_agrimoe_task_retention_v1.py": {
+      "path": "scripts/audit_agrimoe_task_retention_v1.py",
+      "sha256": "8eca2872318f49d13679c63a8fc1009a1347d37f5583fa1fc9e4bcb342b2b2b0"
+    },
+    "tests/test_audit_agrimoe_task_retention_v1.py": {
+      "path": "tests/test_audit_agrimoe_task_retention_v1.py",
+      "sha256": "c46d90dae53698efe47cccbde251aecf03b9bc939b907403e3a940868f492a29"
+    }
+  },
+  "resource": {
+    "gpu_uuid": "GPU-abd59f3c-32e3-aeca-8b87-94720edc5d25",
+    "min_free_bytes": 31457280000,
+    "require_no_compute_apps": true
+  },
+  "output_dir": "/home/remote/lichen/code/AgriMoE/AgriMoE/outputs/agrimoe_task_retention_20261014_v1",
+  "hypothesis": "Task-specific retention may require stronger task1 language supervision; only task1 LM raw weight2 vs1, fixed512 mean normalization, unchanged MoE regularizer; not established causal outcome.",
+  "single_factor": "Same original512 unique visual groups/order/initialization/64updates/LR1e-4 allroles; only loss weights change. Fixed final64 checkpoint. Eval scorer unweighted.",
+  "interpretation_policy": "Repeatedly consumed Development; not independent confirmation or SOTA. Fixed gate against both joint and parent. No extra training/LR or weight sweep on failure.",
+  "confirmation_policy": "Only gate-passing registered scale plus three seeds then unique frozen candidate on eligible unconsumed cohort; none currently registered.",
+  "paper_evidence_manifests": [
+    {
+      "path": "outputs/agrimoe_connector_alignment_20261013_v2/paper_evidence_manifest.json",
+      "sha256": "6ae493145a924d5e05db43f31254637fffeddeb614d6b73f5da4e342395b839d"
+    },
+    {
+      "path": "outputs/agrimoe_joint_group_rollback_20261013_v1/paper_evidence_manifest.json",
+      "sha256": "bc1031283b9e3788f872931d4f531719b90e7039035b465adf86d5de2bb1ba11"
+    },
+    {
+      "path": "outputs/agrimoe_moe_lr_retention_20261014_v1/paper_evidence_manifest.json",
+      "sha256": "f8c0715f37dfc44ddd6f7a3561abd2d54cec75fb2d38742e90bf1d384c0fa73b"
+    }
+  ],
+  "weight_contract": {
+    "target_task_id": 1,
+    "target_weight": 2.0,
+    "other_weight": 1.0,
+    "normalization": "fixed_train_mean_raw_weight",
+    "moe_regularizer_weight": 1.0
+  },
+  "source_registration": {
+    "path": "configs/development/agrimoe_moe_lr_retention_20261014_v1.json",
+    "sha256": "3943d53b268abebf09316b0812fe2a36ed2d3a7459a2c15c5e30b5f283a10d8d"
+  },
+  "source_result": {
+    "path": "outputs/agrimoe_moe_lr_retention_20261014_v1/result.json",
+    "sha256": "d195296e92a8e302c1afa2159e465c16060e1b9a95df70fe28ab473ccdbc3eb4"
+  },
+  "source_audit": {
+    "path": "outputs/agrimoe_moe_lr_retention_20261014_v1/completion_audit.json",
+    "sha256": "dcf93a7b212165f63452686e607923d820ae27bde935107fb4747b8d07ac006d"
+  }
+}

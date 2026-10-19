@@ -1,0 +1,44 @@
+{
+  "schema_version": 1,
+  "status": "TRACK_B_LABEL_FREE_MULTISTEP_SMOKE_REGISTERED",
+  "scope": "Two optimizer steps on 32 frozen Train-fit images; no validation references, Development or Test",
+  "test_allowed": false,
+  "holdout_allowed": false,
+  "seed": 20260911,
+  "gpu_uuid": "GPU-6277c062-34f6-99c8-c94b-728ea2a63b82",
+  "parent_protocol": {
+    "path": "/home/remote/lichen/code/AgriMoE/AgriMoE/configs/formal_comparisons/stage3/track_b_train_only_factors_20260924_v2.json",
+    "sha256": "896e55074f7a96665ebd152cf349fa9a98b574a3e37c3ebf20f57579e407a5c2"
+  },
+  "split_dir": "outputs/track_b_label_free_pilot_split_20260925_v1",
+  "split_manifest": {
+    "path": "/home/remote/lichen/code/AgriMoE/AgriMoE/outputs/track_b_label_free_pilot_split_20260925_v1/manifest.json",
+    "sha256": "ad075af3785b0b4251262a7828979b58a6fbf6dc8393060b3e8683149f4bc006"
+  },
+  "sample_count": 32,
+  "micro_batch": 2,
+  "accumulation_steps": 8,
+  "optimizer_steps": 2,
+  "objective": "sample-balanced",
+  "answer_prompt": "build_formal_prompt",
+  "concept_input": "absent",
+  "query_condition": "Task + formatted Question via frozen Qwen embeddings",
+  "trainable_parameters": "text gate and text projection weight/bias only",
+  "gate_lr": 0.0001,
+  "projection_lr": 0.00001,
+  "max_grad_norm": 1.0,
+  "precision": "bfloat16 autocast",
+  "minimum_free_mib": 18000,
+  "max_gpu_memory_fraction": 0.35,
+  "implementation": [
+    {
+      "path": "/home/remote/lichen/code/AgriMoE/AgriMoE/scripts/smoke_track_b_label_free_multistep_gpu5.py",
+      "sha256": "891b998ba3850a9c0de71b5a7d10ed0b4edbc41d0ec8cff4f61dcbc230290ec6"
+    },
+    {
+      "path": "/home/remote/lichen/code/AgriMoE/AgriMoE/tests/test_smoke_track_b_label_free_multistep_gpu5.py",
+      "sha256": "7cde49b21826b16dcfdfd92b618b923053e1dbd31c32dd99f3d973e3642eb5b3"
+    }
+  ],
+  "output": "outputs/track_b_label_free_multistep_smoke_gpu5_20260926_v1"
+}

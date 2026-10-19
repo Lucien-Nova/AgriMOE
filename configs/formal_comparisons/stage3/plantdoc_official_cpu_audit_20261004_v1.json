@@ -1,0 +1,26 @@
+{
+  "status": "PLANTDOC_PINNED_CPU_AUDIT_REGISTERED",
+  "source_repo": "https://github.com/pratikkayal/PlantDoc-Dataset",
+  "source_commit": "5467f6012d78d1c446145d5f582da6096f852ae8",
+  "dataset_root": "/home/remote/lichen/code/AgriMoE/datasets/PlantDoc/official_20261004_v1",
+  "model_forwards": 0,
+  "historical_phash_cache": {
+    "path": "outputs/w35_head_supplement_phash_audit_20261004_v1/historical_perceptual_hashes.jsonl",
+    "sha256": "9459a0f9792cc5cea038434dee9db6e7d1b150f0c300f0a86636af641e88d259"
+  },
+  "reserved_source_images": {
+    "path": "outputs/w35_head_supplement_phash_audit_20261004_v1/unused_perceptual_safe_images.json",
+    "sha256": "047dda0a7d5a1e1bb3a9a382a341934162c7853a8cb79d882294c6c0167918cf"
+  },
+  "implementation": [
+    {
+      "path": "scripts/audit_plantdoc_structured_dataset.py",
+      "sha256": "0cca3cb8bd7024aec6d51bd1bd8fe772519cd8f33a0862c735bf505b73cb5c3b"
+    },
+    {
+      "path": "scripts/audit_uft_r2s_w24_perceptual_overlap.py",
+      "sha256": "6ce1bff1bb07d4b7601da4da850e19a70285b67651356ac22cde0652d36b5d23"
+    }
+  ],
+  "output": "outputs/plantdoc_official_cpu_audit_20261004_v1"
+}

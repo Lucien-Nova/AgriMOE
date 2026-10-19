@@ -1,0 +1,49 @@
+{
+  "schema": "agrimoe.crop_signal.moe_bypass.v1",
+  "budget": {
+    "optimizer_updates": 0,
+    "backward_calls": 0,
+    "candidate_teacher_forced_sample_forwards": 512,
+    "fresh_generations": 64,
+    "stage2_sample_forwards": 128,
+    "banks": 2,
+    "conditions": [
+      "correct",
+      "zero_visual"
+    ],
+    "probe_count": 16,
+    "candidates_per_source": 8,
+    "automatic_retry": false
+  },
+  "source_config": {
+    "path": "configs/development/agrimoe_crop_signal_20261016_v2.json",
+    "sha256": "edec652cbf29f23ec9c8e7658d9bce3ebbc826e97b05c05366d423b714c94f5f"
+  },
+  "source_prepare": {
+    "path": "outputs/agrimoe_crop_signal_20261016_v2/prepare.json",
+    "sha256": "006ae271908097b5b063b3f39fb1874b0f2cfb2678d4aad62c8b9f1d09095241"
+  },
+  "source_audit": {
+    "path": "outputs/agrimoe_crop_signal_20261016_v2/completion_audit.json",
+    "sha256": "1f06cc1f254620abde3e85fd637ad5906d7c4d0466d0c55004861d031c25f447"
+  },
+  "source_result": {
+    "path": "outputs/agrimoe_crop_signal_20261016_v2/result.json",
+    "sha256": "3d741290de28701690a1002b2fe039b486334ecab15a70c0543f806693d970ac"
+  },
+  "code": {
+    "path": "outputs/agrimoe_crop_signal_moe_bypass_20261016_v1/run_bypass.py",
+    "sha256": "2408a46c0fcdb5b5c75dd925f9e32604b7230de9264fcf2445a79a749fa38e5b"
+  },
+  "output_dir": "/home/remote/lichen/code/AgriMoE/AgriMoE/outputs/agrimoe_crop_signal_moe_bypass_20261016_v1",
+  "resource": {
+    "gpu_uuid": "GPU-cda6fe81-63da-c256-362d-226bd355b6e1",
+    "min_free_bytes": 25165824000,
+    "require_no_compute_apps": false,
+    "cuda_allocator_cap_bytes": 21474836480
+  },
+  "shared_authorization": "user_explicit_gpu0",
+  "authorization_statement": "GPU0 可以使用，你先用吧",
+  "scope": "Train-only zero-update intervention; no independently trained Dense comparison; no SFT or promotion",
+  "interpretation": "Compare already sealed full residual to fresh zero-specialist residual at same banks,16probe,candidates,batch,correct/zero-visual. Does not attribute residual removal effects to a trained Dense model. If bypass fails, no automatic retraining or image-free SFT."
+}

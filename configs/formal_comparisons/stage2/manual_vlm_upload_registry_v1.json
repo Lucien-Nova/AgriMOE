@@ -1,0 +1,355 @@
+{
+  "schema_version": 1,
+  "created_at": "2026-08-04",
+  "scope": "Stage 2 manually uploaded remote-sensing/agriculture VLM checkpoints",
+  "upload_root": "models/baselines/manual_uploads/stage2_vlm",
+  "sealed_test_allowed": false,
+  "models": {
+    "geochat_7b": {
+      "display_name": "GeoChat-7B",
+      "comparison_priority": "P0",
+      "official_model_id": "MBZUAI/geochat-7B",
+      "official_revision": "cca91eb4c40d833c60579a5af95a7514181fe291",
+      "license": "apache-2.0 with inherited LLaVA/Vicuna terms",
+      "code": {
+        "path": "third_party/baselines/stage2_vlm/geochat",
+        "revision": "4850920e005a849bd224d0ce35aa9db031fa5155"
+      },
+      "config": {
+        "path": "models/baselines/manual_uploads/stage2_vlm/geochat_7b/GeoChat/GeoChat-7B-weight/config.json",
+        "assertions": {
+          "architectures.0": "GeoChatLlamaForCausalLM",
+          "model_type": "geochat",
+          "mm_vision_tower": "openai/clip-vit-large-patch14-336"
+        }
+      },
+      "index": {
+        "path": "models/baselines/manual_uploads/stage2_vlm/geochat_7b/GeoChat/GeoChat-7B-weight/pytorch_model.bin.index.json",
+        "required_key_fragments": [
+          "model.mm_projector.",
+          "model.vision_tower.",
+          "model.layers.",
+          "lm_head.weight"
+        ]
+      },
+      "official_files": [
+        {
+          "path": "models/baselines/manual_uploads/stage2_vlm/geochat_7b/GeoChat/GeoChat-7B-weight/pytorch_model-00001-of-00002.bin",
+          "bytes": 9976634558,
+          "sha256": "c07dfeb86c2f9e0b3081568fc5b9cb9482e55fe5d7bb246f5bcb28d9d74416ee",
+          "role": "merged language, vision, and projector shard"
+        },
+        {
+          "path": "models/baselines/manual_uploads/stage2_vlm/geochat_7b/GeoChat/GeoChat-7B-weight/pytorch_model-00002-of-00002.bin",
+          "bytes": 4149444818,
+          "sha256": "2a479eb04a95c0e802057268261064772eff2351cf560236f1d93ca35b62be35",
+          "role": "merged language, vision, and projector shard"
+        },
+        {
+          "path": "models/baselines/manual_uploads/stage2_vlm/geochat_7b/GeoChat/GeoChat-7B-weight/tokenizer.model",
+          "bytes": 499723,
+          "sha256": "9e556afd44213b6bd1be2b850ebbbd98f5481437a8021afaf58ee7fb1818d347",
+          "role": "tokenizer"
+        }
+      ],
+      "runtime_dependencies": [
+        {
+          "path": "models/baselines/runtime_dependencies/openai_clip_vit_large_patch14_336",
+          "source": "openai/clip-vit-large-patch14-336@ce19dc912ca5cd21c8a653c79e251e808ccabcd1",
+          "reason": "official loader constructs CLIPVisionModel and image processor before loading merged weights"
+        }
+      ],
+      "status_if_upload_verified": "WEIGHTS_VERIFIED_RUNTIME_PENDING"
+    },
+    "skysensegpt_7b": {
+      "display_name": "SkySenseGPT-7B",
+      "comparison_priority": "P0",
+      "official_model_id": "ll-13/SkySenseGPT-7B-CLIP-ViT",
+      "official_revision": "81aa3fb658af855b3b1e8724ab6fe23c83db4702",
+      "license": "code apache-2.0; checkpoint card license not declared; inherited LLaVA/Vicuna terms apply",
+      "code": {
+        "path": "third_party/baselines/stage2_vlm/skysensegpt",
+        "revision": "521f97e4adb12eea86da878ba7b608ce4a0eea13"
+      },
+      "config": {
+        "path": "models/baselines/manual_uploads/stage2_vlm/skysensegpt_7b/SkySensneGPT-7B-weight/config.json",
+        "assertions": {
+          "architectures.0": "GeoChatLlamaForCausalLM",
+          "model_type": "geochat",
+          "mm_vision_tower": "clip-vit-large-patch14-336"
+        }
+      },
+      "index": {
+        "path": "models/baselines/manual_uploads/stage2_vlm/skysensegpt_7b/SkySensneGPT-7B-weight/pytorch_model.bin.index.json",
+        "required_key_fragments": [
+          "model.mm_projector.",
+          "model.vision_tower.",
+          "model.layers.",
+          "lm_head.weight"
+        ]
+      },
+      "official_files": [
+        {
+          "path": "models/baselines/manual_uploads/stage2_vlm/skysensegpt_7b/SkySensneGPT-7B-weight/pytorch_model-00001-of-00002.bin",
+          "bytes": 9976634814,
+          "sha256": "d4904f3303bc7d791f8cbda4c2fbe8152360575e9447f741a50c542881f9ea80",
+          "role": "merged language, vision, and projector shard"
+        },
+        {
+          "path": "models/baselines/manual_uploads/stage2_vlm/skysensegpt_7b/SkySensneGPT-7B-weight/pytorch_model-00002-of-00002.bin",
+          "bytes": 4150919506,
+          "sha256": "f284f47338a5aa2ab4410a6253d0395d651525cf68e694d74b850d35e433a72a",
+          "role": "merged language, vision, and projector shard"
+        },
+        {
+          "path": "models/baselines/manual_uploads/stage2_vlm/skysensegpt_7b/SkySensneGPT-7B-weight/tokenizer.model",
+          "bytes": 499723,
+          "sha256": "9e556afd44213b6bd1be2b850ebbbd98f5481437a8021afaf58ee7fb1818d347",
+          "role": "tokenizer"
+        }
+      ],
+      "runtime_dependencies": [
+        {
+          "path": "models/baselines/runtime_dependencies/openai_clip_vit_large_patch14_336",
+          "source": "openai/clip-vit-large-patch14-336@ce19dc912ca5cd21c8a653c79e251e808ccabcd1",
+          "reason": "SkySenseGPT evaluation imports GeoChat loader and requires a resolvable CLIP vision-tower path"
+        }
+      ],
+      "status_if_upload_verified": "WEIGHTS_VERIFIED_RUNTIME_PENDING"
+    },
+    "rs_llava": {
+      "display_name": "RS-LLaVA-1.5-7B-LoRA",
+      "comparison_priority": "P1_EXTENSION",
+      "official_model_id": "BigData-KSU/RS-llava-v1.5-7b-LoRA",
+      "official_revision": "d6a879d79a1abf8dff204e92d33665bcc886b6f7",
+      "license": "mit for adapter; Intel base apache-2.0; CLIP terms also apply",
+      "code": {
+        "path": "models/baselines/manual_uploads/stage2_vlm/rs_llava/RS-LLaVA/RS-LLaVA-main",
+        "content_revision": "106c40b00bf4699147679d3e899aaa2b3ec80c92"
+      },
+      "config": {
+        "path": "models/baselines/manual_uploads/stage2_vlm/rs_llava/RS-LLaVA/RS-llava-v1.5-7b-LoRA/config.json",
+        "assertions": {
+          "architectures.0": "MistralForCausalLM",
+          "model_type": "llava",
+          "mm_vision_tower": "openai/clip-vit-large-patch14"
+        }
+      },
+      "official_files": [
+        {
+          "path": "models/baselines/manual_uploads/stage2_vlm/rs_llava/RS-LLaVA/RS-llava-v1.5-7b-LoRA/adapter_model.bin",
+          "bytes": 335699597,
+          "sha256": "f9c48d043f0ff965da13a2e11e7dd6a6b03ef3952c955505f0d88db338f4aaee",
+          "role": "RS-LLaVA language LoRA"
+        },
+        {
+          "path": "models/baselines/manual_uploads/stage2_vlm/rs_llava/RS-LLaVA/RS-llava-v1.5-7b-LoRA/non_lora_trainables.bin",
+          "bytes": 41961191,
+          "sha256": "f2c20b9d3872798ab14c285c0f6adf4d274064a6392a0de55a6fc3c384061d47",
+          "role": "RS-LLaVA multimodal projector"
+        },
+        {
+          "path": "models/baselines/manual_uploads/stage2_vlm/rs_llava/RS-LLaVA/neural-chat-7b-v3-3/model-00001-of-00002.safetensors",
+          "bytes": 9942981496,
+          "sha256": "0e926aef2ff0078c67ec4ea351ca3c8085dc7c7505d5175abcc34761726fac8b",
+          "role": "Intel/neural-chat-7b-v3-3 base shard"
+        },
+        {
+          "path": "models/baselines/manual_uploads/stage2_vlm/rs_llava/RS-LLaVA/neural-chat-7b-v3-3/model-00002-of-00002.safetensors",
+          "bytes": 4540516256,
+          "sha256": "f2dc220d341178092cc0e2c73aea38edab113c3e4309f4bc401d97d7eda0a3cc",
+          "role": "Intel/neural-chat-7b-v3-3 base shard"
+        },
+        {
+          "path": "models/baselines/manual_uploads/stage2_vlm/rs_llava/RS-LLaVA/neural-chat-7b-v3-3/pytorch_model-00001-of-00002.bin",
+          "bytes": 9943028044,
+          "sha256": "dfd77d00d89146c1ffd60c956d1d4912e9aea36dad1ae614237f6768469f3972",
+          "role": "redundant official PyTorch base shard"
+        },
+        {
+          "path": "models/baselines/manual_uploads/stage2_vlm/rs_llava/RS-LLaVA/neural-chat-7b-v3-3/pytorch_model-00002-of-00002.bin",
+          "bytes": 4540535647,
+          "sha256": "b4cb82ebe74306c39f8a49daf328bf11a767e66b23f99f893ad569faba2d917f",
+          "role": "redundant official PyTorch base shard"
+        }
+      ],
+      "runtime_dependencies": [
+        {
+          "path": "models/baselines/runtime_dependencies/openai_clip_vit_large_patch14",
+          "source": "openai/clip-vit-large-patch14",
+          "reason": "RS-LLaVA config references the CLIP ViT-L/14 vision tower"
+        }
+      ],
+      "status_if_upload_verified": "WEIGHTS_VERIFIED_RUNTIME_PENDING"
+    },
+    "agrichat_7b": {
+      "display_name": "AgriChat-7B LoRA",
+      "comparison_priority": "P1_EXTENSION",
+      "official_model_id": "boudiafA/AgriChat",
+      "official_revision": "e313815109845f699eb89ed51015375ccca2e9c2",
+      "license": "apache-2.0; LLaVA-OneVision/Qwen2 base terms also apply",
+      "code": {
+        "path": "models/baselines/manual_uploads/stage2_vlm/agrichat_7b/AgriChat_weight",
+        "revision": "e313815109845f699eb89ed51015375ccca2e9c2"
+      },
+      "config": {
+        "path": "models/baselines/manual_uploads/stage2_vlm/agrichat_7b/AgriChat_weight/adapter_config.json",
+        "assertions": {
+          "base_model_name_or_path": "llava-hf/llava-onevision-qwen2-7b-ov-hf",
+          "peft_type": "LORA",
+          "task_type": "CAUSAL_LM"
+        }
+      },
+      "official_files": [
+        {
+          "path": "models/baselines/manual_uploads/stage2_vlm/agrichat_7b/AgriChat_weight/adapter_model.safetensors",
+          "bytes": 1358944048,
+          "sha256": "c82cc6bfbff612dcd72e28c6365e2bf680cfdad59de50b27673f1e2de4c91896",
+          "role": "vision-and-language LoRA adapter"
+        }
+      ],
+      "runtime_dependencies": [
+        {
+          "path": "models/baselines/stage2_vlm/llava_onevision_qwen2_7b_ov_hf",
+          "source": "llava-hf/llava-onevision-qwen2-7b-ov-hf@0d50680527681998e456c7b78950205bedd8a068",
+          "reason": "the upload contains only a LoRA adapter and cannot run without its exact 7B base model"
+        }
+      ],
+      "status_if_upload_verified": "BLOCKED_MISSING_BASE_MODEL"
+    },
+    "rsgpt": {
+      "display_name": "RSGPT-13B",
+      "comparison_priority": "P1_EXTENSION",
+      "official_model_id": "Lavender105/RSGPT",
+      "official_revision": "49524668885a7bfd2591d06ad3a6ddfbdca92ea0",
+      "license": "repository gives academic-use constraints through DOTA; Vicuna/LLaMA2 terms apply",
+      "code": {
+        "path": "models/baselines/manual_uploads/stage2_vlm/rsgpt/RSGPT-main/RSGPT-main",
+        "content_revision": "49524668885a7bfd2591d06ad3a6ddfbdca92ea0",
+        "note": "all tracked code/config files match this commit; uploaded README differs"
+      },
+      "config": {
+        "path": "models/baselines/manual_uploads/stage2_vlm/rsgpt/RSGPT-main/RSGPT-weight/vicuna-13b/config.json",
+        "assertions": {
+          "architectures.0": "LlamaForCausalLM",
+          "model_type": "llama",
+          "hidden_size": 5120
+        }
+      },
+      "official_files": [
+        {
+          "path": "models/baselines/manual_uploads/stage2_vlm/rsgpt/RSGPT-main/RSGPT-weight/vicuna-13b/pytorch_model-00001-of-00003.bin",
+          "bytes": 9948728430,
+          "sha256": "e9b54ba4bf8f87c6129f1e35c63d1ed248971d827ee5559f1a3bb48b39e43187",
+          "role": "lmsys/vicuna-13b-v1.5 base shard"
+        },
+        {
+          "path": "models/baselines/manual_uploads/stage2_vlm/rsgpt/RSGPT-main/RSGPT-weight/vicuna-13b/pytorch_model-00002-of-00003.bin",
+          "bytes": 9904165024,
+          "sha256": "ade40ae3180cbe5553278edb8e61ff4f2059f62be12b06f253b373838c199221",
+          "role": "lmsys/vicuna-13b-v1.5 base shard"
+        },
+        {
+          "path": "models/baselines/manual_uploads/stage2_vlm/rsgpt/RSGPT-main/RSGPT-weight/vicuna-13b/pytorch_model-00003-of-00003.bin",
+          "bytes": 6178983625,
+          "sha256": "b4bd8cf2ab7e7bf22aaaf9b35ec5d41602d83f5a97bb82e17662ffe0a20ab215",
+          "role": "lmsys/vicuna-13b-v1.5 base shard"
+        }
+      ],
+      "runtime_dependencies": [
+        {
+          "path": "models/baselines/manual_uploads/stage2_vlm/rsgpt/RSGPT-main/RSGPT-weight/checkpoint_4.pth",
+          "source": "author-trained RSGPT checkpoint referenced by eval_configs/rsgpt_eval.yaml",
+          "reason": "the uploaded 26 GiB files are only the Vicuna base, not the RSGPT domain model"
+        },
+        {
+          "path": "models/baselines/runtime_dependencies/instruct_blip_vicuna13b_trimmed.pth",
+          "source": "official Salesforce InstructBLIP Vicuna-13B pretrained checkpoint",
+          "reason": "RSGPT initializes the EVA/Q-Former alignment from InstructBLIP"
+        }
+      ],
+      "status_if_upload_verified": "BLOCKED_MISSING_DOMAIN_CHECKPOINT"
+    },
+    "skyeyegpt": {
+      "display_name": "SkyEyeGPT",
+      "comparison_priority": "P1_EXTENSION",
+      "official_model_id": "ZhanYang-nwpu/SkyEyeGPT",
+      "official_revision": "922039c984ee5c59e159bb5231e97c7e96135c99",
+      "license": "apache-2.0 checkpoint card; MiniGPT-v2 and LLaMA2 terms also apply",
+      "code": {
+        "path": "models/baselines/manual_uploads/stage2_vlm/skyeyegpt/SkyEyeGPT/MiniGPT-4",
+        "base_revision": "d94738a7626ec43eba6c2cddf3cd2043f1a9689a",
+        "note": "uploaded MiniGPT-v2 tree has tracked modifications/deletions and must not be used as an immutable official source lock"
+      },
+      "config": {
+        "path": "models/baselines/manual_uploads/stage2_vlm/skyeyegpt/SkyEyeGPT/Llama-2-7b-chat-hf/config.json",
+        "assertions": {
+          "architectures.0": "LlamaForCausalLM",
+          "model_type": "llama",
+          "hidden_size": 4096
+        }
+      },
+      "official_files": [
+        {
+          "path": "models/baselines/manual_uploads/stage2_vlm/skyeyegpt/SkyEyeGPT/SkyEyeGPT.pth",
+          "bytes": 679805485,
+          "sha256": "946fc97784d2ff554deb076088e890b3e60c2d6d9af7327a38262f3a0e610f1f",
+          "role": "SkyEyeGPT LoRA and visual-language projection checkpoint"
+        },
+        {
+          "path": "models/baselines/manual_uploads/stage2_vlm/skyeyegpt/SkyEyeGPT/Llama-2-7b-chat-hf/model-00001-of-00002.safetensors",
+          "bytes": 9976576152,
+          "sha256": "66dec18c9f1705b9387d62f8485f4e7d871ca388718786737ed3c72dbfaac9fb",
+          "role": "meta-llama/Llama-2-7b-chat-hf base shard"
+        },
+        {
+          "path": "models/baselines/manual_uploads/stage2_vlm/skyeyegpt/SkyEyeGPT/Llama-2-7b-chat-hf/model-00002-of-00002.safetensors",
+          "bytes": 3500296424,
+          "sha256": "0fd6895090da1b2ccffdb93964847709a3b31e6b69fe7dc5a480dce37c811b1d",
+          "role": "meta-llama/Llama-2-7b-chat-hf base shard"
+        },
+        {
+          "path": "models/baselines/manual_uploads/stage2_vlm/skyeyegpt/SkyEyeGPT/Llama-2-7b-chat-hf/pytorch_model-00001-of-00002.bin",
+          "bytes": 9976634558,
+          "sha256": "aa5ed69a0bc6fb6c520651607f0d857f2aac245e721087d706926cf032887342",
+          "role": "redundant official PyTorch base shard"
+        },
+        {
+          "path": "models/baselines/manual_uploads/stage2_vlm/skyeyegpt/SkyEyeGPT/Llama-2-7b-chat-hf/pytorch_model-00002-of-00002.bin",
+          "bytes": 3500315539,
+          "sha256": "1de3167f93dcd7c26ac5ad7077dfa987f2bc18e10078ccca6c975b2825c74827",
+          "role": "redundant official PyTorch base shard"
+        }
+      ],
+      "runtime_dependencies": [
+        {
+          "path": "models/baselines/runtime_dependencies/eva_vit_g/eva_vit_g.pth",
+          "source": "Salesforce LAVIS BLIP2 eva_vit_g.pth",
+          "reason": "the 680 MiB SkyEyeGPT checkpoint contains LoRA and llama_proj only, not the frozen EVA vision encoder"
+        },
+        {
+          "path": "third_party/baselines/stage2_vlm/skyeyegpt_minigpt_v2",
+          "source": "Vision-CAIR/MiniGPT-4@d94738a7626ec43eba6c2cddf3cd2043f1a9689a",
+          "reason": "formal inference requires a clean immutable MiniGPT-v2 runtime"
+        }
+      ],
+      "status_if_upload_verified": "WEIGHTS_VERIFIED_CLEAN_RUNTIME_PENDING"
+    }
+  },
+  "duplicate_groups": [
+    {
+      "name": "SkyEyeGPT directory contains a foreign duplicate of SkySenseGPT",
+      "paths": [
+        "models/baselines/manual_uploads/stage2_vlm/skysensegpt_7b/SkySensneGPT-7B-weight/pytorch_model-00001-of-00002.bin",
+        "models/baselines/manual_uploads/stage2_vlm/skyeyegpt/SkyEyeGPT/SkyEyeGPT-7B-weight/pytorch_model-00001-of-00002.bin"
+      ]
+    },
+    {
+      "name": "SkyEyeGPT directory contains a foreign duplicate of SkySenseGPT",
+      "paths": [
+        "models/baselines/manual_uploads/stage2_vlm/skysensegpt_7b/SkySensneGPT-7B-weight/pytorch_model-00002-of-00002.bin",
+        "models/baselines/manual_uploads/stage2_vlm/skyeyegpt/SkyEyeGPT/SkyEyeGPT-7B-weight/pytorch_model-00002-of-00002.bin"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,55 @@
+{
+  "schema_version": 1,
+  "status": "EQUAL_EXPOSURE_OUTPUTS_V2_REGISTERED",
+  "repair": "stage2_collator_injection_only",
+  "artifact_config_sha256": "f79e2e8f41bdbc61f2ef260141643d728a146c136e8ffa35f83679a4b281c052",
+  "sample_count": 332,
+  "sample_request_budget": 3652,
+  "automatic_training": false,
+  "automatic_promotion": false,
+  "parameter_updates": 0,
+  "development_forwards": 0,
+  "test_forwards": 0,
+  "source_config": {
+    "path": "/home/remote/lichen/code/AgriMoE/AgriMoE/configs/formal_comparisons/stage3/w35_equal_exposure_outputs_gpu2_v1.json",
+    "sha256": "f79e2e8f41bdbc61f2ef260141643d728a146c136e8ffa35f83679a4b281c052"
+  },
+  "failure_evidence": {
+    "gpu_log": {
+      "path": "/home/remote/lichen/code/AgriMoE/AgriMoE/logs/w35_equal_exposure_monitor_outputs_20260908_v1/GPU_OUTPUTS.log",
+      "sha256": "f1a0a742374bf38072f333f7a3994f555efd5dee17d99f7c342dab687f65771f"
+    },
+    "state": {
+      "path": "/home/remote/lichen/code/AgriMoE/AgriMoE/outputs/w35_equal_exposure_monitor_outputs_20260908_v1/state.json",
+      "sha256": "961d2b22c055347dcbcde832c082ee89454e4bc77e70aaa94116d32eb7685c98"
+    },
+    "model_identity": {
+      "path": "/home/remote/lichen/code/AgriMoE/AgriMoE/outputs/w35_equal_exposure_monitor_outputs_20260908_v1/gpu/model_identity.json",
+      "sha256": "8a9a486a3ea498d2b2d538c75b9297237ad7196e83c76c9edf339516893f37bc"
+    }
+  },
+  "path_mapping": {
+    "output": {
+      "from": "outputs/w35_equal_exposure_monitor_outputs_20260908_v1",
+      "to": "outputs/w35_equal_exposure_monitor_outputs_20260909_v5"
+    },
+    "logdir": {
+      "from": "logs/w35_equal_exposure_monitor_outputs_20260908_v1",
+      "to": "logs/w35_equal_exposure_monitor_outputs_20260909_v5"
+    },
+    "gpu_lock": {
+      "from": "logs/w35_equal_exposure_monitor_outputs_20260908_v1/run.lock",
+      "to": "logs/w35_equal_exposure_monitor_outputs_20260909_v5/run.lock"
+    }
+  },
+  "implementation": [
+    {
+      "path": "/home/remote/lichen/code/AgriMoE/AgriMoE/scripts/evaluate_w35_equal_exposure_outputs_v5.py",
+      "sha256": "393b8463a618546aacc7962814c3950c0d3827137fdbb02aa77856a107700f8a"
+    },
+    {
+      "path": "/home/remote/lichen/code/AgriMoE/AgriMoE/tests/test_w35_equal_exposure_outputs_v3.py",
+      "sha256": "c355df39a46a34e62823866adf20253bb5100de4536b0997bf63baf443ae902e"
+    }
+  ]
+}

@@ -1,0 +1,7 @@
+{
+  "name": "C1-B",
+  "reconstruction_weight": 1.0,
+  "spectral_angle_weight": 0.2,
+  "contrastive_weight": 0.0,
+  "classification_weight": 0.0
+}

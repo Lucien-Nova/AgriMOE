@@ -1,0 +1,40 @@
+{
+  "status": "RSGPT_GPU25_DISJOINT_PARALLEL_REGISTERED",
+  "scope": "Resume original frozen RSGPT Test prefix on its original GPU2; no new model choice or Test tuning",
+  "test_allowed": true,
+  "holdout_allowed": false,
+  "model_id": "rsgpt_reproduction_track_b",
+  "gpu_uuid": "GPU-dbb4587e-0877-e8d9-dd1c-a1745db5d1f0",
+  "parent_lock": "configs/formal_comparisons/stage2/external_single_run_formal_test_v1.json",
+  "parent_lock_sha256": "182522bd652a841d247cf7b7902449904e05a28b8181bec43f635bfab4055ba4",
+  "old_runner_sha256": "ceed015c633036f0cfbcf33bdd2c3e0ba1a2c110ca8c907925d2867fa7e6a037",
+  "current_runner_sha256": "7fe7754c9b478428eefc603e4c98fe1f08ab131964e66e8e764927d9c3d0598a",
+  "minimum_registered_prefix": 15383,
+  "implementation": {
+    "path": "scripts/run_rsgpt_parallel_gpu25.py",
+    "sha256": "fe68d86611699f3ccfc6079533b148741382124502d575aadf5656f87626cb98"
+  },
+  "policy": {
+    "only_registered_gpu2": true,
+    "prediction_identity_verified_before_append": true,
+    "optimizer_updates": 0,
+    "cpu_scoring_after_prediction_seal": true
+  },
+  "gpu2_uuid": "GPU-dbb4587e-0877-e8d9-dd1c-a1745db5d1f0",
+  "gpu5_uuid": "GPU-6277c062-34f6-99c8-c94b-728ea2a63b82",
+  "total_count": 188743,
+  "frozen_prefix_count": 53061,
+  "split_count": 120902,
+  "frozen_prefix": {
+    "path": "/home/remote/lichen/code/AgriMoE/AgriMoE/outputs/external_single_run_formal_test_v1/rsgpt_reproduction_track_b/predictions.jsonl",
+    "sha256": "0a16477c04f56078a2a3b6a3ada52995b1440186173161c0ed2583dea9123171"
+  },
+  "tail_output": "outputs/external_single_run_formal_test_v1/rsgpt_parallel_gpu5_tail_20261006_v1",
+  "merge_policy": "GPU2 main prefix reaches split; GPU5 writes separate suffix; CPU validates source-order/checkpoint and atomically replaces merged main output",
+  "references_used_during_gpu_inference": false,
+  "parameter_updates": 0,
+  "supersedes": {
+    "path": "configs/formal_comparisons/stage2/rsgpt_single_run_gpu2_resume_20261002_v1.json",
+    "reason": "User requested two-card parallel continuation; own single GPU2 worker stopped at a fully parsed/fsynced JSONL boundary."
+  }
+}

@@ -1,0 +1,55 @@
+{
+  "format_version": 1,
+  "evidence_level": "C_development_architecture_diagnostic",
+  "sealed_test_forward_allowed": false,
+  "parent_convergence": {
+    "path": "outputs/stage2_formal_v1/five_epoch_convergence_v1/acceptance_summary.json",
+    "sha256": "5e9a5ca922b8b669ac302ed74070987c99f9b18d5e10d51fdc0828a163d3165a"
+  },
+  "fixed_reference_scores": {
+    "no_task_macro_dataset_task_token_f1": 0.5730726299537873,
+    "task_concept_macro_dataset_task_token_f1": 0.6045305554507241,
+    "concatenated_full_macro_dataset_task_token_f1": 0.5578685078701111
+  },
+  "decision_rule": {
+    "required": "fused-text Full > No-task",
+    "secondary": "report delta versus Task+Concept and concatenated Full regardless of sign"
+  },
+  "cache": {
+    "path": "outputs/cache/stage2_formal_v1_epoch88_train600_dev120_revision2.pt",
+    "sha256": "752ceb351b9e2115ec88ebf932de5456baf890d9493755ed82e0d33b3ce004bd"
+  },
+  "query_config": {
+    "path": "configs/stage2/full_fused_text_query.json",
+    "sha256": "7c856910b47730a6e8b4f265c66638bd309aadd3473ac2c6a73fc80c933dfe3d"
+  },
+  "training": {
+    "seed": 20260802,
+    "train_per_dataset": 600,
+    "development_per_dataset": 120,
+    "epochs": 5,
+    "batch_size": 4,
+    "learning_rate": 0.0001,
+    "lora_learning_rate": 0.00002,
+    "full_development_generation": true,
+    "evaluate_final_only": true
+  },
+  "frozen_code": [
+    {
+      "path": "agrimoe/models/query_former/dynamic.py",
+      "sha256": "450e933602ea4a053d9c67d59958b5e56a425d6b9a638fd0dd2e5adf3fcb8f1a"
+    },
+    {
+      "path": "scripts/train_stage2_vlm_acceptance.py",
+      "sha256": "41f9115715b581073c52ddaf99941b3ff9a77dfacc21b1ef39989c4c4cfce602"
+    }
+  ],
+  "protocol": {
+    "path": "../实验方案/Stage2_正式训练与TrackB预注册协议.md",
+    "sha256": "6317373d8e824b61159af9fc9a9f6c657527256acc0931e321a5f1d4235da567"
+  },
+  "outputs": {
+    "run": "outputs/stage2_formal_v1/fused_text_diagnostic_v1",
+    "log": "logs/stage2_formal_v1/fused_text_diagnostic_v1.log"
+  }
+}

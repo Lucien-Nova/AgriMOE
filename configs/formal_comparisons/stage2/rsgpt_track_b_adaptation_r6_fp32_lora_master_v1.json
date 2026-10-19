@@ -1,0 +1,113 @@
+{
+  "schema_version": 1,
+  "scope": "RSGPT reproduction Track B agricultural adaptation R6 FP32 LoRA-master recovery",
+  "state": "REGISTERED_CALIBRATION_ONLY",
+  "experiment_role": "track_b_extension_reproduction_adaptation_repair",
+  "sealed_test_allowed": false,
+  "parent_registry": {
+    "path": "configs/formal_comparisons/stage2/track_abc_execution_registry_v1.json",
+    "sha256": "a92cd96c3878469f37af526fbf51645915154593791df65a12e99713a7e66088"
+  },
+  "repair": {
+    "parent_config": "configs/formal_comparisons/stage2/rsgpt_track_b_adaptation_r5_bf16_checkpoint_reload_v1.json",
+    "parent_config_sha256": "2c19b3f96cab4ebb5bed08831e3c5a39623dc055103ea25c6c7f40f911b9e257",
+    "failure": "R5 update 189 made 13,107,180 of 13,107,200 FP16 LoRA parameters non-finite before the next update-190 forward",
+    "failure_diagnostic": "outputs/formal_comparisons_v1/track_b/rsgpt_adaptation_seed20260891_v1/nonfinite_diagnostic_r5_update190.json",
+    "failure_diagnostic_sha256": "356ce2cd803ff426ce16278ce495fa1175da3f70d7f7d951573228e4fa9fdc1d",
+    "root_cause": "newly activated FP16 LoRA parameters used Adam epsilon 1e-8, which underflows in FP16 during their first optimizer step; bridge parameters and optimizer moments were already FP32 and finite",
+    "resume_update": 188,
+    "resume_checkpoint": "outputs/formal_comparisons_v1/track_b/rsgpt_adaptation_seed20260891_v1/checkpoint_update_0188",
+    "adapter_state_sha256": "aed977abbe1d47f4a832923d5e412f38457ce15d558fab27dbc08d07c08fd8ab",
+    "optimizer_state_sha256": "183f249d965bb18fd6b138cf406a26dcf90ae7c750ee9009d18322348ff40a0e",
+    "rng_state_sha256": "7d4660c768f7ad2fb47d44a7a56b397d45caef82f44f41efa597b1eb80bbcc2e",
+    "checkpoint_all_tensors_finite": true,
+    "change": "store the 13,107,200 trainable LoRA parameters and their Adam moments in FP32 while retaining BF16 autocast for forward/backward",
+    "preserved": "data, text, images, token limits, sample order, optimizer type, betas, epsilon, learning rates, accumulation, update budget, checkpoint and RNG",
+    "sample_skip_allowed": false
+  },
+  "data_contract": {
+    "path": "configs/formal_comparisons/stage2/track_b_data_contract_v1.json",
+    "sha256": "496ff9f25eab8161501a2da51a64ca9ce85ed75bd221b838448e4d38808ff73a"
+  },
+  "data": {
+    "train": {
+      "path": "outputs/formal_comparisons_v1/track_b/rsgpt_adaptation_data_v1/train.json",
+      "sha256": "28f9df198cb0b89115b5eafed19b9ce9fd70922550d15a15e5e04b102429674c",
+      "records": 23999
+    },
+    "calibration": {
+      "path": "outputs/formal_comparisons_v1/track_b/rsgpt_adaptation_data_v1/calibration.json",
+      "sha256": "a4663e2a624464b12c06ae50f564a41f853c873d0a59724c8f04b30bb463a5c1",
+      "records": 2283
+    }
+  },
+  "model": {
+    "model_id": "rsgpt_reproduction_track_b",
+    "native_config": "configs/formal_comparisons/stage2/rsgpt_track_b_adaptation_v1.yaml",
+    "checkpoint": "outputs/formal_comparisons_v1/reproduction_formal/rsgpt/20260812102/checkpoint_4.pth",
+    "checkpoint_sha256": "9cf73308a153fdf0c317baf959cc726101153032c2996ce4c3e85be13547ceec",
+    "vision_encoder": "EVA ViT-G frozen",
+    "language_backbone": "Vicuna-13B frozen"
+  },
+  "training": {
+    "seed": 20260891,
+    "epochs": 4,
+    "micro_batch_size": 1,
+    "gradient_accumulation_steps": 128,
+    "effective_batch_size": 128,
+    "updates_per_epoch": 188,
+    "total_updates": 752,
+    "max_txt_len": 256,
+    "max_answer_tokens": 256,
+    "checkpoint_interval_updates": 25,
+    "bridge_warmup_epochs": 1,
+    "lora_adaptation_epochs": 3,
+    "lora_target_modules": [
+      "q_proj",
+      "v_proj"
+    ],
+    "lora_rank": 16,
+    "lora_alpha": 32,
+    "lora_dropout": 0.05,
+    "lora_parameter_dtype": "float32",
+    "warmup_updates": 38,
+    "warmup_bridge_learning_rate": 0.00002,
+    "adaptation_learning_rate": 0.00001,
+    "weight_decay": 0.01,
+    "max_grad_norm": 1.0,
+    "compute_dtype": "bfloat16",
+    "llm_gradient_checkpointing": true
+  },
+  "selection": {
+    "uses_train_only_for_updates": true,
+    "checkpoint_selection": "Calibration only after the fixed four-epoch budget",
+    "formal_seeds_after_recipe_freeze": [
+      20260911,
+      20260912,
+      20260913
+    ],
+    "test_based_selection": false
+  },
+  "outputs": {
+    "smoke": "outputs/formal_comparisons_v1/track_b/rsgpt_adaptation_r6_fp32_lora_smoke_v1",
+    "training": "outputs/formal_comparisons_v1/track_b/rsgpt_adaptation_seed20260891_v1",
+    "calibration": "outputs/formal_comparisons_v1/track_b/rsgpt_adaptation_seed20260891_calibration_v1",
+    "log": "logs/formal_comparisons_v1/track_b/rsgpt_adaptation_r6_fp32_lora_seed20260891_v1.log"
+  },
+  "implementation": {
+    "converter": {
+      "path": "scripts/prepare_rsgpt_track_b_data.py",
+      "sha256": "4e2eccdf6d079910f453d95bd6a5ae7c01c5325f662bd9031592515b9b5afbce"
+    },
+    "runner": {
+      "path": "scripts/run_rsgpt_track_b_adaptation.py",
+      "sha256": "13e2a0eeb0e7ec4f9133ac37ad7fbb6530225a34bd6d134de95fd54889fce722"
+    },
+    "launcher": "scripts/run_rsgpt_track_b_repair_gpu.sh"
+  },
+  "audit": {
+    "sealed_test_forward_count": 0,
+    "status_before_resume": "FAILED_R5_FP16_LORA_ADAM_FIRST_STEP",
+    "final_comparison_label": "RSGPT reproduction Track B adaptation R6 FP32 LoRA-master repair; not official checkpoint"
+  }
+}

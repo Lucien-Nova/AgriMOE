@@ -1,0 +1,97 @@
+{
+  "schema_version": 1,
+  "status": "W35_GENERATION4_CHOICE1_CONSISTENCY_FAILURE_DIAGNOSIS_REGISTERED",
+  "registered_at": "2026-09-14T20:44:31+08:00",
+  "scope": "Train-only historical diagnostics",
+  "output": "outputs/w35_generation4_choice1_consistency_failure_diagnosis_20260914_v1",
+  "output_config_output": "outputs/w35_accum32_horizon128_generation4_choice1_consistency_monitor_outputs_gpu5_20260914_v1",
+  "automatic_training": false,
+  "automatic_promotion": false,
+  "model_forwards": 0,
+  "parameter_updates": 0,
+  "development_forwards": 0,
+  "test_forwards": 0,
+  "policy": "Diagnose the immutable complete 332-row Train-monitor gate and register only the answer-mode-conditioned residual-delta scope as the next variable. Do not run a model, update parameters, access Development/Test, change metrics, or promote a candidate.",
+  "implementation": [
+    {
+      "path": "scripts/diagnose_w35_generation4_choice1_consistency_failure_v1.py",
+      "sha256": "07a779b849df767aa42bd8eb2c0d27d0c71f7b274206f90d327b9c34b07ea5f5"
+    },
+    {
+      "path": "scripts/diagnose_w35_generation_choice_consistency_output_failure_v1.py",
+      "sha256": "486c3cb7087b9596054b3b3ad4e541f88762b9cd584dc9589a7b551032652ea3"
+    },
+    {
+      "path": "scripts/w35_accum32_horizon128_generation4_choice1_consistency_gpu5_outputs_v1.py",
+      "sha256": "a3cf694c8f42de5da3a03c7c420a90d28967a25c8ccdb17fa035385cae8f6dec"
+    },
+    {
+      "path": "scripts/evaluate_uft_r2s_w24_development_answer_modes.py",
+      "sha256": "f8abedcd0ef674726284c246178549a80d565ec6f8050b66f44f6670705115ba"
+    },
+    {
+      "path": "agrimoe/evaluation/formal_vlm.py",
+      "sha256": "52e0c709a428ea4580abcccf0e0e04d512bc5044b09a71438f477cc00fa977a3"
+    }
+  ],
+  "output_config": {
+    "path": "configs/formal_comparisons/stage3/w35_accum32_horizon128_generation4_choice1_consistency_monitor_outputs_gpu5_v1.json",
+    "sha256": "51a663bbd6f5234aa2a12043c0a1eb8a7d7e0be97ee1a4c0f4b5a484096e178a"
+  },
+  "result": {
+    "path": "outputs/w35_accum32_horizon128_generation4_choice1_consistency_monitor_outputs_gpu5_20260914_v1/result.json",
+    "sha256": "d78ec61994d50524cfa422e8c0886055ff14512dabb18c940b9c7bca30d7335f"
+  },
+  "gate_analysis": {
+    "path": "outputs/w35_accum32_horizon128_generation4_choice1_consistency_monitor_outputs_gpu5_20260914_v1/analysis.json",
+    "sha256": "e7d68a9f2bf7c6f16f7f032356238a8858709383a9e41b8ae051b95c5c284acf"
+  },
+  "completion": {
+    "path": "outputs/w35_accum32_horizon128_generation4_choice1_consistency_monitor_outputs_gpu5_20260914_v1/completion.json",
+    "sha256": "71242040cbe30aff9903bc1c27aac19d0ee94dd482aac6d0f7fe8d78d56e7b4b"
+  },
+  "public_output_barrier": {
+    "path": "outputs/w35_accum32_horizon128_generation4_choice1_consistency_monitor_outputs_gpu5_20260914_v1/public_output_barrier.json",
+    "sha256": "127ad373b5c87edcf4c9dc57ff447ca173e890fa2ea4b3bfe99497214b03e19a"
+  },
+  "training_config": {
+    "path": "configs/formal_comparisons/stage3/w35_accum32_horizon128_generation4_choice1_consistency_gpu5_v1.json",
+    "sha256": "3945828afdb5b0fe47ddb59dc235d983d5a0f4d494157cfb7d4626ec86e90439"
+  },
+  "training_result": {
+    "path": "outputs/w35_accum32_horizon128_generation4_choice1_consistency_gpu5_20260914_v1/result.json",
+    "sha256": "629710ac973a1ecd1ff7adf00f723a08c17b42e51d173741b3bdbf437437cf8b"
+  },
+  "monitor_before": {
+    "path": "outputs/w35_accum32_horizon128_generation4_choice1_consistency_gpu5_20260914_v1/accumulation_32_horizon128_generation4_choice1_consistency_monitor_before.json",
+    "sha256": "955d71bd46465e84c712aede61d7dad82f6732a1367009722ea751c5b4b3f89d"
+  },
+  "monitor_selected": {
+    "path": "outputs/w35_accum32_horizon128_generation4_choice1_consistency_gpu5_20260914_v1/accumulation_32_horizon128_generation4_choice1_consistency_monitor_step_0002.json",
+    "sha256": "e84672c9967c926fec07de1fc3c2ca7c7b5187d92bcc948f8fbd137c0d8b54b7"
+  },
+  "training_log": {
+    "path": "outputs/w35_accum32_horizon128_generation4_choice1_consistency_gpu5_20260914_v1/accumulation_32_horizon128_generation4_choice1_consistency_training.jsonl",
+    "sha256": "8c429d7d0420069ee94c58b18bb400670aeea31597be7be57016cf2ca074eb88"
+  },
+  "parent_raw": {
+    "path": "outputs/w35_accum32_horizon128_generation4_choice1_consistency_monitor_outputs_gpu5_20260914_v1/gpu/parent_raw.jsonl",
+    "sha256": "671cb5f3c92d10d093fcd454cd9f4f827e1299714075311ae5360d64832cc384"
+  },
+  "candidate_raw": {
+    "path": "outputs/w35_accum32_horizon128_generation4_choice1_consistency_monitor_outputs_gpu5_20260914_v1/gpu/accumulation_32_horizon128_generation4_choice1_consistency_exposure_0064_raw.jsonl",
+    "sha256": "3b9f6a4794e09acc06ae45669837a606b9129b65b82de9ee02e3ce2fdb366412"
+  },
+  "parent_scored": {
+    "path": "outputs/w35_accum32_horizon128_generation4_choice1_consistency_monitor_outputs_gpu5_20260914_v1/gpu/parent_scored.jsonl",
+    "sha256": "87e1f09a76464d5e8c7c6d5c895cb145549ee4b69473964216872a670809d4d8"
+  },
+  "candidate_scored": {
+    "path": "outputs/w35_accum32_horizon128_generation4_choice1_consistency_monitor_outputs_gpu5_20260914_v1/gpu/accumulation_32_horizon128_generation4_choice1_consistency_exposure_0064_scored.jsonl",
+    "sha256": "a0e0048fabde2402fe55b8da01308343e76868344c0effb9403ad301bd4092ba"
+  },
+  "previous_failure_diagnosis": {
+    "path": "outputs/w35_generation_choice_consistency_output_failure_diagnosis_20260914_v1/analysis.json",
+    "sha256": "150154330c31e8accdcbf45bacc3316944e030f983693b854ea4ed40fece015a"
+  }
+}

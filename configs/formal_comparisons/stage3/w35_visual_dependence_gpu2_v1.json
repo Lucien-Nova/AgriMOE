@@ -1,0 +1,98 @@
+{
+  "status": "TRAIN_VISUAL_DEPENDENCE_REGISTERED",
+  "registered_at": "2026-09-07T15:26:02.916314+00:00",
+  "sample_count": 332,
+  "donor_partition": "fit",
+  "cases": [
+    "parent",
+    "original_adapter_lr"
+  ],
+  "conditions": [
+    "matched",
+    "train_fit_visual_replacement"
+  ],
+  "decoder_variant": "aligned_native",
+  "seed": 20260907,
+  "parameter_updates": 0,
+  "development_forwards": 0,
+  "test_forwards": 0,
+  "automatic_promotion": false,
+  "cuda_memory_fraction": 0.45,
+  "torch_num_threads": 1,
+  "gpu_uuid": "GPU-dbb4587e-0877-e8d9-dd1c-a1745db5d1f0",
+  "minimum_free_mib_at_launch": 24000,
+  "source_config": {
+    "path": "configs/formal_comparisons/stage3/w35_complete_monitor_outputs_gpu2_v2.json",
+    "sha256": "d4e40a48ee222ce20093b4bb9d426acebc70f1f7ea5ea944c5dbd1ade0819e52"
+  },
+  "source_result": {
+    "path": "outputs/w35_complete_monitor_outputs_20260907_v2/result.json",
+    "sha256": "062bc700f696551e8e639a523681622e56ed498b7cb1a41ea71b3a07c940540e"
+  },
+  "source_completion": {
+    "path": "outputs/w35_complete_monitor_outputs_20260907_v2/completion.json",
+    "sha256": "a8bfbfa4c77a0d294bff191a12718284e1999c630c9c141315b94f696bed599e"
+  },
+  "source_cpu_audit": {
+    "path": "outputs/w35_complete_monitor_outputs_20260907_v2/cpu_audit.json",
+    "sha256": "6d2015a1d2d55531d1f2f144480580f47bdf6cf7052cbd4e84e54c37c3e948be"
+  },
+  "baseline_predictions": {
+    "parent": {
+      "path": "outputs/w35_complete_monitor_outputs_20260907_v2/gpu/parent_aligned_native.jsonl",
+      "sha256": "5bd6b438642c0c3545adaad5ed4d4b608cd41972833f721b0545166f66834cf7"
+    },
+    "original_adapter_lr": {
+      "path": "outputs/w35_complete_monitor_outputs_20260907_v2/gpu/original_adapter_lr_aligned_native.jsonl",
+      "sha256": "a456e08758703c160ad1fe152ef9473097cc3160e7349c6633745406d07b96fa"
+    }
+  },
+  "implementation": [
+    {
+      "path": "scripts/w35_visual_dependence.py",
+      "sha256": "eb5db1a6ce54b8fe06d8bd2dc7284a5a4b6241e18ae0757bfc3cb311663ba2bd"
+    },
+    {
+      "path": "scripts/evaluate_w35_visual_dependence.py",
+      "sha256": "1d200c4e2aa772156e014856e79c440c34edd97b89214ecd81427fd270f7334f"
+    },
+    {
+      "path": "tests/test_w35_visual_dependence.py",
+      "sha256": "51d2515986c931d82e1fa3f6922eb20ec6f6523c2412c1604e456bfd113ede97"
+    },
+    {
+      "path": "tests/test_w35_visual_dependence_runner.py",
+      "sha256": "87b17216c0713ff4de5371673450f75a98011b424173942dfe1e57478d3be5bd"
+    }
+  ],
+  "output": "outputs/w35_visual_dependence_20260907_v1",
+  "logdir": "logs/w35_visual_dependence_gpu2_20260907_v1",
+  "gpu_lock": "logs/w35_visual_dependence_gpu2_20260907_v1/run.lock",
+  "intervention_policy": "Replace only cached visual_tokens. Fixed 332 historical Train-monitor targets, donors restricted to the unchanged 1449 Train-fit records. Eligibility requires same dataset/task-category/task-id/answer-mode and exact visual shape/dtype/modality/type/wavelength layout. Select donors by public identity and fixed seed, exclude same sample, same image/pair group and identical visual tensors. Donor image-group capacity is shared across answer modes within each dataset/task/layout. Match all332 or fail; no silent exclusions or gold-based donor choice. Preserve target question/options/letters/text_embedding/task/input identity. Clear reference and unavailable concepts. No raw-image backbone claim; SICKLE temporal information already embedded in the donor visual tokens is replaced with that visual sequence.",
+  "evaluation_policy": "Two fixed cases only: complete frozen parent and the engineering-accepted low-LR common-step10 delta. Full matched/replacement outputs for all332, with unchanged aligned_native decoder and native generation limits. Matched predictions must replay the completed source aligned baseline exactly; candidate scores absolute tolerance1e-6. Reference enters scoring only after both fixed predictions and baseline replay checks. No per-sample strategy/weight selector. Report all cases and conditions, mixed-primary macro over22 dataset-task groups, mode/dataset scores, label-free prediction/margin sensitivity, input L2/cosine distances and sample/class-imbalance limitations. No inference of grounding from blank degradation, margin changes or raw output flips alone. No automatic training or promotion.",
+  "final_gate_policy": "Diagnostic only, not independent validation or complete Development. Original4867 Development24-group macro and4683 RGB-common reporting remain required. Preserve macro>=0.42, generationF1>=0.4174573135829538, short>=0.3894736842105263, no answer-mode drop>0.02 or dataset drop>0.03 versus W28 cross-fitted control. No Test tuning, no changed metric to mask regression.",
+  "resource_policy": "Latest user-authorized GPU2 sufficient-memory coexistence. Allocator45%, free>=24000MiB and>=ceil(total*.45)+3000MiB at launch; allocator is not hard isolation. Do not stop or alter other processes. Unique new output, single launch, no automatic retry or budget changes on OOM/drift. Source runtime closure is reverified; isolate bridge before model imports, exact parent/delta load, frozen parameters/buffers and per-case model collection checks.",
+  "historical_evidence": [
+    {
+      "path": "outputs/uft_r2s_w20_train_visual_audit_v1.json",
+      "sha256": "1258dedca33372bf51f4163289ed586e12f85d92627b064d940b46765c194733"
+    },
+    {
+      "path": "outputs/uft_r2s_w21_train_visual_audit_v1.json",
+      "sha256": "f2ec2c0485141488767ef17083e7faad97364f0805c6e44fb1d7a0698fbabff6"
+    },
+    {
+      "path": "outputs/uft_r2s_w22q_task_centered_visual_feature_audit_v1/result.json",
+      "sha256": "f100f03992cf0cc3677fcd3f9f65f91d18df211797b61af16ee7b022b982d01f"
+    },
+    {
+      "path": "outputs/uft_r2s_w21k_online_train_audit_v1/result.json",
+      "sha256": "322fd55930d57f43aaf3d71821ec5b3cd5b09a64c22e6c79b87206d59d30fef4"
+    },
+    {
+      "path": "outputs/uft_r2s_w22p_multiplicative_residual_gain_scan_v1/result.json",
+      "sha256": "3f9ec5fa0ce31e8068d8a1190a941b5ca6dd20b4bfb70b4b6d132a38656fef0e"
+    }
+  ],
+  "historical_scope_note": "W20/W21/W22Q have different model identities, domains, decoding or feature-only outcomes; none replaces the current2-case332-target output experiment. W20 blank deterioration did not imply a useful matched-vs-shuffled effect; W21K found old cache/online equivalence; W22P larger visual gains could worsen matched CE. These constrain interpretation, not donor selection or a new success gate."
+}

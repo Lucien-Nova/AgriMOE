@@ -1,0 +1,74 @@
+{
+  "schema": "agrimoe.task_isolation.replay.v1",
+  "source_dir": "outputs/agrimoe_visual_margin_20261014_v1",
+  "source_paper_manifest": {
+    "path": "outputs/agrimoe_visual_margin_20261014_v1/paper_evidence_manifest.json",
+    "sha256": "1ed29373e212c4335b01c14fc2804642eb570c7bb0179e00cc43a037d0aa2fb5"
+  },
+  "output_dir": "/home/remote/lichen/code/AgriMoE/AgriMoE/outputs/agrimoe_task_isolation_replay_20261015_v1",
+  "rule": {
+    "parent_task_ids": [
+      1
+    ],
+    "other_tasks": "adapted",
+    "uses_reference": false,
+    "selection_scope": "posthoc_consumed_development",
+    "new_model_inference": false
+  },
+  "banks": {
+    "parent": {
+      "path": "outputs/agrimoe_regularizer_lifecycle_20261013_v1/fixed/checkpoint_final.pt",
+      "sha256": "8a917ed9c636090ba7664d1d86a55109773acea71a5357fdf62ff308991964bb"
+    },
+    "adapted": {
+      "path": "outputs/agrimoe_visual_margin_20261014_v1/visual_margin/checkpoint_final.pt",
+      "sha256": "722d58826013ea349d9be995173f28d4b18ce04bf46c078ba445230e3a035ed0"
+    }
+  },
+  "code": {
+    "scripts/replay_agrimoe_task_isolation_v1.py": {
+      "path": "scripts/replay_agrimoe_task_isolation_v1.py",
+      "sha256": "3262186b10f61df366c406b353a2c591d8b21a6a5b8f845d87f33689b47156c7"
+    },
+    "tests/test_replay_agrimoe_task_isolation_v1.py": {
+      "path": "tests/test_replay_agrimoe_task_isolation_v1.py",
+      "sha256": "9c6c130bcf2cca4721a0edf7b9d19a3911e02a3c180563cd0c7e0ef8b35a5dae"
+    },
+    "scripts/agrimoe_task_adapter_bank_v1.py": {
+      "path": "scripts/agrimoe_task_adapter_bank_v1.py",
+      "sha256": "f70695b4ac7f3dd79fd723fb650478be165972460d5240e7dafa223667544c11"
+    },
+    "tests/test_agrimoe_task_adapter_bank_v1.py": {
+      "path": "tests/test_agrimoe_task_adapter_bank_v1.py",
+      "sha256": "383e986c05a4f9a6075250e7d5be720b42a05cad1f8b55d4e776e4ec8f1c305d"
+    },
+    "scripts/audit_agrimoe_visual_margin_v1.py": {
+      "path": "scripts/audit_agrimoe_visual_margin_v1.py",
+      "sha256": "d6b33338b60d5d5f7904a7fd5ec5b27e7efe6b27050481109c6d65815f6559dd"
+    },
+    "scripts/audit_agrimoe_connector_alignment_v1.py": {
+      "path": "scripts/audit_agrimoe_connector_alignment_v1.py",
+      "sha256": "cf485c2a0cb34c7596678dd33e1853fa3486d034052c1cd1339de98d6e2787b3"
+    }
+  },
+  "scope": {
+    "promote": false,
+    "independent_confirmation": false,
+    "sota_claim_supported": false,
+    "formal_test_used": false,
+    "native_references_read": false
+  },
+  "budget": {
+    "optimizer_updates": 0,
+    "fresh_generations": 0,
+    "historical_cohort_count": 256
+  },
+  "fresh_inference_status": "NOT_RUN_RESOURCE_GATED",
+  "fresh_inference_requirement": {
+    "require_no_compute_apps": true,
+    "min_free_mib": 30000,
+    "retain_original_batch_context": true,
+    "prediction_seal_before_scoring": true,
+    "no_automatic_training": true
+  }
+}

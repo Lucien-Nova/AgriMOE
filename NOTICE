@@ -1,0 +1,7 @@
+AgriMoE
+Copyright 2026 AgriMoE contributors
+
+The GFM backbone adapter is designed for use with boranhan/Geospatial_Foundation_Models,
+which incorporates code from Microsoft SimMIM. Upstream source and license notices remain in
+the separate Geospatial_Foundation_Models repository and are not relicensed by AgriMoE.
+

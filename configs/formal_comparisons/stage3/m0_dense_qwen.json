@@ -1,0 +1,6 @@
+{
+  "model_id": "M0",
+  "mode": "m0_dense_qwen",
+  "enabled": false,
+  "architecture": "frozen_dense_ffn"
+}

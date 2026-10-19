@@ -1,0 +1,254 @@
+{
+  "status": "TRAIN_LR_ONLY_CONTROLLED_REGISTERED",
+  "registered_at": "2026-09-07T09:52:49.362928+00:00",
+  "source_partition": "train",
+  "test_allowed": false,
+  "development_forwards": 0,
+  "automatic_full_finetune": false,
+  "automatic_model_replacement": false,
+  "arms": [
+    "recent_diagnostic_lr",
+    "original_adapter_lr"
+  ],
+  "seed": 20260907,
+  "micro_batch": 1,
+  "accumulation": 4,
+  "steps_per_arm": 80,
+  "fit_samples_per_group": 64,
+  "monitor_samples_per_group": 16,
+  "selection_salt": "W35-alignment-small-train-v1:",
+  "frozen_config": {
+    "path": "configs/formal_comparisons/stage3/w35_label_blind_development_v3.json",
+    "sha256": "425597d178e876b3ecc0f0832255223f7ddf1e5e002f29147e1c10e08cb5c5b5"
+  },
+  "tokenizer_root": "../models/Qwen2.5-3B-Instruct",
+  "tokenizer_artifacts": [
+    {
+      "path": "../models/Qwen2.5-3B-Instruct/config.json",
+      "sha256": "eed00b17e22553979d090fa492e587e92885e328914c8e0b0b78f0a0d3576b3b"
+    },
+    {
+      "path": "../models/Qwen2.5-3B-Instruct/tokenizer_config.json",
+      "sha256": "5b5d4f65d0acd3b2d56a35b56d374a36cbc1c8fa5cf3b3febbbfabf22f359583"
+    },
+    {
+      "path": "../models/Qwen2.5-3B-Instruct/tokenizer.json",
+      "sha256": "c0382117ea329cdf097041132f6d735924b697924d6f6fc3945713e96ce87539"
+    },
+    {
+      "path": "../models/Qwen2.5-3B-Instruct/merges.txt",
+      "sha256": "599bab54075088774b1733fde865d5bd747cbcc7a547c5bc12610e874e26f5e3"
+    },
+    {
+      "path": "../models/Qwen2.5-3B-Instruct/vocab.json",
+      "sha256": "ca10d7e9fb3ed18575dd1e277a2579c16d108e32f27439684afa0e10b1440910"
+    }
+  ],
+  "implementation": [
+    {
+      "path": "scripts/w35_training_alignment.py",
+      "sha256": "94935c85899e85824366208780528e0cdd125ebe2923e4baa8cb5cbf5ab99c6f"
+    },
+    {
+      "path": "scripts/audit_w35_training_alignment.py",
+      "sha256": "374d23cb35052b7971157a5e8dd2e3989b953d3424fc5079ba5d05665252795c"
+    },
+    {
+      "path": "tests/test_w35_training_alignment.py",
+      "sha256": "bb08c99a3eaf4a9dbe29fc35083359961357444091b0a4bc768d3520151ada95"
+    },
+    {
+      "path": "scripts/evaluate_w35_label_blind_development.py",
+      "sha256": "3178509967e0b33299ccc39b86a5b19f0b99dcd5032a0b71bc2193082c6d95c8"
+    },
+    {
+      "path": "scripts/w35_frozen_runtime.py",
+      "sha256": "74f3aed1fcbc6bf189ce7bd1beda831f1246b3983c583025a82f72b33f7dfed6"
+    },
+    {
+      "path": "scripts/train_uft_r2s_w29_unified_batch1.py",
+      "sha256": "b4f87ab24d40def10a08f126fa8bd0d609c706b2a4433f5cc30ddd13bf6e4e8b"
+    },
+    {
+      "path": "scripts/train_uft_r2s_w24_progressive_unfreeze.py",
+      "sha256": "28b0e1495e297135d7b2a51cc2330c3d710760f07207d4c3e851151408f599ee"
+    },
+    {
+      "path": "scripts/train_uft_r2s_w24_structured_calibration_v5.py",
+      "sha256": "c75d8ceb36e8bd7d26a85bf102ae5dca6f6b3847b93f4aed5eea4653ef57dbf7"
+    },
+    {
+      "path": "agrimoe/data/vision_language.py",
+      "sha256": "7c32437c88e8ff3c6d728f6bd74dbeb16c51dd0df346a7f6bb3e1e316046eaf2"
+    },
+    {
+      "path": "agrimoe/evaluation/formal_vlm.py",
+      "sha256": "52e0c709a428ea4580abcccf0e0e04d512bc5044b09a71438f477cc00fa977a3"
+    },
+    {
+      "path": "scripts/queue_w35_external_gpu1.py",
+      "sha256": "c6b8eecea9f2f595d0ce020c203221cdb24e73550a8e47ec041cc6a9d2a7d874"
+    },
+    {
+      "path": "scripts/w35_controlled_alignment.py",
+      "sha256": "c5741f472abcd45aad8032706d2b5ac47e4fb63807fef1b0c3a02bebba7e01e3"
+    },
+    {
+      "path": "tests/test_w35_controlled_alignment.py",
+      "sha256": "c55fc6f4714feec127d3d5cf7f79bfbf7defe868ee393a207b793255bdefbfc3"
+    },
+    {
+      "path": "scripts/w35_gradient_diagnostics.py",
+      "sha256": "6de10adf666d632c360a13b4c8ce7970523699a198db346adeb6fc640eecf875"
+    },
+    {
+      "path": "scripts/w35_choice_permutation.py",
+      "sha256": "5ffe1f915f667594c7a5dc2cff4d547c4b6efb4aeee6b243c4a4d7cfd2d1a9db"
+    },
+    {
+      "path": "scripts/prepare_w35_slot_balance.py",
+      "sha256": "cfd96d021e6cb835efe072b7cfb00fc09613e78fca0acd2c8ac549c2d8c183b7"
+    },
+    {
+      "path": "scripts/run_w35_slot_balance_gpu2.py",
+      "sha256": "41c386304d8e3332cbe12d72b9de0a0c6c55964805e28fa71dfed0b5f0e749e8"
+    },
+    {
+      "path": "tests/test_w35_gradient_diagnostics.py",
+      "sha256": "1e6a5ea9a1798ce26649cc417bb7ab5baca9f0f572108f84fb9963fa5748cf0f"
+    },
+    {
+      "path": "tests/test_w35_choice_permutation.py",
+      "sha256": "a56c52746fbce5ce2cd078e7e2f607671c913c065ad613baf0314d44747e8481"
+    },
+    {
+      "path": "scripts/w35_lr_control.py",
+      "sha256": "7e1b8cb4a3d8195c9d40df3e4d725be585d862b3b1e3bdcbeb610f70f4ecc7d4"
+    },
+    {
+      "path": "scripts/run_w35_lr_control_gpu2.py",
+      "sha256": "ac1e0f6f22e6ae968a47353e8d1f3fb46b753384f4c5bfe0756831bfe9b9f761"
+    },
+    {
+      "path": "tests/test_w35_lr_control.py",
+      "sha256": "e820fc19b9f2c87784be88ec2096b8ad8fd097392d2ef7792d2b73f047f17fb9"
+    },
+    {
+      "path": "scripts/w35_runtime_integrity.py",
+      "sha256": "3b213390328a5c3f02479503c427489f46bfc13e8d4d14d361f6d43403d98432"
+    },
+    {
+      "path": "scripts/run_w35_lr_control_gpu2_v2.py",
+      "sha256": "38c023347979c42882387d359df4254f184ca9173906904d386a277b10d9b236"
+    },
+    {
+      "path": "scripts/queue_w35_lr_control_gpu2_v2.py",
+      "sha256": "f5b1ddb842602aa980bb1c4724f05f2cdc23d400ea55c483bab5a999288f738b"
+    },
+    {
+      "path": "tests/test_w35_runtime_integrity.py",
+      "sha256": "120a5f22c146726a9ad8b8b43152b38e7e0610e3106eaf4d999067e0cf4f8725"
+    },
+    {
+      "path": "tests/test_w35_lr_queue_v2.py",
+      "sha256": "3ad315137d6ee80725abb25d6e16d7d855e1056461007e3e38f5b1245a5cac0f"
+    }
+  ],
+  "train_phase": {
+    "name": "adapter_only_small_fit",
+    "train_roles": [
+      "w25_summary_adapter",
+      "bridge",
+      "residual",
+      "lora",
+      "expert_adapter"
+    ],
+    "top_decoder_layer_count": 0,
+    "learning_rates": {
+      "w25_summary_adapter": 2e-05,
+      "bridge": 2e-05,
+      "residual": 2e-05,
+      "lora": 1e-05,
+      "expert_adapter": 2e-05
+    }
+  },
+  "weight_decay": 0.0,
+  "ranking_margin": 0.2,
+  "gold_ce_weight": 0.5,
+  "ranking_weight": 0.5,
+  "answer_mode_weights": {
+    "generation": 1.0,
+    "short": 1.5,
+    "choice": 1.5,
+    "numeric": 1.25,
+    "numeric_range": 1.25
+  },
+  "gpu_uuid": "GPU-dbb4587e-0877-e8d9-dd1c-a1745db5d1f0",
+  "gpu_lock": "logs/w35_lr_control_gpu2_20260907_v2/run.lock",
+  "audit_output": "outputs/w35_lr_control_audit_20260907_v2",
+  "output": "outputs/w35_lr_control_gpu2_20260907_v2",
+  "logdir": "logs/w35_lr_control_gpu2_20260907_v2",
+  "policy": "Single-variable LR-profile contrast. Both arms use exactly the original format_aligned Train payload, no option permutation. Same frozen W35 parent, five trainable roles, gold/ranking objective, mode weights, seed, sample order, microbatch1/accumulation4, AdamW and clipping. Only bridge/residual/expert-adapter/LoRA learning rates change to original W35 adapter-stage rates (one tenth of recent diagnostics); summary adapter stays2e-5. Re-run the recent-rate control, preserve step0 and every monitor-step delta with hashes and RNG states. Do not change CUDA determinism flags; record precision and flags, require paired baseline monitor and pre-training RNG equality. Any numerical mismatch is a failure to investigate, not silent budget-changing retry. No Development or Test forwards, no automatic promotion; original paper gates remain mandatory. V2 verifies the complete registered local source and model-file dependency closure before CPU/GPU work and before each arm; validates model+collator vocabulary and parent protocol/weights membership. Clears only the current model legacy _LAST_MODEL reference and requires garbage collection after each arm, without modifying frozen source. No change to the LR contrast.",
+  "budget_note": "At most2x80 updates x4 unique Train exposures. Fit1449, fit-probe52, historical Train-monitor332. Monitor every10 steps, unchanged early stop including step0 eligible. Final steps may differ; compare only common steps for LR causal contrasts. Snapshot files are diagnostic, not optimizer-resume checkpoints. Parent history may have seen this monitor; it is not independent validation.",
+  "target_length_policy": "native_128_prefix_for_generation_only_no_sample_reselection",
+  "cuda_memory_fraction": 0.6,
+  "controlled_parent_config": {
+    "path": "configs/formal_comparisons/stage3/w35_controlled_alignment_gpu2_v1.json",
+    "sha256": "a38af1fb4af757021af6b39e9cf736da571505bba94236ce311d958618f6e27b"
+  },
+  "diagnostic_parent_result": {
+    "path": "outputs/w35_training_gradient_diagnostics_20260907_v1/result.json",
+    "sha256": "dc78cd122c346ec034aef9bfab90b1325ea655538391363eeffaf4fa7fb98d18"
+  },
+  "fit_probe_samples_per_group": 2,
+  "evaluation_interval": 10,
+  "early_stopping": {
+    "max_relative_regression": 0.1,
+    "absolute_regression_floor": 0.02,
+    "minimum_relative_improvement": 0.01,
+    "patience": 2
+  },
+  "allowed_cotenant": {
+    "pid": 2109708,
+    "start_ticks": 312188708,
+    "script": "scripts/run_external_track_b_test.py",
+    "job": "qwen_20260911"
+  },
+  "minimum_free_mib_at_launch": 32000,
+  "selection_policy": "Retain prior engineering stop rule unchanged: step0 parent eligible; save only when macro task/mode gold CE improves at least1% versus current best and content CE does not worsen, with both global and per-mode gold/content within baseline max(0.02,10%) tolerance. Global regression stops immediately; two unsuccessful checks stop by patience. These CE diagnostics are not paper gates, accuracy or independent generalization. No candidate can be declared final without existing complete label-blind Development gates. Test has separate authorization boundary. Save EVERY monitoring-step delta regardless of acceptance, plus step0; failed deltas remain diagnostic only.",
+  "parent_audit": {
+    "path": "outputs/w35_controlled_alignment_audit_20260907_v1/audit.json",
+    "sha256": "9261d5409b99f4d89bff3f2e936eb598c24f644bbae50c203cf3761c3d4663de"
+  },
+  "conservative_learning_rates": {
+    "w25_summary_adapter": 2e-05,
+    "bridge": 2e-06,
+    "residual": 2e-06,
+    "lora": 1e-06,
+    "expert_adapter": 2e-06
+  },
+  "lr_lineage_audit": {
+    "path": "outputs/w35_training_hyperparameter_lineage_audit_20260907_v1.json",
+    "sha256": "7155f10311850e1745b477e242d1b78217acaf608171c79e163da347d4a42efd"
+  },
+  "structured_output_evidence": {
+    "path": "outputs/w35_structured_monitor_outputs_20260907_v1/result.json",
+    "sha256": "3c59928b4114f19c13b6e22f2fd06baefe5e283599f263bdb85a9817ba35d9b4"
+  },
+  "hypothesis": "Recent 10x non-summary learning rates may amplify catastrophic forgetting. If original rates do not improve monitor under unchanged guards, do not expand training on this evidence alone. If qualified, verify frozen label-blind generated outputs and complete Development under the original five gates before finalization.",
+  "runtime_dependency_manifest": {
+    "path": "configs/formal_comparisons/stage3/w35_lr_runtime_dependencies_v2.json",
+    "sha256": "26691503f0e519fe0f74e829a24e3272245f461e3e9c6f7f7e9a666d2ca4c142"
+  },
+  "supersedes_before_gpu_training": {
+    "config": {
+      "path": "configs/formal_comparisons/stage3/w35_lr_control_gpu2_v1.json",
+      "sha256": "1e9d330b2cc810c34cf487bcc99063a7ceba8abfffe94b4d6722f23c34edd40d"
+    },
+    "cancellation": {
+      "path": "logs/w35_lr_control_gpu2_20260907_v1/cancelled_before_training.json",
+      "sha256": "9140c529740216104add82b878ddd751d1bde55f1c7409a53748d77eea224f06"
+    },
+    "reason": "No v1 GPU child launched. Independent review: legacy global model reference retention and incomplete source/config/weight closure. V2 adds identical per-arm cleanup and strict transitive verification, without changing any experiment hyperparameter."
+  }
+}

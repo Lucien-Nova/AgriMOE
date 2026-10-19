@@ -1,0 +1,31 @@
+{
+  "status": "NATIVE_FIT_LABEL_CONSISTENCY_REGISTERED",
+  "test_allowed": false,
+  "fit_public": {
+    "path": "/home/remote/lichen/code/AgriMoE/AgriMoE/outputs/native_dense_joint_data_20261004_v2/fit_public.json",
+    "sha256": "7c0048898420a4ddd38f4948fad059dae9da4768b9672b3af03d267513f9325a"
+  },
+  "source_manifest": {
+    "path": "/home/remote/lichen/code/AgriMoE/AgriMoE/outputs/qwen25_vl7b_rgb_plantexpert80k_manifest_20260920_v1/manifest.pt",
+    "sha256": "3edcb55844cb83bb8f7ed283049e9c23a349847605ffb4b554c8c690fa1e5a46"
+  },
+  "implementation": [
+    {
+      "path": "scripts/audit_native_fit_label_consistency.py",
+      "sha256": "746efbb2321219dc2eea720417dc3c5707468faa4360e4fc5262297816297ea8"
+    },
+    {
+      "path": "scripts/native_confirmation_schema.py",
+      "sha256": "cad0d0938f05d4fd817244b6067851ac4a285236bea619ddcc1219ae444bc0ea"
+    },
+    {
+      "path": "scripts/plantdoc_semantic_schema.py",
+      "sha256": "e001bfde8fdf52e4d8cbf4364644f2bba08647dd581f2c5925b9e0eedcef8703"
+    },
+    {
+      "path": "scripts/prepare_native_structured_train_qa.py",
+      "sha256": "05b29253dbdb32b6e9dae800f467648a873c6aa360bf8074a4b795c44e5ada83"
+    }
+  ],
+  "output": "outputs/native_fit_label_consistency_20261004_v1"
+}

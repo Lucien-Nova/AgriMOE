@@ -1,0 +1,76 @@
+{
+  "status": "W35_CANDIDATE_HEAD_CORRECTED_PHASE_REGISTERED",
+  "test_allowed": false,
+  "holdout_allowed": false,
+  "seed": 20261004,
+  "gpu_uuid": "GPU-6277c062-34f6-99c8-c94b-728ea2a63b82",
+  "split_dir": "outputs/w35_candidate_head_split_20261004_v4",
+  "split_manifest": {
+    "path": "/home/remote/lichen/code/AgriMoE/AgriMoE/outputs/w35_candidate_head_split_20261004_v4/manifest.json",
+    "sha256": "955f265c21c5e6c61c05f0fabb6d1343ffea7a2a101ab0f1bd86a8bd30dd5a39"
+  },
+  "frozen_config": {
+    "path": "configs/formal_comparisons/stage3/w35_label_blind_development_v3.json",
+    "sha256": "425597d178e876b3ecc0f0832255223f7ddf1e5e002f29147e1c10e08cb5c5b5"
+  },
+  "parent_checkpoint_sha256": "02d0297401f3a3a5158adcfd6ec81d89010b95aa60b2a6a0182d8e1469974b01",
+  "visual_runtime": {
+    "stage1_checkpoint": {
+      "path": "/home/remote/lichen/code/AgriMoE/AgriMoE/outputs/stage1_formal_v1/seed_20260727/phase_b/checkpoint_best.pt",
+      "sha256": "f2ffa5f75ece3be8ada5924fd028c4c952aea1f6c71a36e0edb232fd2194625f"
+    },
+    "dofa_checkpoint": {
+      "path": "/home/remote/lichen/code/AgriMoE/DOFA/checkpoints/hf_repo/DOFA_ViT_base_e100.pth",
+      "sha256": "4720985e42b918ac0307009eb06121a3435d9bbce6fd95446f84824a538165b1"
+    },
+    "u2_checkpoint": {
+      "path": "/home/remote/lichen/code/AgriMoE/AgriMoE/outputs/uft_u2_formal_v1/seed_20260891/checkpoint_u2_epoch_00.pt",
+      "sha256": "ff9a3b50699c1acf238c627eb1b537040cd72f936c64bb9ac0b49e3b36da3776"
+    },
+    "r6_run_config": {
+      "path": "/home/remote/lichen/code/AgriMoE/AgriMoE/outputs/stage3_revision6_formal_v1/seed_20260861/run_config.json",
+      "sha256": "a45984cbb299d5a382b334bf76f73d50423f00a04fc0181cbb509c79ed134e6a"
+    },
+    "dofa_source_root": "/home/remote/lichen/code/AgriMoE/DOFA"
+  },
+  "runtime_dependencies": {
+    "path": "/home/remote/lichen/code/AgriMoE/AgriMoE/configs/formal_comparisons/stage3/w35_candidate_head_corrected_runtime_20261004_v2.json",
+    "sha256": "a5cb9a7a019db80e8ca98cfe76b142ebb414e7e966538ab6d176570a6922f38b"
+  },
+  "epochs": 3,
+  "learning_rate": 0.0003,
+  "head_batch_size": 32,
+  "head_hidden_dim": 128,
+  "minimum_free_mib": 18000,
+  "memory_fraction": 0.4,
+  "training_scope": "new head only; W35 visual/query/LoRA/MoE frozen; question-only same budget",
+  "gates": {
+    "short_correct_delta_vs_parent": 0.05,
+    "visual_vs_question_only_bootstrap95_low": 0.0,
+    "wrong_image_accuracy_drop": 0.02,
+    "generation_replay_exact": true
+  },
+  "fallback_policy": "failure triggers a separately registered native Dense audit using a different Train validation fold; no automatic Test",
+  "implementation": [
+    {
+      "path": "/home/remote/lichen/code/AgriMoE/AgriMoE/scripts/run_w35_candidate_head_corrected_phase_gpu5.py",
+      "sha256": "18d0a1c685752b4a38837514304b21ecb2350bc853a3a87da348f4707a0012d0"
+    },
+    {
+      "path": "/home/remote/lichen/code/AgriMoE/AgriMoE/scripts/run_w35_candidate_head_pilot_gpu5.py",
+      "sha256": "8251f1818c2ff8ddd1a3606b6a6a6c14f9c3eabf7a0b00165ae28c5cd923a4b3"
+    },
+    {
+      "path": "/home/remote/lichen/code/AgriMoE/AgriMoE/agrimoe/models/heads/question_visual_candidate.py",
+      "sha256": "4122265c7cc9b65c8166d935570c97115b85cd641483b452cf9723fcb50f1b43"
+    }
+  ],
+  "output": "outputs/w35_candidate_head_pilot_gpu5_20261004_v2",
+  "feature_config": {
+    "path": "configs/formal_comparisons/stage3/w35_candidate_head_pilot_20261004_v1.frozen.json",
+    "sha256": "f1bdd543dadb05635b51c24d571b437d2cde22cc82bb3fb3174a2169acc1e200"
+  },
+  "feature_output": "outputs/w35_candidate_head_pilot_gpu5_20261004_v1",
+  "source_cache_completion_sha256": null,
+  "correction": "Recompute donor-image Query with recipient question; single-use training/scoring markers; registered generation baseline eligibility check; bind full completed cache"
+}

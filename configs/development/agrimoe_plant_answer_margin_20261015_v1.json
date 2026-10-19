@@ -1,0 +1,184 @@
+{
+  "schema": "agrimoe.plant_answer_margin.v1",
+  "promote": false,
+  "scope": {
+    "development_only": true,
+    "previously_consumed": true,
+    "formal_test_used": false,
+    "native_references_read": false,
+    "independent_confirmation": false,
+    "sota_claim_supported": false
+  },
+  "parent_live_registration": {
+    "path": "configs/development/agrimoe_task_isolation_shared_gpu0_20261015_v1.json",
+    "sha256": "a53afb15324a95e3bec19119509e6fb63a63a0fb30bf6ba582a1128f34f52e08"
+  },
+  "parent_live_result": {
+    "path": "outputs/agrimoe_task_isolation_shared_gpu0_20261015_v1/result.json",
+    "sha256": "12738979cfd42b6e2fda624a12637a2adf781f7586ab2d36dad8dfc523259830"
+  },
+  "parent_live_audit": {
+    "path": "outputs/agrimoe_task_isolation_shared_gpu0_20261015_v1/completion_audit.json",
+    "sha256": "b6516ad387c57402db4f0a13aca0c82d2d1e20443ee6ec87f08adf0c67eb4c00"
+  },
+  "parent_live_manifest": {
+    "path": "outputs/agrimoe_task_isolation_shared_gpu0_20261015_v1/paper_evidence_manifest.json",
+    "sha256": "79affc79d360d6d26e123cfeb704bcf58f729a881ac264d9ace55a382433a0eb"
+  },
+  "protocol": {
+    "path": "docs/AGRIMOE_PLANT_ANSWER_MARGIN_PROTOCOL_20261015.md",
+    "sha256": "c182af7e0f66998da5600773564dbfc0fcf93eb252a4417cb7b321143db94d39"
+  },
+  "selection_audit": {
+    "path": "outputs/agrimoe_plant_answer_selection_audit_20261015_v1/selection.json",
+    "sha256": "ef1b4b0e9d9a76b0a7ecc0766cdfde47d1fa50e185517468fa487a8f707ead21"
+  },
+  "selection_input_binding": {
+    "path": "outputs/agrimoe_plant_answer_selection_audit_20261015_v1/input_binding.json",
+    "sha256": "3dc2a6a22d3961b1dab77e8aaf5790322da219a2a8ce111ec396d59197288304"
+  },
+  "test_report": {
+    "path": "logs/agrimoe_plant_answer_margin_20261015_v1_tests.log",
+    "sha256": "ee97dc4a4584dfae04f83603dd88258b92ea2136bd5b0cd0ac0a3fe245ec5985"
+  },
+  "selection": {
+    "entities_per_source": 8,
+    "train_per_entity": 4,
+    "probe_per_entity": 1,
+    "train_count": 64,
+    "probe_count": 16,
+    "seed": 20261013,
+    "sources": [
+      "cddm",
+      "plantexpertvqa"
+    ],
+    "literal_entity_allowlist": [
+      "apple",
+      "cherry",
+      "corn",
+      "grape",
+      "litchi",
+      "mango",
+      "orange",
+      "peach",
+      "pepper",
+      "potato",
+      "pumpkin",
+      "rice",
+      "soybean",
+      "strawberry",
+      "sunflower",
+      "tea",
+      "tomato"
+    ],
+    "question_rule": "open_what_or_which_task1",
+    "source_answer_forms": {
+      "cddm": "leaf_sentence",
+      "plantexpertvqa": "short"
+    },
+    "negative_rule": "next_selected_entity_same_source_form_raw_Train_answer",
+    "positive_labels_modified": false,
+    "probe_scope": "excluded_from_new_updates_not_independent_or_unseen_to_parent"
+  },
+  "training": {
+    "updates_per_arm": 64,
+    "micro_batch_size": 2,
+    "gradient_accumulation": 4,
+    "effective_batch_size": 8,
+    "unique_train_count": 64,
+    "exposures_per_arm": 512,
+    "epochs": 8,
+    "learning_rate": 0.0001,
+    "weight_decay": 0.01,
+    "betas": [
+      0.9,
+      0.999
+    ],
+    "eps": 1e-08,
+    "max_grad_norm": 1.0,
+    "seed": 20261013,
+    "stage2_auxiliary_weight": 0.0,
+    "router_noise": 0.0,
+    "warmup_updates": 0,
+    "training_capacity_factor": 1.25,
+    "eval_capacity_factor": 2.0,
+    "checkpoint_rule": "final_64_only",
+    "objective": "sample-balanced"
+  },
+  "objective": {
+    "margin": 0.1,
+    "coefficient": 0.1,
+    "negative_regularizer_weight": 0.0,
+    "positive_regularizer_weight": 1.0,
+    "control_negative_forward_no_grad": true,
+    "mean_denominator": "all_microbatch_samples"
+  },
+  "diagnostic_gate": {
+    "train_em_lt": 0.9,
+    "require_finite_losses": true,
+    "otherwise": "STOP_DIAGNOSTIC_NO_TRAIN"
+  },
+  "gate": {
+    "plant_gain_vs_parent_ge": 0.05,
+    "plant_gain_vs_ce_ge": 0.02,
+    "both_paired_ci_lower_gt": 0.0,
+    "source_drop_vs_parent_ge": -0.02,
+    "plant_em_gain_vs_parent_ge": 0.0,
+    "correct_minus_zero_f1_ge": 0.02,
+    "correct_minus_wrong_f1_ge": 0.02,
+    "plantexpert_top1_fraction_drop_ge": 0.1,
+    "plantexpert_em_gain_gt": 0.0,
+    "bootstrap_repeats": 2000,
+    "bootstrap_seed": 20261013
+  },
+  "budget": {
+    "max_optimizer_updates": 128,
+    "unique_train_per_arm": 64,
+    "probe_count": 16,
+    "positive_exposures_per_arm": 512,
+    "negative_answer_forwards_per_arm": 512,
+    "max_training_teacher_forced_sample_forwards": 2048,
+    "max_train_diagnostic_teacher_forced_sample_forwards": 544,
+    "max_train_diagnostic_generations": 240,
+    "dev_context_samples_per_condition": 44,
+    "max_dev_fresh_generations": 396,
+    "max_total_fresh_generations": 636,
+    "cached_nonplant_predictions_per_composite": 213,
+    "automatic_retraining": false
+  },
+  "resource": {
+    "gpu_uuid": "GPU-cda6fe81-63da-c256-362d-226bd355b6e1",
+    "min_free_bytes": 25165824000,
+    "require_no_compute_apps": false,
+    "cuda_allocator_cap_bytes": 21474836480
+  },
+  "shared_authorization": "user_explicit_gpu0",
+  "authorization_statement": "GPU0 可以使用，你先用吧",
+  "code": {
+    "scripts/agrimoe_plant_answer_pack_v1.py": {
+      "path": "scripts/agrimoe_plant_answer_pack_v1.py",
+      "sha256": "94ed38924ed00e83c6c73d170b794b49dcc23d52c1c2cf7de2d156cbd1d2e7df"
+    },
+    "tests/test_agrimoe_plant_answer_pack_v1.py": {
+      "path": "tests/test_agrimoe_plant_answer_pack_v1.py",
+      "sha256": "b4f1a06777447a4439c73628f8d71163d7e93dbb7a0d1891c4fd7efae9f8358a"
+    },
+    "scripts/tune_agrimoe_plant_answer_margin_v1.py": {
+      "path": "scripts/tune_agrimoe_plant_answer_margin_v1.py",
+      "sha256": "2f30743e8fe29de49dcfaa0916cbb23bdaa0cefacb9a80c64fdeb34be84415e5"
+    },
+    "tests/test_tune_agrimoe_plant_answer_margin_v1.py": {
+      "path": "tests/test_tune_agrimoe_plant_answer_margin_v1.py",
+      "sha256": "354e64ff6bf415c7486d82b6e5759ceb3aa00fb9d791fb497088984dc707b6dc"
+    },
+    "scripts/audit_agrimoe_plant_answer_margin_v1.py": {
+      "path": "scripts/audit_agrimoe_plant_answer_margin_v1.py",
+      "sha256": "28660fabb858183b76ed26769a1eaad7a31db75fec622b67ba24fd307da5a365"
+    },
+    "tests/test_audit_agrimoe_plant_answer_margin_v1.py": {
+      "path": "tests/test_audit_agrimoe_plant_answer_margin_v1.py",
+      "sha256": "6e710fa90e2596e7c804c645088a7020b6d292d6fbea100ed8abd663a31b178a"
+    }
+  },
+  "output_dir": "/home/remote/lichen/code/AgriMoE/AgriMoE/outputs/agrimoe_plant_answer_margin_20261015_v1"
+}

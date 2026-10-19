@@ -1,0 +1,39 @@
+{
+  "status": "W35_HEAD_CONFIRMATION_POOL_AUDIT_REGISTERED",
+  "test_allowed": false,
+  "holdout_allowed": false,
+  "model_forwards": 0,
+  "source_parquet": {
+    "path": "/home/remote/lichen/code/AgriMoE/datasets/PlantExpertVQA/data/train.parquet",
+    "sha256": "4420a5a188b61c6eebb165682df181fb90babbf5606d5fac048d2b3a2d05ab76"
+  },
+  "historical_registry": {
+    "path": "outputs/uft_r2s_w19a3_image_boundary_v2/plant_image_exclusion_registry.json",
+    "sha256": "0d42f8024b798355fee225da49005d6ec464c59eab13505fef7ae0ef23ecf7b1"
+  },
+  "quotas": {
+    "health_healthy": 100,
+    "health_diseased": 100,
+    "species_direct": 100,
+    "species_named_judgment": 100
+  },
+  "phash_radius": 4,
+  "workers": 8,
+  "sampling": "Train category metadata/public question only; one content/perceptual group representative; no reference or historical prediction used for ranking",
+  "independence_limit": "pHash+exact exclusions are conservative heuristics, not a guarantee of biological specimen/collection independence",
+  "implementation": [
+    {
+      "path": "scripts/audit_w35_head_confirmation_pool.py",
+      "sha256": "b8c0dfef269d543d7b851d51f4536e0d919be164285c421984b5b79b53d4b530"
+    },
+    {
+      "path": "scripts/audit_uft_r2s_w24_perceptual_overlap.py",
+      "sha256": "6ce1bff1bb07d4b7601da4da850e19a70285b67651356ac22cde0652d36b5d23"
+    },
+    {
+      "path": "scripts/prepare_w35_candidate_head_pilot.py",
+      "sha256": "801977620bf07914af7a80330f271296096884238755831a0d8b3a0a6f548185"
+    }
+  ],
+  "output": "outputs/w35_head_confirmation_pool_audit_20261004_v1"
+}

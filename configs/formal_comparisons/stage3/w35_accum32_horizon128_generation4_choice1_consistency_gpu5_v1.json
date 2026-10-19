@@ -1,0 +1,473 @@
+{
+  "status": "TRAIN_ACCUM32_HORIZON128_GENERATION4_CHOICE1_CONSISTENCY_REGISTERED",
+  "registered_at": "2026-09-14T11:08:39.402615+00:00",
+  "source_partition": "train",
+  "test_allowed": false,
+  "development_forwards": 0,
+  "automatic_full_finetune": false,
+  "automatic_model_replacement": false,
+  "arms": [
+    "accumulation_32_horizon128_generation4_choice1_consistency"
+  ],
+  "seed": 20260907,
+  "micro_batch": 1,
+  "fit_samples_per_group": 64,
+  "monitor_samples_per_group": 16,
+  "selection_salt": "W35-alignment-small-train-v1:",
+  "frozen_config": {
+    "path": "configs/formal_comparisons/stage3/w35_label_blind_development_v3.json",
+    "sha256": "425597d178e876b3ecc0f0832255223f7ddf1e5e002f29147e1c10e08cb5c5b5"
+  },
+  "tokenizer_root": "../models/Qwen2.5-3B-Instruct",
+  "tokenizer_artifacts": [
+    {
+      "path": "../models/Qwen2.5-3B-Instruct/config.json",
+      "sha256": "eed00b17e22553979d090fa492e587e92885e328914c8e0b0b78f0a0d3576b3b"
+    },
+    {
+      "path": "../models/Qwen2.5-3B-Instruct/tokenizer_config.json",
+      "sha256": "5b5d4f65d0acd3b2d56a35b56d374a36cbc1c8fa5cf3b3febbbfabf22f359583"
+    },
+    {
+      "path": "../models/Qwen2.5-3B-Instruct/tokenizer.json",
+      "sha256": "c0382117ea329cdf097041132f6d735924b697924d6f6fc3945713e96ce87539"
+    },
+    {
+      "path": "../models/Qwen2.5-3B-Instruct/merges.txt",
+      "sha256": "599bab54075088774b1733fde865d5bd747cbcc7a547c5bc12610e874e26f5e3"
+    },
+    {
+      "path": "../models/Qwen2.5-3B-Instruct/vocab.json",
+      "sha256": "ca10d7e9fb3ed18575dd1e277a2579c16d108e32f27439684afa0e10b1440910"
+    }
+  ],
+  "implementation": [
+    {
+      "path": "scripts/w35_training_alignment.py",
+      "sha256": "94935c85899e85824366208780528e0cdd125ebe2923e4baa8cb5cbf5ab99c6f"
+    },
+    {
+      "path": "scripts/audit_w35_training_alignment.py",
+      "sha256": "374d23cb35052b7971157a5e8dd2e3989b953d3424fc5079ba5d05665252795c"
+    },
+    {
+      "path": "tests/test_w35_training_alignment.py",
+      "sha256": "bb08c99a3eaf4a9dbe29fc35083359961357444091b0a4bc768d3520151ada95"
+    },
+    {
+      "path": "scripts/evaluate_w35_label_blind_development.py",
+      "sha256": "3178509967e0b33299ccc39b86a5b19f0b99dcd5032a0b71bc2193082c6d95c8"
+    },
+    {
+      "path": "scripts/w35_frozen_runtime.py",
+      "sha256": "74f3aed1fcbc6bf189ce7bd1beda831f1246b3983c583025a82f72b33f7dfed6"
+    },
+    {
+      "path": "scripts/train_uft_r2s_w29_unified_batch1.py",
+      "sha256": "b4f87ab24d40def10a08f126fa8bd0d609c706b2a4433f5cc30ddd13bf6e4e8b"
+    },
+    {
+      "path": "scripts/train_uft_r2s_w24_progressive_unfreeze.py",
+      "sha256": "28b0e1495e297135d7b2a51cc2330c3d710760f07207d4c3e851151408f599ee"
+    },
+    {
+      "path": "scripts/train_uft_r2s_w24_structured_calibration_v5.py",
+      "sha256": "c75d8ceb36e8bd7d26a85bf102ae5dca6f6b3847b93f4aed5eea4653ef57dbf7"
+    },
+    {
+      "path": "agrimoe/data/vision_language.py",
+      "sha256": "7c32437c88e8ff3c6d728f6bd74dbeb16c51dd0df346a7f6bb3e1e316046eaf2"
+    },
+    {
+      "path": "agrimoe/evaluation/formal_vlm.py",
+      "sha256": "52e0c709a428ea4580abcccf0e0e04d512bc5044b09a71438f477cc00fa977a3"
+    },
+    {
+      "path": "scripts/queue_w35_external_gpu1.py",
+      "sha256": "c6b8eecea9f2f595d0ce020c203221cdb24e73550a8e47ec041cc6a9d2a7d874"
+    },
+    {
+      "path": "scripts/w35_controlled_alignment.py",
+      "sha256": "c5741f472abcd45aad8032706d2b5ac47e4fb63807fef1b0c3a02bebba7e01e3"
+    },
+    {
+      "path": "tests/test_w35_controlled_alignment.py",
+      "sha256": "c55fc6f4714feec127d3d5cf7f79bfbf7defe868ee393a207b793255bdefbfc3"
+    },
+    {
+      "path": "scripts/w35_gradient_diagnostics.py",
+      "sha256": "6de10adf666d632c360a13b4c8ce7970523699a198db346adeb6fc640eecf875"
+    },
+    {
+      "path": "scripts/w35_choice_permutation.py",
+      "sha256": "5ffe1f915f667594c7a5dc2cff4d547c4b6efb4aeee6b243c4a4d7cfd2d1a9db"
+    },
+    {
+      "path": "scripts/prepare_w35_slot_balance.py",
+      "sha256": "cfd96d021e6cb835efe072b7cfb00fc09613e78fca0acd2c8ac549c2d8c183b7"
+    },
+    {
+      "path": "scripts/run_w35_slot_balance_gpu2.py",
+      "sha256": "41c386304d8e3332cbe12d72b9de0a0c6c55964805e28fa71dfed0b5f0e749e8"
+    },
+    {
+      "path": "tests/test_w35_gradient_diagnostics.py",
+      "sha256": "1e6a5ea9a1798ce26649cc417bb7ab5baca9f0f572108f84fb9963fa5748cf0f"
+    },
+    {
+      "path": "tests/test_w35_choice_permutation.py",
+      "sha256": "a56c52746fbce5ce2cd078e7e2f607671c913c065ad613baf0314d44747e8481"
+    },
+    {
+      "path": "scripts/w35_lr_control.py",
+      "sha256": "7e1b8cb4a3d8195c9d40df3e4d725be585d862b3b1e3bdcbeb610f70f4ecc7d4"
+    },
+    {
+      "path": "scripts/run_w35_lr_control_gpu2.py",
+      "sha256": "ac1e0f6f22e6ae968a47353e8d1f3fb46b753384f4c5bfe0756831bfe9b9f761"
+    },
+    {
+      "path": "tests/test_w35_lr_control.py",
+      "sha256": "e820fc19b9f2c87784be88ec2096b8ad8fd097392d2ef7792d2b73f047f17fb9"
+    },
+    {
+      "path": "scripts/w35_runtime_integrity.py",
+      "sha256": "3b213390328a5c3f02479503c427489f46bfc13e8d4d14d361f6d43403d98432"
+    },
+    {
+      "path": "scripts/run_w35_lr_control_gpu2_v2.py",
+      "sha256": "38c023347979c42882387d359df4254f184ca9173906904d386a277b10d9b236"
+    },
+    {
+      "path": "scripts/queue_w35_lr_control_gpu2_v2.py",
+      "sha256": "f5b1ddb842602aa980bb1c4724f05f2cdc23d400ea55c483bab5a999288f738b"
+    },
+    {
+      "path": "tests/test_w35_runtime_integrity.py",
+      "sha256": "120a5f22c146726a9ad8b8b43152b38e7e0610e3106eaf4d999067e0cf4f8725"
+    },
+    {
+      "path": "tests/test_w35_lr_queue_v2.py",
+      "sha256": "3ad315137d6ee80725abb25d6e16d7d855e1056461007e3e38f5b1245a5cac0f"
+    },
+    {
+      "path": "scripts/run_w35_lr_control_gpu2_v3.py",
+      "sha256": "b144fad2d5ff9251591dc9ae0de3841e6fbdeb0c6a786e1ec860a6ec69df8632"
+    },
+    {
+      "path": "scripts/w35_equal_exposure.py",
+      "sha256": "f237a534b7096d2db44e34cbc5bfd27c29eb65e033ad2a05d6a4ecafb4fb1fb0"
+    },
+    {
+      "path": "scripts/run_w35_equal_exposure_gpu2.py",
+      "sha256": "3d30e811ca93c879a911f2540e4ce52c5c659f67b00a1dd2679b46826803d9e4"
+    },
+    {
+      "path": "tests/test_w35_equal_exposure.py",
+      "sha256": "7d7c4c9edd03feb434dc38ac5427c3e32886770c5502b98782b59413163d8a93"
+    },
+    {
+      "path": "tests/test_w35_equal_exposure_runner.py",
+      "sha256": "6e048280343e823e9055314d46efbb948e31e4f53cd9dce4012ac5400c1899d0"
+    },
+    {
+      "path": "scripts/run_w35_accum32_horizon128_generation4_choice1_consistency_gpu5_v1.py",
+      "sha256": "861c45d0b025c05d8c0ebeb7a56211d08e6e30c1f0c258827aeab8fbeb77fb7d"
+    },
+    {
+      "path": "scripts/run_w35_accum32_horizon128_generation_consistency_gpu2_v4.py",
+      "sha256": "84c739945c685cb63f1898e59c3f239caf4c7e3442a3b13917640c226913d35b"
+    },
+    {
+      "path": "scripts/w35_accum32_horizon128.py",
+      "sha256": "93962c36acb40b44e3172a172aeb0004fc69937f583886808d2fd05b07ae4b5d"
+    },
+    {
+      "path": "scripts/w35_accum32_horizon128_generation_weight.py",
+      "sha256": "e73050af6a709c16363ef9e13c8033b6a5f38ed122970da8cb013bcbff24d61f"
+    },
+    {
+      "path": "scripts/w35_accum32_horizon128_generation_consistency.py",
+      "sha256": "e3ca87924358b7411e3ca29635cb13e0c09e7abc1405904284ab8ccceac10108"
+    },
+    {
+      "path": "scripts/w35_accum32_horizon128_generation4_choice1_consistency.py",
+      "sha256": "cdf46a41b0bfccb9ab444e9f7bcf6e6939f9be968772b272bc3cd576c67e86f7"
+    },
+    {
+      "path": "agrimoe/trainers/stage3_revision4_safety_trainer.py",
+      "sha256": "6bd1dc24101bd7d2ac250fec433b76525898e658128a5739b9e0ffb087ec9614"
+    },
+    {
+      "path": "tests/test_w35_accum32_horizon128.py",
+      "sha256": "079673909400d4ed047cd5887aa94d78a748077c51c5c1daa11b0136321c70c8"
+    },
+    {
+      "path": "tests/test_w35_accum32_horizon128_generation_weight.py",
+      "sha256": "2064ae2dca237f178b1e3e8a9cab86c798fc1ca89caf214e3bc900e36954e89d"
+    },
+    {
+      "path": "tests/test_w35_accum32_horizon128_generation_consistency.py",
+      "sha256": "8842208e45017d81f127d9a528a2db80630c4cc49026851c04fa44a4aa2b6798"
+    },
+    {
+      "path": "tests/test_w35_accum32_horizon128_generation4_choice1_consistency.py",
+      "sha256": "943349fd4e9d35eff3af65b37ee3fc83fb0e310dc1e757a208fe70b4a6fd5d1a"
+    },
+    {
+      "path": "tests/test_w35_accum32_horizon128_generation_consistency_gpu2_v4_runner.py",
+      "sha256": "0d2c03e73c6eb74f9a3eafcc9c8ffbc3728b56263f73a28aba1df93751d7e568"
+    },
+    {
+      "path": "tests/test_w35_accum32_horizon128_generation4_choice1_consistency_gpu5_runner_v1.py",
+      "sha256": "17efc39eb80a70446b757dc0d68e04d7582fd08723e3bcc1dc628fe1d69b0332"
+    }
+  ],
+  "train_phase": {
+    "name": "adapter_only_small_fit",
+    "train_roles": [
+      "w25_summary_adapter",
+      "bridge",
+      "residual",
+      "lora",
+      "expert_adapter"
+    ],
+    "top_decoder_layer_count": 0,
+    "learning_rates": {
+      "w25_summary_adapter": 2e-05,
+      "bridge": 2e-05,
+      "residual": 2e-05,
+      "lora": 1e-05,
+      "expert_adapter": 2e-05
+    }
+  },
+  "weight_decay": 0.0,
+  "ranking_margin": 0.2,
+  "gold_ce_weight": 0.5,
+  "ranking_weight": 0.5,
+  "answer_mode_weights": {
+    "generation": 1.5,
+    "short": 1.5,
+    "choice": 1.5,
+    "numeric": 1.25,
+    "numeric_range": 1.25
+  },
+  "gpu_uuid": "GPU-6277c062-34f6-99c8-c94b-728ea2a63b82",
+  "gpu_lock": "logs/w35_accum32_horizon128_generation4_choice1_consistency_gpu5_20260914_v1/run.lock",
+  "audit_output": "outputs/w35_accum32_horizon128_generation4_choice1_consistency_gpu5_audit_20260914_v1",
+  "output": "outputs/w35_accum32_horizon128_generation4_choice1_consistency_gpu5_20260914_v1",
+  "logdir": "logs/w35_accum32_horizon128_generation4_choice1_consistency_gpu5_20260914_v1",
+  "policy": "One fresh single-treatment arm. Relative to the rejected generation+choice consistency candidate, only the generation frozen-parent token-logit consistency weight changes from 1.0 to 4.0; choice remains 1.0. Parent, exact first128 Train order, accumulation32, four updates, optimizer, LR, clipping, mode weights, ranking/CE mixture, target contract, monitor and gates remain fixed. Train-only; no Development/Test forwards or automatic replacement.",
+  "budget_note": "Exactly one fresh treatment, 128 unique Train-fit exposures and at most 4 optimizer updates. One preregistered generation consistency weight; no sweep, automatic retry, or budget expansion.",
+  "target_length_policy": "native_128_prefix_for_generation_only_no_sample_reselection",
+  "cuda_memory_fraction": 0.45,
+  "controlled_parent_config": {
+    "path": "configs/formal_comparisons/stage3/w35_controlled_alignment_gpu2_v1.json",
+    "sha256": "a38af1fb4af757021af6b39e9cf736da571505bba94236ce311d958618f6e27b"
+  },
+  "diagnostic_parent_result": {
+    "path": "outputs/w35_training_gradient_diagnostics_20260907_v1/result.json",
+    "sha256": "dc78cd122c346ec034aef9bfab90b1325ea655538391363eeffaf4fa7fb98d18"
+  },
+  "fit_probe_samples_per_group": 2,
+  "early_stopping": {
+    "max_relative_regression": 0.1,
+    "absolute_regression_floor": 0.02,
+    "minimum_relative_improvement": 0.01,
+    "patience": 2
+  },
+  "minimum_free_mib_at_launch": 28000,
+  "selection_policy": "Only the terminally audited CE best may enter a separately registered complete 332 label-blind output screen under the unchanged macro/generation/short/mode/dataset gates. Parent remains eligible.",
+  "parent_audit": {
+    "path": "outputs/w35_controlled_alignment_audit_20260907_v1/audit.json",
+    "sha256": "9261d5409b99f4d89bff3f2e936eb598c24f644bbae50c203cf3761c3d4663de"
+  },
+  "conservative_learning_rates": {
+    "w25_summary_adapter": 2e-05,
+    "bridge": 2e-06,
+    "residual": 2e-06,
+    "lora": 1e-06,
+    "expert_adapter": 2e-06
+  },
+  "lr_lineage_audit": {
+    "path": "outputs/w35_training_hyperparameter_lineage_audit_20260907_v1.json",
+    "sha256": "7155f10311850e1745b477e242d1b78217acaf608171c79e163da347d4a42efd"
+  },
+  "structured_output_evidence": {
+    "path": "outputs/w35_structured_monitor_outputs_20260907_v1/result.json",
+    "sha256": "3c59928b4114f19c13b6e22f2fd06baefe5e283599f263bdb85a9817ba35d9b4"
+  },
+  "hypothesis": "The rejected candidate's generation loss was driven by substantive content sequence divergence, while the generation consistency contribution was only about 1.56% of its base objective. Increasing only the generation consistency weight to 4.0 tests a stronger parent-distribution guard while preserving the choice treatment and all data, optimization, and evaluation contracts.",
+  "runtime_dependency_manifest": {
+    "path": "configs/formal_comparisons/stage3/w35_lr_runtime_dependencies_v2.json",
+    "sha256": "26691503f0e519fe0f74e829a24e3272245f461e3e9c6f7f7e9a666d2ca4c142"
+  },
+  "accumulations": {
+    "accumulation_32_horizon128_generation4_choice1_consistency": 32
+  },
+  "exposure_cap": 128,
+  "evaluation_exposures": [
+    64,
+    128
+  ],
+  "maximum_optimizer_updates": 4,
+  "minimum_free_mib_runtime": 8192,
+  "persistent_buffers_unchanged_required": true,
+  "generated_output_promotion": false,
+  "source_training_config": {
+    "path": "configs/formal_comparisons/stage3/w35_lr_control_gpu2_v3.json",
+    "sha256": "bb9937159a4d7119018d3621f8b3d06c347566dfd6f9e2328bd74b1d37670c66"
+  },
+  "numeric_failure_result": {
+    "path": "outputs/w35_numeric_failure_audit_20260908_v1/result.json",
+    "sha256": "1ca19793b1bf4cd719251f9de5dd2867b78f43fac25db51512c0988dd498596e"
+  },
+  "batch_grouping_plan": {
+    "path": "outputs/w35_numeric_failure_audit_20260908_v1/batch_grouping_plan.json",
+    "sha256": "5d08aa2665adcf034bea97f3af8752125a817797204d3512c5cce2bfba101dd4"
+  },
+  "historical_baseline_monitor": {
+    "path": "outputs/w35_lr_control_gpu2_20260907_v3/original_adapter_lr_monitor_before.json",
+    "sha256": "955d71bd46465e84c712aede61d7dad82f6732a1367009722ea751c5b4b3f89d"
+  },
+  "resource_policy": {
+    "user_authorization": "GPU5用于AgriMoE正式单变量受控优化；不停止外部实验",
+    "physical_gpu_index": 5,
+    "foreign_compute_allowed": true,
+    "foreign_process_action": "observe_only_never_signal",
+    "launch_min_free_mib": 28000,
+    "runtime_min_free_mib": 8192,
+    "allocator_fraction": 0.45,
+    "checks": "before model loading, every optimizer update, every25 CE monitor samples",
+    "failure": "Fail only this experiment when the free-memory margin is violated; no signals, automatic retry, resume, budget reduction, or science change",
+    "external_tasks_untouched": true
+  },
+  "clipping": {
+    "policy": "global_l2_1",
+    "global_max_norm": 1.0,
+    "threshold_source": "unchanged_equal_exposure_training_contract"
+  },
+  "source_equal_exposure_config": {
+    "path": "configs/formal_comparisons/stage3/w35_equal_exposure_gpu2_v1.json",
+    "sha256": "d84d9a7e74c933fcc4580b15010c3e1969a5727e55aad86c80334f8ab989c25b"
+  },
+  "source_training_result": {
+    "path": "outputs/w35_equal_exposure_gpu2_20260908_v1/result.json",
+    "sha256": "7b0e8ecbf7a24672919675e046f3e3783c58604b03650f5235dca583dc1c2963"
+  },
+  "source_output_result": {
+    "path": "outputs/w35_equal_exposure_monitor_outputs_20260910_v7/result.json",
+    "sha256": "070d7e9abc1eb14801242a04265ddb022bafb5c456cf59b8758fd4991473f2f5"
+  },
+  "source_output_analysis": {
+    "path": "outputs/w35_equal_exposure_monitor_outputs_20260910_v7/analysis.json",
+    "sha256": "fe27d53e04e7fbc47d6e40b94d5bbc1d868ecac749cab16c05ebe3a6c02a14fe"
+  },
+  "historical_128_evidence": {
+    "arm": "accumulation_32",
+    "snapshot": "accumulation_32_exposure_0128",
+    "optimizer_updates": 4,
+    "sample_exposures": 128,
+    "ce_event": {
+      "improved": true,
+      "global_regression": false,
+      "regressed_modes": []
+    },
+    "output_screen_pass": true,
+    "parent_macro_dataset_task": 0.466415547,
+    "candidate_macro_dataset_task": 0.47296072,
+    "parent_generation_token_f1": 0.579835161,
+    "candidate_generation_token_f1": 0.582377693,
+    "parent_short_correct_over_109": 41,
+    "candidate_short_correct_over_109": 41,
+    "eligibility_limitation": "Historical snapshot is evidence only and is not reused; it was not the terminal CE best under the original320-exposure protocol."
+  },
+  "fresh_replication": {
+    "starts_from_same_frozen_parent": true,
+    "loads_failed_generation_choice_delta": false,
+    "loads_previous_optimizer_state": false,
+    "exact_first128_order_unchanged": true,
+    "only_changed_scientific_field": "generation_parent_token_logit_consistency_weight",
+    "source_value": 1.0,
+    "treatment_value": 4.0,
+    "choice_consistency_weight": 1.0
+  },
+  "protocol": {
+    "path": "logs/w35_accum32_horizon128_generation4_choice1_consistency_gpu5_20260914_v1/protocol_v1.md",
+    "sha256": "3c639126724c604ab3cd7b8fd2e59bc4cdc97486102183fc17b9d6ebb4ac8722"
+  },
+  "scientific_variable": "generation_parent_token_logit_consistency_weight:1.0_to_4.0",
+  "source_horizon_config": {
+    "path": "configs/formal_comparisons/stage3/w35_accum32_horizon128_gpu2_v1.json",
+    "sha256": "f641658746e0e65f44df2e79a703d21f4e6f8445a62cc73c097c1ede05910a31"
+  },
+  "source_horizon_training_result": {
+    "path": "outputs/w35_accum32_horizon128_gpu2_20260911_v1/result.json",
+    "sha256": "e17b9d29ed70afced38baba84f52468125d9e4a3a970f05963df462a3c4e54b8"
+  },
+  "failed_replication_output_analysis": {
+    "path": "outputs/w35_accum32_horizon128_monitor_outputs_gpu5_20260911_v2/analysis.json",
+    "sha256": "58d11082d8ca7505b71fb138ad75b3ca9935595957af90c73fbf611906845f6f"
+  },
+  "scale_diagnosis": {
+    "path": "outputs/w35_accum32_horizon128_scale_diagnosis_20260911_v1/analysis.json",
+    "sha256": "c0fb99e95b498814bc1057b1c65a8d7a15115f3aede92dac2f0b047f7bf5767d"
+  },
+  "generation_weight_failure_diagnosis": {
+    "path": "outputs/w35_generation_weight_failure_diagnosis_20260913_v1/analysis.json",
+    "sha256": "d8778060c3b160f2c9320ddbf839036291614a397c34d4e823315e90e2a28d99"
+  },
+  "foreign_compute_policy": "observe_and_never_signal; readiness_depends_only_on_registered_free_memory_margin",
+  "parent_teacher_sample_counts": {
+    "generation": 59,
+    "choice": 10
+  },
+  "answer_parent_consistency": {
+    "enabled_modes": [
+      "generation",
+      "choice"
+    ],
+    "teacher": "fresh_frozen_parent_before_any_optimizer_update",
+    "distribution": "top32_plus_gold_plus_residual_mass",
+    "top_k": 32,
+    "mode_weights": {
+      "generation": 4.0,
+      "choice": 1.0
+    },
+    "temperature": 1.0,
+    "answer_positions": "content_plus_terminal_eos",
+    "teacher_targets_detached": true
+  },
+  "source_generation_consistency_config": {
+    "path": "configs/formal_comparisons/stage3/w35_accum32_horizon128_generation_consistency_gpu2_v4.json",
+    "sha256": "d44b74a32f67b30915c14867a1938b494cffb6cd8a5e755eb7dbc159b418c251"
+  },
+  "source_generation_consistency_result": {
+    "path": "outputs/w35_accum32_horizon128_generation_consistency_gpu2_20260914_v4/result.json",
+    "sha256": "2fb5c4a4abc82dcf9d0fdaf957dce117ead15f19136e121b4978cfa67af35659"
+  },
+  "source_generation_consistency_terminal": {
+    "path": "outputs/w35_accum32_horizon128_generation_consistency_gpu2_v4_terminal_audit_20260914_v1/completion.json",
+    "sha256": "df7d3039ff29ef0f1b4c3e8869d443a966d4cf3e93db2cfc05422efcbcdc0b98"
+  },
+  "choice_ranking_failure_diagnosis": {
+    "path": "outputs/w35_choice_ranking_failure_diagnosis_20260914_v1/analysis.json",
+    "sha256": "c5a4a93f04f352b5d596f46b173b3f9c4997e966b2d5f7f076ec63fcd8721680"
+  },
+  "generation_consistency_weight_treatment": {
+    "source": 1.0,
+    "treatment": 4.0,
+    "fixed_choice_weight": 1.0,
+    "selection": "single_value_from_observed_1.56_percent_objective_ratio_no_sweep",
+    "number_of_treatments": 1
+  },
+  "fixed_choice_consistency": {
+    "enabled": true,
+    "weight": 1.0,
+    "changed_in_this_treatment": false
+  },
+  "generation_choice_output_failure_diagnosis": {
+    "path": "outputs/w35_generation_choice_consistency_output_failure_diagnosis_20260914_v1/analysis.json",
+    "sha256": "150154330c31e8accdcbf45bacc3316944e030f983693b854ea4ed40fece015a"
+  }
+}

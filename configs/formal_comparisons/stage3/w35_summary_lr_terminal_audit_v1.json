@@ -1,0 +1,29 @@
+{
+  "schema_version": 1,
+  "status": "W35_SUMMARY_LR_TERMINAL_AUDIT_REGISTERED",
+  "scope": "Train-only",
+  "automatic_promotion": false,
+  "output": "outputs/w35_summary_lr_terminal_audit_20260911_v1",
+  "new_model_forwards": 0,
+  "parameter_updates": 0,
+  "development_forwards": 0,
+  "test_forwards": 0,
+  "training_config": {
+    "path": "configs/formal_comparisons/stage3/w35_summary_lr_gpu2_v1.json",
+    "sha256": "e002950fa9df4e438e14456114c8f4494afc7d1cbc8e4924931b581dff3094ab"
+  },
+  "gpu_launch": {
+    "path": "logs/w35_summary_lr_gpu2_20260911_v1/launch.json",
+    "sha256": "8b66eba3a19eb1b0b199314f6fc519e23179e6b8a8fe5fdca82301234e9a82c3"
+  },
+  "implementation": [
+    {
+      "path": "scripts/audit_w35_summary_lr_terminal.py",
+      "sha256": "bebba04a6257bc65b21ab67ef8dc786a9e0058feaa3c55c5e88fe551fea930f4"
+    },
+    {
+      "path": "tests/test_w35_summary_lr_terminal.py",
+      "sha256": "a55b7388da72b7cf6ea8f1270a56ebe6d7c64596762966e29bc0b8cb8bc995b3"
+    }
+  ]
+}

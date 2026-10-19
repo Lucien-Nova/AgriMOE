@@ -1,0 +1,103 @@
+{
+  "status": "W35_NATIVE_DENSE_FALLBACK_REGISTERED",
+  "test_allowed": false,
+  "development_allowed": false,
+  "holdout_allowed": false,
+  "seed": 20261004,
+  "gpu_uuid": "GPU-6277c062-34f6-99c8-c94b-728ea2a63b82",
+  "minimum_free_mib": 30000,
+  "memory_fraction": 0.65,
+  "shared_gpu_allowed": true,
+  "smoke_steps": 2,
+  "epochs": 1,
+  "batch_size": 1,
+  "gradient_accumulation": 8,
+  "fixed_train_rows": 192,
+  "learning_rate": 1e-05,
+  "model_root": "/home/remote/lichen/code/AgriMoE/models/Qwen2.5-VL-7B-Instruct",
+  "official_model_files": {
+    "chat_template.json": "ad60d90252ed0b0705ba14e2d0ad0fec0beac1ea955642b54059b36052d8bc96",
+    "config.json": "77d9ec7321cc572e3579e2c84799c9cadaded63c49ce93b101733349fc330c43",
+    "configuration.json": "4d48781a5e83989d77ec96075741c402903a81ceffbb6a265e29caec3ea1ab6d",
+    "generation_config.json": "0a3aea82869fe29f20dc95ccf3e2bcff380eca1f5ad6447a4a4b37110b08e43e",
+    "merges.txt": "599bab54075088774b1733fde865d5bd747cbcc7a547c5bc12610e874e26f5e3",
+    "model-00001-of-00005.safetensors": "e97b877e47fde53a6c6e77aafb36e58e91ee9d95c4a3eeac6f1b5c0e6a1c986e",
+    "model-00002-of-00005.safetensors": "a9a300a43b4724eee2abe7c18ceb26768d0ab011eb0cad19d9bfd2476a24d024",
+    "model-00003-of-00005.safetensors": "111223d173e00bbee81cba1216fad28668df3476706b7fd26f4d5b50f8b3a507",
+    "model-00004-of-00005.safetensors": "ef47f634fa57d46ee134edcc09f34085a47da1e16c12a2abe0d67118be6d72ed",
+    "model-00005-of-00005.safetensors": "0c859795ad3a627a9b95bcb762e059d5b768a4a36fdd4affeff269d93fdecc67",
+    "model.safetensors.index.json": "73b333b0b16e5286ddba615d2caebcd495cf7e616f52eb217a81781393d79de9",
+    "preprocessor_config.json": "f2058c716eef96ccaed1cc1e2d0c08306b62586d535b28d9d08e691b2fab7ca0",
+    "tokenizer.json": "c0382117ea329cdf097041132f6d735924b697924d6f6fc3945713e96ce87539",
+    "tokenizer_config.json": "4abd3520120e266da84c0864fee064d1fb10806f02225911a47253dd38dc5f56",
+    "vocab.json": "ca10d7e9fb3ed18575dd1e277a2579c16d108e32f27439684afa0e10b1440910"
+  },
+  "primary_output": "/home/remote/lichen/code/AgriMoE/AgriMoE/outputs/w35_candidate_head_pilot_gpu5_20261004_v2",
+  "primary_partitions": {
+    "fit": {
+      "path": "/home/remote/lichen/code/AgriMoE/AgriMoE/outputs/w35_candidate_head_split_20261004_v4/fit_public.json",
+      "sha256": "9409fcb7d29775a1f49ab5f171724ed19fd460a9ee5b94e1616ad16f3e65fe1c"
+    },
+    "validation": {
+      "path": "/home/remote/lichen/code/AgriMoE/AgriMoE/outputs/w35_candidate_head_split_20261004_v4/validation_public.json",
+      "sha256": "c8f979fa3f95c1d2692c7b4a5ec26aa5b1746e4c10614cbb370ae5eace76a362"
+    }
+  },
+  "fallback_split_dir": "/home/remote/lichen/code/AgriMoE/AgriMoE/outputs/w35_native_dense_fallback_split_20261004_v3",
+  "fallback_manifest": {
+    "path": "/home/remote/lichen/code/AgriMoE/AgriMoE/outputs/w35_native_dense_fallback_split_20261004_v3/manifest.json",
+    "sha256": "852054d33a6baa0f8233e54114a2ccf7208a2c43abccb53b19ea44a7dd6bf42e"
+  },
+  "output": "outputs/native_dense_contract_pilot_gpu5_20261004_v1",
+  "lora": {
+    "rank": 16,
+    "alpha": 32,
+    "dropout": 0.0,
+    "target_modules": [
+      "q_proj",
+      "k_proj",
+      "v_proj",
+      "o_proj"
+    ]
+  },
+  "implementation": [
+    {
+      "path": "/home/remote/lichen/code/AgriMoE/AgriMoE/scripts/run_w35_native_dense_fallback_gpu5.py",
+      "sha256": "2bbdf5c2bf800af50457804e7b10d0b1db654c2f8b01431f3736b25de82d7fb7"
+    },
+    {
+      "path": "/home/remote/lichen/code/AgriMoE/AgriMoE/scripts/train_qwen25_vl7b_rgb_pilot.py",
+      "sha256": "b576513116c242e0397ea59a1da21f370d17e95df13dbb9d9dc348c5f70c934c"
+    },
+    {
+      "path": "/home/remote/lichen/code/AgriMoE/AgriMoE/scripts/smoke_qwen25_vl7b_agrimoe_train.py",
+      "sha256": "2fd6c849a282a308059d9c9729f927429d4cc999f587269df54424887102ea2f"
+    },
+    {
+      "path": "/home/remote/lichen/code/AgriMoE/AgriMoE/agrimoe/models/formal_vlm/qwen.py",
+      "sha256": "1cab055d7aae1e00eb45570d0bdcf37bfb9719058ca0c0d0caf0f13c3993003c"
+    },
+    {
+      "path": "/home/remote/lichen/code/AgriMoE/AgriMoE/scripts/start_native_dense_after_confirmation_gpu5.py",
+      "sha256": "693f2fb002a894ed239ed3191124f5816c3830e83dd1c0458b933fca13268cf5"
+    },
+    {
+      "path": "/home/remote/lichen/code/AgriMoE/AgriMoE/agrimoe/evaluation/formal_vlm.py",
+      "sha256": "52e0c709a428ea4580abcccf0e0e04d512bc5044b09a71438f477cc00fa977a3"
+    }
+  ],
+  "scope": "192-fit/128-validation Native Dense contract sanity pilot only; cannot freeze final AgriMoE, claim SOTA or add modules based on one positive point estimate",
+  "failed_confirmation": {
+    "path": "/home/remote/lichen/code/AgriMoE/AgriMoE/outputs/plantdoc_frozen_head_semantic_confirmation_gpu5_20261004_v1/confirmation_report.json",
+    "sha256": "f9bcfaae4b95f2e101343c559b6a820f3fbf73830b3ded74519ff2a3897ff7f0"
+  },
+  "failed_confirmation_manifest": {
+    "path": "/home/remote/lichen/code/AgriMoE/AgriMoE/outputs/plantdoc_frozen_head_semantic_confirmation_gpu5_20261004_v1/manifest.json",
+    "sha256": "cfc599dcf28bffd54e1ab530de558c18e0b351e343ce2de0386b6626883d54f0"
+  },
+  "consumed_confirmation_public": {
+    "path": "/home/remote/lichen/code/AgriMoE/AgriMoE/outputs/plantdoc_head_semantic_confirmation_cohort_20261004_v1/public.json",
+    "sha256": "a327682ffbec9ea37249891480947dea8119fa76b5ee45112d7dfded89f4021f"
+  },
+  "next_decision_boundary": "Original positive_for_stage1 flag is a diagnostic only; require representative-task and independent confirmation before any Stage1/MoE promotion"
+}

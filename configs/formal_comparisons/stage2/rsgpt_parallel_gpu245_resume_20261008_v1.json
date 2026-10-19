@@ -1,0 +1,48 @@
+{
+  "status": "RSGPT_GPU245_DISJOINT_RESUME_REGISTERED",
+  "scope": "Resume the validated RSGPT Test head prefix on three disjoint GPU shards; no model selection or parameter updates",
+  "test_allowed": true,
+  "holdout_allowed": false,
+  "model_id": "rsgpt_reproduction_track_b",
+  "parent_lock": "configs/formal_comparisons/stage2/external_single_run_formal_test_v1.json",
+  "parent_lock_sha256": "182522bd652a841d247cf7b7902449904e05a28b8181bec43f635bfab4055ba4",
+  "implementation": {
+    "path": "scripts/run_rsgpt_parallel_gpu245_resume.py",
+    "sha256": "320a5feedb10ca21133b4450a4c4d6f8ac1d23e569dd1ec176736d1f62376995"
+  },
+  "gpu_uuids": {
+    "shard0": "GPU-dbb4587e-0877-e8d9-dd1c-a1745db5d1f0",
+    "shard1": "GPU-a680361b-b871-e0f3-0e317749d1b6",
+    "shard2": "GPU-6277c062-34f6-99c8-c94b-728ea2a63b82"
+  },
+  "total_count": 188743,
+  "prefix_count": 70597,
+  "head_end": 120902,
+  "prefix_sha256": "41ff5c8c354b667caac608e819490c67ecd6adb8b8982e0e5bea39fdad5694b4",
+  "ranges": {
+    "shard0": [
+      70597,
+      87365
+    ],
+    "shard1": [
+      87365,
+      104133
+    ],
+    "shard2": [
+      104133,
+      120902
+    ]
+  },
+  "shard_outputs": {
+    "shard0": "outputs/external_single_run_formal_test_v1/rsgpt_gpu245_shard0_20261008_v1",
+    "shard1": "outputs/external_single_run_formal_test_v1/rsgpt_gpu245_shard1_20261008_v1",
+    "shard2": "outputs/external_single_run_formal_test_v1/rsgpt_gpu245_shard2_20261008_v1"
+  },
+  "tail_output": "outputs/external_single_run_formal_test_v1/rsgpt_parallel_gpu5_tail_20261006_v1",
+  "old_tail_config_sha256": "418f132a6366ce847693bb506f2dd0a8859990c82d7bb3b0521049778ec9160a",
+  "references_used_during_gpu_inference": false,
+  "parameter_updates": 0,
+  "merge_policy": "Validate frozen prefix plus three disjoint head shards plus sealed historical tail, then atomically replace the main output",
+  "old_runner_sha256": "ceed015c633036f0cfbcf33bdd2c3e0ba1a2c110ca8c907925d2867fa7e6a037",
+  "current_runner_sha256": "7fe7754c9b478428eefc603e4c98fe1f08ab131964e66e8e764927d9c3d0598a"
+}

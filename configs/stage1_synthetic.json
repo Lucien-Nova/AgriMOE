@@ -1,0 +1,10 @@
+{
+  "mode": "synthetic",
+  "epochs": 3,
+  "batch_size": 4,
+  "accumulation_steps": 2,
+  "learning_rate": 0.001,
+  "max_samples": 24,
+  "mask_ratio": 0.5
+}
+

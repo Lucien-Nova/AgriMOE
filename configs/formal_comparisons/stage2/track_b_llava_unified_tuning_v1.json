@@ -1,0 +1,61 @@
+{
+  "schema_version": 1,
+  "scope": "LLaVA-1.5-7B unified Track B single-seed Calibration tuning",
+  "state": "FROZEN_TUNING_SEED_TEST_SEALED",
+  "sealed_test_allowed": false,
+  "seed": 20260891,
+  "prelock": {
+    "path": "configs/formal_comparisons/stage2/track_abc_prelock_v1.json",
+    "sha256": "9d02d45c573bb2753794d57eb6fbb4058ce597b1cabd85786d55b1f56f40bfe4"
+  },
+  "data_contract": {
+    "path": "configs/formal_comparisons/stage2/track_b_data_contract_v1.json",
+    "sha256": "496ff9f25eab8161501a2da51a64ca9ce85ed75bd221b838448e4d38808ff73a"
+  },
+  "model": {
+    "model_id": "llava_v1_5_7b",
+    "path": "../models/baselines/stage2_vlm/llava_v1_5_7b",
+    "source_root": "../third_party/baselines/stage2_vlm/llava",
+    "vision_tower_path": "../models/baselines/runtime_dependencies/openai--clip-vit-large-patch14-336",
+    "identity_manifest": {
+      "path": "outputs/formal_comparisons_v1/registry/llava_v1_5_7b_model_identity_v1.json",
+      "sha256": "0ef81b646bf0cf193e3b3c0d255278ed9fd8326cc1769045b4072e7a2abe4b04"
+    },
+    "native_multi_image": false,
+    "conversation_template": "llava_v1"
+  },
+  "training": {
+    "per_device_batch_size": 8,
+    "gradient_accumulation_steps": 16,
+    "effective_batch_size": 128,
+    "max_length": 1024,
+    "max_answer_tokens": 256,
+    "checkpoint_interval_updates": 25,
+    "connector": "LLaVA-1.5 native two-layer MLP projector",
+    "lora_target_modules": ["language q_proj", "language v_proj"],
+    "lora_exclude_modules_regex": ".*vision_tower.*",
+    "lora_rank": 16,
+    "lora_alpha": 32,
+    "lora_dropout": 0.05,
+    "precision": "bfloat16",
+    "gradient_checkpointing": true
+  },
+  "calibration": {
+    "selection_metric": "mean of CDDM and PlantExpertVQA macro-task Token-F1",
+    "tie_breakers": ["mean macro-task ROUGE-L", "earlier epoch"],
+    "sealed_test_forward_count": 0
+  },
+  "implementation": {
+    "cli": {"path": "scripts/run_track_b_llava_unified.py", "sha256": "f8446b7f394f91a9ebdd6c62fa9c0bc76c666b9c4e4eb7a6f839e0737b82baab"},
+    "data": {"path": "agrimoe/data/track_b.py", "sha256": "ccb2917ea3f546541e605f4063d483ae13573a3525b81c5f1d92b98b237ba38e"},
+    "trainer": {"path": "agrimoe/trainers/track_b_llava.py", "sha256": "8fb1f71b0924ef5dd9abea97ce8ad715a3b6b479199d5b1a511257500b2c374a"},
+    "calibration_runner": {"path": "agrimoe/evaluation/formal_runner.py", "sha256": "ff3f4b36259f40e4af7395969624ff4102883a418200f5567ca5526b4f5ee3b5"},
+    "native_wrapper": {"path": "agrimoe/models/formal_vlm/llava.py", "sha256": "6c7b11b6ee7f90a5d401fad38d0fa22f24bae8df6c9ec560bc8b99d9297de5a3"},
+    "scorer": {"path": "agrimoe/evaluation/formal_vlm.py", "sha256": "52e0c709a428ea4580abcccf0e0e04d512bc5044b09a71438f477cc00fa977a3"}
+  },
+  "engineering_smoke": {
+    "path": "outputs/formal_comparisons_v1/track_b/llava_unified_smoke_v4/smoke_report.json",
+    "sha256": "7d07208b8d114ed050ff9487ba7c2a969e0cd1a0762d3d4e114c93281934dd95",
+    "role": "qualified final-code train/reload/Calibration evidence"
+  }
+}

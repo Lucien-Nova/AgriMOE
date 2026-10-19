@@ -1,0 +1,103 @@
+{
+  "state": "EXTERNAL_QWEN_CHANNEL_RECOVERY_AUTHORIZED",
+  "registered_at": "2026-09-08T03:29:45.431461+00:00",
+  "authorization": "User approved external Qwen Test input repair and continuation, then original queued LLaVA Test; 2026-09-08.",
+  "scope": "External Track B only. Isolated Qwen layout repair; no AgriMoE model selection, retraining or weight changes.",
+  "test_allowed": true,
+  "holdout_allowed": false,
+  "parameter_updates": 0,
+  "sample_count": 188743,
+  "prefix_count": 165975,
+  "new_prediction_requests_per_seed": 22768,
+  "batch_size": 1,
+  "input_data_format": "channels_last",
+  "resource_policy": {
+    "start_min_free_mib": 40000,
+    "runtime_min_free_mib": 3072,
+    "qwen_cuda_memory_fraction": 0.8,
+    "require_exclusive_gpu": true,
+    "check_every_predictions": 25,
+    "lane_wait_seconds": 60,
+    "llava_runtime": "unchanged_original_runner"
+  },
+  "source_lock": {
+    "path": "configs/formal_comparisons/stage2/track_abc_final_execution_lock_r2.json",
+    "sha256": "a22c3d065299f8ccdfe31426c7503934afc22e8e7ae97e80d3cb591da31d33d8"
+  },
+  "audit_registration": {
+    "path": "configs/formal_comparisons/stage2/external_qwen_channels_last_audit_v1.json",
+    "sha256": "634fe3ab5d826179d1bf46f62f8b1786c6e34cb9026fb0685e193340a7c67ef6"
+  },
+  "audit": {
+    "path": "outputs/external_qwen_channel_audit_20260908_v1/audit.json",
+    "sha256": "a5fee98c779868b61d72ef48cf9a0843ad80a3c23d07f0cfa82feb8387692fbf"
+  },
+  "image_inventory": {
+    "path": "outputs/external_qwen_channel_audit_20260908_v1/image_inventory.json",
+    "sha256": "4aa4e13add62c7ae4e6d22629115f57910bd5f1df4cc73bd8042dd6517884b24"
+  },
+  "prefixes": {
+    "qwen_20260911": {
+      "path": "outputs/external_track_b_formal_test_r2/qwen/seed_20260911/predictions.jsonl",
+      "sha256": "d47db60886b51c8dcae545e90674ee4b8a8c7d43d641129e76e954b1f771577a"
+    },
+    "qwen_20260912": {
+      "path": "outputs/external_track_b_formal_test_r2/qwen/seed_20260912/predictions.jsonl",
+      "sha256": "aa85178394a53931005ceb810e2c8a41af1b328d7c329f9774a58b5a511fa46c"
+    },
+    "qwen_20260913": {
+      "path": "outputs/external_track_b_formal_test_r2/qwen/seed_20260913/predictions.jsonl",
+      "sha256": "e9077d3ac72ddd186eebb3d6003669a44274c3eb5c30d61146bb697cc616f0a0"
+    }
+  },
+  "prefix_bytes": {
+    "qwen_20260911": 132818039,
+    "qwen_20260912": 134148906,
+    "qwen_20260913": 133271996
+  },
+  "implementation": [
+    {
+      "path": "scripts/run_external_qwen_channel_recovery.py",
+      "sha256": "a7632fdb805fc52e9caf28862d6012abaa7d84a4f54ee9c7c37bf6c7b91926d4"
+    },
+    {
+      "path": "scripts/run_external_qwen_channel_recovery_lane.py",
+      "sha256": "d8749eed48c072f5d48481932cecf688f740791cd4c6726116a31daaaecb6676"
+    },
+    {
+      "path": "tests/test_external_qwen_channel_recovery_runner.py",
+      "sha256": "70746fe0d0a1e74026275dc842a5b5bc620154c922b4dc2d178814dcf825a1d0"
+    }
+  ],
+  "jobs": {
+    "qwen_20260911": {
+      "seed": 20260911,
+      "gpu_index": 2,
+      "gpu_uuid": "GPU-dbb4587e-0877-e8d9-dd1c-a1745db5d1f0",
+      "output": "outputs/external_track_b_formal_test_r3/qwen/seed_20260911"
+    },
+    "qwen_20260912": {
+      "seed": 20260912,
+      "gpu_index": 3,
+      "gpu_uuid": "GPU-7908f748-7881-e0b3-8f8a-2072cefa1d75",
+      "output": "outputs/external_track_b_formal_test_r3/qwen/seed_20260912"
+    },
+    "qwen_20260913": {
+      "seed": 20260913,
+      "gpu_index": 4,
+      "gpu_uuid": "GPU-a680361b-b871-e0f3-0e03-2e317749d1b6",
+      "output": "outputs/external_track_b_formal_test_r3/qwen/seed_20260913"
+    }
+  },
+  "evidence_output": "outputs/external_qwen_channel_recovery_20260908_v1",
+  "policy": {
+    "only_inference_change": "Explicit input_data_format=channels_last on the original Qwen AutoProcessor; retain RGB convert/copy, min/max pixels, bf16, sdpa, weights, LoRA, native multi-image order, shared prompt and greedy token caps.",
+    "reuse_eligibility": "Full CPU input audit passed: zero affected prefix rows; no fixed geometry errors. All three prefix byte streams are SHA-bound and copied without rewriting.",
+    "outputs": "Qwen writes new r3 outputs, never the r2 source. LLaVA uses the unchanged original r2 runner/output after full Qwen completion identity/hash verification.",
+    "failure": "Fail closed, no sample skips, no truncation, no automatic inference retries, no continuation to LLaVA after Qwen failure. Manual same-lock ordered resume may reuse only complete validated rows.",
+    "counts": "Per-seed 165975 inherited + 22768 new prediction requests = 188743. Across Qwen seeds 497925 inherited + 68304 new. Autoregressive internal forward calls are not equated with request count.",
+    "score_boundary": "Input repair/reuse uses public geometry and identity, not answer correctness or Test scores. References only checked for scoring integrity; adapter receives reference-free inference_view. Frozen scorer runs only after all predictions; no Test-based AgriMoE optimization.",
+    "llava_prompt_preflight": "Require all source-backed full shared prompts, including multi-image layout text, to have zero native <image> markers. No unrelated W35 LLaVA prompt patch applied.",
+    "gpu": "Keep fixed GPU2/3/4 UUID-to-seed lanes. Wait for no other compute process and >=40000 MiB free before each model. Qwen allocator cap 80%; runtime free >=3072 MiB and no other compute PID, checked every25 predictions. LLaVA runtime unchanged. Never kill another task."
+  }
+}

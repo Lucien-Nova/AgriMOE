@@ -1,0 +1,89 @@
+{
+  "schema": "agrimoe.connector_alignment.v1",
+  "training": {
+    "unique_train_count": 512,
+    "updates_per_arm": 64,
+    "micro_batch_size": 2,
+    "gradient_accumulation": 4,
+    "effective_batch_size": 8,
+    "exposures_per_arm": 512,
+    "learning_rate": 0.0001,
+    "weight_decay": 0.01,
+    "betas": [
+      0.9,
+      0.999
+    ],
+    "eps": 1e-08,
+    "max_grad_norm": 1.0,
+    "seed": 20261013,
+    "objective": "sample-balanced",
+    "stage2_auxiliary_weight": 0.0,
+    "regularizer_lifecycle_fixed": true,
+    "router_noise": 0.0,
+    "warmup_updates": 0,
+    "checkpoint_rule": "final_64_only"
+  },
+  "gate": {
+    "macro_gain_ge": 0.02,
+    "paired_ci_lower_gt": 0.0,
+    "max_task_category_drop_ge": -0.02,
+    "micro_f1_gain_ge": 0.0,
+    "apply_to": [
+      "joint_vs_connector_only",
+      "frozen_parent_vs_connector_only"
+    ]
+  },
+  "visual_path_registration": {
+    "path": "configs/development/agrimoe_visual_path_20261013_v1.json",
+    "sha256": "db897bbca94fca8630c31249666b194028b26d71991ff70baa7f77c4039896bc"
+  },
+  "visual_path_result": {
+    "path": "outputs/agrimoe_visual_path_20261013_v1/result.json",
+    "sha256": "6c98ec5aafe068f09dbc7a1e3e86ceee2e555a266bdf24320b54e2d544895ecb"
+  },
+  "visual_path_audit": {
+    "path": "outputs/agrimoe_visual_path_20261013_v1/completion_audit.json",
+    "sha256": "8352f04f89a7a3928f31764b3446e29698516bfb30cafae1fe8dff6de11b9816"
+  },
+  "code": {
+    "scripts/tune_agrimoe_connector_alignment_v1.py": {
+      "path": "scripts/tune_agrimoe_connector_alignment_v1.py",
+      "sha256": "6e51e9471a2acdbf93ff795d1bfc7ac284edf392f069dcc7c99eb21da7ecc2d8"
+    },
+    "tests/test_tune_agrimoe_connector_alignment_v1.py": {
+      "path": "tests/test_tune_agrimoe_connector_alignment_v1.py",
+      "sha256": "26a8bbca75855293f9d6abb296b008ed923f7f3f20dbeb8d4152bcad6cd008aa"
+    },
+    "scripts/tune_agrimoe_adaptation_warmup_dev.py": {
+      "path": "scripts/tune_agrimoe_adaptation_warmup_dev.py",
+      "sha256": "6eda4d409f2f42c9149498323f82b61cef60fee0ffa4335ff07479c0a0481d8f"
+    },
+    "agrimoe/trainers/objective_aligned_vlm_trainer.py": {
+      "path": "agrimoe/trainers/objective_aligned_vlm_trainer.py",
+      "sha256": "709e890fcb1255945b2204a1cc855cb4d3c8fe5755a39d7dc7a30beaa61b1fb4"
+    },
+    "agrimoe/data/mmap_cache.py": {
+      "path": "agrimoe/data/mmap_cache.py",
+      "sha256": "b697e856c8777e874382414534dc619856156db2b92062932ad44669e84b0e0c"
+    }
+  },
+  "scope": {
+    "development_only": true,
+    "previously_consumed": true,
+    "formal_test_used": false,
+    "native_references_read": false,
+    "candidate_only": true,
+    "promote": false
+  },
+  "resource": {
+    "gpu_uuid": "GPU-a680361b-b871-e0f3-0e03-2e317749d1b6",
+    "min_free_bytes": 31457280000,
+    "require_no_compute_apps": true
+  },
+  "output_dir": "/home/remote/lichen/code/AgriMoE/AgriMoE/outputs/agrimoe_connector_alignment_20261013_v1",
+  "single_factor": "joint trains bridge/LoRA/MoE; connector_only trains exactly the registered bridge group; architecture/prefix length/initial weights/data/updates/exposures/LR/objective/greedy contract unchanged.",
+  "hypothesis": "Signal reaches decoder with weak useful visual gain; stable frozen language/routed adapters while learning the connector may improve alignment. Descriptive prefix magnitudes are not causal defect evidence.",
+  "train_selection": "warmup registered deterministic4096 Train stream; first256 distinct dataset-qualified pair visual groups per dataset, total512, no answer/score filtering; one pass.",
+  "comparison_policy": "Same updates/exposures, not parameter/FLOPs matching; final64 checkpoints only. Candidate must pass gates versus both joint and frozen parent.",
+  "confirmation_policy": "No independent holdout yet registered; previously consumed Development not confirmation; no Test selection/overwrite."
+}

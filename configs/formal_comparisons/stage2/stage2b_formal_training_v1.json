@@ -1,0 +1,172 @@
+{
+  "format_version": 1,
+  "status": "LOCKED_BEFORE_FORMAL_TRAINING",
+  "created_at": "2026-08-03",
+  "sealed_test_forward_allowed": false,
+  "protocol": {
+    "path": "../实验方案/Stage2B_视觉语义联合微调预注册协议.md",
+    "sha256": "230ed50ffcb94aeee4c9ae1a44d0ce876e2e369a2b6bbd41365e2d49c4d9046d"
+  },
+  "inputs": [
+    {
+      "path": "outputs/cache/stage2b_online_metadata_v1.pt",
+      "sha256": "d6a79363b47cd244432efcec16591e1067ba0dace9d0be6db05fc0e5968b0852"
+    },
+    {
+      "path": "outputs/stage1_formal_v1/seed_20260727/phase_b/checkpoint_best.pt",
+      "sha256": "f2ffa5f75ece3be8ada5924fd028c4c952aea1f6c71a36e0edb232fd2194625f"
+    },
+    {
+      "path": "outputs/stage2_formal_v1/formal_stage2a/runs/full/seed_20260802/full/checkpoint_trainable.pt",
+      "sha256": "0a91aca0ead0140976642be2b6726fff1cf6912c54bde7fe352c3fd24d2922d6"
+    },
+    {
+      "path": "outputs/stage2_formal_v1/formal_stage2a/runs/full/seed_20260803/full/checkpoint_trainable.pt",
+      "sha256": "a742c5fb7dab8a2ef469246910477df02b614d886be9391eae070fc76d59948b"
+    },
+    {
+      "path": "outputs/stage2_formal_v1/formal_stage2a/runs/full/seed_20260804/full/checkpoint_trainable.pt",
+      "sha256": "69469b0a592df4ef08091905d5a5e258bc10d7ec914ee0e64583edbde1b90c58"
+    },
+    {
+      "path": "../DOFA/checkpoints/hf_repo/DOFA_ViT_base_e100.pth",
+      "sha256": "4720985e42b918ac0307009eb06121a3435d9bbce6fd95446f84824a538165b1"
+    },
+    {
+      "path": "../models/Qwen2.5-3B-Instruct/config.json",
+      "sha256": "eed00b17e22553979d090fa492e587e92885e328914c8e0b0b78f0a0d3576b3b"
+    },
+    {
+      "path": "../models/Qwen2.5-3B-Instruct/tokenizer_config.json",
+      "sha256": "5b5d4f65d0acd3b2d56a35b56d374a36cbc1c8fa5cf3b3febbbfabf22f359583"
+    },
+    {
+      "path": "../models/Qwen2.5-3B-Instruct/tokenizer.json",
+      "sha256": "c0382117ea329cdf097041132f6d735924b697924d6f6fc3945713e96ce87539"
+    },
+    {
+      "path": "../models/Qwen2.5-3B-Instruct/model-00001-of-00002.safetensors",
+      "sha256": "67347b23fb4165b652eb6611f5e1f2a06dfcddba8e909df1b2b0b1857bee06c2"
+    },
+    {
+      "path": "../models/Qwen2.5-3B-Instruct/model-00002-of-00002.safetensors",
+      "sha256": "a40d941d0e7e0b966ad8b62bb6d6b7c88cce1299197b599d9d0a4ce59aabfc1d"
+    },
+    {
+      "path": "configs/stage2/full_fused_text_query.json",
+      "sha256": "7c856910b47730a6e8b4f265c66638bd309aadd3473ac2c6a73fc80c933dfe3d"
+    },
+    {
+      "path": "configs/concepts/agri_vqa_unified_v1.json",
+      "sha256": "2c3e91376551f179ef5184b145e8521a48fd666f6fa1c20d47a021f3396ebe66"
+    },
+    {
+      "path": "../datasets/BigEarthNet-S2/manifests/stage1_formal_v1.json",
+      "sha256": "a24b0b1dd049bd529e4b6fd78f120f8b2ee5b01612adef42c99975de00e1a022"
+    },
+    {
+      "path": "../datasets/whu_hi/manifests/honghu_spectral_transfer_development_v1.json",
+      "sha256": "4493c370aaa62a7faa7feb047771d6f201034086abad74fab39f6f9983195780"
+    },
+    {
+      "path": "../实验方案/Stage2B_视觉语义联合微调预注册协议.md",
+      "sha256": "230ed50ffcb94aeee4c9ae1a44d0ce876e2e369a2b6bbd41365e2d49c4d9046d"
+    }
+  ],
+  "frozen_code": [
+    {
+      "path": "scripts/train_stage2b_online_joint.py",
+      "sha256": "c5493fba97f350575ff80723e754d6269703ff64c54333ff18c1d5cc2445664c"
+    },
+    {
+      "path": "scripts/evaluate_stage2b_spectral_retention.py",
+      "sha256": "6ea7546fe5dc56f24e874f49ec884d7e33a09b17618addf95003f62e219fcf4b"
+    },
+    {
+      "path": "scripts/prepare_stage2b_online_metadata.py",
+      "sha256": "b9020f8f240c2f34deaaac1dcf61ea8a050a307c5133101fcd7e8be086c122cd"
+    },
+    {
+      "path": "scripts/run_stage2b_formal_worker.sh",
+      "sha256": "48aea1ffe8f074bc201c3a1a1832fbc6d017b08f7e58684c4f862ca4a941b232"
+    },
+    {
+      "path": "agrimoe/data/online_vision_language.py",
+      "sha256": "d9e662df60bf1f1bd8ff58483326cbb6549292913b6405a866167e263f9ea198"
+    },
+    {
+      "path": "agrimoe/models/language/online_bridge.py",
+      "sha256": "fef60e20fb668ad29e3196d0cfb6fa1e80d69ac615a5da4ba0f9e070f72f34c1"
+    },
+    {
+      "path": "agrimoe/trainers/vision_language_trainer.py",
+      "sha256": "06d682c2a71b36163d323af7a8567862d855a25c7c416c9f443e85631adc4273"
+    },
+    {
+      "path": "agrimoe/models/language/qwen_bridge.py",
+      "sha256": "c322810cfe65c93ffd1947baaf8ce82fb14770deddd15725c85616e9529a1624"
+    },
+    {
+      "path": "agrimoe/models/fusion/stage1_tokenizer.py",
+      "sha256": "ae5b23c48cb57a4aea6065cbe736188b7f028b023009c6584148be564d4a9f8f"
+    },
+    {
+      "path": "agrimoe/models/backbones/dofa_adapter.py",
+      "sha256": "a9ecd0ff3124402706743e5bd2f71306a5f0d677e66934aff62eb557271b40f3"
+    },
+    {
+      "path": "agrimoe/models/query_former/stage2_model.py",
+      "sha256": "4d55e5849b71383d7a67a553559ca26927b13671bb3188f2b708fce95b64e42a"
+    },
+    {
+      "path": "agrimoe/models/query_former/training.py",
+      "sha256": "9cedf6fd6b3294ef2b9b0a6ac26f37e99b72c1a7deee4b8542aa417549a431d5"
+    },
+    {
+      "path": "agrimoe/models/query_former/dynamic.py",
+      "sha256": "450e933602ea4a053d9c67d59958b5e56a425d6b9a638fd0dd2e5adf3fcb8f1a"
+    },
+    {
+      "path": "agrimoe/data/vision_language.py",
+      "sha256": "83cf537c41dd726cf52a1554297c450f51760e423685d7cd76dd7b52d89a119e"
+    },
+    {
+      "path": "agrimoe/data/semantics.py",
+      "sha256": "c6ee8068a094791d5e141c8ec9c6fbbd12ebae14146caf3758398c532e85a13a"
+    }
+  ],
+  "training": {
+    "seeds": [20260802, 20260803, 20260804],
+    "arms": ["joint", "frozen"],
+    "train_per_dataset": 12000,
+    "development_per_dataset": 1200,
+    "epochs": 3,
+    "batch_size": 4,
+    "accumulation_steps": 1,
+    "visual_learning_rate": 0.00001,
+    "alignment_learning_rate": 0.00001,
+    "bridge_learning_rate": 0.0001,
+    "lora_learning_rate": 0.00002,
+    "weight_decay": 0.01,
+    "gradient_clip": 1.0,
+    "amp": "bfloat16",
+    "max_new_tokens": 48
+  },
+  "retention": {
+    "bigearthnet_development_samples": 256,
+    "honghu_calibration_samples": 32,
+    "minimum_mean_msi_hsi_representation_cosine": 0.98,
+    "maximum_rgb_msi_alignment_cosine_drop": 0.05
+  },
+  "acceptance": {
+    "joint_minus_frozen_mean_strictly_positive": true,
+    "joint_minus_frozen_positive_seed_count_minimum": 2,
+    "all_joint_retention_gates_pass": true,
+    "all_frozen_visual_drift_exactly_zero": true,
+    "all_joint_visual_updates_nonzero_and_finite": true
+  },
+  "outputs": {
+    "runs": "outputs/stage2_formal_v1/formal_stage2b/runs",
+    "logs": "logs/stage2_formal_v1/formal_stage2b"
+  }
+}

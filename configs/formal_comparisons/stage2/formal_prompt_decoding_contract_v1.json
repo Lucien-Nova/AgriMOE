@@ -1,0 +1,92 @@
+{
+  "schema_version": 1,
+  "created_at": "2026-08-14T02:30:00+08:00",
+  "scope": "Common semantic prompt, image ordering, deterministic decoding, and answer parsing",
+  "state": "FROZEN_TEST_SEALED",
+  "sealed_test_allowed": false,
+  "implementation": {
+    "path": "agrimoe/evaluation/formal_vlm.py",
+    "sha256": "52e0c709a428ea4580abcccf0e0e04d512bc5044b09a71438f477cc00fa977a3",
+    "prompt_symbol": "build_formal_prompt",
+    "parser_symbol": "parse_prediction"
+  },
+  "system_prompt": "Use the visual evidence and the question to answer accurately. Follow the requested answer format. Do not add an explanation unless the question asks for one.",
+  "model_wrapper_policy": {
+    "semantic_prompt_is_identical": true,
+    "native_chat_template_is_required": true,
+    "native_visual_token_placement_is_required": true,
+    "model_specific_semantic_prompt_rewriting": false,
+    "reference_answer_available_to_prompt_builder": false
+  },
+  "answer_modes": {
+    "choice": {
+      "instruction": "Answer with only one uppercase option letter.",
+      "max_new_tokens": 4,
+      "correctness": "exact parsed option letter"
+    },
+    "multi_choice": {
+      "instruction": "Answer with only all correct uppercase option letters, separated by commas.",
+      "max_new_tokens": 16,
+      "correctness": "exact unordered option set; partial credit is not task correctness"
+    },
+    "numeric": {
+      "instruction": "Answer with only the number and its unit when a unit is required.",
+      "max_new_tokens": 16,
+      "correctness": "exact first numeric value after frozen parsing"
+    },
+    "numeric_range": {
+      "instruction": "Answer with only the percentage range in lower%-upper% format.",
+      "max_new_tokens": 16,
+      "correctness": "exact normalized lower and upper endpoints"
+    },
+    "bbox": {
+      "instruction": "Answer with only [xmin, ymin, xmax, ymax] using normalized coordinates.",
+      "max_new_tokens": 32,
+      "correctness": "IoU >= 0.5",
+      "secondary": "mean IoU"
+    },
+    "short": {
+      "instruction": "Answer with only the shortest correct phrase.",
+      "max_new_tokens": 32,
+      "correctness": "normalized exact match"
+    },
+    "generation": {
+      "instruction": "Answer concisely in English and include only information asked for.",
+      "max_new_tokens": 96,
+      "correctness": "reported with frozen generation metrics; no semantic judge"
+    }
+  },
+  "generation": {
+    "do_sample": false,
+    "num_beams": 1,
+    "temperature": null,
+    "top_p": null,
+    "top_k": null,
+    "repetition_penalty": 1.0,
+    "seed_affects_greedy_decoding": false,
+    "stop_policy": "model-native EOS plus registered max_new_tokens; no answer-conditioned stopping"
+  },
+  "multi_image": {
+    "source_order_is_immutable": true,
+    "native_multi_image_models": "pass all images in manifest order and include registered image labels in the semantic layout text",
+    "single_image_only_models": "build one deterministic labelled grid in manifest order with no cropping and no unlabelled collage",
+    "agmmu_labels": "Image 1, Image 2, ...",
+    "agromind_image_option_labels": "A, B, C, ...",
+    "grid_identity_must_be_hashed": true
+  },
+  "dataset_mode_rules": {
+    "CDDM": "generation",
+    "PlantExpertVQA": "generation for reasoning/description/verification/disease/grounding categories; short otherwise",
+    "EarthVQA": "Basic Counting=numeric_range; Reasoning-based Counting=numeric; all other tasks=short",
+    "AgMMU": "choice with answer text mapped to its registered option letter",
+    "AgroMind": "choice or multi_choice when options exist; BD open localization=bbox; open how-many questions=numeric; remaining open questions=short"
+  },
+  "failure_policy": {
+    "blank_or_unparseable_prediction": "score zero and increment parse_failure",
+    "missing_or_duplicate_sample_id": "abort scoring",
+    "missing_image_or_changed_order": "abort before model forward",
+    "retry_on_generation_content": false,
+    "retry_only_for_engineering_exception": "allowed before final execution lock when the original exception is preserved"
+  },
+  "updated_at": "2026-08-14T04:40:00+08:00"
+}

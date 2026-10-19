@@ -1,0 +1,44 @@
+model:
+  arch: rsgpt
+  model_type: vicuna13b
+  freeze_vit: true
+  freeze_qformer: false
+  max_txt_len: 160
+  pretrained: /home/remote/lichen/code/AgriMoE/models/baselines/runtime_dependencies/lavis/instruct_blip_vicuna13b_trimmed.pth
+  llm_model: /home/remote/lichen/code/AgriMoE/models/baselines/runtime_dependencies/lmsys--vicuna-13b-v1.5
+
+datasets:
+  rsicap_instruction:
+    vis_processor:
+      train:
+        name: rs_image_train
+        image_size: 224
+    text_processor:
+      train:
+        name: blip_caption
+
+run:
+  task: image_text_pretrain
+  lr_sched: linear_warmup_cosine_lr
+  init_lr: 3.0e-5
+  min_lr: 1.0e-5
+  warmup_lr: 1.0e-6
+  weight_decay: 0.05
+  # 320 micro-iterations / accumulation 8 preserve the official 40 updates.
+  max_epoch: 5
+  iters_per_epoch: 320
+  accum_grad_iters: 8
+  batch_size_train: 2
+  batch_size_eval: 4
+  num_workers: 8
+  warmup_steps: 40
+  seed: 42
+  output_dir: /home/remote/lichen/code/AgriMoE/AgriMoE/outputs/formal_comparisons_v1/reproduction_formal/rsgpt
+  amp: true
+  resume_ckpt_path: null
+  evaluate: false
+  train_splits: [train]
+  device: cuda
+  world_size: 4
+  dist_url: env://
+  distributed: true

@@ -1,0 +1,49 @@
+{
+  "status": "EXTERNAL_LLAVA_SEED11_COMPOUND_AGGREGATION_REGISTERED",
+  "job": "llava_20260911",
+  "sample_count": 188743,
+  "test_allowed": true,
+  "holdout_allowed": false,
+  "new_prediction_requests": 0,
+  "new_model_forwards": 0,
+  "parameter_updates": 0,
+  "prediction_bytes_changed": 0,
+  "scoring_identity": [
+    "dataset",
+    "split",
+    "question_id"
+  ],
+  "scorer_change": "none; sample_id replaced only in temporary scoring copies",
+  "automatic_gpu_launch": false,
+  "test_based_selection": false,
+  "registered_at": "2026-09-14T06:11:09.388604+00:00",
+  "source_lock": {
+    "path": "configs/formal_comparisons/stage2/track_abc_final_execution_lock_r2.json",
+    "sha256": "a22c3d065299f8ccdfe31426c7503934afc22e8e7ae97e80d3cb591da31d33d8"
+  },
+  "predictions": {
+    "path": "outputs/external_track_b_formal_test_r2/llava/seed_20260911/predictions.jsonl",
+    "sha256": "3d511a48b9616f3d1412f7ad1420797f8e7cf08eb3973f7a422a042f472dc59a"
+  },
+  "predictions_bytes": 146564468,
+  "execution_identity": {
+    "path": "outputs/external_track_b_formal_test_r2/llava/seed_20260911/execution_identity.json",
+    "sha256": "b1b49db7961fc5e031392cc24a6ecaf86cf5bdc1b4117bcc173edcdc3047f2e9"
+  },
+  "implementation": [
+    {
+      "path": "scripts/finalize_external_llava_seed11_compound_cpu_v1.py",
+      "sha256": "71a7140144b51c80f1608be6dcc8f3d5ee53c2a9084c9edf5bd6a39531e7deb2"
+    },
+    {
+      "path": "scripts/external_compound_identity.py",
+      "sha256": "81d18f351b5f40260afce934a681ac0986404b7b16616ef52b0ef6a38d8086cc"
+    },
+    {
+      "path": "tests/test_external_llava_seed11_compound_finalize_v1.py",
+      "sha256": "c6328d3c44363e629c9ba8a1382adc2fdd28a969f2456971ec8effc60524c731"
+    }
+  ],
+  "evidence_output": "outputs/external_llava_seed11_compound_finalize_20260914_v1",
+  "policy": "CPU-only aggregation of all 188743 already saved LLaVA seed20260911 Test predictions. Raw bytes, source order, references, predictions, parser, per-task grouping and metric formulas remain unchanged. Only temporary scoring sample_id becomes collision-free JSON(dataset,split,question_id). No model forward, prediction request, parameter update, Test-based selection, or GPU launch."
+}

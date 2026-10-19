@@ -1,0 +1,61 @@
+{
+  "scope": "Frozen formal Track-B; not a SOTA claim",
+  "source": {
+    "path": "outputs/agrimoe_track_b_formal_test_v1/aggregate_report.json",
+    "sha256": "490b66dceb761ed8ed481c6fe9836c411343cac7affb24f3a376c92108c10dbf"
+  },
+  "status": "AGRIMOE_TRACK_B_FORMAL_RETAINED_AGGREGATED",
+  "seeds": [
+    20260911,
+    20260912,
+    20260913
+  ],
+  "sample_count_per_seed": 188743,
+  "metrics": {
+    "micro": {
+      "exact_match": {
+        "mean": 0.04260467054848833,
+        "std": 0.03897806025840031
+      },
+      "parse_failure": {
+        "mean": 0.057467914924880216,
+        "std": 0.021493348285989717
+      },
+      "rouge_l": {
+        "mean": 0.18783316709493006,
+        "std": 0.061605926877799574
+      },
+      "task_correct": {
+        "mean": 0.04262939552725135,
+        "std": 0.03900234587747559
+      },
+      "token_f1": {
+        "mean": 0.2037256061590328,
+        "std": 0.06149076598415759
+      }
+    },
+    "macro_task": {
+      "exact_match": {
+        "mean": 0.08382529547471072,
+        "std": 0.043749251960567684
+      },
+      "parse_failure": {
+        "mean": 0.22549919166928664,
+        "std": 0.08066130242504642
+      },
+      "rouge_l": {
+        "mean": 0.1327884505939276,
+        "std": 0.03778542013973167
+      },
+      "task_correct": {
+        "mean": 0.08390071025600786,
+        "std": 0.043827106308665716
+      },
+      "token_f1": {
+        "mean": 0.1410699454744141,
+        "std": 0.03752225217186039
+      }
+    }
+  },
+  "note": "Report mean and std across three seeds; do not select best seed as primary result."
+}

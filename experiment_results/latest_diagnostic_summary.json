@@ -1,0 +1,27 @@
+{
+  "source": {
+    "path": "outputs/agrimoe_species_pair_alignment_20261019_v1/result.json",
+    "sha256": "5582ab8889066654d911e7cb892792d67be6cd483175d33c16c277d383b5acbc"
+  },
+  "status": "COMPLETE",
+  "promote": false,
+  "diagnostic_gate": {
+    "passed": false,
+    "checks": {
+      "both_sources_flip": false,
+      "crop_rank_ge_75": false,
+      "crop_gain_vs_control_ge_25": false,
+      "correct_minus_zero_ge_25": false,
+      "correct_minus_wrong_ge_25": false,
+      "free_f1_not_worse_than_control": true,
+      "finite": true,
+      "active_changed": true,
+      "frozen_invariant": true,
+      "exact_budget": true
+    },
+    "diagnostic_only": true,
+    "promote": false
+  },
+  "scope": "Four Train examples, bridge-only diagnostic; not a validation or Test result.",
+  "decision": "Both arms degraded. Do not continue training or promote. Verify update stability before attributing failure to paired loss."
+}

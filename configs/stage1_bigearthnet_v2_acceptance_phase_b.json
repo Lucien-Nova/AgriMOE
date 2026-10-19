@@ -1,0 +1,22 @@
+{
+  "mode": "unified-real",
+  "manifest": "../datasets/BigEarthNet-S2/manifests/acceptance_v2_768.json",
+  "label_index": "../datasets/BigEarthNet-S2/manifests/acceptance_v2_768_labels.json",
+  "hsi_manifest": "../datasets/whu_hi/manifests/longkou_small_v1.json",
+  "visual_backbone": "dofa",
+  "dofa_checkpoint": "../DOFA/checkpoints/hf_repo/DOFA_ViT_base_e100.pth",
+  "dofa_source_root": "../DOFA",
+  "initial_weights": "outputs/stage1_bigearthnet_v2_phase_a/checkpoint_last.pt",
+  "stage1_phase": "b",
+  "epochs": 3,
+  "batch_size": 2,
+  "accumulation_steps": 2,
+  "learning_rate": 0.0001,
+  "dofa_last_block_lr": 0.00001,
+  "dofa_patch_embed_lr": 0.000005,
+  "max_samples_per_source": 16,
+  "reconstruction_weight": 1.0,
+  "spectral_angle_weight": 0.2,
+  "contrastive_weight": 0.1,
+  "scope": "development acceptance; not paper-scale training"
+}

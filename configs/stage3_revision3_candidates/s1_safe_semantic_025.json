@@ -1,0 +1,15 @@
+{
+  "candidate_id": "S1",
+  "mode": "s1_safe_semantic_025",
+  "architecture": "confidence_gated_task_concept_visual_top2",
+  "max_semantic_amplitude": 0.25,
+  "nonregression_weight": 0.5,
+  "router_kl_weight": 0.05,
+  "task_mi_weight": 0.001,
+  "confidence_bias": -4.0,
+  "num_specialists": 4,
+  "top_k": 2,
+  "capacity_factor": 1.25,
+  "specialist_adapter_rank": 16,
+  "router_noise": 0.0
+}

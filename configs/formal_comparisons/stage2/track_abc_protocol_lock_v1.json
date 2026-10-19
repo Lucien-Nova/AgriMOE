@@ -1,0 +1,279 @@
+{
+  "schema_version": 1,
+  "created_at": "2026-08-14T00:00:00+08:00",
+  "scope": "Stage 2 VLM Track A/B/C pre-execution protocol lock",
+  "state": "READY_FOR_TRACK_B_TRAINING_TEST_SEALED",
+  "sealed_test_allowed": false,
+  "data_contract": {
+    "track_b_train": [
+      {
+        "dataset": "CDDM",
+        "path": "outputs/uft_data_audit_v2/uft_cddm_train.json",
+        "sha256": "9a3e1a73eb5e1727ea346d20a76c75333b7f1cb61a6983c12bbac4e88e63d0ed",
+        "records": 11999
+      },
+      {
+        "dataset": "PlantExpertVQA",
+        "path": "outputs/uft_data_audit_v2/uft_plantexpertvqa_train.json",
+        "sha256": "4188e042108ce58eec203d90a028203c4d8365282390c03c5623758f39e7a769",
+        "records": 12000
+      }
+    ],
+    "calibration": [
+      {
+        "dataset": "CDDM",
+        "path": "outputs/stage4_data_v1/manifests_retained/cddm_development.json",
+        "sha256": "27a541ea665cf708bf0e5250f0f30e69b6c0c120604d3455e303dc232676f07b",
+        "records": 1126
+      },
+      {
+        "dataset": "PlantExpertVQA",
+        "path": "outputs/stage4_data_v1/manifests_retained/plantexpertvqa_development.json",
+        "sha256": "c51267c41064b4201445c40b02ec79dd6d3130de44cd5ccd609cd6a496849d07",
+        "records": 1157
+      }
+    ],
+    "sealed_evaluation": [
+      {
+        "dataset": "CDDM",
+        "path": "outputs/formal_suite_v1/retained/cddm_test_diagnosis_retained.json",
+        "sha256": "6d0766dd7e488d70939a90f6a632d4d6dce5018b6ee7a5bf448457dcf287feae",
+        "records": 1168
+      },
+      {
+        "dataset": "PlantExpertVQA",
+        "path": "outputs/formal_suite_v1/retained/plantexpertvqa_test_retained.json",
+        "sha256": "7047953cbfb59d39e7d9d83682ef6cd2a1ce030f70efa8877e808f5675b81154",
+        "records": 108865
+      },
+      {
+        "dataset": "EarthVQA",
+        "path": "outputs/formal_suite_v1/retained/earthvqa_val_retained.json",
+        "sha256": "7d19329de76e7c155d372e695da89dc5474a1553c2479a77993ae28374fd467b",
+        "records": 55893
+      },
+      {
+        "dataset": "AgMMU",
+        "path": "outputs/formal_suite_v1/retained/agmmu_decodable_eval_retained.json",
+        "sha256": "7c47362bf2ef1fb34d61b510959b1680aa27667d6f76a42585e2ab83f68b41fa",
+        "records": 768
+      },
+      {
+        "dataset": "AgroMind-AR",
+        "path": "outputs/formal_suite_v1/retained/agromind_ar_retained.json",
+        "sha256": "3839527e40ce29860d3985e142bcff9a4d600d01dfaf2b8b6f6f8b751caaf58d",
+        "records": 1356
+      },
+      {
+        "dataset": "AgroMind-AS",
+        "path": "outputs/formal_suite_v1/retained/agromind_as_retained.json",
+        "sha256": "693fbb138fa941f8ec6a340fb84d8d2be3d9f494f29c32125777aaf9aed43376",
+        "records": 3176
+      },
+      {
+        "dataset": "AgroMind-BD",
+        "path": "outputs/formal_suite_v1/retained/agromind_bd_retained.json",
+        "sha256": "1e1cc405c0c093542bdd3ac2505f4a0e3ce8c11a01d35e81d4aae1f275d42cc5",
+        "records": 1820
+      },
+      {
+        "dataset": "AgroMind-CO",
+        "path": "outputs/formal_suite_v1/retained/agromind_co_retained.json",
+        "sha256": "09ddc050648ac29f9422a98195af97c522f49de8a5535adf29b9365c336e7c39",
+        "records": 3030
+      },
+      {
+        "dataset": "AgroMind-CTR",
+        "path": "outputs/formal_suite_v1/retained/agromind_ctr_retained.json",
+        "sha256": "c90a8887198b698752638cc2593e03df632926e651f00c9bf82f51423694df62",
+        "records": 956
+      },
+      {
+        "dataset": "AgroMind-GSR",
+        "path": "outputs/formal_suite_v1/retained/agromind_gsr_retained.json",
+        "sha256": "cdfb5e8fa404d0a00ef612be3fbbff435cdedf3d1324f778e6105edf441bcab9",
+        "records": 600
+      },
+      {
+        "dataset": "AgroMind-OC",
+        "path": "outputs/formal_suite_v1/retained/agromind_oc_retained.json",
+        "sha256": "5d275b5be3fd82b6dfcbe86f8b3e2d5f4c83f874a4234deb57991494d7fd6e08",
+        "records": 3467
+      },
+      {
+        "dataset": "AgroMind-PDD",
+        "path": "outputs/formal_suite_v1/retained/agromind_pdd_retained.json",
+        "sha256": "a850178c78ba30dc38670cd52146980d37a3edee6f3b8798cf46f47858aeb016",
+        "records": 1980
+      },
+      {
+        "dataset": "AgroMind-PL",
+        "path": "outputs/formal_suite_v1/retained/agromind_pl_retained.json",
+        "sha256": "dd43d72df04cbbca4aff032fa76fae07f08031bd5734cca7786d033c423e8665",
+        "records": 1141
+      },
+      {
+        "dataset": "AgroMind-SC",
+        "path": "outputs/formal_suite_v1/retained/agromind_sc_visual_retained.json",
+        "sha256": "9c6f453727121b9f14ba894eb1c76e406f21bb3a054a45e8e7912b80df7ac884",
+        "records": 1229
+      },
+      {
+        "dataset": "AgroMind-SL",
+        "path": "outputs/formal_suite_v1/retained/agromind_sl_retained.json",
+        "sha256": "c1df01396c3b74241e14786a822a08c4063c698f399fceddc015592803ca75ac",
+        "records": 2036
+      },
+      {
+        "dataset": "AgroMind-SR",
+        "path": "outputs/formal_suite_v1/retained/agromind_sr_retained.json",
+        "sha256": "2cc13ff095183566e951a0acdccf4d4b3511de242581047ab8d376e5675d16b4",
+        "records": 605
+      },
+      {
+        "dataset": "AgroMind-VPR",
+        "path": "outputs/formal_suite_v1/retained/agromind_vpr_retained.json",
+        "sha256": "e2d23244ac07fcf1e424294d8c55ec65d5690878463e1eec6fcf0b434786f0e4",
+        "records": 653
+      }
+    ]
+  },
+  "track_b_budget": {
+    "sampling": "deterministic balanced interleave of the two frozen train manifests",
+    "records_per_epoch": 23999,
+    "epochs": 4,
+    "stages": [
+      {
+        "name": "bridge_warmup",
+        "epochs": 1,
+        "trainable": [
+          "projector",
+          "Q-Former or architecture-equivalent bridge"
+        ]
+      },
+      {
+        "name": "bridge_lora_adaptation",
+        "epochs": 3,
+        "trainable": [
+          "projector",
+          "Q-Former or architecture-equivalent bridge",
+          "LoRA"
+        ]
+      }
+    ],
+    "effective_batch_size": 128,
+    "optimizer_updates_per_epoch": 188,
+    "total_optimizer_updates": 752,
+    "selection": "single tuning seed on Calibration; freeze recipe before three formal seeds",
+    "forbidden": [
+      "Test- or Independent-Holdout-based selection",
+      "model-specific extra samples or optimizer updates",
+      "unreported full-backbone tuning"
+    ]
+  },
+  "agrimoe_fair_initialization": {
+    "stage1_checkpoint": {
+      "path": "outputs/stage1_formal_v1/seed_20260727/phase_b/checkpoint_best.pt",
+      "sha256": "f2ffa5f75ece3be8ada5924fd028c4c952aea1f6c71a36e0edb232fd2194625f"
+    },
+    "allowed_stage1_prefixes": [
+      "visual_encoder.",
+      "band_tokenizer.",
+      "alignment_projector."
+    ],
+    "forbidden_stage1_prefixes": [
+      "reconstruction_decoder."
+    ],
+    "forbidden_checkpoint_state": [
+      "optimizer",
+      "scaler",
+      "scheduler"
+    ],
+    "language_model": {
+      "path": "../models/Qwen2.5-3B-Instruct",
+      "config_sha256": "eed00b17e22553979d090fa492e587e92885e328914c8e0b0b78f0a0d3576b3b",
+      "index_sha256": "bc8aaa0c87d4335177e01c765f1de0db81661c67c1a72fbfb0d521b09f5ddc56"
+    },
+    "fresh_modules": [
+      "Q-Former",
+      "Projector",
+      "LoRA",
+      "MoE router and expert deltas"
+    ],
+    "ineligible_parents": [
+      {
+        "path": "outputs/stage3_revision6_formal_v1/seed_20260861/checkpoint_trainable.pt",
+        "status": "INELIGIBLE_TARGET_EXPOSED",
+        "reason": "inherits Stage 2 exposure to CDDM and PlantExpertVQA"
+      },
+      {
+        "path": "outputs/uft_u2_formal_v1/seed_20260891/checkpoint_u2_epoch_00.pt",
+        "status": "INELIGIBLE_TARGET_EXPOSED",
+        "reason": "already adapted with agricultural target training data"
+      }
+    ]
+  },
+  "prompt_and_generation": {
+    "semantic_prompt_builder": "agrimoe.evaluation.formal_vlm.build_formal_prompt",
+    "model_wrapper": "each model's native chat template and documented visual token placement",
+    "generation": {
+      "do_sample": false,
+      "temperature": 0.0,
+      "num_beams": 1,
+      "max_new_tokens": {
+        "choice": 4,
+        "numeric": 16,
+        "short": 32,
+        "generation": 96
+      }
+    },
+    "multi_image": {
+      "native": "preserve ordered images with labels Image A, Image B, ...",
+      "single_image_only": "deterministic labelled grid; preserve order; no unlabelled collage",
+      "agmmu_max_images": 10
+    }
+  },
+  "scoring_and_statistics": {
+    "loader_path": "agrimoe/data/formal.py",
+    "loader_sha256": "0604f603fa386f1ee7706572c939824077479eb9d2bab3980194b45ccad5655a",
+    "scorer_path": "agrimoe/evaluation/formal_vlm.py",
+    "scorer_sha256": "b39d1c0c74aeef2a69ccf1fa9e0d7800f9f8876ed9b40012c9928d1fa84cb898",
+    "metrics": [
+      "Exact Match",
+      "token F1",
+      "ROUGE-L",
+      "BLEU-4",
+      "METEOR",
+      "CIDEr-D",
+      "BERTScore-F1",
+      "BBox IoU"
+    ],
+    "bertscore_model": {
+      "path": "../models/baselines/runtime_dependencies/google-bert--bert-base-uncased",
+      "weights_sha256": "097417381d6c7230bd9e3557456d726de6e83245ec8b24f529f60198a67b203a",
+      "revision": "86b5e0934494bd15c9632b12f734a8a67f723594"
+    },
+    "nltk_resources": {
+      "wordnet_sha256": "cbda5ea6eef7f36a97a43d4a75f85e07fccbb4f23657d27b4ccbc93e2646ab59",
+      "omw_1_4_sha256": "3b941e664852f3297b6040236626065796a2aaf7d7f9eec8779a3beaa1096c2d"
+    },
+    "paired_bootstrap": {
+      "replicates": 10000,
+      "seed": 20260814,
+      "strata": [
+        "dataset",
+        "task_category"
+      ]
+    },
+    "mcnemar": "exact paired test on per-sample correctness",
+    "multiple_testing": "Holm-Bonferroni within each table and primary-metric model family",
+    "alpha": 0.05
+  },
+  "authorization": {
+    "track_b_training_allowed": true,
+    "calibration_selection_allowed": true,
+    "formal_three_seed_allowed_after_recipe_freeze": true,
+    "sealed_test_forward_allowed": false,
+    "next_required_lock": "final execution lock recording frozen per-model recipes and three seed checkpoint SHA-256 values"
+  }
+}

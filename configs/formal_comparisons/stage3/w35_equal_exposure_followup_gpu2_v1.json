@@ -1,0 +1,140 @@
+{
+  "status": "EQUAL_EXPOSURE_SINGLE_FOLLOWUP_REGISTERED",
+  "training_pid": 3041929,
+  "training_start_ticks": "338372230",
+  "maximum_training_wait_seconds": 21600,
+  "poll_seconds": 30,
+  "automatic_restart": false,
+  "automatic_training": false,
+  "automatic_promotion": false,
+  "stops_other_processes": false,
+  "resource_wait_after_training": false,
+  "case_policy": "parent_and_all_common_exposures",
+  "output_config_path": "/home/remote/lichen/code/AgriMoE/AgriMoE/configs/formal_comparisons/stage3/w35_equal_exposure_outputs_gpu2_v1.json",
+  "python": "/home/remote/anaconda3/envs/GFM/bin/python",
+  "parameter_updates": 0,
+  "development_forwards": 0,
+  "test_forwards": 0,
+  "registered_at": "2026-09-08T08:10:26.467047+00:00",
+  "training_config": {
+    "path": "/home/remote/lichen/code/AgriMoE/AgriMoE/configs/formal_comparisons/stage3/w35_equal_exposure_gpu2_v1.json",
+    "sha256": "d84d9a7e74c933fcc4580b15010c3e1969a5727e55aad86c80334f8ab989c25b"
+  },
+  "public_source_config": {
+    "path": "/home/remote/lichen/code/AgriMoE/AgriMoE/configs/formal_comparisons/stage3/w35_visual_dependence_gpu2_v1.json",
+    "sha256": "8fcee59d1f166d4f4d6f45808145835e7a57d29172f6f156723aaa5524f36498"
+  },
+  "training_launch": {
+    "path": "/home/remote/lichen/code/AgriMoE/AgriMoE/logs/w35_equal_exposure_gpu2_20260908_v1/launch.json",
+    "sha256": "fd19f7e7a3b3091888e83f0944a2c42936c5e5185ee2f7a12d2936768ab5a5ef"
+  },
+  "protocol": {
+    "path": "/home/remote/lichen/code/AgriMoE/AgriMoE/outputs/w35_equal_exposure_audit_20260908_v1/protocol.md",
+    "sha256": "c29e04fd9278695d7803d4f83e625bc6b82e6781b0fa02c6a97c4b51299f6c4c"
+  },
+  "implementation": [
+    {
+      "path": "/home/remote/lichen/code/AgriMoE/AgriMoE/scripts/queue_w35_equal_exposure_outputs.py",
+      "sha256": "0dc39f5536d8e95911bba093c595b749b6ee4b2c52e1c471768f8b5adb11bbef"
+    },
+    {
+      "path": "/home/remote/lichen/code/AgriMoE/AgriMoE/tests/test_w35_equal_exposure_queue.py",
+      "sha256": "e04fddbc6556dd193bf66760a6abc58b41588f99f1551819591553d449f4e664"
+    },
+    {
+      "path": "/home/remote/lichen/code/AgriMoE/AgriMoE/scripts/evaluate_w35_equal_exposure_outputs.py",
+      "sha256": "4da29a14b1f8d7d2179fb48fac8f8027ee79efa1396eb1f2f92f9f55e47ed44c"
+    },
+    {
+      "path": "/home/remote/lichen/code/AgriMoE/AgriMoE/scripts/w35_equal_exposure_outputs.py",
+      "sha256": "a8782b759ad08d0238167c652f154638b548ee7e5926daf2aca7e80f0db43893"
+    },
+    {
+      "path": "/home/remote/lichen/code/AgriMoE/AgriMoE/tests/test_w35_equal_exposure_outputs.py",
+      "sha256": "f8a35a30008fdc30509d429f71a714d3f6bb3e9db7bfa03158f8130672bfb88f"
+    },
+    {
+      "path": "/home/remote/lichen/code/AgriMoE/AgriMoE/tests/test_w35_equal_exposure_output_runner.py",
+      "sha256": "1ab213b85ab746a607605f12480e344ec30f7659ea5b93ae12dd9efc46d60fe2"
+    },
+    {
+      "path": "/home/remote/lichen/code/AgriMoE/AgriMoE/scripts/report_w35_equal_exposure_outputs.py",
+      "sha256": "6ff8ab18a2a01113bd341ce58a6d3ebbffb529076446b22e0d7f7b6a01be0c3a"
+    },
+    {
+      "path": "/home/remote/lichen/code/AgriMoE/AgriMoE/scripts/w35_equal_exposure_report.py",
+      "sha256": "b2b938d1858893e1acef13a297589b1ed33e5f5bc1843c901c3c73c0b5552f96"
+    },
+    {
+      "path": "/home/remote/lichen/code/AgriMoE/AgriMoE/tests/test_w35_equal_exposure_report.py",
+      "sha256": "88bd2ae4a1ec23ffa209ec9e59e1800a6d206d86319ea12f0725bd3b3016fe25"
+    },
+    {
+      "path": "/home/remote/lichen/code/AgriMoE/AgriMoE/tests/test_w35_equal_exposure_report_runner.py",
+      "sha256": "95d3fbc235c0c63cb60729ebe8e2de32660b736de85956a68e33857e53996a4b"
+    },
+    {
+      "path": "/home/remote/lichen/code/AgriMoE/AgriMoE/scripts/report_w35_lora_rollback.py",
+      "sha256": "e929fdecd7230b8c9a644eef539ddd7fc5aa89b1d8f47d017109f720408f1510"
+    },
+    {
+      "path": "/home/remote/lichen/code/AgriMoE/AgriMoE/scripts/evaluate_w35_lora_rollback.py",
+      "sha256": "88a179fc37dcee31a2a66efe3cbd3872b18307ff85f21d82768fabde343ab4ab"
+    },
+    {
+      "path": "/home/remote/lichen/code/AgriMoE/AgriMoE/scripts/w35_lora_rollback.py",
+      "sha256": "2fdd6c2bdbed6c6b655898b80469f9a8f8e798556b56168df41184d6e44e2ce1"
+    },
+    {
+      "path": "/home/remote/lichen/code/AgriMoE/AgriMoE/scripts/w35_delta_tensor_audit.py",
+      "sha256": "cd0f146f433b1cb2886d4dd87335b6294752689f661a246f277a320213c4c6bd"
+    },
+    {
+      "path": "/home/remote/lichen/code/AgriMoE/AgriMoE/scripts/queue_w35_external_gpu1.py",
+      "sha256": "c6b8eecea9f2f595d0ce020c203221cdb24e73550a8e47ec041cc6a9d2a7d874"
+    },
+    {
+      "path": "/home/remote/lichen/code/AgriMoE/AgriMoE/tests/test_w35_lora_rollback.py",
+      "sha256": "7ce88b8ab1120b58dae67d08c8e16fc52dc8d06d0381b3f44893f26a8cbe45b3"
+    },
+    {
+      "path": "/home/remote/lichen/code/AgriMoE/AgriMoE/tests/test_w35_lora_rollback_report.py",
+      "sha256": "676be2062ce87c9f3fc9079c517a4a59a495130f4a2865085688507738c4cc13"
+    }
+  ],
+  "output_fixed": {
+    "status": "TRAIN_EQUAL_EXPOSURE_OUTPUTS_REGISTERED",
+    "sample_count": 332,
+    "decoder_variant": "aligned_native",
+    "case_policy": "parent_and_all_common_exposures",
+    "automatic_promotion": false,
+    "automatic_training": false,
+    "candidate_policy": "report_all; no automatic Development or weight replacement",
+    "output_review_policy": {
+      "scope": "historical_Train_monitor_not_independent",
+      "compare": "parent",
+      "macro": "strictly_greater",
+      "short": "nondecreasing",
+      "generation": "nondecreasing",
+      "mode_drop": 0.02,
+      "dataset_drop": 0.03,
+      "ce_eligibility": "final_best_only_if_common",
+      "automatic_promotion": false,
+      "automatic_training": false
+    },
+    "gpu_uuid": "GPU-dbb4587e-0877-e8d9-dd1c-a1745db5d1f0",
+    "cuda_memory_fraction": 0.45,
+    "minimum_free_mib_at_launch": 24000,
+    "minimum_free_mib_runtime": 3072,
+    "seed": 20260907,
+    "parameter_updates": 0,
+    "development_forwards": 0,
+    "test_forwards": 0
+  },
+  "verification": {
+    "related_tests_passed": 606,
+    "ruff": "pass",
+    "py_compile": "pass",
+    "static_review": "Limited queue/report/CE-binding review: no concrete blocker; not terminal certification"
+  }
+}

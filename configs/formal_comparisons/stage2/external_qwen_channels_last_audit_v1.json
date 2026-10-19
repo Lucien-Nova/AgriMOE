@@ -1,0 +1,90 @@
+{
+  "status": "EXTERNAL_QWEN_CHANNEL_AUDIT_REGISTERED",
+  "registered_at": "2026-09-08T03:05:01.194942+00:00",
+  "sample_count": 188743,
+  "prefix_count": 165975,
+  "model_forwards": 0,
+  "parameter_updates": 0,
+  "source_lock": {
+    "path": "configs/formal_comparisons/stage2/track_abc_final_execution_lock_r2.json",
+    "sha256": "a22c3d065299f8ccdfe31426c7503934afc22e8e7ae97e80d3cb591da31d33d8"
+  },
+  "model_config": {
+    "path": "configs/formal_comparisons/stage2/track_b_qwen_unified_tuning_v1.json",
+    "sha256": "01da532c4677e9a2bf65a6955a633921031d74645d4e3872325664213f91b9fc"
+  },
+  "prefixes": {
+    "qwen_20260911": {
+      "path": "outputs/external_track_b_formal_test_r2/qwen/seed_20260911/predictions.jsonl",
+      "sha256": "d47db60886b51c8dcae545e90674ee4b8a8c7d43d641129e76e954b1f771577a"
+    },
+    "qwen_20260912": {
+      "path": "outputs/external_track_b_formal_test_r2/qwen/seed_20260912/predictions.jsonl",
+      "sha256": "aa85178394a53931005ceb810e2c8a41af1b328d7c329f9774a58b5a511fa46c"
+    },
+    "qwen_20260913": {
+      "path": "outputs/external_track_b_formal_test_r2/qwen/seed_20260913/predictions.jsonl",
+      "sha256": "e9077d3ac72ddd186eebb3d6003669a44274c3eb5c30d61146bb697cc616f0a0"
+    }
+  },
+  "prefix_identities": {
+    "qwen_20260911": {
+      "path": "outputs/external_track_b_formal_test_r2/qwen/seed_20260911/execution_identity.json",
+      "sha256": "c834c6f9db34ce5ae16e1ad0002a8b87d02691a0c5913f1840966b54246bdf9b"
+    },
+    "qwen_20260912": {
+      "path": "outputs/external_track_b_formal_test_r2/qwen/seed_20260912/execution_identity.json",
+      "sha256": "61cfb50c26411a3515db2de3814fbc0d2925c4fcdd0209a1b46cf8696466822e"
+    },
+    "qwen_20260913": {
+      "path": "outputs/external_track_b_formal_test_r2/qwen/seed_20260913/execution_identity.json",
+      "sha256": "f0565d4868eb90b5b1b8fa645f5340d812569a6fff32fba62e0d24b8dbe7a4b9"
+    }
+  },
+  "implementation": [
+    {
+      "path": "scripts/external_qwen_channel_recovery.py",
+      "sha256": "da3d2dd501598b23ae35ca2e5a29e25d744e7995e2264c674db70edea73a5386"
+    },
+    {
+      "path": "scripts/audit_external_qwen_channel_recovery.py",
+      "sha256": "e01fb60162cee4e3a359b800abc62aa55e1b4554e4a86280f741876b76ee21b3"
+    },
+    {
+      "path": "tests/test_external_qwen_channel_recovery.py",
+      "sha256": "e6042b802d2c42f440cb2f82eb3fb142815a2580e14f8f8be00dcaf6bd2d05d3"
+    }
+  ],
+  "runtime_sources": [
+    {
+      "path": "/home/remote/anaconda3/envs/GFM/lib/python3.9/site-packages/transformers/models/qwen2_vl/image_processing_qwen2_vl.py",
+      "sha256": "36b35b95029f7a8f13fbd78b748f608486643af11715823d81b8dff2ec2889b2"
+    },
+    {
+      "path": "/home/remote/anaconda3/envs/GFM/lib/python3.9/site-packages/transformers/models/qwen2_5_vl/processing_qwen2_5_vl.py",
+      "sha256": "8b6b31276e18face06fe525b0057d388cd1e21d12603f045865c4d8b58136eb1"
+    },
+    {
+      "path": "/home/remote/anaconda3/envs/GFM/lib/python3.9/site-packages/transformers/image_utils.py",
+      "sha256": "bd53474f177d75a1dae611c89bd854d703a2d3394fd8ef3eca67db69c554b07b"
+    },
+    {
+      "path": "/home/remote/anaconda3/envs/GFM/lib/python3.9/site-packages/transformers/image_transforms.py",
+      "sha256": "f63bbb300dc4237ec8c118f30399b099f9417a14cae3229103a658b0bc404bdb"
+    },
+    {
+      "path": "/home/remote/anaconda3/envs/GFM/lib/python3.9/site-packages/transformers/processing_utils.py",
+      "sha256": "974a8bc36f48a903a51283f37679e231acb95894272c36d9d16afc293dc9015e"
+    },
+    {
+      "path": "/home/remote/anaconda3/envs/GFM/lib/python3.9/site-packages/transformers/image_processing_utils.py",
+      "sha256": "c577ca157fe922683fcedb71fa5e92da017e5648b59923d11b6bdc9ba72c4795"
+    },
+    {
+      "path": "scripts/run_track_b_qwen_unified.py",
+      "sha256": "f139089780b7557d05d1627385f15cc2e252e5dda93e119e8e3ee28b55bb4562"
+    }
+  ],
+  "output": "outputs/external_qwen_channel_audit_20260908_v1",
+  "policy": "CPU-only full frozen-manifest public image identities, file hashes, RGB dimensions and ordered prefix identity. H=1 or3 is potential old/new layout change; normal HWC branch unchanged. Check all full188743 requests, no silent image/question exclusions; bound three old prefixes, no answer/prediction/score-based eligibility. Synthetic full processor checks and actual affected images; only whole-prefix reuse if zero affected prefix rows and no fixed resize errors. No model instantiation or Test forwards."
+}

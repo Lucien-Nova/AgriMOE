@@ -1,0 +1,24 @@
+{
+  "amendment_id": "stage3-r4-sickle-expert-label-permutation-amendment-v2",
+  "source_protocol_id": "stage3-r4-sickle-frozen-paired-spectral-gate-v1",
+  "source_protocol_lock_sha256": "387556a96013421d75b236eac5819d83db3159615d5b5b5737abfaccce97e78d",
+  "source_calibration_failure_sha256": "b5f37a4ced3ad0609ce5467bb0eb1d7aa78270fa38d19aa3ba589d013a15420c",
+  "official_val_forward_count_at_amendment": 0,
+  "reason": "Independently initialized MoE expert indices have permutation symmetry and cannot be matched by numeric index across Seeds.",
+  "changed_rule": {
+    "candidate_identity": "select_and_freeze_one_functional_spectral_candidate_per_seed",
+    "comparison_identity": "select_and_freeze_one_minimum_specificity_comparison_per_seed",
+    "minimum_eligible_seed_count": 2,
+    "ineligible_seed_policy": "freeze_the_maximum_specificity_diagnostic_candidate_without_relabeling_it_as_calibration_eligible"
+  },
+  "unchanged_rules": {
+    "minimum_positive_effect": 0.0001,
+    "formal_minimum_positive_specificity_seed_count": 2,
+    "formal_taskwise_effect_gate": true,
+    "formal_taskwise_specificity_gate": true,
+    "official_val_partition": "sealed_official_val",
+    "training_performed": false,
+    "additional_seed_allowed": false,
+    "threshold_reduction_allowed": false
+  }
+}

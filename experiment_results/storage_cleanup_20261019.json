@@ -1,0 +1,205 @@
+{
+  "status": "COMPLETED",
+  "authorization": "User requested cleanup of unused experimental artifacts and results-only retention",
+  "scope": "Only completed external AgriLLaVA DeepSpeed optimizer states; model weights/results/predictions untouched",
+  "exact_optimizer_resume_available_after_cleanup": false,
+  "completed_reports": [
+    {
+      "path": "outputs/external_track_c_agrillava_formal_test_v1/seed_20260911/formal_test_summary.json",
+      "sha256": "e5065d0f2a98166cde08ffb6240836bd18c11c231c66a4116b5ab7cbeb31865f"
+    },
+    {
+      "path": "outputs/external_track_c_agrillava_formal_test_v1/seed_20260912/formal_test_summary.json",
+      "sha256": "23524622997f6ebdfe4815c176f159e854962eb14f4ee36067b7a36955abcdb4"
+    },
+    {
+      "path": "outputs/external_track_c_agrillava_formal_test_v1/seed_20260913/formal_test_summary.json",
+      "sha256": "45fd036c7e1507db11f80d69922ac9c1d1bd8b593cf67cac6b9bfd0caef4fe11"
+    }
+  ],
+  "files": [
+    {
+      "path": "outputs/formal_comparisons_v1/reproduction_formal/agrillava/stage1/checkpoint-1400/global_step1400/bf16_zero_pp_rank_0_mp_rank_00_optim_states.pt",
+      "bytes": 62944240,
+      "allocated_bytes": 62947328,
+      "mtime_ns": 1786600302437015679,
+      "inode": 282067165,
+      "device": 2052,
+      "deleted": true
+    },
+    {
+      "path": "outputs/formal_comparisons_v1/reproduction_formal/agrillava/stage1/checkpoint-1400/global_step1400/bf16_zero_pp_rank_1_mp_rank_00_optim_states.pt",
+      "bytes": 62944176,
+      "allocated_bytes": 62947328,
+      "mtime_ns": 1786600302447015711,
+      "inode": 282067166,
+      "device": 2052,
+      "deleted": true
+    },
+    {
+      "path": "outputs/formal_comparisons_v1/reproduction_formal/agrillava/stage1/checkpoint-1400/global_step1400/bf16_zero_pp_rank_2_mp_rank_00_optim_states.pt",
+      "bytes": 62944176,
+      "allocated_bytes": 62947328,
+      "mtime_ns": 1786600302444015701,
+      "inode": 282067163,
+      "device": 2052,
+      "deleted": true
+    },
+    {
+      "path": "outputs/formal_comparisons_v1/reproduction_formal/agrillava/stage1/checkpoint-1400/global_step1400/bf16_zero_pp_rank_3_mp_rank_00_optim_states.pt",
+      "bytes": 62944176,
+      "allocated_bytes": 62947328,
+      "mtime_ns": 1786600302445015705,
+      "inode": 282067164,
+      "device": 2052,
+      "deleted": true
+    },
+    {
+      "path": "outputs/formal_comparisons_v1/reproduction_formal/agrillava/stage1/checkpoint-1500/global_step1500/bf16_zero_pp_rank_0_mp_rank_00_optim_states.pt",
+      "bytes": 62944240,
+      "allocated_bytes": 62951424,
+      "mtime_ns": 1786607036367417999,
+      "inode": 282067399,
+      "device": 2052,
+      "deleted": true
+    },
+    {
+      "path": "outputs/formal_comparisons_v1/reproduction_formal/agrillava/stage1/checkpoint-1500/global_step1500/bf16_zero_pp_rank_1_mp_rank_00_optim_states.pt",
+      "bytes": 62944176,
+      "allocated_bytes": 62947328,
+      "mtime_ns": 1786607036381418294,
+      "inode": 282067401,
+      "device": 2052,
+      "deleted": true
+    },
+    {
+      "path": "outputs/formal_comparisons_v1/reproduction_formal/agrillava/stage1/checkpoint-1500/global_step1500/bf16_zero_pp_rank_2_mp_rank_00_optim_states.pt",
+      "bytes": 62944176,
+      "allocated_bytes": 62947328,
+      "mtime_ns": 1786607036421419138,
+      "inode": 282067402,
+      "device": 2052,
+      "deleted": true
+    },
+    {
+      "path": "outputs/formal_comparisons_v1/reproduction_formal/agrillava/stage1/checkpoint-1500/global_step1500/bf16_zero_pp_rank_3_mp_rank_00_optim_states.pt",
+      "bytes": 62944176,
+      "allocated_bytes": 62947328,
+      "mtime_ns": 1786607036381418294,
+      "inode": 282067400,
+      "device": 2052,
+      "deleted": true
+    },
+    {
+      "path": "outputs/formal_comparisons_v1/reproduction_formal/agrillava/stage2/checkpoint-144/global_step144/bf16_zero_pp_rank_0_mp_rank_00_optim_states.pt",
+      "bytes": 20278192318,
+      "allocated_bytes": 20278198272,
+      "mtime_ns": 1786631936614756093,
+      "inode": 282067932,
+      "device": 2052,
+      "deleted": true
+    },
+    {
+      "path": "outputs/formal_comparisons_v1/reproduction_formal/agrillava/stage2/checkpoint-144/global_step144/bf16_zero_pp_rank_1_mp_rank_00_optim_states.pt",
+      "bytes": 20278192318,
+      "allocated_bytes": 20278198272,
+      "mtime_ns": 1786631944082941913,
+      "inode": 282067934,
+      "device": 2052,
+      "deleted": true
+    },
+    {
+      "path": "outputs/formal_comparisons_v1/reproduction_formal/agrillava/stage2/checkpoint-144/global_step144/bf16_zero_pp_rank_2_mp_rank_00_optim_states.pt",
+      "bytes": 20278192318,
+      "allocated_bytes": 20278198272,
+      "mtime_ns": 1786631941487877539,
+      "inode": 282067935,
+      "device": 2052,
+      "deleted": true
+    },
+    {
+      "path": "outputs/formal_comparisons_v1/reproduction_formal/agrillava/stage2/checkpoint-144/global_step144/bf16_zero_pp_rank_3_mp_rank_00_optim_states.pt",
+      "bytes": 20278192318,
+      "allocated_bytes": 20278198272,
+      "mtime_ns": 1786631944117942779,
+      "inode": 282067933,
+      "device": 2052,
+      "deleted": true
+    },
+    {
+      "path": "outputs/formal_comparisons_v1/reproduction_formal/agrillava/stage2/checkpoint-48/global_step48/bf16_zero_pp_rank_0_mp_rank_00_optim_states.pt",
+      "bytes": 20278192318,
+      "allocated_bytes": 20278198272,
+      "mtime_ns": 1786616878400983915,
+      "inode": 282067685,
+      "device": 2052,
+      "deleted": true
+    },
+    {
+      "path": "outputs/formal_comparisons_v1/reproduction_formal/agrillava/stage2/checkpoint-48/global_step48/bf16_zero_pp_rank_1_mp_rank_00_optim_states.pt",
+      "bytes": 20278192318,
+      "allocated_bytes": 20278198272,
+      "mtime_ns": 1786616882634016541,
+      "inode": 282067686,
+      "device": 2052,
+      "deleted": true
+    },
+    {
+      "path": "outputs/formal_comparisons_v1/reproduction_formal/agrillava/stage2/checkpoint-48/global_step48/bf16_zero_pp_rank_2_mp_rank_00_optim_states.pt",
+      "bytes": 20278192318,
+      "allocated_bytes": 20278198272,
+      "mtime_ns": 1786616888064058349,
+      "inode": 282067687,
+      "device": 2052,
+      "deleted": true
+    },
+    {
+      "path": "outputs/formal_comparisons_v1/reproduction_formal/agrillava/stage2/checkpoint-48/global_step48/bf16_zero_pp_rank_3_mp_rank_00_optim_states.pt",
+      "bytes": 20278192318,
+      "allocated_bytes": 20278198272,
+      "mtime_ns": 1786616890080073858,
+      "inode": 282067688,
+      "device": 2052,
+      "deleted": true
+    },
+    {
+      "path": "outputs/formal_comparisons_v1/reproduction_formal/agrillava/stage2/checkpoint-96/global_step96/bf16_zero_pp_rank_0_mp_rank_00_optim_states.pt",
+      "bytes": 20278192318,
+      "allocated_bytes": 20278198272,
+      "mtime_ns": 1786624469028157488,
+      "inode": 282067764,
+      "device": 2052,
+      "deleted": true
+    },
+    {
+      "path": "outputs/formal_comparisons_v1/reproduction_formal/agrillava/stage2/checkpoint-96/global_step96/bf16_zero_pp_rank_1_mp_rank_00_optim_states.pt",
+      "bytes": 20278192318,
+      "allocated_bytes": 20278198272,
+      "mtime_ns": 1786624465442170445,
+      "inode": 282067765,
+      "device": 2052,
+      "deleted": true
+    },
+    {
+      "path": "outputs/formal_comparisons_v1/reproduction_formal/agrillava/stage2/checkpoint-96/global_step96/bf16_zero_pp_rank_2_mp_rank_00_optim_states.pt",
+      "bytes": 20278192318,
+      "allocated_bytes": 20278198272,
+      "mtime_ns": 1786624469557155579,
+      "inode": 282067767,
+      "device": 2052,
+      "deleted": true
+    },
+    {
+      "path": "outputs/formal_comparisons_v1/reproduction_formal/agrillava/stage2/checkpoint-96/global_step96/bf16_zero_pp_rank_3_mp_rank_00_optim_states.pt",
+      "bytes": 20278192318,
+      "allocated_bytes": 20278198272,
+      "mtime_ns": 1786624468340159972,
+      "inode": 282067766,
+      "device": 2052,
+      "deleted": true
+    }
+  ],
+  "deleted_count": 20,
+  "logical_bytes": 243841861352,
+  "allocated_bytes": 243841961984
+}

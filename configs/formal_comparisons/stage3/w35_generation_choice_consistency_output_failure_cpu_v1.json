@@ -1,0 +1,84 @@
+{
+  "schema_version": 1,
+  "status": "W35_GENERATION_CHOICE_CONSISTENCY_OUTPUT_FAILURE_DIAGNOSIS_REGISTERED",
+  "registered_at": "2026-09-14T18:52:35+08:00",
+  "scope": "Train-only historical diagnostics",
+  "output": "outputs/w35_generation_choice_consistency_output_failure_diagnosis_20260914_v1",
+  "automatic_training": false,
+  "automatic_promotion": false,
+  "model_forwards": 0,
+  "parameter_updates": 0,
+  "development_forwards": 0,
+  "test_forwards": 0,
+  "policy": "Read only the immutable 332-row Train-monitor output gate and four-update training diagnostics. Decompose generation content, EOS, case, normalization, and termination effects; register exactly one subsequent consistency-weight hypothesis. No model forward, update, Development/Test access, promotion, or metric change.",
+  "implementation": [
+    {
+      "path": "scripts/diagnose_w35_generation_choice_consistency_output_failure_v1.py",
+      "sha256": "486c3cb7087b9596054b3b3ad4e541f88762b9cd584dc9589a7b551032652ea3"
+    },
+    {
+      "path": "tests/test_w35_generation_choice_consistency_output_failure_v1.py",
+      "sha256": "f575f904bd53683637a0902a05411675ff383042980f70e2376c4091f6628e99"
+    },
+    {
+      "path": "agrimoe/evaluation/formal_vlm.py",
+      "sha256": "52e0c709a428ea4580abcccf0e0e04d512bc5044b09a71438f477cc00fa977a3"
+    }
+  ],
+  "output_config": {
+    "path": "configs/formal_comparisons/stage3/w35_accum32_horizon128_generation_choice_consistency_monitor_outputs_gpu2_v1.json",
+    "sha256": "47c3090820d3aa66344d48103ebb1fd04758dacda6e671eaf6267d72d98c494d"
+  },
+  "result": {
+    "path": "outputs/w35_accum32_horizon128_generation_choice_consistency_monitor_outputs_gpu2_20260914_v1/result.json",
+    "sha256": "ab7239486fb82f41fd80657f31961cecd327640a9f121bf09816aa2c5ff4b7e2"
+  },
+  "gate_analysis": {
+    "path": "outputs/w35_accum32_horizon128_generation_choice_consistency_monitor_outputs_gpu2_20260914_v1/analysis.json",
+    "sha256": "08ed2bf2ff763e018a914cb52fd75c9006771b9d784db2828dc5f827ca096fe7"
+  },
+  "completion": {
+    "path": "outputs/w35_accum32_horizon128_generation_choice_consistency_monitor_outputs_gpu2_20260914_v1/completion.json",
+    "sha256": "6750895dc2c765f479b3be4665f528f42067cf2b101bfb9bebb2eb57f8087137"
+  },
+  "public_output_barrier": {
+    "path": "outputs/w35_accum32_horizon128_generation_choice_consistency_monitor_outputs_gpu2_20260914_v1/public_output_barrier.json",
+    "sha256": "285ff3e25e2790e4117ea409b35c127a8bf8b8a0e9b986b1600214ce4fa1c2a8"
+  },
+  "training_config": {
+    "path": "configs/formal_comparisons/stage3/w35_accum32_horizon128_generation_choice_consistency_gpu2_v2.json",
+    "sha256": "6d098009c98b167ef44c4a5ade16eeaff3fc78daadf2086c64c46ef401d4d053"
+  },
+  "training_result": {
+    "path": "outputs/w35_accum32_horizon128_generation_choice_consistency_gpu2_20260914_v1/result.json",
+    "sha256": "82c528f0af4ec5e70429d443c4a5bcf9d85d788c7d9615264d11e92d476674d7"
+  },
+  "monitor_before": {
+    "path": "outputs/w35_accum32_horizon128_generation_choice_consistency_gpu2_20260914_v1/accumulation_32_horizon128_generation_choice_consistency_monitor_before.json",
+    "sha256": "955d71bd46465e84c712aede61d7dad82f6732a1367009722ea751c5b4b3f89d"
+  },
+  "monitor_after": {
+    "path": "outputs/w35_accum32_horizon128_generation_choice_consistency_gpu2_20260914_v1/accumulation_32_horizon128_generation_choice_consistency_monitor_after.json",
+    "sha256": "37d97232bb8269b40e89bacb6f59741e8f80ee8515a21c0b7079c28100f0e68d"
+  },
+  "training_log": {
+    "path": "outputs/w35_accum32_horizon128_generation_choice_consistency_gpu2_20260914_v1/accumulation_32_horizon128_generation_choice_consistency_training.jsonl",
+    "sha256": "ca84055f2996e72ed8b476276d66edf35e9bbe85eb34192ccd538af03cadb6aa"
+  },
+  "parent_raw": {
+    "path": "outputs/w35_accum32_horizon128_generation_choice_consistency_monitor_outputs_gpu2_20260914_v1/gpu/parent_raw.jsonl",
+    "sha256": "671cb5f3c92d10d093fcd454cd9f4f827e1299714075311ae5360d64832cc384"
+  },
+  "candidate_raw": {
+    "path": "outputs/w35_accum32_horizon128_generation_choice_consistency_monitor_outputs_gpu2_20260914_v1/gpu/accumulation_32_horizon128_generation_choice_consistency_exposure_0128_raw.jsonl",
+    "sha256": "6a385f3a47fe6aeb899c990440612c2572cd377ef447956e40cb9a38d7fcb02e"
+  },
+  "parent_scored": {
+    "path": "outputs/w35_accum32_horizon128_generation_choice_consistency_monitor_outputs_gpu2_20260914_v1/gpu/parent_scored.jsonl",
+    "sha256": "87e1f09a76464d5e8c7c6d5c895cb145549ee4b69473964216872a670809d4d8"
+  },
+  "candidate_scored": {
+    "path": "outputs/w35_accum32_horizon128_generation_choice_consistency_monitor_outputs_gpu2_20260914_v1/gpu/accumulation_32_horizon128_generation_choice_consistency_exposure_0128_scored.jsonl",
+    "sha256": "0b20536298e78c62a6a21bda4ae89c02ce96cca4d9ef715000f7542773bc657c"
+  }
+}

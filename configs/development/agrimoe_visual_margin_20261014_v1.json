@@ -1,0 +1,177 @@
+{
+  "schema": "agrimoe.visual_margin.v1",
+  "training": {
+    "unique_train_count": 512,
+    "updates_per_arm": 64,
+    "micro_batch_size": 2,
+    "gradient_accumulation": 4,
+    "effective_batch_size": 8,
+    "exposures_per_arm": 512,
+    "learning_rate": 0.0001,
+    "weight_decay": 0.01,
+    "betas": [
+      0.9,
+      0.999
+    ],
+    "eps": 1e-08,
+    "max_grad_norm": 1.0,
+    "seed": 20261013,
+    "objective": "sample-balanced",
+    "stage2_auxiliary_weight": 0.0,
+    "regularizer_lifecycle_fixed": true,
+    "router_noise": 0.0,
+    "warmup_updates": 0,
+    "checkpoint_rule": "final_64_only"
+  },
+  "group_learning_rates": {
+    "joint": {
+      "bridge": 0.0001,
+      "lora": 0.0001,
+      "moe": 0.0001
+    },
+    "visual_margin": {
+      "bridge": 0.0001,
+      "lora": 0.0001,
+      "moe": 0.0001
+    }
+  },
+  "gate": {
+    "macro_gain_ge": 0.02,
+    "paired_ci_lower_gt": 0.0,
+    "max_task_category_drop_ge": -0.02,
+    "micro_f1_gain_ge": 0.0,
+    "apply_to": [
+      "joint_vs_visual_margin",
+      "frozen_parent_vs_visual_margin"
+    ]
+  },
+  "scope": {
+    "development_only": true,
+    "previously_consumed": true,
+    "formal_test_used": false,
+    "native_references_read": false,
+    "candidate_only": true,
+    "promote": false
+  },
+  "parent_registration": {
+    "path": "configs/development/agrimoe_connector_alignment_20261013_v2.json",
+    "sha256": "2e28e3bc87b133b279a47a368bb76bcbaf54ffe5a28b930ed48d50f8563c8461"
+  },
+  "rollback_result": {
+    "path": "outputs/agrimoe_joint_group_rollback_20261013_v1/result.json",
+    "sha256": "fb5d8b360a1f58718e978bd5548428aa9f2fe8b3295e4d457c7955e6a61b6833"
+  },
+  "rollback_audit": {
+    "path": "outputs/agrimoe_joint_group_rollback_20261013_v1/completion_audit.json",
+    "sha256": "b49805cb27f7abe3f7be4f9ac2b6bb85db4c9df47eccb921a96271abe63e4897"
+  },
+  "code": {
+    "scripts/tune_agrimoe_visual_margin_v1.py": {
+      "path": "scripts/tune_agrimoe_visual_margin_v1.py",
+      "sha256": "820945fac5198a3a4dc3cd15ea798b87855c3ec9b3651cfcdfc502fab232c1f8"
+    },
+    "tests/test_tune_agrimoe_visual_margin_v1.py": {
+      "path": "tests/test_tune_agrimoe_visual_margin_v1.py",
+      "sha256": "bd75a650c9588e6afb5887e984c5191525cae742a6f55c657c1d01f344c93fb7"
+    },
+    "scripts/audit_agrimoe_visual_margin_v1.py": {
+      "path": "scripts/audit_agrimoe_visual_margin_v1.py",
+      "sha256": "d6b33338b60d5d5f7904a7fd5ec5b27e7efe6b27050481109c6d65815f6559dd"
+    },
+    "tests/test_audit_agrimoe_visual_margin_v1.py": {
+      "path": "tests/test_audit_agrimoe_visual_margin_v1.py",
+      "sha256": "c7715f07e5c5535a8f001b1702d70adfd06cd0870036823b2e5c994ec0284fb6"
+    }
+  },
+  "resource": {
+    "gpu_uuid": "GPU-abd59f3c-32e3-aeca-8b87-94720edc5d25",
+    "min_free_bytes": 31457280000,
+    "require_no_compute_apps": true
+  },
+  "output_dir": "/home/remote/lichen/code/AgriMoE/AgriMoE/outputs/agrimoe_visual_margin_20261014_v1",
+  "hypothesis": "Explicit correct-versus-counterfactual image likelihood margin may improve grounding on eligible short task1 Train answers; lexical disjointness is not proof of semantic negatives.",
+  "single_factor": "Correct-only sample-balanced LM+MoE versus same plus registered masked margin; same512positive stream/64updates/allLR1e-4. Both execute additional wrong forwards; not equal backward FLOPs.",
+  "interpretation_policy": "Consumed Development not independent confirmation or SOTA; all arms sealed then scored, gate fixed versus joint and parent, no extra training on fail.",
+  "confirmation_policy": "Only gate-passing registered scale plus three seeds then unique frozen candidate on eligible unconsumed cohort; none currently registered.",
+  "paper_evidence_manifests": [
+    {
+      "path": "outputs/agrimoe_connector_alignment_20261013_v2/paper_evidence_manifest.json",
+      "sha256": "6ae493145a924d5e05db43f31254637fffeddeb614d6b73f5da4e342395b839d"
+    },
+    {
+      "path": "outputs/agrimoe_joint_group_rollback_20261013_v1/paper_evidence_manifest.json",
+      "sha256": "bc1031283b9e3788f872931d4f531719b90e7039035b465adf86d5de2bb1ba11"
+    },
+    {
+      "path": "outputs/agrimoe_moe_lr_retention_20261014_v1/paper_evidence_manifest.json",
+      "sha256": "f8c0715f37dfc44ddd6f7a3561abd2d54cec75fb2d38742e90bf1d384c0fa73b"
+    },
+    {
+      "path": "outputs/agrimoe_task_retention_20261014_v1/paper_evidence_manifest.json",
+      "sha256": "eb5de5828e6b5b9fb8edd455461be019a3929c736a26341673183c4017831a68"
+    }
+  ],
+  "source_registration": {
+    "path": "configs/development/agrimoe_task_retention_20261014_v1.json",
+    "sha256": "b85b9995799033947009e6c87cd03b07158b5aaaa9f53f0a1e8b243959183af4"
+  },
+  "source_result": {
+    "path": "outputs/agrimoe_task_retention_20261014_v1/result.json",
+    "sha256": "8885e6904ec8e25e4f0c59ad12a48908e5d2380223afa7b641a0d75c57b38696"
+  },
+  "source_audit": {
+    "path": "outputs/agrimoe_task_retention_20261014_v1/completion_audit.json",
+    "sha256": "cb8d5d7229a86e55519a70ef3d8b20aef80eb55b72449de0696fe5863c80e7ed"
+  },
+  "margin_contract": {
+    "task_id": 1,
+    "margin": 0.1,
+    "coefficient": 0.1,
+    "wrong_regularizer_weight": 0.0
+  },
+  "entity_contract": {
+    "filter_tokens": [
+      "this",
+      "is",
+      "a",
+      "an",
+      "it",
+      "leaf",
+      "leaves",
+      "plant",
+      "plants",
+      "no",
+      "yes",
+      "the",
+      "of",
+      "image",
+      "shows"
+    ],
+    "max_tokens": 12,
+    "tokenization": "NFKC_casefold_unicode_word_tokens",
+    "signature_rule": "nonempty_token_set_after_filter; donor_signature_disjoint",
+    "donor_rule": "same_dataset_task1_different_pair_visual_sha_raw_answer; min_sha256_id_id_seed",
+    "donor_reuse": true,
+    "risk": "Lexical heuristic only; disjoint signatures do not prove different species or true negatives.",
+    "labels_and_scorer_modified": false
+  },
+  "budget": {
+    "total_optimizer_updates": 128,
+    "total_training_sample_forwards": 2048,
+    "total_positive_label_exposures": 1024,
+    "total_counterfactual_conditioned_forwards": 1024,
+    "unique_train_count_per_arm": 512,
+    "positive_exposures_per_arm": 512,
+    "counterfactual_forwards_per_arm": 512,
+    "comparison": "same forwards/exposures/updates, not backward FLOPs",
+    "warning": "Counterfactual conditioned forwards are not new training data."
+  },
+  "supervision_report": {
+    "path": "outputs/agrimoe_plant_supervision_20261014_v1/report.json",
+    "sha256": "5b9adfe201190eab5b5d42071d978c4e9f69f5fa63ddba36a72799bc2bfe3ae9"
+  },
+  "train_summary": {
+    "path": "/home/remote/lichen/code/AgriMoE/AgriMoE/outputs/agrimoe_plant_supervision_20261014_v1/train_summary.json",
+    "sha256": "f5f21e473c692050d2e337fd3cc9ee945949168d1d3db3c3819cb123b965ccd3"
+  }
+}

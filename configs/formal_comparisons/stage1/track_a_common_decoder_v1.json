@@ -1,0 +1,103 @@
+{
+  "schema_version": 1,
+  "status": "preregistered-development-v1",
+  "sealed_test_allowed": false,
+  "created_at": "2026-08-01",
+  "model_registry": "AgriMoE/configs/formal_comparisons/stage1/model_registry_draft.json",
+  "model_registry_sha256": "665174498482f8b6991fc9bcf7dbc7c5e428a36f738d72a23abee981609b7eee",
+  "code_sha256": {
+    "track_a_data": "5a98606cc07acd7325a1878e0b407f714cb0842fd441888589e5ac79d22427d0",
+    "common_decoder_probe": "59f4a183d5e9ba128c89f0544b1740d7a95b3c62b2bf91dcc501ba028fab0ccd",
+    "common_decoder_trainer": "fe17189662ae9611e762143763abb57aadb8cd1df85a43e894e70d4f60a8500b",
+    "training_entrypoint": "a401de1ff37f0e590b570900a0faeccc6396c2f51ccd3ca74821511cdb90dde0"
+  },
+  "architecture": {
+    "image_size": 224,
+    "common_grid_size": [14, 14],
+    "decoder_dim": 256,
+    "decoder_layers": 2,
+    "decoder_heads": 8,
+    "dropout": 0.0,
+    "initialization": "per-parameter SHA-256(seed:common-decoder:parameter_name); Xavier uniform matrices, unit normalization scales, zero biases",
+    "encoder_trainable": false,
+    "allowed_model_specific_projection": "one linear encoder-dimension projection inside the common decoder"
+  },
+  "masking": {
+    "spatial_mask_ratio": 0.5,
+    "mask_unit": "16x16 output patch",
+    "train_mask_seed": 20260801,
+    "development_mask_seed": 20260802,
+    "assignment": "SHA-256(mask_seed, split, sample_id), independent of model, batch, worker, and epoch",
+    "seed_serialization": "UTF-8 colon-separated mask_seed:split:sample_id",
+    "fixed_across_epochs": true
+  },
+  "optimization": {
+    "epochs": 10,
+    "optimizer": "AdamW",
+    "learning_rate": 0.0003,
+    "weight_decay": 0.05,
+    "betas": [0.9, 0.95],
+    "scheduler": "5% linear warmup plus cosine",
+    "warmup_fraction": 0.05,
+    "minimum_learning_rate": 0.000001,
+    "max_grad_norm": 1.0,
+    "precision": "bfloat16",
+    "early_stopping": false,
+    "training_loss": "masked pixel MSE only",
+    "checkpoint_selection": "minimum full-Development masked pixel MSE",
+    "checkpoint_tie_break": "earliest epoch"
+  },
+  "batch_size": {
+    "rgb": 64,
+    "msi": 16,
+    "hsi": 4
+  },
+  "seeds": [20260727, 20260728, 20260729],
+  "data": {
+    "bigearthnet": {
+      "manifest": "datasets/BigEarthNet-S2/manifests/stage1_formal_v1.json",
+      "manifest_sha256": "a24b0b1dd049bd529e4b6fd78f120f8b2ee5b01612adef42c99975de00e1a022",
+      "train_count": 48000,
+      "development_count": 4096,
+      "sealed_test_count": 1024,
+      "modalities": ["rgb", "msi"],
+      "normalization": "reflectance divided by 10000 and clipped to [0,1] before model-native preprocessing"
+    },
+    "salinas": {
+      "manifest": "datasets/hsi_external/salinas/salinas_spatial_protocol_v1.json",
+      "manifest_sha256": "7a0cd558e11060ab2567ac8044fb7d2fc6a57d8b46704c05cb226f0c3fad77bd",
+      "train_count": 117,
+      "development_count": 54,
+      "sealed_test_count": 45,
+      "modalities": ["hsi"],
+      "normalization": "single scene-global min-max computed from source cube",
+      "wavelength_gate": "wavelength-conditioned models remain N/A until authoritative scene metadata is hashed"
+    },
+    "indian_pines": {
+      "manifest": "datasets/hsi_external/IndianPines/indian_pines_spatial_protocol_v1.json",
+      "manifest_sha256": "76dab9ffc495cf74ce8f279ea094b3548ed87453a7da8182cd5829bef5d9a6ee",
+      "train_count": 24,
+      "development_count": 4,
+      "sealed_test_count": 8,
+      "modalities": ["hsi"],
+      "normalization": "single scene-global min-max computed from source cube",
+      "wavelength_gate": "wavelength-conditioned models remain N/A until authoritative scene metadata is hashed"
+    }
+  },
+  "formal_run_rules": {
+    "sample_limits_allowed": false,
+    "all_models_share_split_ids": true,
+    "all_models_share_masks": true,
+    "all_models_complete_all_epochs": true,
+    "failed_seed_may_be_dropped": false,
+    "development_may_change_scorer_or_adapter": false,
+    "sealed_test_runs_before_lock": false
+  },
+  "smoke_override": {
+    "allowed": true,
+    "evidence_level": "C",
+    "formal_result": false,
+    "requires_explicit_smoke_flag": true,
+    "may_not_select_or_replace_formal_configuration": true
+  }
+}

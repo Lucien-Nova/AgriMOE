@@ -1,0 +1,197 @@
+{
+  "schema": "agrimoe.regularizer_lifecycle.v1",
+  "seed": 20261013,
+  "inputs": {
+    "cache": {
+      "path": "outputs/stage3_agrimoe_track_b_formal_v1/train_calibration_cache.pt",
+      "sha256": "675806c5ba923e91d1fb2f17034a6ffaf31d6f9e61a942c8ac8cc20be51dd9ef"
+    },
+    "parent": {
+      "path": "outputs/stage3_agrimoe_track_b_formal_v1/seed_20260911/checkpoint_epoch_01.pt",
+      "sha256": "5d96515d01e38d68987f673ea6d5e9426447860b1d4bd8613c322cd9580e06be"
+    },
+    "run_config": {
+      "path": "outputs/stage3_agrimoe_track_b_formal_v1/seed_20260911/run_config.json",
+      "sha256": "be44062ba0bbafcecd428e1fbf8875290aa31a72442c1054e7789b7d5c048a6b"
+    },
+    "vocabulary": {
+      "path": "configs/concepts/agri_vqa_unified_v1.json",
+      "sha256": "2c3e91376551f179ef5184b145e8521a48fd666f6fa1c20d47a021f3396ebe66"
+    },
+    "query_config": {
+      "path": "configs/stage2/concept_query.json",
+      "sha256": "4634ef2fc0aea46d084977bc06b319ecce5fc13c50b27dc884d47f2f517dfed0"
+    },
+    "moe_config": {
+      "path": "configs/formal_comparisons/stage3/agrimoe_track_b_formal_v1.json",
+      "sha256": "09d82a5b1e40fd50be15c4f405dddb1b5704a7a5df74aae6dd82b07ae7edeef4"
+    },
+    "train_pack": {
+      "path": "outputs/agrimoe_supervision_diagnostic_20261012_v1/selection_pack.pt",
+      "sha256": "b2e2e4dcd5f865f5aa27ae1d88294ab1c683b97ee1975c5ba860c9ca9aee0c6f"
+    },
+    "protected_assets_manifest": {
+      "path": "outputs/agrimoe_diagnostics_20261012_v1/protected_assets_before.json",
+      "sha256": "18d1b31c449071c7481202936f05c5129cf56ef8fa9556693e4c5d490dbd3362"
+    },
+    "old_public_registration": {
+      "path": "configs/development/agrimoe_public_routes_dev_20261010_v3.json",
+      "sha256": "230891d5328b0c7008fe414f762ce6f51397480d024d6ecc1a711d0826ae0a6b"
+    }
+  },
+  "qwen": {
+    "path": "/home/remote/lichen/code/AgriMoE/models/Qwen2.5-3B-Instruct",
+    "files": {
+      "config.json": "eed00b17e22553979d090fa492e587e92885e328914c8e0b0b78f0a0d3576b3b",
+      "generation_config.json": "ea35dfb6fc5051b01114f9b995820d55dab01ed33ee490f6378b442af82c09f9",
+      "merges.txt": "599bab54075088774b1733fde865d5bd747cbcc7a547c5bc12610e874e26f5e3",
+      "model-00001-of-00002.safetensors": "67347b23fb4165b652eb6611f5e1f2a06dfcddba8e909df1b2b0b1857bee06c2",
+      "model-00002-of-00002.safetensors": "a40d941d0e7e0b966ad8b62bb6d6b7c88cce1299197b599d9d0a4ce59aabfc1d",
+      "model.safetensors.index.json": "bc8aaa0c87d4335177e01c765f1de0db81661c67c1a72fbfb0d521b09f5ddc56",
+      "tokenizer.json": "c0382117ea329cdf097041132f6d735924b697924d6f6fc3945713e96ce87539",
+      "tokenizer_config.json": "5b5d4f65d0acd3b2d56a35b56d374a36cbc1c8fa5cf3b3febbbfabf22f359583",
+      "vocab.json": "ca10d7e9fb3ed18575dd1e277a2579c16d108e32f27439684afa0e10b1440910"
+    }
+  },
+  "selection": {
+    "calibration_id_sha256": "fb315f38117b23390bc6e0d77997d2fcf599a86c70d9bc8c8bbab76743c6fc48",
+    "train_id_sha256": "411d20ced6e26aad7e3c3229cef4cdcee6e7142c4e401b15f9c0513f28fc7ad2",
+    "calibration_source": "warmup.select_data(cache)",
+    "train_count": 32,
+    "calibration_count": 256
+  },
+  "training": {
+    "updates": 64,
+    "micro_batch": 2,
+    "accumulation": 4,
+    "lr": {
+      "bridge": 0.0001,
+      "lora": 0.0001,
+      "moe": 0.0001
+    },
+    "betas": [
+      0.9,
+      0.999
+    ],
+    "eps": 1e-08,
+    "weight_decay": 0.01,
+    "max_grad_norm": 1.0,
+    "router_noise": 0.0,
+    "auxiliary_weight": 0.0
+  },
+  "final": {
+    "train_examples": 32,
+    "calibration_examples": 256,
+    "micro_batch": 2,
+    "max_new_tokens": 96,
+    "eval_capacity_factor": 2.0,
+    "prompt": "formal_fixed96"
+  },
+  "resource": {
+    "gpu_uuid": "GPU-cda6fe81-63da-c256-362d-226bd355b6e1",
+    "min_free_bytes": 31457280000,
+    "require_no_compute_apps": true
+  },
+  "output_dir": "/home/remote/lichen/code/AgriMoE/AgriMoE/outputs/agrimoe_regularizer_lifecycle_20261013_v1",
+  "acceptance": {
+    "macro_dataset_task_f1_gain_min": 0.01,
+    "paired_bootstrap_ci_lower_gt": 0.0,
+    "max_task_drop_min": -0.02,
+    "train_micro_f1_drop_min": -0.02,
+    "bootstrap_repeats": 2000,
+    "bootstrap_seed": 20261013,
+    "promote": false
+  },
+  "scope": {
+    "formal_test_used": false,
+    "native_references_read": false,
+    "calibration_previously_consumed": true,
+    "candidate_only": true,
+    "allow_extra_updates": false,
+    "parent_moe_aligned_not_coldstart": true,
+    "generation_fixed96_not_historical_mode_specific": true
+  },
+  "code_sha256": {
+    "warmup_api": {
+      "path": "scripts/tune_agrimoe_adaptation_warmup_dev.py",
+      "sha256": "6eda4d409f2f42c9149498323f82b61cef60fee0ffa4335ff07479c0a0481d8f"
+    },
+    "warmup_v2_api": {
+      "path": "scripts/tune_agrimoe_adaptation_warmup_dev_v2.py",
+      "sha256": "c69a8a921c4a79a134eea17b01a54cb44ddf044c19b02f7efaebad8b4465ff64"
+    },
+    "track_b_api": {
+      "path": "scripts/run_agrimoe_track_b.py",
+      "sha256": "579706f5e8277ae9c3720dfeda46128995b4ea76e195a69caf2f6f17266a4fe1"
+    },
+    "objective_api": {
+      "path": "agrimoe/trainers/objective_aligned_vlm_trainer.py",
+      "sha256": "709e890fcb1255945b2204a1cc855cb4d3c8fe5755a39d7dc7a30beaa61b1fb4"
+    },
+    "bridge_api": {
+      "path": "agrimoe/models/language/qwen_bridge.py",
+      "sha256": "7111b0e424b39deb89165d391cfbfd256ddcee911d638544ab54f3ab4feb9651"
+    },
+    "router_api": {
+      "path": "agrimoe/models/moe/qwen_revision2.py",
+      "sha256": "dcd79513bacce8df3dae26d3ae1af9173c8df5fa1281d085e59455f91960574c"
+    },
+    "controller_api": {
+      "path": "agrimoe/models/moe/qwen.py",
+      "sha256": "16710e513833420d8710220acf5c4f185b5f661f914494b94f6051a432b1162d"
+    },
+    "semantic_api": {
+      "path": "agrimoe/models/moe/semantic_revision2.py",
+      "sha256": "5c01d4e46ed8625d419a6e1a0ca00f90a6a87184706083916b86938ac63ebdeb"
+    },
+    "cache_api": {
+      "path": "agrimoe/data/mmap_cache.py",
+      "sha256": "b697e856c8777e874382414534dc619856156db2b92062932ad44669e84b0e0c"
+    },
+    "data_order_api": {
+      "path": "agrimoe/data/track_b.py",
+      "sha256": "ccb2917ea3f546541e605f4063d483ae13573a3525b81c5f1d92b98b237ba38e"
+    },
+    "calibration_api": {
+      "path": "scripts/evaluate_agrimoe_track_b_calibration.py",
+      "sha256": "81f4b298a6ad3dc7877c412bcd9c2416efde74e4cc484b2ea1626bac760b068b"
+    },
+    "metric_api": {
+      "path": "agrimoe/trainers/vision_language_trainer.py",
+      "sha256": "06d682c2a71b36163d323af7a8567862d855a25c7c416c9f443e85631adc4273"
+    },
+    "repair_api": {
+      "path": "scripts/agrimoe_development_repair.py",
+      "sha256": "71b74f90ec770d8bb4b09a6bf26fbeb07b1df204172cbb0a95a6765f6e65c0c1"
+    },
+    "public_routes_runner": {
+      "path": "scripts/tune_agrimoe_public_routes_dev.py",
+      "sha256": "0a813a2bf1783ada11b498f4c685b1cc061482d3b03ae337a6e3f46b8aa8b5e7"
+    },
+    "lifecycle_runner": {
+      "path": "scripts/tune_agrimoe_regularizer_lifecycle_v1.py",
+      "sha256": "a0b4e8c2bad038d674b0bbc57acd0cfc083a65f7fde81edab8d9b88ce285d6a0"
+    },
+    "lifecycle_fix": {
+      "path": "agrimoe/models/language/qwen_bridge_regularizer_v1.py",
+      "sha256": "0a328ca85ba388fef9c19875d8d781b8436723801cfafad593ae282d5cc9d35d"
+    },
+    "generation_contract": {
+      "path": "scripts/evaluate_agrimoe_canonical_contract_dev.py",
+      "sha256": "3ffd245217ad25f23f56f5496f09e00a3d73ac1804e2aaa3e4e8be8b97bb5914"
+    },
+    "supervision_uuid_api": {
+      "path": "scripts/diagnose_agrimoe_supervision.py",
+      "sha256": "3fa1cba08b1cf0a96e4c5d7bcda1b4da1b2fd6a4c0f3b056e8f23ad4ff2fdba3"
+    },
+    "lifecycle_tests": {
+      "path": "tests/test_tune_agrimoe_regularizer_lifecycle_v1.py",
+      "sha256": "c535e6032e7db73f486f56df96ad7d676d5c98a504a42dcabddcb25b1535df8f"
+    },
+    "fix_tests": {
+      "path": "tests/test_qwen_bridge_regularizer_v1.py",
+      "sha256": "0ea70697308fcc1a6530389477abdcbe16ed34fa372b7af7e9324c4aba36c905"
+    }
+  },
+  "registration_status": "FROZEN_PRE_FORWARD"
+}

@@ -1,0 +1,67 @@
+{
+  "schema": "agrimoe.visual_path.v1",
+  "contract_registration": {
+    "path": "configs/development/agrimoe_contract_repairs_20261013_v3.json",
+    "sha256": "9236ee3613147b2f2c46eb4c710ec765dd153cf8a466caf3535ac5eb7ea9c4a9"
+  },
+  "budget": {
+    "sample_count": 256,
+    "micro_batch_size": 2,
+    "optimizer_updates": 0,
+    "max_new_tokens": 96,
+    "min_new_tokens": 2,
+    "bootstrap_repeats": 2000,
+    "bootstrap_seed": 20261013,
+    "eval_capacity_factor": 2.0
+  },
+  "scope": {
+    "development_only": true,
+    "previously_consumed": true,
+    "formal_test_used": false,
+    "native_references_read": false,
+    "promote": false
+  },
+  "resource": {
+    "gpu_uuid": "GPU-a680361b-b871-e0f3-0e03-2e317749d1b6",
+    "min_free_bytes": 31457280000,
+    "require_no_compute_apps": true
+  },
+  "output_dir": "/home/remote/lichen/code/AgriMoE/AgriMoE/outputs/agrimoe_visual_path_20261013_v1",
+  "code": {
+    "scripts/diagnose_agrimoe_visual_path_v1.py": {
+      "path": "scripts/diagnose_agrimoe_visual_path_v1.py",
+      "sha256": "820a2beeb365a665e905340092e2464b23caa8a447d9b9e8d372ca7af5bd14da"
+    },
+    "scripts/agrimoe_visual_path_probes_v1.py": {
+      "path": "scripts/agrimoe_visual_path_probes_v1.py",
+      "sha256": "bca9443d8dc7ecaa04ceca1dcc96858bca0261179b4d4aeef45bfe4227cabd30"
+    },
+    "tests/test_diagnose_agrimoe_visual_path_v1.py": {
+      "path": "tests/test_diagnose_agrimoe_visual_path_v1.py",
+      "sha256": "4d930baed319b24b145dbb052ca9dc8ce512616cd68bba32b63b4bb488d2380a"
+    },
+    "tests/test_agrimoe_visual_path_probes_v1.py": {
+      "path": "tests/test_agrimoe_visual_path_probes_v1.py",
+      "sha256": "502f46c4bbbd4448aeef440c28899a58cf75e082ff29c1f2deb10f9e1a79f60c"
+    },
+    "scripts/diagnose_agrimoe_visual_dependence.py": {
+      "path": "scripts/diagnose_agrimoe_visual_dependence.py",
+      "sha256": "e3c280123368cc2b0f6b1c7d477739c77a5c3808d6cf3267fe35cd60ce943604"
+    }
+  },
+  "arms": [
+    "correct",
+    "zero_visual",
+    "wrong_visual"
+  ],
+  "donor_policy": "Deterministic bijection within dataset/modality; different pair_id and exact visual content; no answer/prediction selection; stop if impossible.",
+  "probe_policy": "All256 per arm, actual valid masks, unprocessed nexttoken distribution, no reference-conditioned LM forward, no backward.",
+  "training_followup": "Register one justified factor only after diagnosis; no automatic training/module changes or guarantee of SOTA.",
+  "pilot_continue_gate": {
+    "macro_dataset_task_f1_gain_ge": 0.02,
+    "paired_ci_lower_gt": 0.0,
+    "max_task_category_drop_ge": -0.02,
+    "micro_f1_gain_ge": 0.0
+  },
+  "confirmation_policy": "No eligible unconsumed confirmation cohort established yet. New grouped/de-duplicated annotation/registration required; old103/104/256/fullDevelopment/Native400 not independent for new candidate."
+}

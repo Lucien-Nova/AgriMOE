@@ -1,0 +1,76 @@
+{
+  "status": "EXTERNAL_TRACK_C_RS_LLAVA_COMPOUND_AGGREGATION_REGISTERED",
+  "model_id": "rs_llava",
+  "formal_seeds": [
+    20260911,
+    20260912,
+    20260913
+  ],
+  "sample_count_per_seed": 188743,
+  "test_allowed": true,
+  "holdout_allowed": false,
+  "new_prediction_requests": 0,
+  "new_model_forwards": 0,
+  "parameter_updates": 0,
+  "prediction_bytes_changed": 0,
+  "scoring_identity": [
+    "dataset",
+    "split",
+    "question_id"
+  ],
+  "scorer_change": "none; sample_id replaced only in temporary scoring copies",
+  "automatic_gpu_launch": false,
+  "test_based_selection": false,
+  "registered_at": "2026-09-20T10:36:00+08:00",
+  "source_registration": {
+    "path": "configs/formal_comparisons/stage2/external_track_c_rs_llava_formal_test_v1.json",
+    "sha256": "ca48d7ad38af036f2e7560781a567b6abbc53ecd2f7aade44f94c3256ab440a7"
+  },
+  "predictions": {
+    "20260911": {
+      "path": "outputs/external_track_c_rs_llava_formal_test_v1/seed_20260911/predictions.jsonl",
+      "sha256": "81057a7a22990c514209054e0b3638f620a36f04468ff3cfb490051591f69287",
+      "bytes": 147045999
+    },
+    "20260912": {
+      "path": "outputs/external_track_c_rs_llava_formal_test_v1/seed_20260912/predictions.jsonl",
+      "sha256": "ab5f984b384f9480734c98ff3b8d17f8f47131b39bfe77df60ecfa4cf2296d7e",
+      "bytes": 147589086
+    },
+    "20260913": {
+      "path": "outputs/external_track_c_rs_llava_formal_test_v1/seed_20260913/predictions.jsonl",
+      "sha256": "75d7d5cdbb6d595ef9ed112fffa85aa5522708bf63f17d83d02fc27bc1cb8652",
+      "bytes": 146868480
+    }
+  },
+  "execution_identities": {
+    "20260911": {
+      "path": "outputs/external_track_c_rs_llava_formal_test_v1/seed_20260911/execution_identity.json",
+      "sha256": "9f4667dadf97918abcbe4fa0f54b538201fe7c6c9ebcc46f86fa05efa812112f"
+    },
+    "20260912": {
+      "path": "outputs/external_track_c_rs_llava_formal_test_v1/seed_20260912/execution_identity.json",
+      "sha256": "92fbe78d73c0eff8e95a6c364a3a4545340fbb54b9be79d4eb3eff650d8b563c"
+    },
+    "20260913": {
+      "path": "outputs/external_track_c_rs_llava_formal_test_v1/seed_20260913/execution_identity.json",
+      "sha256": "b9210858458117d5e32763aedee40f86fd9b539c6f7bf9e86bceb3851a58173a"
+    }
+  },
+  "implementation": [
+    {
+      "path": "scripts/finalize_external_track_c_rs_llava_compound_cpu_v1.py",
+      "sha256": "9e2a04af18f2ef659bdaf762a19ade62d6b14402b1edfe55c29d172bb04a36bb"
+    },
+    {
+      "path": "scripts/external_compound_identity.py",
+      "sha256": "81d18f351b5f40260afce934a681ac0986404b7b16616ef52b0ef6a38d8086cc"
+    },
+    {
+      "path": "tests/test_external_track_c_rs_llava_compound_finalize_v1.py",
+      "sha256": "8d46a387a06298e1d22e22841d33d9c42946172cab6626ac457f14292abe725e"
+    }
+  ],
+  "evidence_output": "outputs/external_track_c_rs_llava_compound_finalize_20260920_v1",
+  "policy": "CPU-only aggregation of three complete 188743-row RS-LLaVA Test prediction streams. Original prediction bytes, source order, prediction/reference content, parser, task grouping, and metric formulas remain unchanged. Only temporary scoring sample_id becomes collision-free JSON(dataset,split,question_id). No model forward, prediction request, parameter update, Test-based selection, Holdout access, or GPU launch."
+}

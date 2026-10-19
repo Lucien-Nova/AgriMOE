@@ -1,0 +1,89 @@
+{
+  "schema": "agrimoe.prefix_distill.v1",
+  "training": {
+    "updates": 32,
+    "micro_batch_size": 2,
+    "gradient_accumulation": 2,
+    "effective_batch_size": 4,
+    "exposures": 128,
+    "seed": 20261016,
+    "lr": 0.0001,
+    "weight_decay": 0.01,
+    "betas": [
+      0.9,
+      0.999
+    ],
+    "eps": 1e-08,
+    "max_grad_norm": 1.0,
+    "objective": "sample_mean_relative_masked_prefix_mse",
+    "model_mode": "eval_with_grad",
+    "capacity_factor": 2.0,
+    "auxiliary_weight": 0.0,
+    "gradient_checkpointing": false,
+    "checkpoint_rule": "fixed_final_32"
+  },
+  "budget": {
+    "optimizer_updates": 32,
+    "backward_calls": 64,
+    "training_stage2_sample_forwards": 128,
+    "prefix_measurement_stage2_sample_forwards": 8,
+    "candidate_teacher_forced_sample_forwards": 192,
+    "candidate_prefix_sample_forwards": 24,
+    "fresh_generations": 24,
+    "stage2_sample_forwards_upper_bound": 184,
+    "training_teacher_forced_sample_forwards": 0,
+    "old_probe_forwards": 0
+  },
+  "scope": {
+    "promote": false,
+    "sft_started": false,
+    "data_expansion_started": false,
+    "automatic_retry": false,
+    "train_only": true,
+    "formal_test_used": false,
+    "native_references_read": false,
+    "independent_confirmation": false
+  },
+  "resource": {
+    "gpu_uuid": "GPU-cda6fe81-63da-c256-362d-226bd355b6e1",
+    "min_free_bytes": 25165824000,
+    "require_no_compute_apps": false,
+    "cuda_allocator_cap_bytes": 21474836480
+  },
+  "shared_authorization": "user_explicit_gpu0",
+  "output_dir": "/home/remote/lichen/code/AgriMoE/AgriMoE/outputs/agrimoe_prefix_distill_20261016_v1",
+  "bindings": {
+    "run_distill.py": {
+      "path": "/home/remote/lichen/code/AgriMoE/AgriMoE/outputs/agrimoe_prefix_distill_20261016_v1/run_distill.py",
+      "sha256": "8b45c7bba936f6e54e7d91fbcfff91bda8d981f22c0056cef8de7e102b5abe51"
+    },
+    "test_distill.py": {
+      "path": "/home/remote/lichen/code/AgriMoE/AgriMoE/outputs/agrimoe_prefix_distill_20261016_v1/test_distill.py",
+      "sha256": "a8019017f1cbf3c9640c3e1fc5d7cecde1385ccf60ded77f0fd1ead80659c03f"
+    },
+    "audit.py": {
+      "path": "/home/remote/lichen/code/AgriMoE/AgriMoE/outputs/agrimoe_prefix_distill_20261016_v1/audit.py",
+      "sha256": "93cd28664f821c2ce414f60c5016058563c1560d38cb5a07837ee0d3a3b6379a"
+    },
+    "protocol.md": {
+      "path": "/home/remote/lichen/code/AgriMoE/AgriMoE/outputs/agrimoe_prefix_distill_20261016_v1/protocol.md",
+      "sha256": "e9e75bc8979afae0d82131c0f5f8b79fe3ce249ff4f305fb12d5237f2e559519"
+    },
+    "launch.sh": {
+      "path": "/home/remote/lichen/code/AgriMoE/AgriMoE/outputs/agrimoe_prefix_distill_20261016_v1/launch.sh",
+      "sha256": "91c0ffed53bca6cb90b71d71356589e88c6bd625091274e5b7e28cd1269826ce"
+    },
+    "freeze_tests.log": {
+      "path": "/home/remote/lichen/code/AgriMoE/AgriMoE/outputs/agrimoe_prefix_distill_20261016_v1/freeze_tests.log",
+      "sha256": "0ac3af8bdccc353e975d7d9e5ade830407363a5baa887a95887ef8373af0b9f6"
+    },
+    "protected_formal": {
+      "path": "/home/remote/lichen/code/AgriMoE/AgriMoE/outputs/agrimoe_track_b_formal_test_v1/aggregate_report.json",
+      "sha256": "490b66dceb761ed8ed481c6fe9836c411343cac7affb24f3a376c92108c10dbf"
+    },
+    "protected_native400": {
+      "path": "/home/remote/lichen/code/AgriMoE/AgriMoE/outputs/native_dense_gpu4_confirmation_20261004_v3/native_predictions.json",
+      "sha256": "9d569a58391ed10a845279da6952302e5099ed676ae622dd526cf209faa26a36"
+    }
+  }
+}

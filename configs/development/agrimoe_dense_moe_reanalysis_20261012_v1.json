@@ -1,0 +1,47 @@
+{
+  "schema_version": 1,
+  "status": "DENSE_MOE_REANALYSIS_REGISTERED",
+  "science_registration": {
+    "path": "configs/development/agrimoe_diagnostics_20261012_v1.json",
+    "sha256": "f0a50ce79d95f8a16d1d98d10c329c39320a39726101264dc5958126a877f2c2"
+  },
+  "source_registration": {
+    "path": "configs/development/agrimoe_public_routes_dev_20261010_v3.json",
+    "sha256": "230891d5328b0c7008fe414f762ce6f51397480d024d6ecc1a711d0826ae0a6b"
+  },
+  "canonical_registration": {
+    "path": "outputs/agrimoe_canonical_contract_dev_20261011_v1/registration.json",
+    "sha256": "e25df6ba00cd91900105bb32293e69710d012852775cb5df7c4e800f1ce9f168"
+  },
+  "canonical_reports": {
+    "dense": {
+      "path": "outputs/agrimoe_canonical_contract_dev_20261011_v1/dense/canonical.json",
+      "sha256": "dd5b4b74ad0f630c726318535de1bc2d66b5a86ec9c5b876dbec0a8b3080d3c2"
+    },
+    "token_moe": {
+      "path": "outputs/agrimoe_canonical_contract_dev_20261011_v1/token_moe/canonical.json",
+      "sha256": "493f87289d72eaf58109d9fa1d4eba0b2d31e03115232c23698cde5dfaa23b6f"
+    }
+  },
+  "candidate": "token_moe",
+  "control": "dense",
+  "metric": "numeric_f1 (historical field containing answer_token_f1, not numeric-task-only F1)",
+  "sample_count": 256,
+  "partition": "consumed formal calibration used for Development diagnostics",
+  "bootstrap_repeats": 2000,
+  "bootstrap_seed": 20261013,
+  "bootstrap_strata": [
+    "dataset",
+    "task_category"
+  ],
+  "new_optimizer_updates": 0,
+  "new_model_forwards": 0,
+  "output": "outputs/agrimoe_diagnostics_20261012_v1/dense_moe_reanalysis.json",
+  "caveats": [
+    "Continuation from a MoE-aligned parent, not a fresh matched-initialization architecture trial.",
+    "Equal updates/exposures but unequal trainable parameter counts/FLOPs.",
+    "Reused calibration/development predictions, not independent confirmation or Test.",
+    "Historical raw prediction text unavailable: reanalysis uses frozen per-sample scores and prediction hashes.",
+    "No per-update historical sample trace; stream equality verified through pinned deterministic runner and reconstructed registered IDs."
+  ]
+}

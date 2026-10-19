@@ -1,0 +1,57 @@
+{
+  "format_version": 1,
+  "evidence_level": "C_development_convergence",
+  "sealed_test_forward_allowed": false,
+  "decision_rule": "modify query fusion only if Full remains no better than No-task at epoch 5",
+  "parents": [
+    {
+      "path": "outputs/stage2_formal_v1/stage2a_development_preflight_revision2_seed_20260802/acceptance_summary.json",
+      "sha256": "7d63b15b454aa6f7d935291583534e33c83126f612d795fd2f54cf9221eae67b"
+    },
+    {
+      "path": "outputs/stage2_formal_v1/condition_interference_diagnostic_v1/acceptance_summary.json",
+      "sha256": "67daac913db232965824602f157fa8e2c0bd3058233e1ec5d888cb6e7077c205"
+    }
+  ],
+  "cache": {
+    "path": "outputs/cache/stage2_formal_v1_epoch88_train600_dev120_revision2.pt",
+    "sha256": "752ceb351b9e2115ec88ebf932de5456baf890d9493755ed82e0d33b3ce004bd"
+  },
+  "query_configs": [
+    {
+      "path": "configs/stage2/no_task_query.json",
+      "sha256": "503cde8b2af86b7936200d53adcfd94801fa9a9ef0fea7acd1a836a731c6fc37"
+    },
+    {
+      "path": "configs/stage2/task_concept_query.json",
+      "sha256": "8a41ddc598b1d17c076dccee2cf5aa2de029527080074e2286946a1a0ce1c895"
+    },
+    {
+      "path": "configs/stage2/full_query.json",
+      "sha256": "80767481e6c954cc7e6448c09e438afabee22d2dac8ad4993193a360bc927430"
+    }
+  ],
+  "training": {
+    "seed": 20260802,
+    "train_per_dataset": 600,
+    "development_per_dataset": 120,
+    "epochs": 5,
+    "batch_size": 4,
+    "learning_rate": 0.0001,
+    "lora_learning_rate": 0.00002,
+    "full_development_generation": true,
+    "evaluate_final_only": true
+  },
+  "frozen_code": {
+    "path": "scripts/train_stage2_vlm_acceptance.py",
+    "sha256": "d7e3f49397572aff882bd861ab98efd55076e456dfd6981d50a65a0f3a228ba3"
+  },
+  "protocol": {
+    "path": "../实验方案/Stage2_正式训练与TrackB预注册协议.md",
+    "sha256": "5f71be035449b3cb0cb00ab2abbeb7a5497409b66f815d79888f1b5b42f91133"
+  },
+  "outputs": {
+    "run": "outputs/stage2_formal_v1/five_epoch_convergence_v1",
+    "log": "logs/stage2_formal_v1/five_epoch_convergence_v1.log"
+  }
+}

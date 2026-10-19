@@ -1,0 +1,32 @@
+{
+  "status": "W35_HEAD_SUPPLEMENT_CPU_AUDIT_REGISTERED",
+  "test_allowed": false,
+  "model_forwards": 0,
+  "registry": {
+    "path": "outputs/uft_r2s_w19a3_image_boundary_v2/plant_image_exclusion_registry.json",
+    "sha256": "0d42f8024b798355fee225da49005d6ec464c59eab13505fef7ae0ef23ecf7b1"
+  },
+  "exact_capacity": {
+    "path": "outputs/w35_head_confirmation_pool_audit_20261004_v1/exact_capacity.json",
+    "sha256": "443f417b6ccdf86675bf9d0c02630b6bd995f4d7b0ca2f94e3c012b6c39c7732"
+  },
+  "supplement_public": {
+    "path": "outputs/w35_head_confirmation_pool_audit_20261004_v1/agrillava_supplement_unused_public.json",
+    "sha256": "c6aea603bc6402cd356e7de7962028fd2d3ec0bf5fa3e8fa6a023994da58daed"
+  },
+  "implementation": [
+    {
+      "path": "scripts/audit_w35_head_supplement_phash.py",
+      "sha256": "eb379c6adbaecbccba8e09ac2f25d8c1500ffa8a8720f689e0d0ae45d6f0a599"
+    },
+    {
+      "path": "scripts/audit_w35_head_confirmation_pool.py",
+      "sha256": "b8c0dfef269d543d7b851d51f4536e0d919be164285c421984b5b79b53d4b530"
+    },
+    {
+      "path": "scripts/audit_uft_r2s_w24_perceptual_overlap.py",
+      "sha256": "6ce1bff1bb07d4b7601da4da850e19a70285b67651356ac22cde0652d36b5d23"
+    }
+  ],
+  "output": "outputs/w35_head_supplement_phash_audit_20261004_v1"
+}

@@ -1,0 +1,63 @@
+{
+  "protocol_id": "stage3-r4-bigearthnet-independent-parallel-spectral-v1",
+  "dataset_id": "BIGEARTHNET_S2",
+  "registered_seeds": [20260861, 20260862, 20260863],
+  "independent_parallel_evidence": true,
+  "spectral_view": "msi",
+  "spectral_modality_id": 1,
+  "tasks": {
+    "calibration": {
+      "description": {"r4_task_id": 0, "pair_count": 16},
+      "presence": {"r4_task_id": 2, "pair_count": 16},
+      "spatial": {"r4_task_id": 5, "pair_count": 16}
+    },
+    "formal": {
+      "description": {"r4_task_id": 0, "pair_count": 16},
+      "presence": {"r4_task_id": 2, "pair_count": 16},
+      "spatial": {"r4_task_id": 5, "pair_count": 16}
+    }
+  },
+  "partitions": {
+    "calibration": "official BigEarthNet.txt validation split; expert identity only",
+    "formal": "disjoint official BigEarthNet.txt test split; one frozen forward"
+  },
+  "model_policy": {
+    "training_performed": false,
+    "task_rows_expanded": false,
+    "candidate_selection": false,
+    "b0_role": "frozen M2 teacher routing",
+    "r4_role": "three frozen Revision 4 Seed checkpoints"
+  },
+  "calibration_gate": {
+    "minimum_positive_effect": 0.0001,
+    "minimum_eligible_seed_count": 2,
+    "candidate_rule": "per-Seed largest specificity among positive spectral-load-shift experts",
+    "comparison_rule": "per-Seed smallest specificity among remaining experts",
+    "permutation_invariant": true
+  },
+  "formal_gate": {
+    "minimum_positive_effect": 0.0001,
+    "maximum_r4_to_b0_spectral_loss_ratio": 1.05,
+    "minimum_positive_specificity_seed_count": 2,
+    "minimum_normalized_entropy": 0.5,
+    "require_positive_candidate_effect_each_task": true,
+    "require_positive_candidate_specificity_each_task": true,
+    "require_candidate_above_comparison": true,
+    "require_random_or_swap_damage": true
+  },
+  "execution": {
+    "batch_size": 2,
+    "generation_max_new_tokens": 16,
+    "interventions": [
+      "zero_candidate_route",
+      "zero_comparison_route",
+      "random_routing",
+      "swap_candidate_comparison"
+    ]
+  },
+  "interpretation": {
+    "sickle_failure_is_retained": true,
+    "passing_does_not_establish_cross_dataset_spectral_expert": true,
+    "failing_supports_revision5_spectral_training": true
+  }
+}

@@ -1,0 +1,32 @@
+{
+  "schema_version": 1,
+  "status": "TRACK_B_LABEL_FREE_TRAIN_PILOT_SPLIT_REGISTERED",
+  "test_allowed": false,
+  "holdout_allowed": false,
+  "scope": "Plant Train 9x128 fit + 9x16 validation, image-disjoint from Track B parent Train, 72-factor and 4 engineering-smoke images",
+  "parent_protocol": {
+    "path": "/home/remote/lichen/code/AgriMoE/AgriMoE/configs/formal_comparisons/stage3/track_b_train_only_factors_20260924_v2.json",
+    "sha256": "896e55074f7a96665ebd152cf349fa9a98b574a3e37c3ebf20f57579e407a5c2"
+  },
+  "diagnostic_public": {
+    "path": "/home/remote/lichen/code/AgriMoE/AgriMoE/outputs/track_b_train_only_factors_20260924_v1/cohort_public.json",
+    "sha256": "d922adfaf98f49921c1ac97cb70fa9126f238bb2bb644c25f26fd78533c45731"
+  },
+  "smoke_public": {
+    "path": "/home/remote/lichen/code/AgriMoE/AgriMoE/outputs/track_b_label_free_query_smoke_gpu5_20260925_v1/public.json",
+    "sha256": "92bb4aa3d56a3f21ea7bc510107844a0dc2f8cc32537b8b1ec16f4014c0a71e1"
+  },
+  "fit_per_task": 128,
+  "val_per_task": 16,
+  "implementation": [
+    {
+      "path": "/home/remote/lichen/code/AgriMoE/AgriMoE/scripts/prepare_track_b_label_free_pilot_split.py",
+      "sha256": "022b73fca81a5cb3ddc1324c89217f1dd945fb282bf64f55d30a84f71646e308"
+    },
+    {
+      "path": "/home/remote/lichen/code/AgriMoE/AgriMoE/tests/test_prepare_track_b_label_free_pilot_split.py",
+      "sha256": "475aa2a9df2f2db7c357a523ca530b0f8715dfdbbac43512074bf900b6cdc181"
+    }
+  ],
+  "output": "outputs/track_b_label_free_pilot_split_20260925_v1"
+}

@@ -1,0 +1,7 @@
+{
+  "mode": "full_semantic_moe",
+  "enabled": true,
+  "use_task_condition": true,
+  "use_concept_condition": true,
+  "use_modality_condition": true
+}

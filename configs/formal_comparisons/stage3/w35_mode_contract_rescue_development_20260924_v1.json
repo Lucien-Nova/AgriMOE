@@ -1,0 +1,68 @@
+{
+  "schema_version": 1,
+  "status": "W35_MODE_CONTRACT_RESCUE_EXPLORATORY_DEV_ONLY",
+  "created_at": "2026-09-24T18:05:34.775585+08:00",
+  "scope": "Previously explored Development; one fixed label-free mode contract, not unconsumed validation or formal Test",
+  "test_allowed": false,
+  "holdout_allowed": false,
+  "parameter_updates": 0,
+  "model_forwards": 0,
+  "sample_count": 4867,
+  "candidate_count": 1018,
+  "model_checkpoint_sha256": "02d0297401f3a3a5158adcfd6ec81d89010b95aa60b2a6a0182d8e1469974b01",
+  "candidate_surface": "initial_upper/with_eos_mean from already frozen Train-fit-aligned candidate diagnostic; returned predictions canonicalized to registered Train candidates",
+  "rescue_rule": "generation+choice unchanged; other modes trim role-tail, prefer unique parsed Train candidate from free generation, otherwise use fixed Train-aligned candidate ranking; no label used for selection",
+  "baseline": {
+    "path": "AgriMoE/outputs/w35_label_blind_development_20260906_v1/result.json",
+    "sha256": "56a86c4c0004bc6bed055a86c3695984921a788c866caca6739f0456369fd94b"
+  },
+  "baseline_completion": {
+    "path": "AgriMoE/outputs/w35_label_blind_development_20260906_v1/completion.json",
+    "sha256": "b668e7a1144e6d053ec643631e365c0de7918cec3c22f4ac724b97f218b95847"
+  },
+  "generated": {
+    "path": "AgriMoE/outputs/w35_label_blind_development_20260906_v1/generation.jsonl",
+    "sha256": "64abe469efef6555d57af349535f34476fa2218b2c6d4a87391864128c9be26f"
+  },
+  "candidate_rows": {
+    "path": "AgriMoE/outputs/w35_label_blind_development_20260906_v1/candidates.jsonl",
+    "sha256": "a48bb2f6bc0894d018c291414318889c42c5b4d05f74d9de2cc7cad691494346"
+  },
+  "token_result": {
+    "path": "AgriMoE/outputs/w35_candidate_tokens_development_20260907_v1/result.json",
+    "sha256": "6ba44539097fb759e064e7731c710d2e603b8264fc60b23f0afa45f5a0d36684"
+  },
+  "token_completion": {
+    "path": "AgriMoE/outputs/w35_candidate_tokens_development_20260907_v1/completion.json",
+    "sha256": "1c9ebe5b4aaf8eec64d1399ff9f51b77d85f1be028018f4102866413bf32c5a7"
+  },
+  "train_aligned_candidates": {
+    "path": "AgriMoE/outputs/w35_candidate_tokens_development_20260907_v1/predictions_initial_upper_with_eos_mean.jsonl",
+    "sha256": "9e6b946cf1316fe3f18fbc18a596ee465bb92a8d8384e41a164dd63464a304eb"
+  },
+  "original_protocol": {
+    "path": "实验方案/AgriMoE_UFT-R2-S_W35答案模式感知解码Development评测预注册协议_v1.json",
+    "sha256": "b53820620f128a4ce09ccbb27c96dec37eaa54302e989b012249adfc5d89f9f3"
+  },
+  "historical_comparison": {
+    "path": "AgriMoE/outputs/uft_r2s_w35_answer_mode_development_eval_v1/result.json",
+    "sha256": "473b9760be4ee7e870f4b8139b729ea733baaef6ee048a3ba93cf3cde826bab1"
+  },
+  "implementation": [
+    {
+      "path": "AgriMoE/scripts/evaluate_w35_mode_contract_rescue.py",
+      "sha256": "5d23cddec42dd4d2aa086b06769fb496767434247ac7dcfddc1b998283fa2432"
+    },
+    {
+      "path": "AgriMoE/tests/test_w35_mode_contract_rescue.py",
+      "sha256": "a479b6dbf94a205972607abcaaffe8b37575fcd0f69a5418362428f9aee27984"
+    }
+  ],
+  "output": "outputs/w35_mode_contract_rescue_development_20260924_v1",
+  "policy": {
+    "reference_passed_to_selector": false,
+    "test_based_selection": false,
+    "automatic_model_promotion": false,
+    "previous_development_access_disclosed": true
+  }
+}

@@ -1,0 +1,52 @@
+{
+  "status": "EQUAL_EXPOSURE_V2_CPU_REPORT_REGISTERED",
+  "sample_count": 332,
+  "case_count": 11,
+  "sample_request_budget": 3652,
+  "new_model_forwards": 0,
+  "automatic_training": false,
+  "automatic_promotion": false,
+  "automatic_retry": false,
+  "stops_other_processes": false,
+  "poll_seconds": 30,
+  "maximum_wait_seconds": 259200,
+  "cohort": "complete_historical_train_monitor_not_development_or_test",
+  "scorer_change": "none",
+  "parameter_updates": 0,
+  "development_forwards": 0,
+  "test_forwards": 0,
+  "execution": {
+    "path": "/home/remote/lichen/code/AgriMoE/AgriMoE/configs/formal_comparisons/stage3/w35_equal_exposure_outputs_gpu2_v2.json",
+    "sha256": "37f46c0911b5eb573235bc2123d974edc8cf8cdc4f1f9fa91cf94e7680ec4a44"
+  },
+  "implementation": [
+    {
+      "path": "/home/remote/lichen/code/AgriMoE/AgriMoE/scripts/report_w35_equal_exposure_outputs_v2.py",
+      "sha256": "e247c36032203cce57c1386d085a7a98eae7276a1468a34ef93307c035342308"
+    },
+    {
+      "path": "/home/remote/lichen/code/AgriMoE/AgriMoE/tests/test_w35_equal_exposure_report_v2.py",
+      "sha256": "3354eceaa8095a103644d90ef4b3b132ea367c530dff4761a5b58554f04833d8"
+    },
+    {
+      "path": "/home/remote/lichen/code/AgriMoE/AgriMoE/scripts/queue_w35_equal_exposure_outputs.py",
+      "sha256": "0dc39f5536d8e95911bba093c595b749b6ee4b2c52e1c471768f8b5adb11bbef"
+    },
+    {
+      "path": "/home/remote/lichen/code/AgriMoE/AgriMoE/scripts/report_w35_equal_exposure_outputs.py",
+      "sha256": "6ff8ab18a2a01113bd341ce58a6d3ebbffb529076446b22e0d7f7b6a01be0c3a"
+    },
+    {
+      "path": "/home/remote/lichen/code/AgriMoE/AgriMoE/scripts/w35_equal_exposure_report.py",
+      "sha256": "b2b938d1858893e1acef13a297589b1ed33e5f5bc1843c901c3c73c0b5552f96"
+    }
+  ],
+  "gpu_launch": {
+    "path": "/home/remote/lichen/code/AgriMoE/AgriMoE/logs/w35_equal_exposure_monitor_outputs_20260908_v2/gpu_launch.json",
+    "sha256": "1cdaf132af3ca5f35628975adb239f3c9ed1ab432e2d837b373d28b0778076b3"
+  },
+  "cpu_audit": {
+    "path": "/home/remote/lichen/code/AgriMoE/AgriMoE/logs/w35_equal_exposure_monitor_outputs_20260908_v2/v2_cpu_audit.json",
+    "sha256": "8a31cec31eb9cc586c37fe0f3f999bacdb3891d202c71e3054d041bace8e8dbe"
+  }
+}

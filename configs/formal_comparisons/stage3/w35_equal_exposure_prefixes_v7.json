@@ -1,0 +1,77 @@
+{
+  "source_config": {
+    "path": "/home/remote/lichen/code/AgriMoE/AgriMoE/configs/formal_comparisons/stage3/w35_equal_exposure_outputs_gpu2_v6.json",
+    "sha256": "8dad06e658e7abb724d00cbeedfaed45c8d12bf1fbefb81223ad1bc5cf12c011"
+  },
+  "source_cpu": {
+    "path": "/home/remote/lichen/code/AgriMoE/AgriMoE/outputs/w35_equal_exposure_monitor_outputs_20260909_v6/cpu_audit.json",
+    "sha256": "0afbba75b31b573230e5b874efcb5ed3b1b75f719c76099630859b9bf91465ee"
+  },
+  "source_failure": {
+    "path": "/home/remote/lichen/code/AgriMoE/AgriMoE/outputs/w35_equal_exposure_monitor_outputs_20260909_v6/state.json",
+    "sha256": "6169c6d84cbdf69e85b39d87657f0159bd2c6348c69669f12ede8862d59b0c2a"
+  },
+  "source_model": {
+    "path": "/home/remote/lichen/code/AgriMoE/AgriMoE/outputs/w35_equal_exposure_monitor_outputs_20260909_v6/gpu/model_identity.json",
+    "sha256": "8a9a486a3ea498d2b2d538c75b9297237ad7196e83c76c9edf339516893f37bc"
+  },
+  "old_pid": 2147182,
+  "old_start_ticks": "348873376",
+  "prefixes": {
+    "accumulation_32_exposure_0064": {
+      "path": "/home/remote/lichen/code/AgriMoE/AgriMoE/outputs/w35_equal_exposure_monitor_outputs_20260909_v6/gpu/accumulation_32_exposure_0064_raw.jsonl",
+      "sha256": "a98eec99ef44b36c508855de64c8a08d5cd06bc15762c57e5499d544b5c312d7",
+      "count": 332
+    },
+    "accumulation_32_exposure_0128": {
+      "path": "/home/remote/lichen/code/AgriMoE/AgriMoE/outputs/w35_equal_exposure_monitor_outputs_20260909_v6/gpu/accumulation_32_exposure_0128_raw.jsonl",
+      "sha256": "8e2a37cef93446953d0833823dedbe868a3a6fbc4e5ebd0dd8272fc56745ba3d",
+      "count": 332
+    },
+    "accumulation_32_exposure_0192": {
+      "path": "/home/remote/lichen/code/AgriMoE/AgriMoE/outputs/w35_equal_exposure_monitor_outputs_20260909_v6/gpu/accumulation_32_exposure_0192_raw.jsonl",
+      "sha256": "b5a14ddff3c5fa554edb5dc782eeef7bee38117fba814944df72943b8744c762",
+      "count": 332
+    },
+    "accumulation_32_exposure_0256": {
+      "path": "/home/remote/lichen/code/AgriMoE/AgriMoE/outputs/w35_equal_exposure_monitor_outputs_20260909_v6/gpu/accumulation_32_exposure_0256_raw.jsonl",
+      "sha256": "19c20f1ae3a3f10efbeb502e8ded433281e80bab13fe898b5436c317065a2bd6",
+      "count": 332
+    },
+    "accumulation_32_exposure_0320": {
+      "path": "/home/remote/lichen/code/AgriMoE/AgriMoE/outputs/w35_equal_exposure_monitor_outputs_20260909_v6/gpu/accumulation_32_exposure_0320_raw.jsonl",
+      "sha256": "d809d1e43179c23758e1213c78e20275f11f995eb27c0332e1475029b66e104e",
+      "count": 120
+    },
+    "accumulation_4_exposure_0064": {
+      "path": "/home/remote/lichen/code/AgriMoE/AgriMoE/outputs/w35_equal_exposure_monitor_outputs_20260909_v6/gpu/accumulation_4_exposure_0064_raw.jsonl",
+      "sha256": "80d39dd15667b9483403fbecc39fee2b9c2dc3a5b1458b7e9a3b4ced366e9c0e",
+      "count": 332
+    },
+    "accumulation_4_exposure_0128": {
+      "path": "/home/remote/lichen/code/AgriMoE/AgriMoE/outputs/w35_equal_exposure_monitor_outputs_20260909_v6/gpu/accumulation_4_exposure_0128_raw.jsonl",
+      "sha256": "8af0e03f8fc097985f21db277a2d049f4d16db0dc4b9cefec770a56b79a20415",
+      "count": 332
+    },
+    "accumulation_4_exposure_0192": {
+      "path": "/home/remote/lichen/code/AgriMoE/AgriMoE/outputs/w35_equal_exposure_monitor_outputs_20260909_v6/gpu/accumulation_4_exposure_0192_raw.jsonl",
+      "sha256": "cde4b7ee96b6db0a8665976537ebc05533d4e180c28bf04096858ed8b595a6b9",
+      "count": 332
+    },
+    "accumulation_4_exposure_0256": {
+      "path": "/home/remote/lichen/code/AgriMoE/AgriMoE/outputs/w35_equal_exposure_monitor_outputs_20260909_v6/gpu/accumulation_4_exposure_0256_raw.jsonl",
+      "sha256": "f289546d7b2e371d9849550da038bab8c0cc8eb70a4437b5e10e4679266f718b",
+      "count": 332
+    },
+    "accumulation_4_exposure_0320": {
+      "path": "/home/remote/lichen/code/AgriMoE/AgriMoE/outputs/w35_equal_exposure_monitor_outputs_20260909_v6/gpu/accumulation_4_exposure_0320_raw.jsonl",
+      "sha256": "a3a4e3f82d8e841cafe7f1073a115a1f869538ed34c15e4005a2333951a41548",
+      "count": 332
+    },
+    "parent": {
+      "path": "/home/remote/lichen/code/AgriMoE/AgriMoE/outputs/w35_equal_exposure_monitor_outputs_20260909_v6/gpu/parent_raw.jsonl",
+      "sha256": "671cb5f3c92d10d093fcd454cd9f4f827e1299714075311ae5360d64832cc384",
+      "count": 332
+    }
+  }
+}

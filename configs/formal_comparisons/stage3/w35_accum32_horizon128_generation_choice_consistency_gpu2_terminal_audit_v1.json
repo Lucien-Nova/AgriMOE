@@ -1,0 +1,37 @@
+{
+  "schema_version": 1,
+  "status": "W35_ACCUM32_HORIZON128_GENERATION_CHOICE_CONSISTENCY_GPU2_TERMINAL_AUDIT_REGISTERED",
+  "scope": "Train-only",
+  "automatic_promotion": false,
+  "output": "outputs/w35_accum32_horizon128_generation_choice_consistency_gpu2_terminal_audit_20260914_v1",
+  "new_model_forwards": 0,
+  "parameter_updates": 0,
+  "development_forwards": 0,
+  "test_forwards": 0,
+  "training_config": {
+    "path": "configs/formal_comparisons/stage3/w35_accum32_horizon128_generation_choice_consistency_gpu2_v2.json",
+    "sha256": "6d098009c98b167ef44c4a5ade16eeaff3fc78daadf2086c64c46ef401d4d053"
+  },
+  "training_completion": {
+    "path": "outputs/w35_accum32_horizon128_generation_choice_consistency_gpu2_20260914_v1/completion.json",
+    "sha256": "d1baa887c59b2e8b19c04a8742281517921c6363ab02a28b21eebb31a7ccd481"
+  },
+  "training_state": {
+    "path": "outputs/w35_accum32_horizon128_generation_choice_consistency_gpu2_20260914_v1/state.json",
+    "sha256": "186f51ae76ca0b2c806d9a2ee191cb51b5ff38e4175e7e90368692fa31de6193"
+  },
+  "training_identity": {
+    "path": "outputs/w35_accum32_horizon128_generation_choice_consistency_gpu2_20260914_v1/identity.json",
+    "sha256": "ec12164c37d3808094d66f7705217cf22c7a7548fa9aea8bd154d31e6c6feaa1"
+  },
+  "implementation": [
+    {
+      "path": "scripts/audit_w35_accum32_horizon128_generation_choice_consistency_gpu2_terminal_v1.py",
+      "sha256": "8178c41f2f725664edd44862ed0be1a5e1c446887866db042f196f44e9c71d7e"
+    },
+    {
+      "path": "tests/test_w35_accum32_horizon128_generation_choice_consistency_gpu2_terminal_v1.py",
+      "sha256": "02a9b8e9ff3f2e6a70f020d23000d96791832cd7b58d574d2ab3252f8a6816a6"
+    }
+  ]
+}

@@ -1,0 +1,385 @@
+{
+  "schema_version": 1,
+  "created_at": "2026-08-13T22:50:00+08:00",
+  "scope": "Stage 2 VLM Track A/B/C execution qualification",
+  "protocol_document": "../实验方案/AgriMoE_正式对比实验方案.md",
+  "result_table_template": "../实验方案/AgriMoE_论文最终结果表填写模板.md",
+  "sealed_test_allowed": false,
+  "sealed_test_blockers": [
+    "Complete the frozen Track B single-seed Calibration selection without Test access.",
+    "Freeze one recipe per model and complete the three formal seeds.",
+    "Record per-model checkpoint SHA-256 values in the final execution lock before the first formal Test forward."
+  ],
+  "tracks": {
+    "A": {
+      "name": "Original weights and cross-dataset transfer",
+      "training_updates": 0,
+      "status": "ORIGINAL_WEIGHTS_ENGINEERING_QUALIFIED_TEST_SEALED",
+      "identity_rules": {
+        "official_zero_shot": "No local agricultural adaptation with CDDM or PlantExpertVQA.",
+        "domain_trained_transfer": "Agricultural or remote-sensing domain weights evaluated as-is.",
+        "cross_dataset_zero_shot_after_domain_training": "Target dataset was not used by local training and passed the local overlap audit."
+      },
+      "models": [
+        "qwen2_5_vl_3b_instruct",
+        "llava_v1_5_7b",
+        "geochat_7b",
+        "skysensegpt_7b",
+        "rs_llava",
+        "skyeyegpt",
+        "agrichat_7b",
+        "agrimoe_frozen_final"
+      ]
+    },
+    "B": {
+      "name": "Unified agricultural adaptation",
+      "status": "COMMON_DATA_AND_BUDGET_FROZEN_TUNING_ALLOWED_TEST_SEALED",
+      "primary_models": [
+        "qwen2_5_vl_3b_instruct",
+        "llava_v1_5_7b",
+        "agrimoe_pre_adaptation_parent"
+      ],
+      "extension_models": [
+        "geochat_7b",
+        "skysensegpt_7b"
+      ],
+      "training": {
+        "cddm_train": {
+          "path": "outputs/uft_data_audit_v2/uft_cddm_train.json",
+          "sha256": "9a3e1a73eb5e1727ea346d20a76c75333b7f1cb61a6983c12bbac4e88e63d0ed",
+          "records": 11999,
+          "unique_image_keys": 11464
+        },
+        "plantexpertvqa_train": {
+          "path": "outputs/uft_data_audit_v2/uft_plantexpertvqa_train.json",
+          "sha256": "4188e042108ce58eec203d90a028203c4d8365282390c03c5623758f39e7a769",
+          "records": 12000,
+          "unique_image_keys": 11424
+        },
+        "cddm_calibration_candidate": {
+          "path": "outputs/stage4_data_v1/manifests_retained/cddm_development.json",
+          "sha256": "27a541ea665cf708bf0e5250f0f30e69b6c0c120604d3455e303dc232676f07b",
+          "records": 1126,
+          "unique_image_keys": 1064,
+          "train_image_key_overlap": 0
+        },
+        "plantexpertvqa_calibration_candidate": {
+          "path": "outputs/stage4_data_v1/manifests_retained/plantexpertvqa_development.json",
+          "sha256": "c51267c41064b4201445c40b02ec79dd6d3130de44cd5ccd609cd6a496849d07",
+          "records": 1157,
+          "unique_image_keys": 1123,
+          "train_image_key_overlap": 0
+        },
+        "evaluation_overlap_audit": {
+          "path": "outputs/uft_data_audit_v2/evaluation_overlap_audit.json",
+          "sha256": "5a9469ec807871b2f739db2f56e2fe57f2714af39b0eece6a61e64f659953f00"
+        }
+      },
+      "evaluation_only": [
+        "EarthVQA",
+        "AgMMU",
+        "AgroMind",
+        "all formal Test and Independent Holdout partitions"
+      ],
+      "selection": {
+        "tuning_seeds_per_model": 1,
+        "tuning_seed": 20260891,
+        "formal_seeds_after_recipe_freeze": [
+          20260911,
+          20260912,
+          20260913
+        ],
+        "test_based_selection": false,
+        "default_trainable_scope": [
+          "LoRA",
+          "Projector",
+          "Q-Former or architecture-equivalent bridge"
+        ],
+        "default_frozen_scope": [
+          "vision encoder",
+          "language-model backbone"
+        ]
+      },
+      "agrimoe_parent_frozen": true,
+      "agrimoe_fair_initialization": {
+        "stage1_checkpoint": {
+          "path": "outputs/stage1_formal_v1/seed_20260727/phase_b/checkpoint_best.pt",
+          "sha256": "f2ffa5f75ece3be8ada5924fd028c4c952aea1f6c71a36e0edb232fd2194625f"
+        },
+        "allowed_stage1_prefixes": [
+          "visual_encoder.",
+          "band_tokenizer.",
+          "alignment_projector."
+        ],
+        "language_model": "../models/Qwen2.5-3B-Instruct",
+        "fresh_modules": [
+          "Q-Former",
+          "Projector",
+          "LoRA",
+          "MoE router and expert deltas"
+        ]
+      },
+      "ineligible_parents": [
+        {
+          "path": "outputs/stage3_revision6_formal_v1/seed_20260861/checkpoint_trainable.pt",
+          "status": "INELIGIBLE_TARGET_EXPOSED"
+        },
+        {
+          "path": "outputs/uft_u2_formal_v1/seed_20260891/checkpoint_u2_epoch_00.pt",
+          "status": "INELIGIBLE_TARGET_EXPOSED"
+        }
+      ],
+      "training_budget": {
+        "records_per_epoch": 23999,
+        "epochs": 4,
+        "effective_batch_size": 128,
+        "optimizer_updates_per_epoch": 188,
+        "total_optimizer_updates": 752,
+        "schedule": "1 epoch bridge warmup + 3 epochs bridge/LoRA adaptation"
+      }
+    },
+    "C": {
+      "name": "Official-best and domain-specialized configurations",
+      "status": "DOMAIN_SPECIALIZED_ENGINEERING_QUALIFIED_TEST_SEALED",
+      "models": [
+        "rs_llava",
+        "skyeyegpt",
+        "agrichat_7b",
+        "rsgpt_reproduction",
+        "agrillava_reproduction_decontaminated",
+        "agrimoe_best_frozen_configuration"
+      ],
+      "equal_training_budget_required": false,
+      "training_data_and_reproduction_bias_disclosure_required": true
+    }
+  },
+  "model_qualification": [
+    {
+      "model_id": "qwen2_5_vl_3b_instruct",
+      "identity": "Official public checkpoint",
+      "model_path": "../models/baselines/stage2_vlm/qwen2_5_vl_3b_instruct",
+      "status": "READY_GPU_SMOKE_PASS",
+      "tracks": [
+        "A",
+        "B"
+      ]
+    },
+    {
+      "model_id": "llava_v1_5_7b",
+      "identity": "Official public checkpoint",
+      "model_path": "../models/baselines/stage2_vlm/llava_v1_5_7b",
+      "status": "READY_GPU_SMOKE_PASS",
+      "tracks": [
+        "A",
+        "B"
+      ]
+    },
+    {
+      "model_id": "geochat_7b",
+      "identity": "Official remote-sensing checkpoint",
+      "model_path": "../models/baselines/manual_uploads/stage2_vlm/geochat_7b/GeoChat/GeoChat-7B-weight",
+      "status": "READY_GPU_SMOKE_PASS",
+      "tracks": [
+        "A",
+        "B_EXTENSION"
+      ]
+    },
+    {
+      "model_id": "skysensegpt_7b",
+      "identity": "Uploaded complete remote-sensing checkpoint",
+      "model_path": "../models/baselines/manual_uploads/stage2_vlm/skysensegpt_7b/SkySensneGPT-7B-weight",
+      "status": "READY_GPU_SMOKE_PASS",
+      "tracks": [
+        "A",
+        "B_EXTENSION"
+      ]
+    },
+    {
+      "model_id": "rs_llava",
+      "identity": "Uploaded remote-sensing adapter and audited base",
+      "model_path": "../models/baselines/manual_uploads/stage2_vlm/rs_llava/RS-LLaVA/RS-llava-v1.5-7b-LoRA",
+      "status": "READY_GPU_SMOKE_PASS",
+      "tracks": [
+        "A",
+        "C"
+      ]
+    },
+    {
+      "model_id": "skyeyegpt",
+      "identity": "Uploaded adapter and audited MiniGPT-v2 base",
+      "model_path": "../models/baselines/manual_uploads/stage2_vlm/skyeyegpt/SkyEyeGPT/SkyEyeGPT.pth",
+      "status": "READY_GPU_SMOKE_PASS",
+      "tracks": [
+        "A",
+        "C"
+      ]
+    },
+    {
+      "model_id": "agrichat_7b",
+      "identity": "Uploaded agricultural adapter and audited OneVision base",
+      "model_path": "../models/baselines/manual_uploads/stage2_vlm/agrichat_7b/AgriChat_weight",
+      "status": "READY_GPU_SMOKE_PASS",
+      "tracks": [
+        "A_DOMAIN_TRAINED",
+        "C"
+      ]
+    },
+    {
+      "model_id": "rsgpt_reproduction",
+      "identity": "RSGPT reproduction",
+      "model_path": "outputs/formal_comparisons_v1/reproduction_formal/rsgpt/20260812102/checkpoint_4.pth",
+      "checkpoint_sha256": "9cf73308a153fdf0c317baf959cc726101153032c2996ce4c3e85be13547ceec",
+      "engineering_smoke": "outputs/formal_comparisons_v1/reproduction_smoke/rsgpt_formal_checkpoint_inference_v1.json",
+      "engineering_smoke_sha256": "d63c5ea75259e0047eb767879841b15d4c843bcaf34bcd4d88015a0dc623abad",
+      "status": "REPRODUCTION_COMPLETE_ENGINEERING_SMOKE_PASS",
+      "tracks": [
+        "C"
+      ],
+      "quality_result": false
+    },
+    {
+      "model_id": "agrillava_reproduction_decontaminated",
+      "identity": "Agri-LLaVA reproduction (decontaminated)",
+      "model_path": "outputs/formal_comparisons_v1/reproduction_formal/agrillava/stage2",
+      "checkpoint_manifest": "outputs/formal_comparisons_v1/reproduction_formal/agrillava_audit/final_inference_sha256.txt",
+      "checkpoint_manifest_sha256": "f279a23fb061526feb41091d053ff0cb4d8c194686d6d449c777d61f28dc1008",
+      "engineering_smoke": "outputs/formal_comparisons_v1/reproduction_smoke/agrillava_formal_checkpoint_inference_v1.json",
+      "engineering_smoke_sha256": "19a778aa2ef47ce952a881c5c4b983f70534472c73e3f790566b224418866923",
+      "status": "REPRODUCTION_COMPLETE_ENGINEERING_SMOKE_PASS",
+      "tracks": [
+        "C"
+      ],
+      "quality_result": false
+    },
+    {
+      "model_id": "earthgpt",
+      "identity": "Citation-only",
+      "status": "EXCLUDED_UNAVAILABLE_NO_CODE_OR_CHECKPOINT",
+      "tracks": [],
+      "local_best_value_eligible": false
+    }
+  ],
+  "historical_smoke_registry": {
+    "path": "outputs/formal_comparisons_v1/registry/stage2_vlm_smoke_gpu7_v1.json",
+    "note": "Retained as immutable history; its RSGPT and Agri-LLaVA blocked states are superseded by this registry."
+  },
+  "result_policy": {
+    "external_best_is_computed_per_track_dataset_metric": true,
+    "citation_only_values_are_excluded_from_local_best": true,
+    "numeric_win_is_not_statistical_win": true,
+    "test_results_must_not_trigger_additional_tuning": true
+  },
+  "updated_at": "2026-08-14T03:00:00+08:00",
+  "current_prelock": {
+    "path": "configs/formal_comparisons/stage2/track_abc_prelock_v1.json",
+    "sha256": "9d02d45c573bb2753794d57eb6fbb4058ce597b1cabd85786d55b1f56f40bfe4",
+    "validation": "outputs/formal_comparisons_v1/registry/track_abc_prelock_v1_validation.json",
+    "validation_sha256": "f642a8f7e9f0bf4ec4ccc8de3116f6a1937e9dc7a5fab05ca9c449004a08d483"
+  },
+  "current_contracts": {
+    "data": {
+      "path": "configs/formal_comparisons/stage2/track_b_data_contract_v1.json",
+      "sha256": "496ff9f25eab8161501a2da51a64ca9ce85ed75bd221b838448e4d38808ff73a"
+    },
+    "prompt_decoding": {
+      "path": "configs/formal_comparisons/stage2/formal_prompt_decoding_contract_v1.json",
+      "sha256": "d7c922d4820291d1fa532e3c02c999eec68307c8843e5342b55f091f5f225e00"
+    },
+    "scoring_statistics": {
+      "path": "configs/formal_comparisons/stage2/formal_scoring_statistics_contract_v1.json",
+      "sha256": "08243be801d02ef8cc9233a36c8f33052c552a918bded0bcd864c32101d49964"
+    }
+  },
+  "superseded_prelock_history": {
+    "protocol": "configs/formal_comparisons/stage2/track_abc_protocol_lock_v1.json",
+    "validation": "outputs/formal_comparisons_v1/protocol_locks/track_abc_pre_execution_lock_v1.json",
+    "reason": "Superseded before any newly authorized formal Test forward because the old scorer did not support AgroMind multi-select, normalized bounding boxes, or EarthVQA percentage ranges."
+  },
+  "common_protocol": {
+    "prompt_and_generation_frozen": true,
+    "scorer_and_statistics_frozen": true,
+    "answer_modes": [
+      "choice",
+      "multi_choice",
+      "numeric",
+      "numeric_range",
+      "bbox",
+      "short",
+      "generation"
+    ],
+    "paired_bootstrap_replicates": 10000,
+    "sealed_test_forward_allowed": false
+  },
+  "track_b_runners": {
+    "qwen2_5_vl_3b_instruct": {
+      "state": "FROZEN_TUNING_SEED_TEST_SEALED",
+      "config": "configs/formal_comparisons/stage2/track_b_qwen_unified_tuning_v1.json",
+      "config_sha256": "01da532c4677e9a2bf65a6955a633921031d74645d4e3872325664213f91b9fc",
+      "implementation": {
+        "cli": "scripts/run_track_b_qwen_unified.py",
+        "cli_sha256": "f139089780b7557d05d1627385f15cc2e252e5dda93e119e8e3ee28b55bb4562",
+        "data": "agrimoe/data/track_b.py",
+        "data_sha256": "ccb2917ea3f546541e605f4063d483ae13573a3525b81c5f1d92b98b237ba38e",
+        "trainer": "agrimoe/trainers/track_b_runner.py",
+        "trainer_sha256": "4e24e083b42e0245fe30f24c7722fa750a538c1689ff99544ab5a9ea472428f5",
+        "calibration_runner": "agrimoe/evaluation/formal_runner.py",
+        "calibration_runner_sha256": "ff3f4b36259f40e4af7395969624ff4102883a418200f5567ca5526b4f5ee3b5",
+        "native_wrapper": "agrimoe/models/formal_vlm/qwen.py",
+        "native_wrapper_sha256": "1cab055d7aae1e00eb45570d0bdcf37bfb9719058ca0c0d0caf0f13c3993003c",
+        "scorer": "agrimoe/evaluation/formal_vlm.py",
+        "scorer_sha256": "52e0c709a428ea4580abcccf0e0e04d512bc5044b09a71438f477cc00fa977a3"
+      },
+      "sealed_test_forward_allowed": false,
+      "engineering_smoke": {
+        "path": "outputs/formal_comparisons_v1/track_b/qwen_unified_smoke_v4/smoke_report.json",
+        "sha256": "dbc74b6af5432b6ccddae526efa6208e022130aab9664d80cd1cc22d209327d4",
+        "status": "PASS"
+      },
+      "tuning_run": {
+        "seed": 20260891,
+        "state": "RUNNING_TEST_SEALED",
+        "output": "outputs/formal_comparisons_v1/track_b/qwen_unified_tuning_seed20260891_v1",
+        "launcher": "scripts/launch_track_b_qwen_unified_tuning_gpu1.sh",
+        "gpu": 1
+      }
+    },
+    "llava_v1_5_7b": {
+      "state": "FROZEN_TUNING_SEED_TEST_SEALED",
+      "config": "configs/formal_comparisons/stage2/track_b_llava_unified_tuning_v1.json",
+      "config_sha256": "a9dbbf6c34828e0c59f8910e2148846326da7c875315b25c0a941dbf7bef2cd8",
+      "model_identity": {
+        "path": "outputs/formal_comparisons_v1/registry/llava_v1_5_7b_model_identity_v1.json",
+        "sha256": "0ef81b646bf0cf193e3b3c0d255278ed9fd8326cc1769045b4072e7a2abe4b04"
+      },
+      "implementation": {
+        "cli": "scripts/run_track_b_llava_unified.py",
+        "cli_sha256": "f8446b7f394f91a9ebdd6c62fa9c0bc76c666b9c4e4eb7a6f839e0737b82baab",
+        "data": "agrimoe/data/track_b.py",
+        "data_sha256": "ccb2917ea3f546541e605f4063d483ae13573a3525b81c5f1d92b98b237ba38e",
+        "trainer": "agrimoe/trainers/track_b_llava.py",
+        "trainer_sha256": "8fb1f71b0924ef5dd9abea97ce8ad715a3b6b479199d5b1a511257500b2c374a",
+        "calibration_runner": "agrimoe/evaluation/formal_runner.py",
+        "calibration_runner_sha256": "ff3f4b36259f40e4af7395969624ff4102883a418200f5567ca5526b4f5ee3b5",
+        "native_wrapper": "agrimoe/models/formal_vlm/llava.py",
+        "native_wrapper_sha256": "6c7b11b6ee7f90a5d401fad38d0fa22f24bae8df6c9ec560bc8b99d9297de5a3",
+        "scorer": "agrimoe/evaluation/formal_vlm.py",
+        "scorer_sha256": "52e0c709a428ea4580abcccf0e0e04d512bc5044b09a71438f477cc00fa977a3"
+      },
+      "sealed_test_forward_allowed": false,
+      "engineering_smoke": {
+        "path": "outputs/formal_comparisons_v1/track_b/llava_unified_smoke_v4/smoke_report.json",
+        "sha256": "7d07208b8d114ed050ff9487ba7c2a969e0cd1a0762d3d4e114c93281934dd95",
+        "status": "PASS",
+        "peak_memory_mib": 18227.2041015625,
+        "vision_tower_lora_parameters": 0
+      },
+      "tuning_run": {
+        "seed": 20260891,
+        "state": "RUNNING_TEST_SEALED",
+        "output": "outputs/formal_comparisons_v1/track_b/llava_unified_tuning_seed20260891_v1",
+        "launcher": "scripts/launch_track_b_llava_unified_tuning_gpu2.sh",
+        "gpu": 2
+      }
+    }
+  }
+}

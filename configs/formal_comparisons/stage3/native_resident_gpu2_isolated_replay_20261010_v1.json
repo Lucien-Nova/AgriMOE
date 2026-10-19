@@ -1,0 +1,102 @@
+{
+  "status": "NATIVE_RESIDENT_GPU2_ISOLATED_REPLAY_REGISTERED",
+  "test_allowed": false,
+  "minimum_free_mib": 30000,
+  "memory_fraction": 0.4,
+  "gpu_uuid": "GPU-dbb4587e-0877-e8d9-dd1c-a1745db5d1f0",
+  "public_requests": {
+    "path": "/home/remote/lichen/code/AgriMoE/AgriMoE/outputs/native_dense_joint_data_20261004_v2/validation_public.json",
+    "sha256": "add1c4e23fea487e5a7ba202d1b9ea897d8757c67b9e4d4fa23c0725d279d89d"
+  },
+  "freeze_manifest": {
+    "path": "outputs/native_dense_joint_candidate_freeze_20261004_v1/freeze.json",
+    "sha256": "d82da022981a1c47bb48fff15d9629ffd1796627e5e3ecbe37a0ec51e7f01c84"
+  },
+  "archived_predictions": {
+    "native": {
+      "path": "/home/remote/lichen/code/AgriMoE/AgriMoE/outputs/native_dense_joint_pilot_gpu5_20261004_v2/native_predictions.json",
+      "sha256": "b94f26ba73eb4fe4e4f1746ed80b5d2337a2fc7affae1c3a453d724fefa3d7cb"
+    },
+    "native_lora": {
+      "path": "/home/remote/lichen/code/AgriMoE/AgriMoE/outputs/native_dense_joint_pilot_gpu5_20261004_v2/native_lora_predictions.json",
+      "sha256": "1f9e04199a15fd6797e41208e80a761d8de8a134ebd55e12bc2133f1657c08e0"
+    }
+  },
+  "implementation": [
+    {
+      "path": "scripts/replay_native_streaming_gpu4.py",
+      "sha256": "3cefe2abe4994db032c23896181f847697bc4214d4f3e32097e12e2fdb98d010"
+    },
+    {
+      "path": "agrimoe/models/language/native_bf16_streaming.py",
+      "sha256": "88cb4353518338dd83c99f97e892f5f79f1df14996d5f8b879051f5d35b58143"
+    },
+    {
+      "path": "scripts/confirm_native_dense_gpu4.py",
+      "sha256": "5eb6f2aad2cd8c895a9ba6576951ac190c0f35c12c3c7d422cc2375cb8f15b33"
+    },
+    {
+      "path": "scripts/native_dense_joint_pilot_gpu5.py",
+      "sha256": "7a07d848f37d1a73f0302c9116e65100a04f5f673d943aa40660ed95affea658"
+    },
+    {
+      "path": "scripts/replay_native_streaming_gpu3.py",
+      "sha256": "e1aa85a4e01acd2bf1028fdacec42834a0d7f123a87831fd7b0f1bb7e7ff8379"
+    },
+    {
+      "path": "tests/test_replay_native_streaming_gpu3.py",
+      "sha256": "a5f788a00ec6cdd0bd06ae8f45b27b6406444ecdd05466bc16d76b0be210fedc"
+    },
+    {
+      "path": "scripts/replay_native_streaming_gpu3_v2.py",
+      "sha256": "7b43277eb32ed712352951ae652d46192e281482261c426670873137864a0c14"
+    },
+    {
+      "path": "scripts/native_streaming_frozen_guard.py",
+      "sha256": "abac80069c62fcaa7471d137d96b9a7a2f4b50f37135ef6b28c56fac15afc474"
+    },
+    {
+      "path": "tests/test_native_streaming_frozen_guard.py",
+      "sha256": "20c90d8f63d3bac89d1077eee3669799ed6c673a245db2c68c1cfbadc921b983"
+    },
+    {
+      "path": "tests/test_replay_native_streaming_gpu3_v2.py",
+      "sha256": "c108a6025e0592983fcf82d768fb921cc0e2c78e8b99b630da5d14114fc735b7"
+    },
+    {
+      "path": "scripts/replay_native_resident_gpu2_isolated.py",
+      "sha256": "0381d4ee26f14ba8f639d01ad43cb1a463164badbb2d42fd7d8e0ace1bf241fe"
+    },
+    {
+      "path": "scripts/native_bf16_resident.py",
+      "sha256": "c82ef9ed292be314b5449c9f747010d348a89af7e14e8fc5064da99ab265c3f8"
+    },
+    {
+      "path": "agrimoe/models/formal_vlm/qwen.py",
+      "sha256": "1cab055d7aae1e00eb45570d0bdcf37bfb9719058ca0c0d0caf0f13c3993003c"
+    },
+    {
+      "path": "scripts/native_streaming_frozen_guard.py",
+      "sha256": "abac80069c62fcaa7471d137d96b9a7a2f4b50f37135ef6b28c56fac15afc474"
+    },
+    {
+      "path": "tests/test_replay_native_resident_gpu2_isolated.py",
+      "sha256": "f94dbc2ce1ee68fd2600b8b1ddf3cedc174ed6e9d743ea281d672bef08104f46"
+    }
+  ],
+  "output": "outputs/native_resident_gpu2_isolated_replay_20261010_v1",
+  "scope": "Transport-only separate-process resident BF16 replay of fixed archived5+5 requests; no current400cohort inputs, references, performance selection or parameter updates",
+  "shared_gpu_allowed": false,
+  "parent_registration": {
+    "path": "configs/formal_comparisons/stage3/native_bf16_streaming_replay_20261004_v1.json",
+    "sha256": "ba7dcb2f5bff864c4aba6afeb912c9aaa3909de7340fc72385758eb6a7b52bc3"
+  },
+  "supersedes_failure": {
+    "path": "logs/native_streaming_gpu3_version_counter_failure_20261008_v1.json",
+    "sha256": "df65c8ed7bb7216c56f6cf7cdc625803ad530f93a50f19794548b4783b91137e"
+  },
+  "streaming_equivalence_report": {
+    "path": "outputs/native_bf16_streaming_engineering_replay_gpu3_20261008_v2/replay_report.json",
+    "sha256": "cf95be1e96939514b21121e2e94875aa988f7d694e5444ceaf1c2295c82e902f"
+  }
+}

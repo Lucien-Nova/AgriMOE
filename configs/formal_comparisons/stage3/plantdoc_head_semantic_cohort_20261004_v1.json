@@ -1,0 +1,28 @@
+{
+  "status": "PLANTDOC_HEAD_SEMANTIC_COHORT_REGISTERED",
+  "model_forwards": 0,
+  "quota_per_stratum": 100,
+  "official_test_allowed": false,
+  "sampling": "all author crops; content-hash rank, crop-balanced round robin; one image one question; no fit inventory coverage or model outputs used",
+  "clean_inventory": {
+    "path": "outputs/plantdoc_official_cpu_audit_20261004_v1/strict_unflagged_candidate_manifest.json",
+    "sha256": "8a5ed6e7ad397239f2b36b333a76508fd8e754173b3567e3d43c398f62393384"
+  },
+  "freeze_manifest": {
+    "path": "outputs/w35_head_confirmation_freeze_20261004_v1/freeze.json",
+    "sha256": "a890dd8bcf5f20a7999e4d51da6d609091e376538b4d225dc69e7dcbe24faad5"
+  },
+  "author_healthy_taxonomy_evidence": "PlantDoc paper Table1/Figures: ten healthy leaf classes; class-label convention only, not independently verified biological health",
+  "author_source_paper": "https://arxiv.org/abs/1911.10317",
+  "output": "outputs/plantdoc_head_semantic_confirmation_cohort_20261004_v1",
+  "implementation": [
+    {
+      "path": "scripts/prepare_plantdoc_head_confirmation.py",
+      "sha256": "a4ea12297beb4bdad23ad72de8ad81e227f31777a92b0cfe1c37c1b6eecee102"
+    },
+    {
+      "path": "scripts/plantdoc_semantic_schema.py",
+      "sha256": "e001bfde8fdf52e4d8cbf4364644f2bba08647dd581f2c5925b9e0eedcef8703"
+    }
+  ]
+}

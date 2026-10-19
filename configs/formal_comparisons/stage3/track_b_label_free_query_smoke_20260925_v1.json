@@ -1,0 +1,41 @@
+{
+  "schema_version": 1,
+  "status": "TRACK_B_LABEL_FREE_TASK_TEXT_SMOKE_REGISTERED",
+  "scope": "Train-only four previously unseen-to-TrackB images, one zero-init task/question gate update and parent replay, no Test",
+  "test_allowed": false,
+  "holdout_allowed": false,
+  "seed": 20260911,
+  "sample_count": 4,
+  "gate_lr": 0.0001,
+  "gpu_uuid": "GPU-6277c062-34f6-99c8-c94b-728ea2a63b82",
+  "parent_protocol": {
+    "path": "/home/remote/lichen/code/AgriMoE/AgriMoE/configs/formal_comparisons/stage3/track_b_train_only_factors_20260924_v2.json",
+    "sha256": "896e55074f7a96665ebd152cf349fa9a98b574a3e37c3ebf20f57579e407a5c2"
+  },
+  "parent_identity": {
+    "path": "/home/remote/lichen/code/AgriMoE/AgriMoE/outputs/track_b_train_only_factors_20260924_v1/identity.json",
+    "sha256": "f4a4b0ab909eab7057034bfda75acee98a3f2c6805394e41e74b897398b5d69a"
+  },
+  "implementation": [
+    {
+      "path": "/home/remote/lichen/code/AgriMoE/AgriMoE/scripts/smoke_track_b_label_free_query_gpu5.py",
+      "sha256": "21165fd2e9564de27bcb4f75b9a71ed1ec7f23d0f87bc983685e1348db4a3b99"
+    },
+    {
+      "path": "/home/remote/lichen/code/AgriMoE/AgriMoE/tests/test_smoke_track_b_label_free_query_gpu5.py",
+      "sha256": "897f54db1e145fbaa6eb9ec609bb8023251612ae22e3b07a28f47c0bf7147a90"
+    }
+  ],
+  "output": "outputs/track_b_label_free_query_smoke_gpu5_20260925_v1",
+  "constraints": {
+    "old_track_b_train_hashes_excluded": true,
+    "previous_train_only_72_excluded": true,
+    "source": "audited 80k PlantExpertVQA Train image manifest",
+    "oracle_concepts_model_input": false,
+    "stage1_frozen": true,
+    "qwen_base_frozen": true,
+    "only_text_gate_trainable": true,
+    "parent_equivalence_before_update_required": true,
+    "no_development_or_test_access": true
+  }
+}

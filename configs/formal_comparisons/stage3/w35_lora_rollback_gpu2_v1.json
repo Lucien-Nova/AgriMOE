@@ -1,0 +1,78 @@
+{
+  "status": "TRAIN_LORA_ROLLBACK_REGISTERED",
+  "registered_at": "2026-09-07T17:09:24.750717+00:00",
+  "sample_count": 332,
+  "cases": [
+    "original_adapter_lr",
+    "original_adapter_lr_lora_step0"
+  ],
+  "rollback_role": "lora",
+  "source_steps": [
+    0,
+    10
+  ],
+  "sample_request_budget": 664,
+  "decoder_variant": "aligned_native",
+  "visual_condition": "matched",
+  "seed": 20260907,
+  "parameter_updates": 0,
+  "development_forwards": 0,
+  "test_forwards": 0,
+  "automatic_promotion": false,
+  "cuda_memory_fraction": 0.45,
+  "torch_num_threads": 1,
+  "gpu_uuid": "GPU-dbb4587e-0877-e8d9-dd1c-a1745db5d1f0",
+  "minimum_free_mib_at_launch": 24000,
+  "input_config": {
+    "path": "configs/formal_comparisons/stage3/w35_visual_dependence_gpu2_v1.json",
+    "sha256": "8fcee59d1f166d4f4d6f45808145835e7a57d29172f6f156723aaa5524f36498"
+  },
+  "input_cpu_audit": {
+    "path": "outputs/w35_visual_dependence_20260907_v1/cpu_audit.json",
+    "sha256": "e0174d9da3029c5b4210e7697b9508030ab28ebd9ae428fc1a98d3ac6921f49e"
+  },
+  "input_result": {
+    "path": "outputs/w35_visual_dependence_20260907_v1/result.json",
+    "sha256": "105467c7fd0bcef16174ae490f731cc30eb7263d0b70795024a6c1233292e98a"
+  },
+  "input_completion": {
+    "path": "outputs/w35_visual_dependence_20260907_v1/completion.json",
+    "sha256": "f41c1b84c43ae3846272e776faab4906d33797c440b9521c322f7c70a69e0236"
+  },
+  "snapshot_index": {
+    "path": "outputs/w35_lr_control_gpu2_20260907_v3/original_adapter_lr_snapshots.json",
+    "sha256": "33f683dc23dce71b488bb47ba2f095bf14bb0eb64fc21ddc39b19220e3267100"
+  },
+  "step0": {
+    "path": "outputs/w35_lr_control_gpu2_20260907_v3/original_adapter_lr_step_0000_delta.pt",
+    "sha256": "21ade2a6086e045e05182270ce12d4b44aa706ceafeb73a97a26cca1e53433ae"
+  },
+  "step10": {
+    "path": "outputs/w35_lr_control_gpu2_20260907_v3/original_adapter_lr_step_0010_delta.pt",
+    "sha256": "29d90d16f7fdb9ef3167abca99002e42f2abb04c963e4717d3fe0104943200e6"
+  },
+  "implementation": [
+    {
+      "path": "scripts/w35_lora_rollback.py",
+      "sha256": "2fdd6c2bdbed6c6b655898b80469f9a8f8e798556b56168df41184d6e44e2ce1"
+    },
+    {
+      "path": "scripts/evaluate_w35_lora_rollback.py",
+      "sha256": "88a179fc37dcee31a2a66efe3cbd3872b18307ff85f21d82768fabde343ab4ab"
+    },
+    {
+      "path": "tests/test_w35_lora_rollback.py",
+      "sha256": "7ce88b8ab1120b58dae67d08c8e16fc52dc8d06d0381b3f44893f26a8cbe45b3"
+    }
+  ],
+  "output": "outputs/w35_lora_rollback_20260908_v1",
+  "logdir": "logs/w35_lora_rollback_gpu2_20260908_v1",
+  "gpu_lock": "logs/w35_lora_rollback_gpu2_20260908_v1/run.lock",
+  "intervention_policy": "Complete frozen W35 parent load, verify all source checkpoint tensors and all393 step0 role tensors exactly. Load393 lowLR-step10 tensors; replay all332 aligned-native matched predictions. Then restore only144 LoRA tensors (1843200 FP32 parameters) from source step0; preserve other249 adapter tensors at step10, all other parameters, buffers, input and decoder. All332 predictions from the composite, no sample-conditioned parameter choices. Restore LoRA to step10 after evaluation and verify exact state; no restoration forwards. Save composite with explicit two-source provenance, not a mislabeled training checkpoint.",
+  "input_policy": "Reuse only unchanged historical332 Train-monitor records/public plans and matched cached visual tokens. CPU source replay rechecks the completed old donor audit as provenance only; no donor is used in new GPU inputs. Clear reference/concepts before inference. Baseline is label-blind all332 replay; raw outputs for both full cases complete before reference attachment/scoring. No Test or new Development forwards.",
+  "reporting_policy": "Report full-case native scores and generation=tokenF1/other=task-correct primary:22 dataset-task-category groups, without answer-mode subdivision. Reuse frozen parent matched metrics with attribution and no new parent forwards. Report all mode/dataset/task differences, class-imbalance limits and no-label output/margin sensitivity. Existing393 delta tensor count includes unchanged tensors; only378 of them changed in step10. This run changes144 LoRA tensors only.",
+  "decision_policy": "Diagnostic only: no automatic training or promotion. A favorable rollback signal requires macro strictly above lowLR10, short no lower, generationF1 no lower, no answer-mode primary drop>0.02 and no dataset primary drop>0.03 versus the same lowLR10 control. This is an engineering screen for considering a separately registered frozen-LoRA training control, not evidence that such training will succeed or an independent validation gate. Failure rejects this particular rollback route; do not sweep additional roles/scales in this run. Always also report parent-relative scores.",
+  "final_gate_policy": "Unchanged complete4867 Development24-group macro>=0.42; generationF1>=0.4174573135829538; short>=0.3894736842105263; no answer-mode drop>0.02 or dataset drop>0.03 versus W28 cross-fitted control;4683 RGB-common separately. No Test tuning or per-reference output selector. No claim of Development-free model ancestry.",
+  "resource_policy": "Single GPU2 launch, allocator45%, free>=24000MiB and>=ceil(total*.45)+3000MiB. This is not hard isolation. No stopping other tasks, no automatic retry or budget expansion; source/frozen files read-only. New output and own nonblocking lock.",
+  "history_scope": "Local bounded review found W22J LoRA-only signed decoder training on frozen W22G, which is not current-parent step10 LoRA rollback. No claim of exhaustive absence across all history; current-state intervention not previously registered in the recent goal/visual/LR artifacts."
+}

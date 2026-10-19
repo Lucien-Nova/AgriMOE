@@ -1,0 +1,71 @@
+{
+  "schema_version": 1,
+  "audit_date": "2026-08-04",
+  "audit_registry": "outputs/formal_comparisons_v1/registry/manual_vlm_upload_audit_v1.json",
+  "audit_registry_sha256": "407fcd72df394aaa947cfc0757bcbe10c2930fb40b0d836d9975f0c715201217",
+  "checksum_manifest": "outputs/formal_comparisons_v1/registry/manual_vlm_upload_sha256_v1.json",
+  "checksum_manifest_sha256": "dadac2edbbc2955e9fac491e1605895abdc3ce15bff0c93cd1163f1fc8c43056",
+  "sealed_test_allowed": false,
+  "gpu_smoke_completed": false,
+  "gpu_smoke_completed_for_runnable_models": true,
+  "gpu_smoke_registry": "outputs/formal_comparisons_v1/registry/stage2_vlm_smoke_gpu7_v1.json",
+  "models": [
+    {
+      "model_id": "geochat_7b",
+      "priority": "P0",
+      "model_path": "../models/baselines/manual_uploads/stage2_vlm/geochat_7b/GeoChat/GeoChat-7B-weight",
+      "code_path": "../third_party/baselines/stage2_vlm/geochat",
+      "status": "READY_GPU_SMOKE_PASS",
+      "blocking_items": [],
+      "smoke_log": "logs/formal_comparisons_v1/smoke/geochat_e2e.log"
+    },
+    {
+      "model_id": "skysensegpt_7b",
+      "priority": "P0",
+      "model_path": "../models/baselines/manual_uploads/stage2_vlm/skysensegpt_7b/SkySensneGPT-7B-weight",
+      "code_path": "../third_party/baselines/stage2_vlm/skysensegpt",
+      "runtime_code_path": "../third_party/baselines/stage2_vlm/geochat",
+      "status": "READY_GPU_SMOKE_PASS",
+      "blocking_items": [],
+      "smoke_log": "logs/formal_comparisons_v1/smoke/skysensegpt_e2e.log"
+    },
+    {
+      "model_id": "rs_llava",
+      "priority": "P1",
+      "model_path": "../models/baselines/manual_uploads/stage2_vlm/rs_llava/RS-LLaVA/RS-llava-v1.5-7b-LoRA",
+      "base_model_path": "../models/baselines/manual_uploads/stage2_vlm/rs_llava/RS-LLaVA/neural-chat-7b-v3-3",
+      "code_path": "../third_party/baselines/stage2_vlm/rs_llava",
+      "status": "READY_GPU_SMOKE_PASS",
+      "blocking_items": [],
+      "smoke_log": "logs/formal_comparisons_v1/smoke/rs_llava_e2e.log"
+    },
+    {
+      "model_id": "rsgpt",
+      "priority": "P1",
+      "base_model_path": "../models/baselines/manual_uploads/stage2_vlm/rsgpt/RSGPT-main/RSGPT-weight/vicuna-13b",
+      "status": "BLOCKED_REPRODUCTION_REQUIRED",
+      "blocking_items": [
+        "RSGPT domain checkpoint checkpoint_4.pth",
+        "reproduction training and checkpoint qualification"
+      ]
+    },
+    {
+      "model_id": "skyeyegpt",
+      "priority": "P1",
+      "model_path": "../models/baselines/manual_uploads/stage2_vlm/skyeyegpt/SkyEyeGPT/SkyEyeGPT.pth",
+      "base_model_path": "../models/baselines/manual_uploads/stage2_vlm/skyeyegpt/SkyEyeGPT/Llama-2-7b-chat-hf",
+      "status": "READY_GPU_SMOKE_PASS",
+      "blocking_items": [],
+      "smoke_log": "logs/formal_comparisons_v1/smoke/skyeyegpt_e2e.log",
+      "runtime_environment": "../.venvs/skyeye"
+    },
+    {
+      "model_id": "agrichat_7b",
+      "priority": "P1",
+      "model_path": "../models/baselines/manual_uploads/stage2_vlm/agrichat_7b/AgriChat_weight",
+      "status": "READY_GPU_SMOKE_PASS",
+      "blocking_items": [],
+      "smoke_log": "logs/formal_comparisons_v1/smoke/agrichat_e2e.log"
+    }
+  ]
+}

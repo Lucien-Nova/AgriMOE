@@ -1,0 +1,55 @@
+{
+  "status": "USER_AUTHORIZED_GPU2_SHARED_EXECUTION",
+  "gpu_uuid": "GPU-dbb4587e-0877-e8d9-dd1c-a1745db5d1f0",
+  "user_authorized_sharing": true,
+  "authorization": "User explicitly allowed GPU2 sharing and requested immediate launch",
+  "memory_fraction": 0.4,
+  "load_min_free_mib": 24000,
+  "resident_min_free_mib": 6000,
+  "approved_processes": [
+    {
+      "pid": 2582127,
+      "uid": 1019,
+      "start_ticks": "113877962"
+    }
+  ],
+  "confirmation": {
+    "path": "configs/formal_comparisons/stage3/native_dense_gpu2_resident_continuation_20261010_v1.json",
+    "sha256": "148b2b2d1e17b27309157a8bc56dad0ac38eac7adadfb85564d34855d22bc4c0"
+  },
+  "warmup": {
+    "path": "configs/development/agrimoe_adaptation_warmup_20261010_v2.json",
+    "sha256": "23deeeecc8b419707a8d6df0ae4a11b2cb5406babc2ab4726c1c5f27885d4046"
+  },
+  "implementation": [
+    {
+      "path": "scripts/run_gpu2_shared_agrimoe.py",
+      "sha256": "894117bfea2ef4e3c8059b405259c361d8ebefde3756ab83bdf03604162d06f3"
+    },
+    {
+      "path": "tests/test_run_gpu2_shared_agrimoe.py",
+      "sha256": "bfb4344f999518270a24045e028736eabab41c307ed06f9c13da8a1c3d4e73c9"
+    },
+    {
+      "path": "scripts/run_gpu2_shared_agrimoe_v2.py",
+      "sha256": "da020b1659c78b020d33b7536086ef7d111076b4ec7695120e7627413ca9edc9"
+    },
+    {
+      "path": "scripts/tune_agrimoe_adaptation_warmup_dev_v2.py",
+      "sha256": "c69a8a921c4a79a134eea17b01a54cb44ddf044c19b02f7efaebad8b4465ff64"
+    },
+    {
+      "path": "tests/test_gpu2_warmup_uuid_compatibility.py",
+      "sha256": "e932080f2f7a7d6e7912566a5dd3d7b96c954b26412145d48bf21a328432cb34"
+    }
+  ],
+  "policy": "Resource-only amendment supersedes original exclusive checks, not scientific configuration; no process termination; new or recycled co-tenant PID or memory shortage stops work",
+  "approved_owner_uids": [
+    1019
+  ],
+  "resource_revision": "Allow registered co-owner process restarts, never other owners; CUDA UUID normalization only; preserve all scientific data,budgets,seed,learning rates and objective",
+  "zero_update_failure_receipt": {
+    "path": "outputs/agrimoe_warmup_dev_20261010_v1/failure.json",
+    "sha256": "1b28906339a0490ad8cb8884c04a521f780e21341f18748de6accb563197e28b"
+  }
+}

@@ -1,0 +1,236 @@
+{
+  "format_version": 1,
+  "status": "AGRIMOE_FULLSCALE_GPU5_V1_AUTHORIZED",
+  "registered_at": "2026-09-15T15:45:00+08:00",
+  "scope": "AgriMoE expanded-data Train-only continuation from the W35 model checkpoint",
+  "scientific_variable": "replace 4 repeats of 23,999 records with 95,996 unique visual groups while preserving 95,996 total exposures and 752 optimizer updates",
+  "data_boundary": {
+    "allowed_source_partitions": [
+      "train"
+    ],
+    "parameter_updates_from": [
+      "train"
+    ],
+    "development_forwards": 0,
+    "retained_or_test_forwards": 0,
+    "formal_test_forwards": 0,
+    "automatic_test_after_training": false
+  },
+  "parents": {
+    "w35_training_protocol": {
+      "path": "/home/remote/lichen/code/AgriMoE/实验方案/AgriMoE_UFT-R2-S_W35答案模式感知解码Development预注册协议_v3.json",
+      "sha256": "9b6cb03082762bf47d9dcdf55ba0d2f8f9e858f0c46aa5a68155851e93f87fdb"
+    },
+    "w35_training_result": {
+      "path": "outputs/uft_r2s_w35_answer_mode_development_v3/result.json",
+      "sha256": "1bbaa0b9b2d5b0eef3b3229d77d6439cade7a6aa2517e8656d3f9c821411a523"
+    },
+    "w35_checkpoint": {
+      "path": "outputs/uft_r2s_w35_answer_mode_development_v3/checkpoint_primary_train_only.pt",
+      "sha256": "02d0297401f3a3a5158adcfd6ec81d89010b95aa60b2a6a0182d8e1469974b01",
+      "optimizer_steps": 300
+    },
+    "stage1_checkpoint": {
+      "path": "outputs/stage1_formal_v1/seed_20260727/phase_b/checkpoint_best.pt",
+      "sha256": "f2ffa5f75ece3be8ada5924fd028c4c952aea1f6c71a36e0edb232fd2194625f"
+    },
+    "dofa_checkpoint": {
+      "path": "../DOFA/checkpoints/hf_repo/DOFA_ViT_base_e100.pth",
+      "sha256": "4720985e42b918ac0307009eb06121a3435d9bbce6fd95446f84824a538165b1"
+    },
+    "concept_vocabulary": {
+      "path": "configs/concepts/agri_vqa_unified_v1.json",
+      "sha256": "2c3e91376551f179ef5184b145e8521a48fd666f6fa1c20d47a021f3396ebe66"
+    },
+    "qwen_model": {
+      "path": "../models/Qwen2.5-3B-Instruct"
+    },
+    "bridge_runtime": {
+      "path": "agrimoe/models/language/qwen_bridge.py",
+      "sha256": "7111b0e424b39deb89165d391cfbfd256ddcee911d638544ab54f3ab4feb9651",
+      "migration": "W35 tensor-compatible runtime with explicitly registered 256-token answer limit"
+    }
+  },
+  "sources": {
+    "plant_parquet": {
+      "path": "../datasets/PlantExpertVQA/data/train.parquet",
+      "sha256": "4420a5a188b61c6eebb165682df181fb90babbf5606d5fac048d2b3a2d05ab76"
+    },
+    "identity_registry": {
+      "path": "outputs/formal_suite_v1/data_registry.parquet",
+      "sha256": "b166aebdf3b3e11336df8d6b6e58be77f2682e6079099b5074ce7f40576ed44b"
+    },
+    "agriculture_vision": {
+      "path": "outputs/uft_data_finalization_v1/agriculture_vision_train.jsonl",
+      "sha256": "6f1c12851bbd1ace077a9dac33c9b7f4379ed1212ad0139efd08081d51d3c43d"
+    },
+    "bigearthnet_manifest": {
+      "path": "../datasets/BigEarthNet-S2/manifests/stage1_formal_v1.json",
+      "sha256": "a24b0b1dd049bd529e4b6fd78f120f8b2ee5b01612adef42c99975de00e1a022"
+    },
+    "bigearthnet_labels": {
+      "path": "../datasets/BigEarthNet-S2/manifests/stage1_formal_v1_labels.json",
+      "sha256": "39a9e71a837fb77ab7b0eb0a7cd65242d2997c1ae5b9497898b56c2550dad42c"
+    },
+    "sickle_table": {
+      "path": "../datasets/SICKLE/selected/sickle_dataset_tabular.csv",
+      "sha256": "6f414d88aa53b13845ef4b44a9da651a13705b2335435275ad41b659a524913c"
+    },
+    "whu_longkou_manifest": {
+      "path": "../datasets/whu_hi/manifests/longkou_stage1_formal_train_v1.json",
+      "sha256": "054ca4293a9ec6f893153a5506d886ea61d0a5ac89523e2d27d89d284980d176"
+    }
+  },
+  "manifest": {
+    "output_dir": "outputs/agrimoe_fullscale_data_20260915_v1",
+    "index": "outputs/agrimoe_fullscale_data_20260915_v1/index.json",
+    "ready_marker": "outputs/agrimoe_fullscale_data_20260915_v1/cpu_preflight_pass.json",
+    "selection_namespace": "agrimoe-plant-rgb-core-spectral-v1",
+    "total_records": 95996,
+    "unique_visual_groups": 95996,
+    "shard_count": 4,
+    "records_per_shard": 23999,
+    "per_shard_dataset_quotas": {
+      "PlantExpertVQA": 20000,
+      "Agriculture-Vision": 2499,
+      "BigEarthNet-S2": 1000,
+      "SICKLE": 400,
+      "WHU-Hi": 100
+    },
+    "dataset_quotas": {
+      "PlantExpertVQA": 80000,
+      "Agriculture-Vision": 9996,
+      "BigEarthNet-S2": 4000,
+      "SICKLE": 1600,
+      "WHU-Hi": 400
+    },
+    "answer_mode_quotas": {
+      "generation": 61000,
+      "short": 30215,
+      "multi_choice": 4499,
+      "numeric": 282,
+      "choice": 0,
+      "numeric_range": 0,
+      "bbox": 0
+    }
+  },
+  "cache": {
+    "output_dir": "outputs/agrimoe_fullscale_cache_20260915_v1",
+    "complete_marker": "outputs/agrimoe_fullscale_cache_20260915_v1/cache_complete.json",
+    "chunk_size": 128,
+    "dofa_source_root": "../DOFA",
+    "sickle_root": "../datasets/SICKLE/selected",
+    "whu_manifest": "../datasets/whu_hi/manifests/longkou_stage1_formal_train_v1.json",
+    "bigearthnet_manifest": "../datasets/BigEarthNet-S2/manifests/stage1_formal_v1.json",
+    "bigearthnet_labels": "../datasets/BigEarthNet-S2/manifests/stage1_formal_v1_labels.json"
+  },
+  "training": {
+    "seed": 20260830,
+    "micro_batch_size": 1,
+    "gradient_accumulation_steps": 128,
+    "nominal_effective_batch_size": 128,
+    "total_sample_exposures": 95996,
+    "total_optimizer_steps": 752,
+    "precision": "bfloat16",
+    "max_sequence_tokens": 1024,
+    "max_answer_tokens": 256,
+    "optimizer": {
+      "name": "AdamW",
+      "betas": [
+        0.9,
+        0.999
+      ],
+      "eps": 1e-08,
+      "weight_decay": 0.01
+    },
+    "max_grad_norm": 1.0,
+    "warmup_ratio_per_phase": 0.05,
+    "checkpoint_interval_optimizer_steps": 25,
+    "answer_mode_loss_weights": {
+      "generation": 1.0,
+      "short": 1.5,
+      "multi_choice": 1.5,
+      "numeric": 1.25,
+      "choice": 1.5,
+      "numeric_range": 1.25,
+      "bbox": 1.25
+    },
+    "ranking": {
+      "margin": 0.2,
+      "gold_ce_weight": 0.5,
+      "ranking_weight": 0.5,
+      "disabled_modes": [
+        "multi_choice",
+        "numeric",
+        "numeric_range",
+        "short",
+        "bbox"
+      ]
+    },
+    "phases": [
+      {
+        "name": "expanded_adapter_alignment",
+        "manifest_shards": [
+          0
+        ],
+        "sample_exposures": 23999,
+        "optimizer_steps": 188,
+        "train_roles": [
+          "w25_summary_adapter",
+          "bridge",
+          "residual",
+          "lora",
+          "expert_adapter"
+        ],
+        "top_decoder_layer_count": 0,
+        "learning_rates": {
+          "w25_summary_adapter": 2e-05,
+          "bridge": 2e-06,
+          "residual": 2e-06,
+          "lora": 1e-06,
+          "expert_adapter": 2e-06
+        }
+      },
+      {
+        "name": "expanded_top_decoder_alignment",
+        "manifest_shards": [
+          1,
+          2,
+          3
+        ],
+        "sample_exposures": 71997,
+        "optimizer_steps": 564,
+        "train_roles": [
+          "w25_summary_adapter",
+          "bridge",
+          "residual",
+          "lora",
+          "expert_adapter",
+          "top_decoder"
+        ],
+        "top_decoder_layer_count": 8,
+        "learning_rates": {
+          "w25_summary_adapter": 1e-05,
+          "bridge": 1e-06,
+          "residual": 1e-06,
+          "lora": 5e-07,
+          "expert_adapter": 1e-06,
+          "top_decoder": 1e-07
+        }
+      }
+    ]
+  },
+  "execution": {
+    "physical_gpu_index": 5,
+    "gpu_uuid": "GPU-6277c062-34f6-99c8-c94b-728ea2a63b82",
+    "allow_preexisting_foreign_processes": true,
+    "maximum_preexisting_foreign_memory_mib": 8192,
+    "minimum_free_memory_mib_at_launch": 36000,
+    "minimum_reserved_memory_mib": 8192,
+    "cuda_process_memory_fraction": 0.65,
+    "output_dir": "outputs/agrimoe_fullscale_training_20260915_v1",
+    "log_dir": "logs/agrimoe_fullscale_gpu5_20260915_v1",
+    "no_automatic_retry_after_science_failure": true,
+    "protect_external_processes": true
+  }
+}

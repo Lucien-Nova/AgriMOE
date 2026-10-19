@@ -1,0 +1,20 @@
+{
+  "status": "DEVELOPMENT_EVALUATOR_IMPLEMENTATION_SEALED_BEFORE_FORWARD",
+  "evaluation_config": {
+    "path": "configs/development/agrimoe_balanced_expansion_evaluation_20261012_v1.json",
+    "sha256": "a3e94a606867bee7e6c7abf1809845afb8dc5bf39f805c03fadb632edba9b2f1"
+  },
+  "implementation": [
+    {
+      "path": "scripts/evaluate_agrimoe_balanced_expansion_dev.py",
+      "sha256": "43afbc82e5f3bed5bbc7aa2a843bf02c2aed60723e995002fb34a789d5793bbb"
+    },
+    {
+      "path": "tests/test_evaluate_agrimoe_balanced_expansion_dev.py",
+      "sha256": "fc71cba3ad8c0eedace7a78e66e5f3e4794a06a98f863bc08b66c034d693ae4c"
+    }
+  ],
+  "tests_passed": 11,
+  "forward_count_at_seal": 0,
+  "prediction_overwrite_allowed": false
+}

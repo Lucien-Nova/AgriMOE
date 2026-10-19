@@ -1,0 +1,176 @@
+{
+  "schema_version": 1,
+  "created_at": "2026-08-15T13:25:00+08:00",
+  "scope": "All locally available external VLM training and best-weight evaluation matrix",
+  "state": "ALL_AVAILABLE_MODELS_QUEUED_TEST_SEALED",
+  "sealed_test_allowed": false,
+  "common_data": {
+    "path": "configs/formal_comparisons/stage2/track_b_data_contract_v1.json",
+    "sha256": "496ff9f25eab8161501a2da51a64ca9ce85ed75bd221b838448e4d38808ff73a",
+    "records_per_epoch": 23999,
+    "datasets": ["CDDM", "PlantExpertVQA"]
+  },
+  "common_prompt": {
+    "path": "configs/formal_comparisons/stage2/formal_prompt_decoding_contract_v1.json",
+    "sha256": "d7c922d4820291d1fa532e3c02c999eec68307c8843e5342b55f091f5f225e00",
+    "answer_modes": [
+      "choice",
+      "multi_choice",
+      "numeric",
+      "numeric_range",
+      "bbox",
+      "short",
+      "generation"
+    ]
+  },
+  "gpu_lanes": [
+    {
+      "gpu": 4,
+      "tmux": "external_u1_qwen_gpu4",
+      "queue": [
+        "qwen2_5_vl_3b_instruct",
+        "rs_llava",
+        "agrillava_reproduction_decontaminated"
+      ]
+    },
+    {
+      "gpu": 1,
+      "tmux": "external_u1_llava_gpu1",
+      "queue": ["llava_v1_5_7b"]
+    },
+    {
+      "gpu": 2,
+      "tmux": "external_u0_geo_gpu2",
+      "queue": ["geochat_7b"]
+    },
+    {
+      "gpu": 0,
+      "tmux": "external_u0_skysense_gpu0",
+      "queue": ["skysensegpt_7b"]
+    }
+  ],
+  "controlled_adaptation": [
+    {
+      "model_id": "qwen2_5_vl_3b_instruct",
+      "report_track": "U1_COMPUTE_BOUNDED",
+      "config": "configs/formal_comparisons/stage2/external_upper_qwen_u1_v1.json",
+      "config_sha256": "cbae4a338c0b9aab88ac94e424f7fb62e9f8bcc4f6c170f6fa4a6f969c205685",
+      "status": "COMPLETED_SELECTED_EPOCH_07"
+    },
+    {
+      "model_id": "llava_v1_5_7b",
+      "report_track": "U1_COMPUTE_BOUNDED",
+      "config": "configs/formal_comparisons/stage2/external_upper_llava_u1_v1.json",
+      "config_sha256": "b7af5debbad1fea1d5e00698fc94ef4555aecba9bbb2c79bf8f0454cbcedc53a",
+      "status": "COMPLETED_SELECTED_EPOCH_08"
+    },
+    {
+      "model_id": "geochat_7b",
+      "report_track": "B_EXTENSION_NATIVE_2048",
+      "config": "configs/formal_comparisons/stage2/external_upper_geochat_u0_v1.json",
+      "config_sha256": "92894de238a5f52fb56aca532f91fc8bb0666c8638e37b8d6ad9766041d4cdc4",
+      "status": "RUNNING_GPU2"
+    },
+    {
+      "model_id": "skysensegpt_7b",
+      "report_track": "B_EXTENSION_NATIVE_2048",
+      "config": "configs/formal_comparisons/stage2/external_upper_skysense_u0_v1.json",
+      "config_sha256": "38637b81e93b019263e3cd7e8316b6803062e1963d32dfb6e2eb9fd5697498c1",
+      "status": "RUNNING_GPU0"
+    },
+    {
+      "model_id": "rs_llava",
+      "report_track": "C_TARGET_ADAPTATION_UPPER_BOUND",
+      "config": "configs/formal_comparisons/stage2/external_upper_rs_llava_u0_v1.json",
+      "config_sha256": "2b76296e5016c494d1b9323868e2c4a128870ac6af8938136e95cd5e6d0b978f",
+      "status": "COMPLETED_SELECTED_EPOCH_04"
+    },
+    {
+      "model_id": "agrillava_reproduction_decontaminated",
+      "report_track": "C_TARGET_ADAPTATION_UPPER_BOUND",
+      "config": "configs/formal_comparisons/stage2/external_upper_agrillava_u0_v1.json",
+      "config_sha256": "5c2c427a940f7618402782ac71b3c946b4312ec10bbe850480ab7e76bdae9feb",
+      "status": "RUNNING_GPU4"
+    }
+  ],
+  "best_weight_native_jobs": [
+    {
+      "model_id": "skyeyegpt",
+      "identity": "uploaded domain adapter",
+      "training_action": "KEEP_OFFICIAL_DOMAIN_WEIGHT",
+      "execution_action": "SHARED_PROMPT_CALIBRATION_THEN_TRACK_C_EVALUATION",
+      "status": "RUNNING_CALIBRATION_GPU6"
+    },
+    {
+      "model_id": "agrichat_7b",
+      "identity": "uploaded agricultural OneVision adapter",
+      "training_action": "KEEP_OFFICIAL_DOMAIN_WEIGHT",
+      "execution_action": "SHARED_PROMPT_CALIBRATION_THEN_TRACK_C_EVALUATION",
+      "status": "RUNNING_CALIBRATION_GPU1"
+    },
+    {
+      "model_id": "rsgpt_reproduction",
+      "identity": "audited five-epoch local reproduction",
+      "training_action": "KEEP_REPRODUCTION_WEIGHT",
+      "execution_action": "SHARED_PROMPT_CALIBRATION_THEN_TRACK_C_EVALUATION",
+      "status": "RUNNING_CALIBRATION_GPU3"
+    }
+  ],
+  "native_calibration_execution": {
+    "job": "outputs/formal_comparisons_v1/external_native/calibration_job_v1.json",
+    "job_sha256": "816d10ce1d962eb1a62f53005c2a7334a224cc389dee97eedbff98a7699751e2",
+    "record_count": 2283,
+    "reference_crosses_model_boundary": false,
+    "launcher": "scripts/launch_external_native_watchers.sh",
+    "lane_runner": "scripts/run_external_native_after_adaptation.sh",
+    "smoke_records_per_model": 1,
+    "scoring_environment": "GFM common scorer after native process exits"
+  },
+  "excluded": [
+    {
+      "model_id": "earthgpt",
+      "status": "EXCLUDED_NO_EXECUTABLE_OFFICIAL_CHECKPOINT"
+    }
+  ],
+  "identity_policy": {
+    "track_b_models_share_train_budget": true,
+    "track_c_target_adaptation_is_reported_separately": true,
+    "official_or_reproduced_domain_weights_are_not_silently_overwritten": true,
+    "test_results_cannot_select_or_modify_any_recipe": true
+  },
+  "implementation": {
+    "unified_cli": {
+      "path": "scripts/run_external_vlm_unified.py",
+      "sha256": "30c2d2a6baa2dd9cb968a14a79478c01d8ad9bc192945e142c4d09842c8092e9"
+    },
+    "resumable_recipe": {
+      "path": "scripts/run_external_vlm_recipe.sh",
+      "sha256": "1a5ab99f05d8e20f26666fba8fa69da2bec322e0ac6894f0e5af75ff0dfd6cdd"
+    },
+    "domain_llava_wrapper": {
+      "path": "agrimoe/models/formal_vlm/domain_llava.py",
+      "sha256": "4de4ae3d473bdb5ffd0188cf0e4ab2ec672ee6f466cd11d2fc4b36cc2df07e82"
+    },
+    "continuation_trainer": {
+      "path": "agrimoe/trainers/external_upper.py",
+      "sha256": "0d371892cbb1aada1d43f8fa2b9463d41e3c644329c0957f739a00c05ecc8405"
+    },
+    "native_job_builder": {
+      "path": "scripts/prepare_external_native_calibration.py",
+      "sha256": "fa1e5297c74cdba380e39e272b4bf6f1790670f5a14cdd6ae8010bb2efd3eeb3"
+    },
+    "native_workers": {
+      "agrichat": "d93f282272dfdc35bd92872fe85458f781ca9c4c85890d2b07dfab3028c53928",
+      "skyeyegpt": "36e3eef55b669ed9e9033f50be0de1e8c222b582de34e00fae212e9357cb57e8",
+      "rsgpt": "52365b1aeea749b64a2ba687c4450c6fdb3480c12bc31cc889f97388804ad0ab"
+    },
+    "native_scorer": {
+      "path": "scripts/score_external_native_calibration.py",
+      "sha256": "4aba717fce6fc8ae145f7ce026639381fc762fd5cb922611256a8149a02a5eed"
+    },
+    "native_lane_runner": {
+      "path": "scripts/run_external_native_after_adaptation.sh",
+      "sha256": "16413df87f096c63c64af01a62df5e7282041835615648d9254f2daede2b982d"
+    }
+  }
+}

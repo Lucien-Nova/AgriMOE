@@ -1,0 +1,22 @@
+{
+  "registration": {
+    "path": "configs/development/agrimoe_diagnostics_20261012_v1.json",
+    "sha256": "f0a50ce79d95f8a16d1d98d10c329c39320a39726101264dc5958126a877f2c2"
+  },
+  "run_config": {
+    "path": "outputs/stage3_agrimoe_track_b_formal_v1/seed_20260911/run_config.json",
+    "sha256": "be44062ba0bbafcecd428e1fbf8875290aa31a72442c1054e7789b7d5c048a6b"
+  },
+  "checkpoint": {
+    "path": "outputs/stage3_agrimoe_track_b_formal_v1/seed_20260911/checkpoint_epoch_01.pt",
+    "sha256": "5d96515d01e38d68987f673ea6d5e9426447860b1d4bd8613c322cd9580e06be"
+  },
+  "output_dir": "outputs/agrimoe_visual_dependence_20261012_v1",
+  "resource": {
+    "physical_gpu": 1,
+    "gpu_uuid": "GPU-abd59f3c-32e3-aeca-8b87-94720edc5d25",
+    "memory_fraction": 0.7,
+    "minimum_free_memory_mib": 30000
+  },
+  "batch_size": 2
+}

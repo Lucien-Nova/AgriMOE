@@ -1,0 +1,130 @@
+{
+  "schema_version": 3,
+  "status": "EXTERNAL_FORMAL_TEST_READABLE_FINAL_V3_REGISTERED",
+  "scope": "CPU-only descriptive aggregation of all completed three-seed external formal Test predictions",
+  "output": "outputs/external_formal_test_metrics_readable_20260915_v3",
+  "scorer": {
+    "path": "agrimoe/evaluation/formal_vlm.py",
+    "sha256": "52e0c709a428ea4580abcccf0e0e04d512bc5044b09a71438f477cc00fa977a3",
+    "function": "score_prediction_rows"
+  },
+  "completed_sources": [
+    {
+      "name": "qwen_seed_20260911",
+      "display_model": "Qwen-VL",
+      "model_id": "qwen2_5_vl_3b_instruct",
+      "seed": 20260911,
+      "summary": {
+        "path": "outputs/external_track_b_formal_test_r3/qwen/seed_20260911/formal_test_summary.json",
+        "sha256": "9787299055a8cf3dbd777e9ea906f8a6abc51423121cac63561a86a7f082ab9a"
+      },
+      "predictions": {
+        "path": "outputs/external_track_b_formal_test_r3/qwen/seed_20260911/predictions.jsonl",
+        "sha256": "08ea49b1f537e76f0b52c0c003a027b8563a7649a288b8a7f5ad663351c03fe9"
+      }
+    },
+    {
+      "name": "qwen_seed_20260912",
+      "display_model": "Qwen-VL",
+      "model_id": "qwen2_5_vl_3b_instruct",
+      "seed": 20260912,
+      "summary": {
+        "path": "outputs/external_track_b_gpu3_remaining_20260908_v1/qwen/seed_20260912/formal_test_summary.json",
+        "sha256": "0f8ab561b447d0153000c04becd87db05b9e1d7af81661a201e40d483e9c9dc9"
+      },
+      "predictions": {
+        "path": "outputs/external_track_b_gpu3_remaining_20260908_v1/qwen/seed_20260912/predictions.jsonl",
+        "sha256": "32ce60131339defe3f04476ddd80d7771f8d4019b0b5ad50ccc5e8d4aea3bafd"
+      }
+    },
+    {
+      "name": "qwen_seed_20260913",
+      "display_model": "Qwen-VL",
+      "model_id": "qwen2_5_vl_3b_instruct",
+      "seed": 20260913,
+      "summary": {
+        "path": "outputs/external_track_b_shared_test_20260908_v1/qwen/seed_20260913/formal_test_summary.json",
+        "sha256": "11989fe54d66cd85680049bc794dae06edf82dc15bc7460094125924e7e6ee7d"
+      },
+      "predictions": {
+        "path": "outputs/external_track_b_shared_test_20260908_v1/qwen/seed_20260913/predictions.jsonl",
+        "sha256": "1f6e8e1e9cfc61bc4856953c1596c8fd5de46c2f11ddeb68c9a2f1240d815bae"
+      }
+    },
+    {
+      "name": "llava_seed_20260911",
+      "display_model": "LLaVA-1.5-7B",
+      "model_id": "llava_v1_5_7b",
+      "seed": 20260911,
+      "summary": {
+        "path": "outputs/external_track_b_formal_test_r2/llava/seed_20260911/formal_test_summary.json",
+        "sha256": "e67ef7fa644115e017e3c0a80f00e8d3912c443dbccfd6a1106e276fe72d9da3"
+      },
+      "predictions": {
+        "path": "outputs/external_track_b_formal_test_r2/llava/seed_20260911/predictions.jsonl",
+        "sha256": "3d511a48b9616f3d1412f7ad1420797f8e7cf08eb3973f7a422a042f472dc59a"
+      }
+    },
+    {
+      "name": "llava_seed_20260912",
+      "display_model": "LLaVA-1.5-7B",
+      "model_id": "llava_v1_5_7b",
+      "seed": 20260912,
+      "summary": {
+        "path": "outputs/external_llava_seed12_resume_gpu4_20260914_v5/formal_test_summary.json",
+        "sha256": "138f68f22f9d4d6c2e6781a30406f08a1a4dc0f83c4e20ea020584331d46f1ad"
+      },
+      "predictions": {
+        "path": "outputs/external_llava_seed12_resume_gpu4_20260914_v5/predictions.jsonl",
+        "sha256": "2fc94a3719cc9ff0023f9c4e5f401702c33d1b074dd96d838b8b7fb74d0a378d"
+      }
+    },
+    {
+      "name": "llava_seed_20260913",
+      "display_model": "LLaVA-1.5-7B",
+      "model_id": "llava_v1_5_7b",
+      "seed": 20260913,
+      "summary": {
+        "path": "outputs/external_llava_seed13_resume_gpu4_20260910_v2/formal_test_summary.json",
+        "sha256": "ea0c9c1d577216019a53c2c0e22525089a7c9d598af421c8878b20c97b565e8f"
+      },
+      "predictions": {
+        "path": "outputs/external_llava_seed13_resume_gpu4_20260910_v2/predictions.jsonl",
+        "sha256": "2cf9e9c56734772463858fcdcc7c1561d2e947298cfd57bc77c510bf3387b289"
+      }
+    }
+  ],
+  "expected": {
+    "sample_count_per_completed_seed": 188743,
+    "dataset_counts": {
+      "AgMMU": 768,
+      "AgroMind": 22049,
+      "CDDM": 1168,
+      "EarthVQA": 55893,
+      "PlantExpertVQA": 108865
+    },
+    "answer_mode_counts": {
+      "bbox": 620,
+      "choice": 14422,
+      "generation": 88624,
+      "multi_choice": 1823,
+      "numeric": 3976,
+      "numeric_range": 11683,
+      "short": 67595
+    },
+    "dataset_task_groups": 34,
+    "dataset_task_mode_strata": 45,
+    "completed_seed_counts": {
+      "Qwen-VL": 3,
+      "LLaVA-1.5-7B": 3
+    }
+  },
+  "policy": {
+    "cpu_only": true,
+    "new_model_forwards": 0,
+    "parameter_updates": 0,
+    "prediction_modifications": 0,
+    "test_based_selection": false,
+    "sample_standard_deviation_ddof": 1
+  }
+}

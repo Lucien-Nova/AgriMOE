@@ -1,0 +1,24 @@
+{
+  "version": "cddm-v1",
+  "categories": {
+    "crop": [
+      "apple", "bell_pepper", "blueberry", "cherry", "corn", "grape", "orange",
+      "peach", "potato", "pumpkin", "raspberry", "rice", "soybean", "strawberry",
+      "tomato", "wheat"
+    ],
+    "organ": ["leaf"],
+    "symptom": [],
+    "disease": [
+      "alternaria_blotch", "bacterial_leaf_blight", "bacterial_spot", "black_rot",
+      "blast", "brown_spot", "cedar_apple_rust", "citrus_greening", "early_blight",
+      "esca", "frog_eye_leaf_spot", "grey_spot", "healthy", "late_blight",
+      "leaf_blight", "leaf_mold", "leaf_rust", "leaf_scorch", "leaf_smut",
+      "leaf_spot", "loose_smut", "mosaic_virus", "northern_leaf_blight",
+      "powdery_mildew", "root_rot", "scab", "septoria_leaf_spot", "spider_mites",
+      "stem_rust", "stripe_rust", "target_spot", "tungro", "yellow_leaf_curl_virus"
+    ],
+    "growth": [],
+    "spatial": [],
+    "spectral": []
+  }
+}

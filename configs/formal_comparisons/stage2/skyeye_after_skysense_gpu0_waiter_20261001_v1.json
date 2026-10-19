@@ -1,0 +1,26 @@
+{
+  "status": "SKYEYE_AFTER_SKYSENSE_GPU0_WAITER",
+  "scope": "Physical GPU-only amendment; resume existing frozen SkyEyeGPT Test prefix after SkySenseGPT predictions complete and runner exits",
+  "parent_lock": "configs/formal_comparisons/stage2/external_single_run_formal_test_v1.json",
+  "parent_lock_sha256": "182522bd652a841d247cf7b7902449904e05a28b8181bec43f635bfab4055ba4",
+  "old_runner_sha256": "ceed015c633036f0cfbcf33bdd2c3e0ba1a2c110ca8c907925d2867fa7e6a037",
+  "current_runner_sha256": "7fe7754c9b478428eefc603e4c98fe1f08ab131964e66e8e764927d9c3d0598a",
+  "model_id": "skyeyegpt",
+  "registered_gpu_uuid": "GPU-7908f748-7881-e0b3-8f8a-2072cefa1d75",
+  "execution_gpu_uuid": "GPU-cda6fe81-63da-c256-362d-226bd355b6e1",
+  "wait_for_model_id": "skysensegpt_7b",
+  "wait_for_pid": 1899254,
+  "minimum_free_mib": 26000,
+  "poll_seconds": 60,
+  "implementation": {
+    "path": "scripts/wait_skyeye_after_skysense_gpu0.py",
+    "sha256": "a83dcaefa1e4be8f70ab4985d943ba334789e789a5c37edfe25032bde47e3971"
+  },
+  "policy": {
+    "old_test_prediction_prefix_retained": true,
+    "test_based_selection": false,
+    "checkpoint_and_decoding_unchanged": true,
+    "optimizer_updates": 0,
+    "other_users_processes_untouched": true
+  }
+}

@@ -1,0 +1,51 @@
+{
+  "schema_version": 1,
+  "scope": "RSGPT reproduction Track B R7 cached-generation Calibration repair",
+  "state": "REGISTERED_CALIBRATION_ONLY",
+  "sealed_test_allowed": false,
+  "parent_training": {
+    "config_path": "configs/formal_comparisons/stage2/rsgpt_track_b_adaptation_r6_fp32_lora_master_v1.json",
+    "config_sha256": "5ff0e87b1c4367dab96d6470d6dd2c0ab23eb11016f2bc114cd1f6cfe03c0798",
+    "runner_path": "scripts/run_rsgpt_track_b_adaptation.py",
+    "runner_sha256": "13e2a0eeb0e7ec4f9133ac37ad7fbb6530225a34bd6d134de95fd54889fce722"
+  },
+  "checkpoint": {
+    "path": "outputs/formal_comparisons_v1/track_b/rsgpt_adaptation_seed20260891_v1/checkpoint_update_0752",
+    "adapter_state_sha256": "2611c69a965deceae73995647c37419a388b15f95a8213f00c91d56b8a81369d",
+    "training_report": "outputs/formal_comparisons_v1/track_b/rsgpt_adaptation_seed20260891_v1/training_report.json",
+    "training_report_sha256": "38c53ed9b2895ebabaa0924773f2b4be3c25b31a8dbbda78e6dfde2aaef7af40",
+    "optimizer_updates": 752,
+    "parameter_updates_during_calibration": 0
+  },
+  "repair": {
+    "failure": "legacy RSGPT generation received 91 position IDs for 90 reused input embeddings on the second decoding step",
+    "root_cause": "the R6 training runtime enabled gradient checkpointing and disabled Vicuna KV caching; Calibration inherited that state, so transformers 4.28 reused first-step inputs_embeds after attention_mask grew",
+    "change": "set every module to eval, freeze all parameters, disable gradient checkpointing, and enable Vicuna use_cache before generation",
+    "preserved": "R6 checkpoint, Calibration identities and order, images, prompts, answer-mode token limits, greedy decoding, beam count and scorer",
+    "sample_skip_allowed": false
+  },
+  "generation": {
+    "use_nucleus_sampling": false,
+    "num_beams": 1,
+    "min_length": 1,
+    "num_captions": 1,
+    "answer_mode_limits_inherited_from_r6": true
+  },
+  "outputs": {
+    "smoke": "outputs/formal_comparisons_v1/track_b/rsgpt_adaptation_seed20260891_calibration_r7_smoke_v1",
+    "calibration": "outputs/formal_comparisons_v1/track_b/rsgpt_adaptation_seed20260891_calibration_v1",
+    "common_report": "outputs/formal_comparisons_v1/track_b/rsgpt_adaptation_seed20260891_calibration_v1/common_report",
+    "log": "logs/formal_comparisons_v1/track_b/rsgpt_calibration_r7_cached_generation_v1.log"
+  },
+  "implementation": {
+    "runner": "scripts/run_rsgpt_track_b_calibration_r7.py",
+    "runner_sha256": "8f4f2269c41b9e07f4b9b8bddafb869bbfdf355a87ac2c046228dd7930fb2124",
+    "transformers_version": "4.28.0"
+  },
+  "audit": {
+    "registered_calibration_records": 2283,
+    "sealed_test_forward_count": 0,
+    "eligible_for_formal_result": false,
+    "comparison_label": "RSGPT reproduction Track B adaptation R6 plus R7 cached-generation Calibration repair"
+  }
+}

@@ -1,0 +1,86 @@
+{
+  "schema": "agrimoe.task_isolation.shared.v1",
+  "promote": false,
+  "scope": {
+    "development_only": true,
+    "previously_consumed": true,
+    "formal_test_used": false,
+    "native_references_read": false,
+    "promote": false,
+    "independent_confirmation": false,
+    "sota_claim_supported": false
+  },
+  "replay_registration": {
+    "path": "configs/development/agrimoe_task_isolation_replay_20261015_v1.json",
+    "sha256": "3e5cc67418f7824343b03fb86a51829af380b2f505d7ccae64d73d4267c02ba5"
+  },
+  "source_registration": {
+    "path": "configs/development/agrimoe_visual_margin_20261014_v1.json",
+    "sha256": "63ebaee27200543e6cb5eed7aa062b449ed3267c1e564be890d409f0c782ecc7"
+  },
+  "resource": {
+    "gpu_uuid": "GPU-cda6fe81-63da-c256-362d-226bd355b6e1",
+    "min_free_bytes": 25165824000,
+    "require_no_compute_apps": false,
+    "cuda_allocator_cap_bytes": 21474836480
+  },
+  "code": {
+    "scripts/validate_agrimoe_task_isolation_live_v1.py": {
+      "path": "scripts/validate_agrimoe_task_isolation_live_v1.py",
+      "sha256": "24eb042157e1371c6750e3c654211d7bb4234f9515e79a07af549f1360de3ad1"
+    },
+    "tests/test_validate_agrimoe_task_isolation_live_v1.py": {
+      "path": "tests/test_validate_agrimoe_task_isolation_live_v1.py",
+      "sha256": "acf8438f418563ba62aaa901969f8050ffad4e717d197664484f7deb4a70d7a6"
+    },
+    "scripts/agrimoe_task_adapter_bank_v1.py": {
+      "path": "scripts/agrimoe_task_adapter_bank_v1.py",
+      "sha256": "f70695b4ac7f3dd79fd723fb650478be165972460d5240e7dafa223667544c11"
+    },
+    "tests/test_agrimoe_task_adapter_bank_v1.py": {
+      "path": "tests/test_agrimoe_task_adapter_bank_v1.py",
+      "sha256": "383e986c05a4f9a6075250e7d5be720b42a05cad1f8b55d4e776e4ec8f1c305d"
+    },
+    "scripts/replay_agrimoe_task_isolation_v1.py": {
+      "path": "scripts/replay_agrimoe_task_isolation_v1.py",
+      "sha256": "3262186b10f61df366c406b353a2c591d8b21a6a5b8f845d87f33689b47156c7"
+    },
+    "tests/test_replay_agrimoe_task_isolation_v1.py": {
+      "path": "tests/test_replay_agrimoe_task_isolation_v1.py",
+      "sha256": "9c6c130bcf2cca4721a0edf7b9d19a3911e02a3c180563cd0c7e0ef8b35a5dae"
+    },
+    "scripts/validate_agrimoe_task_isolation_shared_v1.py": {
+      "path": "scripts/validate_agrimoe_task_isolation_shared_v1.py",
+      "sha256": "6ab805a0bf2ed3c453531c3960a7c8ec62cdc68aeb32ca5c1c6232f51adb7a76"
+    },
+    "tests/test_validate_agrimoe_task_isolation_shared_v1.py": {
+      "path": "tests/test_validate_agrimoe_task_isolation_shared_v1.py",
+      "sha256": "4625e36ad6ff3425aefbd00f67282e1adf95777c9365f72078be6bea9c16e4bd"
+    }
+  },
+  "output_dir": "/home/remote/lichen/code/AgriMoE/AgriMoE/outputs/agrimoe_task_isolation_shared_gpu0_20261015_v1",
+  "budget": {
+    "optimizer_updates": 0,
+    "sample_generations_per_bank": 256,
+    "total_sample_generations": 512,
+    "isolated_composed_count": 256,
+    "automatic_retraining": false
+  },
+  "generation": {
+    "batch_size": 2,
+    "preserve_original_batch_context": true,
+    "bank_order": [
+      "adapted",
+      "parent"
+    ],
+    "greedy": true,
+    "max_new_tokens": 96,
+    "min_new_tokens": 2,
+    "task1_bank": "parent",
+    "other_tasks_bank": "adapted",
+    "capacity_factor": 2.0
+  },
+  "interpretation": "Fresh inference on consumed Development only. Two small checkpoint banks, not one improved checkpoint. Replay is posthoc. No promotion or SOTA claim. Explicit user-authorized GPU0 sharing; at least24000MiB free at start and PyTorch allocator capped20GiB. Existing GPU processes untouched.",
+  "shared_authorization": "user_explicit_gpu0",
+  "authorization_statement": "GPU0 可以使用，你先用吧"
+}

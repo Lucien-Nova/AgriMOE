@@ -1,0 +1,12 @@
+{
+  "version": "agriculture-v1",
+  "categories": {
+    "crop": ["wheat", "rice", "maize", "soybean", "tomato"],
+    "organ": ["leaf", "stem", "root", "fruit", "whole_plant"],
+    "symptom": ["spot", "chlorosis", "necrosis", "wilting", "powdery_coating"],
+    "disease": ["healthy", "powdery_mildew", "rust", "blight", "leaf_spot"],
+    "growth": ["seedling", "vegetative", "flowering", "fruiting", "mature"],
+    "spatial": ["upper_left", "upper_right", "center", "lower_left", "lower_right", "overlap"],
+    "spectral": ["chlorophyll", "water_content", "nitrogen", "red_edge", "near_infrared"]
+  }
+}

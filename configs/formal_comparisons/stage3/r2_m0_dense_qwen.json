@@ -1,0 +1,7 @@
+{
+  "model_id": "M0",
+  "candidate_id": "DENSE",
+  "mode": "r2_m0_dense_qwen",
+  "enabled": false,
+  "architecture": "frozen_dense_ffn"
+}

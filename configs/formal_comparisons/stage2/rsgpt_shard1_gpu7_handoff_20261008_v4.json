@@ -1,0 +1,70 @@
+{
+  "status": "RSGPT_SHARD1_GPU7_SHARED_HANDOFF_REGISTERED",
+  "scope": "User-authorized shared GPU7 shard1 range87365:104133; inherited sealed GPU5 shard2; unchanged weights, precision, prompt and decoder",
+  "test_allowed": true,
+  "holdout_allowed": false,
+  "model_id": "rsgpt_reproduction_track_b",
+  "parent_lock": "configs/formal_comparisons/stage2/external_single_run_formal_test_v1.json",
+  "parent_lock_sha256": "182522bd652a841d247cf7b7902449904e05a28b8181bec43f635bfab4055ba4",
+  "implementation": {
+    "path": "scripts/run_rsgpt_shard1_gpu7_handoff.py",
+    "sha256": "1eecf1227a48f2d1949ca086208feec6a529f66b74317db38e8846ed0df938a3"
+  },
+  "gpu_uuids": {
+    "shard0": "GPU-dbb4587e-0877-e8d9-dd1c-a1745db5d1f0",
+    "shard1": "GPU-1de8deba-8f38-86a3-1300-f9fbf0d5527b",
+    "shard2": "GPU-6277c062-34f6-99c8-c94b-728ea2a63b82"
+  },
+  "total_count": 188743,
+  "prefix_count": 70597,
+  "head_end": 120902,
+  "prefix_sha256": "41ff5c8c354b667caac608e819490c67ecd6adb8b8982e0e5bea39fdad5694b4",
+  "ranges": {
+    "shard0": [
+      70597,
+      87365
+    ],
+    "shard1": [
+      87365,
+      104133
+    ],
+    "shard2": [
+      104133,
+      120902
+    ]
+  },
+  "shard_outputs": {
+    "shard0": "outputs/external_single_run_formal_test_v1/rsgpt_gpu245_shard0_20261008_v1",
+    "shard1": "outputs/external_single_run_formal_test_v1/rsgpt_gpu7_shard1_handoff_20261008_v4",
+    "shard2": "outputs/external_single_run_formal_test_v1/rsgpt_gpu245_shard2_20261008_v1"
+  },
+  "tail_output": "outputs/external_single_run_formal_test_v1/rsgpt_parallel_gpu5_tail_20261006_v1",
+  "old_tail_config_sha256": "418f132a6366ce847693bb506f2dd0a8859990c82d7bb3b0521049778ec9160a",
+  "references_used_during_gpu_inference": false,
+  "parameter_updates": 0,
+  "merge_policy": "Validate inherited v1 shard0/shard2 plus registered GPU7 shard1 and historical prefix/tail before atomic merge",
+  "old_runner_sha256": "ceed015c633036f0cfbcf33bdd2c3e0ba1a2c110ca8c907925d2867fa7e6a037",
+  "current_runner_sha256": "7fe7754c9b478428eefc603e4c98fe1f08ab131964e66e8e764927d9c3d0598a",
+  "inherited_v1_config_sha256": "c06e7170d74fa2070f6641861385f540d02d1555f52671b9c5a7ae288cba2402",
+  "parent_registration": {
+    "path": "configs/formal_comparisons/stage2/rsgpt_parallel_gpu245_resume_gpu4fix_20261008_v2.json",
+    "sha256": "7575b7baa82a182d9dcaf2dd51328de84a38ac73011ad5659285fcf929b5db5b"
+  },
+  "shared_gpu_allowed": true,
+  "user_authorized_gpu7_sharing": true,
+  "approved_existing_pids": [
+    2038138
+  ],
+  "minimum_free_mib": 34000,
+  "memory_fraction": 0.67,
+  "dependencies": [
+    {
+      "path": "scripts/run_rsgpt_parallel_gpu245_resume_v2.py",
+      "sha256": "b014611544e68adc19dfe74fe5d15f9a7f79f0fe788c2719c6ba66acb55ca243"
+    },
+    {
+      "path": "scripts/resume_rsgpt_single_run_gpu2.py",
+      "sha256": "ad63929a480022d235337faca0e08dfbd803e19a5abab093627ddfa2559df293"
+    }
+  ]
+}

@@ -1,0 +1,81 @@
+{
+  "status": "EXPLICIT_RESOURCE_ONLY_TEST_RESUME",
+  "job": "llava_20260913",
+  "seed": 20260913,
+  "gpu_uuid": "GPU-dbb4587e-0877-e8d9-dd1c-a1745db5d1f0",
+  "sample_count": 188743,
+  "prefix_count": 38425,
+  "new_prediction_requests": 150318,
+  "batch_size": 1,
+  "cuda_memory_fraction": 0.45,
+  "launch_min_free_mib": 26000,
+  "runtime_min_free_mib": 6144,
+  "parameter_updates": 0,
+  "test_based_selection": false,
+  "holdout_used": false,
+  "automatic_retry": false,
+  "weights_inputs_prompt_decoding_scorer_changed": false,
+  "stops_other_processes": false,
+  "implementation": [
+    {
+      "path": "/home/remote/lichen/code/AgriMoE/AgriMoE/scripts/resume_external_llava_seed13.py",
+      "sha256": "72096d63d0d091bbff2ad5af8ff0f21e6834c1ca846fcdfdd18ac21745acd696"
+    },
+    {
+      "path": "/home/remote/lichen/code/AgriMoE/AgriMoE/tests/test_external_llava_resume.py",
+      "sha256": "b474de96af74fb3849da35e67e3eca1e880bf96eb9895e9d70ab2682c7bcf3da"
+    }
+  ],
+  "prefix": {
+    "path": "/home/remote/lichen/code/AgriMoE/AgriMoE/outputs/external_track_b_shared_test_20260908_v1/llava/seed_20260913/predictions.jsonl",
+    "sha256": "9df39c6eccc46e8b2c7a4c3a5b4b629730290fa3931cf2b67a1bd593f48bb1ae"
+  },
+  "prefix_bytes": 37924312,
+  "prefix_identity": {
+    "path": "/home/remote/lichen/code/AgriMoE/AgriMoE/outputs/external_track_b_shared_test_20260908_v1/llava/seed_20260913/execution_identity.json",
+    "sha256": "2da3fdba907998eddb552b32d9b11c1e9a802332105ef55485fbddaaf74fadce"
+  },
+  "failure": {
+    "path": "/home/remote/lichen/code/AgriMoE/AgriMoE/outputs/external_shared_test_20260908_v1/failed_llava_20260913.json",
+    "sha256": "7a6d828ebc71f00b22bd83aef7ebac4eee3a3fe0ec942e50c80ed6e16a660975"
+  },
+  "old_pids": [
+    3349364,
+    3258215
+  ],
+  "predecessor": {
+    "pid": 3819151,
+    "start_ticks": "354886043",
+    "argv": [
+      "/home/remote/anaconda3/envs/GFM/bin/python",
+      "-u",
+      "scripts/evaluate_w35_equal_exposure_outputs_v7.py",
+      "--config",
+      "/home/remote/lichen/code/AgriMoE/AgriMoE/configs/formal_comparisons/stage3/w35_equal_exposure_outputs_gpu2_v7.json",
+      "--sha256",
+      "a1a60f670b31f81d5c85415c3d0126a0f19e43758624d3e1acbd5ddd2c9c39e3",
+      "--mode",
+      "gpu"
+    ]
+  },
+  "cotenants": [
+    {
+      "pid": 2967649,
+      "start_ticks": "338166934",
+      "argv": [
+        "/home/remote/anaconda3/envs/GFM/bin/python",
+        "scripts/run_external_track_b_test.py",
+        "--lock",
+        "/home/remote/lichen/code/AgriMoE/AgriMoE/configs/formal_comparisons/stage2/track_abc_final_execution_lock_r2.json",
+        "--sha256",
+        "a22c3d065299f8ccdfe31426c7503934afc22e8e7ae97e80d3cb591da31d33d8",
+        "--job",
+        "llava_20260911"
+      ]
+    }
+  ],
+  "adapter_builder": {
+    "path": "/home/remote/lichen/code/AgriMoE/AgriMoE/scripts/run_external_gpu3_remaining_test.py",
+    "sha256": "3e4f5d874af092cc02bdb1cc66278274f0d3a5f1836dc9129fd83539e3f65a7d"
+  }
+}

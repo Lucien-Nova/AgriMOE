@@ -1,0 +1,138 @@
+{
+  "status": "TRAIN_ALIGNMENT_TWO_ARM_SMALL_FIT_REGISTERED",
+  "registered_at": "2026-09-07T06:20:28.396368+00:00",
+  "source_partition": "train",
+  "test_allowed": false,
+  "development_forwards": 0,
+  "automatic_full_finetune": false,
+  "automatic_model_replacement": false,
+  "arms": [
+    "metadata_only",
+    "format_aligned"
+  ],
+  "seed": 20260907,
+  "micro_batch": 1,
+  "accumulation": 4,
+  "steps_per_arm": 80,
+  "fit_samples_per_group": 2,
+  "monitor_samples_per_group": 1,
+  "selection_salt": "W35-alignment-small-train-v1:",
+  "frozen_config": {
+    "path": "configs/formal_comparisons/stage3/w35_label_blind_development_v3.json",
+    "sha256": "425597d178e876b3ecc0f0832255223f7ddf1e5e002f29147e1c10e08cb5c5b5"
+  },
+  "tokenizer_root": "../models/Qwen2.5-3B-Instruct",
+  "tokenizer_artifacts": [
+    {
+      "path": "../models/Qwen2.5-3B-Instruct/config.json",
+      "sha256": "eed00b17e22553979d090fa492e587e92885e328914c8e0b0b78f0a0d3576b3b"
+    },
+    {
+      "path": "../models/Qwen2.5-3B-Instruct/tokenizer_config.json",
+      "sha256": "5b5d4f65d0acd3b2d56a35b56d374a36cbc1c8fa5cf3b3febbbfabf22f359583"
+    },
+    {
+      "path": "../models/Qwen2.5-3B-Instruct/tokenizer.json",
+      "sha256": "c0382117ea329cdf097041132f6d735924b697924d6f6fc3945713e96ce87539"
+    },
+    {
+      "path": "../models/Qwen2.5-3B-Instruct/merges.txt",
+      "sha256": "599bab54075088774b1733fde865d5bd747cbcc7a547c5bc12610e874e26f5e3"
+    },
+    {
+      "path": "../models/Qwen2.5-3B-Instruct/vocab.json",
+      "sha256": "ca10d7e9fb3ed18575dd1e277a2579c16d108e32f27439684afa0e10b1440910"
+    }
+  ],
+  "implementation": [
+    {
+      "path": "scripts/w35_training_alignment.py",
+      "sha256": "14513787b7f7539a0e8bb9fc217c68ab3f4490a17545616ad7e84c4c14edb91e"
+    },
+    {
+      "path": "scripts/audit_w35_training_alignment.py",
+      "sha256": "9db0bd5680aa2f6a90025a0a32f45811291c34455f660ac3e3d2c8ae009713c0"
+    },
+    {
+      "path": "scripts/run_w35_training_alignment_small.py",
+      "sha256": "7d5c853ff040c04df38abd435889923a5bc6853d37295ae7cbfd8f6800644f3d"
+    },
+    {
+      "path": "scripts/queue_w35_training_alignment_gpu1.py",
+      "sha256": "1ca1ce02aaf602098b23ab60172a784dc2d6679e78ca0021a0d60c8e3f3b0b4c"
+    },
+    {
+      "path": "tests/test_w35_training_alignment.py",
+      "sha256": "97499d24ea3cabd7e3f0ced26b165c999cf5ab4e6f5abd9cff81d4f19f66c1ce"
+    },
+    {
+      "path": "scripts/evaluate_w35_label_blind_development.py",
+      "sha256": "3178509967e0b33299ccc39b86a5b19f0b99dcd5032a0b71bc2193082c6d95c8"
+    },
+    {
+      "path": "scripts/w35_frozen_runtime.py",
+      "sha256": "74f3aed1fcbc6bf189ce7bd1beda831f1246b3983c583025a82f72b33f7dfed6"
+    },
+    {
+      "path": "scripts/train_uft_r2s_w29_unified_batch1.py",
+      "sha256": "b4f87ab24d40def10a08f126fa8bd0d609c706b2a4433f5cc30ddd13bf6e4e8b"
+    },
+    {
+      "path": "scripts/train_uft_r2s_w24_progressive_unfreeze.py",
+      "sha256": "28b0e1495e297135d7b2a51cc2330c3d710760f07207d4c3e851151408f599ee"
+    },
+    {
+      "path": "scripts/train_uft_r2s_w24_structured_calibration_v5.py",
+      "sha256": "c75d8ceb36e8bd7d26a85bf102ae5dca6f6b3847b93f4aed5eea4653ef57dbf7"
+    },
+    {
+      "path": "agrimoe/data/vision_language.py",
+      "sha256": "7c32437c88e8ff3c6d728f6bd74dbeb16c51dd0df346a7f6bb3e1e316046eaf2"
+    },
+    {
+      "path": "agrimoe/evaluation/formal_vlm.py",
+      "sha256": "52e0c709a428ea4580abcccf0e0e04d512bc5044b09a71438f477cc00fa977a3"
+    },
+    {
+      "path": "scripts/queue_w35_external_gpu1.py",
+      "sha256": "c6b8eecea9f2f595d0ce020c203221cdb24e73550a8e47ec041cc6a9d2a7d874"
+    }
+  ],
+  "train_phase": {
+    "name": "adapter_only_small_fit",
+    "train_roles": [
+      "w25_summary_adapter",
+      "bridge",
+      "residual",
+      "lora",
+      "expert_adapter"
+    ],
+    "top_decoder_layer_count": 0,
+    "learning_rates": {
+      "w25_summary_adapter": 2e-05,
+      "bridge": 2e-05,
+      "residual": 2e-05,
+      "lora": 1e-05,
+      "expert_adapter": 2e-05
+    }
+  },
+  "weight_decay": 0.0,
+  "ranking_margin": 0.2,
+  "gold_ce_weight": 0.5,
+  "ranking_weight": 0.5,
+  "answer_mode_weights": {
+    "generation": 1.0,
+    "short": 1.5,
+    "choice": 1.5,
+    "numeric": 1.25,
+    "numeric_range": 1.25
+  },
+  "gpu_uuid": "GPU-abd59f3c-32e3-aeca-8b87-94720edc5d25",
+  "gpu_lock": "logs/w35_label_blind_development_20260906_v1/gpu1.lock",
+  "audit_output": "outputs/w35_training_alignment_audit_20260907_v1",
+  "output": "outputs/w35_training_alignment_small_20260907_v1",
+  "logdir": "logs/w35_training_alignment_small_20260907_v1",
+  "policy": "New isolated Train-only diagnostic, not replacement of W35. Reconstruct source answer_mode/options/valid_letters from source contracts. Clear annotation concepts in both arms. A preserves old added task instruction and source target spelling; B uses exactly the formal source prompt and target/candidate surfaces selected by exact majority on Train-fit with lexical tie-break. Never use Development references to select surfaces. Same candidate semantic dictionary, no prior. Generation and uncovered short answers unchanged. All fit/monitor sample selection uses source IDs and task/mode buckets, not losses. Abort rather than skip if selected target truncates past 128 or contains EOS. Historical Train monitor may have been seen by parent models. No independent validation claim. Both arms start by reloading identical W35 parent with fresh AdamW and same seed/order/budget. All 5 modes exercised; router, visual encoder and full decoder frozen. No LR sweep, no reduced EOS weight, no new heads. Candidate ranking and gold CE weights inherit W29; per-mode weight multiplies full loss including auxiliaries and is logged as the actual backward objective.",
+  "engineering_gate": "For each arm: finite losses/gradients, all selected roles receive gradients and change, all 5 modes exercised, frozen parameters unchanged, at least 5% reduction in both fixed Train-fit content CE and gold CE. Monitor per-task changes reported, not used to relabel or pick individual answers. Gate is a predeclared engineering heuristic, not a paper metric or proof of complete memorization. Even after passing, inspect results before registering a longer controlled finetune.",
+  "budget_note": "2 arms x 80 updates x 4 microbatch-one exposures = 640 Train-fit exposures. Repeated small cohort, not full epoch. Diagnostic checkpoints are not deployable. Model training dropout remains on during updates and off during before/after teacher-forced evaluation. No generation accuracy inferred from CE alone."
+}

@@ -1,0 +1,55 @@
+{
+  "status": "EXPLICIT_RESOURCE_ONLY_TEST_RESUME",
+  "job": "llava_20260912",
+  "seed": 20260912,
+  "gpu_uuid": "GPU-7908f748-7881-e0b3-8f8a-2072cefa1d75",
+  "sample_count": 188743,
+  "prefix_count": 111137,
+  "new_prediction_requests": 77606,
+  "batch_size": 1,
+  "cuda_memory_fraction": 0.45,
+  "launch_min_free_mib": 26000,
+  "runtime_min_free_mib": 6144,
+  "parameter_updates": 0,
+  "test_based_selection": false,
+  "holdout_used": false,
+  "automatic_retry": false,
+  "weights_inputs_prompt_decoding_scorer_changed": false,
+  "stops_other_processes": false,
+  "foreign_uid_policy": "observe_without_signals",
+  "same_uid_policy": "current_inference_pid_only",
+  "implementation": [
+    {
+      "path": "/home/remote/lichen/code/AgriMoE/AgriMoE/scripts/resume_external_llava_seed12_gpu3_v2.py",
+      "sha256": "3e910d2275414ea8bf718ee65fac3fae726ba7197ee5c09e2177b39d0b27d1eb"
+    },
+    {
+      "path": "/home/remote/lichen/code/AgriMoE/AgriMoE/tests/test_external_llava_resume_gpu3_seed12_v2.py",
+      "sha256": "1e420d2ecb73c3230019d0254ab3b297a8d0e09d71f1a5ac2105f7d292c58275"
+    }
+  ],
+  "prefix": {
+    "path": "/home/remote/lichen/code/AgriMoE/AgriMoE/outputs/external_track_b_gpu3_remaining_20260908_v1/llava/seed_20260912/predictions.jsonl",
+    "sha256": "bbd0cdd18d160e92fdc6d32f0aa803e6be23c0418e78cc0259b2c88914bad9fa"
+  },
+  "prefix_bytes": 104302471,
+  "prefix_identity": {
+    "path": "/home/remote/lichen/code/AgriMoE/AgriMoE/outputs/external_track_b_gpu3_remaining_20260908_v1/llava/seed_20260912/execution_identity.json",
+    "sha256": "1e172e55ad87a75eaf2febd43c568188ffccf225dd646844640ccf3d0db6f05c"
+  },
+  "failure": {
+    "path": "/home/remote/lichen/code/AgriMoE/AgriMoE/outputs/external_gpu3_remaining_test_20260908_v1/failed_llava.json",
+    "sha256": "dba915eb56903b0cfa74df0b1c7f74f586ce57e1058c13b69d77659e246f36dc"
+  },
+  "old_pids": [
+    3418778
+  ],
+  "adapter_builder": {
+    "path": "/home/remote/lichen/code/AgriMoE/AgriMoE/scripts/run_external_gpu3_remaining_test.py",
+    "sha256": "3e4f5d874af092cc02bdb1cc66278274f0d3a5f1836dc9129fd83539e3f65a7d"
+  },
+  "capacity_implementation": {
+    "path": "/home/remote/lichen/code/AgriMoE/AgriMoE/scripts/external_shared_capacity.py",
+    "sha256": "b41bee92481551a68e41c4732b6e03025e5854e8ae0ca1805a4586c496d4ab22"
+  }
+}

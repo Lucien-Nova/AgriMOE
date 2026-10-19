@@ -1,0 +1,48 @@
+{
+  "status": "COMPLETE_TRAIN_MONITOR_PLAN_REGISTERED",
+  "registered_at": "2026-09-07T10:02:05.193044+00:00",
+  "sample_count": 332,
+  "variants": [
+    "canonical_native",
+    "aligned_native",
+    "aligned_choice_constrained"
+  ],
+  "token_limits": {
+    "generation": 96,
+    "short": 32,
+    "choice": 4,
+    "numeric": 16,
+    "numeric_range": 16
+  },
+  "common_step": 10,
+  "model_forwards": 0,
+  "parameter_updates": 0,
+  "development_forwards": 0,
+  "test_forwards": 0,
+  "automatic_promotion": false,
+  "training_config": {
+    "path": "configs/formal_comparisons/stage3/w35_lr_control_gpu2_v2.json",
+    "sha256": "d48219f894b97e66e3d87e02e0c44a55891219d29a74397866e772fa7fda051a"
+  },
+  "implementation": [
+    {
+      "path": "scripts/w35_complete_monitor_audit.py",
+      "sha256": "0bbdf46ddf020e1f5e7d0590261cdb04a87595d2e9e3da973db38fa8233ef860"
+    },
+    {
+      "path": "scripts/prepare_w35_complete_monitor_audit.py",
+      "sha256": "b2a5589410bdb39f001a1e602b234f8e9a31a3c09c6d15b975edaae0acd8f98b"
+    },
+    {
+      "path": "tests/test_w35_complete_monitor_audit.py",
+      "sha256": "b479a95a2d957c2b192f2e0d19ced9ae962d5a62bf8fbc8b0f101c386bc3288a"
+    },
+    {
+      "path": "scripts/w35_structured_output_audit.py",
+      "sha256": "0f52fe00a983ffaa124eb5256edaf91889b9abffbcc00ed35bd3d53f13e47da7"
+    }
+  ],
+  "output": "outputs/w35_complete_monitor_plan_20260907_v1",
+  "policy": "CPU-only complete historical Train-monitor input preflight, all332 records and all5 modes without label-based selection. Prebuilt format_aligned public questions are unchanged; dictionary spelling is Train-derived; candidate coverage never depends on reference. Three fixed variants are all reported, no per-sample selector. Freeze the prospective cases parent+both LR arms step10, not unequal final steps or best-step selection. Future GPU evaluator must bind hashed weights only after terminal LR training and completion verification; this CPU plan grants no GPU launch and no promotion. Does not change training configuration, original Development gates or Test boundary.",
+  "metric_definition": "For later output evaluation: generation uses frozen token F1, other4 modes task-correct; aggregate dataset x task_category equally. Only historical Train-monitor, not independent validation or full Development."
+}

@@ -1,0 +1,1095 @@
+{
+  "record_count": 33,
+  "records": [
+    {
+      "artifacts": {
+        "checkpoint_best.pt": {
+          "path": "outputs/formal_comparisons_v1/track_a/development/bigearthnet/rgb/V0/seed_20260727/checkpoint_best.pt",
+          "sha256": "fddaa06c8e6b609398f3ce0b8366e954785264dfc58d43509236d12c9b0292e5"
+        },
+        "history.jsonl": {
+          "path": "outputs/formal_comparisons_v1/track_a/development/bigearthnet/rgb/V0/seed_20260727/history.jsonl",
+          "sha256": "ea26960e97655c2dcf560b341101f738923c1dee8d9dbe74ecb8a6fd9965e347"
+        },
+        "run_config.json": {
+          "path": "outputs/formal_comparisons_v1/track_a/development/bigearthnet/rgb/V0/seed_20260727/run_config.json",
+          "sha256": "20fcbb0b841742f1f684e8c6fefcfcf6373413172ecafef8d1fcdecd2cd63795"
+        },
+        "summary.json": {
+          "path": "outputs/formal_comparisons_v1/track_a/development/bigearthnet/rgb/V0/seed_20260727/summary.json",
+          "sha256": "850654c7df525470a2b4e62896eb0732aa3b1076c4d416e93afc3a959d087ff5"
+        }
+      },
+      "best_development_masked_mse": 0.0008090371779284161,
+      "best_epoch": 9,
+      "dataset": "bigearthnet",
+      "development_sample_count": 4096,
+      "modality": "rgb",
+      "model_code": "V0",
+      "model_id": "V0_mae_vit_base_patch16",
+      "protocol_sha256": "a96324f6d911919118c72ea6e1d2d425b774fc666f6829f6060af4556f134c5a",
+      "run_dir": "outputs/formal_comparisons_v1/track_a/development/bigearthnet/rgb/V0/seed_20260727",
+      "sealed_test_forward_count": 0,
+      "seed": 20260727
+    },
+    {
+      "artifacts": {
+        "checkpoint_best.pt": {
+          "path": "outputs/formal_comparisons_v1/track_a/development/bigearthnet/rgb/V0/seed_20260728/checkpoint_best.pt",
+          "sha256": "cbe7c32257dc3297a1e85a60135d2291beda91c06a91d837d6e214a731ad9a73"
+        },
+        "history.jsonl": {
+          "path": "outputs/formal_comparisons_v1/track_a/development/bigearthnet/rgb/V0/seed_20260728/history.jsonl",
+          "sha256": "4c8990e1755cbbea3af70568b9b2f64748ca8a484d5c36da3bf9f1776431d75f"
+        },
+        "run_config.json": {
+          "path": "outputs/formal_comparisons_v1/track_a/development/bigearthnet/rgb/V0/seed_20260728/run_config.json",
+          "sha256": "a81c09acdb0bdb15e6e242be77a4720924d910d724042b5a60b8653666e5b8f9"
+        },
+        "summary.json": {
+          "path": "outputs/formal_comparisons_v1/track_a/development/bigearthnet/rgb/V0/seed_20260728/summary.json",
+          "sha256": "56feed756c03868461bae7b772735a90361276d653b400a9cd486317352ab879"
+        }
+      },
+      "best_development_masked_mse": 0.0008079777150985082,
+      "best_epoch": 9,
+      "dataset": "bigearthnet",
+      "development_sample_count": 4096,
+      "modality": "rgb",
+      "model_code": "V0",
+      "model_id": "V0_mae_vit_base_patch16",
+      "protocol_sha256": "a96324f6d911919118c72ea6e1d2d425b774fc666f6829f6060af4556f134c5a",
+      "run_dir": "outputs/formal_comparisons_v1/track_a/development/bigearthnet/rgb/V0/seed_20260728",
+      "sealed_test_forward_count": 0,
+      "seed": 20260728
+    },
+    {
+      "artifacts": {
+        "checkpoint_best.pt": {
+          "path": "outputs/formal_comparisons_v1/track_a/development/bigearthnet/rgb/V0/seed_20260729/checkpoint_best.pt",
+          "sha256": "45368a265243c8b24da7dafb987dbb53bb9aa0235896a21b997de2ee31060cbf"
+        },
+        "history.jsonl": {
+          "path": "outputs/formal_comparisons_v1/track_a/development/bigearthnet/rgb/V0/seed_20260729/history.jsonl",
+          "sha256": "68663280fd875397395258afa4848bf4b58712a6306288e5e7bcfaf6222c9c79"
+        },
+        "run_config.json": {
+          "path": "outputs/formal_comparisons_v1/track_a/development/bigearthnet/rgb/V0/seed_20260729/run_config.json",
+          "sha256": "8f395f64ecfea29f186252b3619d9c2be4be029ac0682cab7d323395d699b133"
+        },
+        "summary.json": {
+          "path": "outputs/formal_comparisons_v1/track_a/development/bigearthnet/rgb/V0/seed_20260729/summary.json",
+          "sha256": "12dc2fe953faab1390a6e07dbb7268bb3ccee514507dbbe1679cbe49d2790ce9"
+        }
+      },
+      "best_development_masked_mse": 0.0008099644485370851,
+      "best_epoch": 9,
+      "dataset": "bigearthnet",
+      "development_sample_count": 4096,
+      "modality": "rgb",
+      "model_code": "V0",
+      "model_id": "V0_mae_vit_base_patch16",
+      "protocol_sha256": "a96324f6d911919118c72ea6e1d2d425b774fc666f6829f6060af4556f134c5a",
+      "run_dir": "outputs/formal_comparisons_v1/track_a/development/bigearthnet/rgb/V0/seed_20260729",
+      "sealed_test_forward_count": 0,
+      "seed": 20260729
+    },
+    {
+      "artifacts": {
+        "checkpoint_best.pt": {
+          "path": "outputs/formal_comparisons_v1/track_a/development/bigearthnet/rgb/V1/seed_20260727/checkpoint_best.pt",
+          "sha256": "648b91a6086d9ba69884267e87a518358d42191a28acb407c012f6e34bb3bdd3"
+        },
+        "history.jsonl": {
+          "path": "outputs/formal_comparisons_v1/track_a/development/bigearthnet/rgb/V1/seed_20260727/history.jsonl",
+          "sha256": "0abd666a81fbb90a87dc686ae4ef2654cf70a3ae7a779cb76c62fd0c77f0a3f3"
+        },
+        "run_config.json": {
+          "path": "outputs/formal_comparisons_v1/track_a/development/bigearthnet/rgb/V1/seed_20260727/run_config.json",
+          "sha256": "7e65ce08b7c255f4ba70f6176fd226c4a8725e9d54be145cd2fa89be2f16282e"
+        },
+        "summary.json": {
+          "path": "outputs/formal_comparisons_v1/track_a/development/bigearthnet/rgb/V1/seed_20260727/summary.json",
+          "sha256": "ebbb4df0b73f2679e4ca883208b0e6940096117909a3724496ee90a9bbfd8261"
+        }
+      },
+      "best_development_masked_mse": 0.0009421615719895803,
+      "best_epoch": 9,
+      "dataset": "bigearthnet",
+      "development_sample_count": 4096,
+      "modality": "rgb",
+      "model_code": "V1",
+      "model_id": "V1_gfm_swin_base",
+      "protocol_sha256": "a96324f6d911919118c72ea6e1d2d425b774fc666f6829f6060af4556f134c5a",
+      "run_dir": "outputs/formal_comparisons_v1/track_a/development/bigearthnet/rgb/V1/seed_20260727",
+      "sealed_test_forward_count": 0,
+      "seed": 20260727
+    },
+    {
+      "artifacts": {
+        "checkpoint_best.pt": {
+          "path": "outputs/formal_comparisons_v1/track_a/development/bigearthnet/rgb/V1/seed_20260728/checkpoint_best.pt",
+          "sha256": "40df309c6aa33750268862bef8d63af338dbecce118ada9a605463f75dc83c88"
+        },
+        "history.jsonl": {
+          "path": "outputs/formal_comparisons_v1/track_a/development/bigearthnet/rgb/V1/seed_20260728/history.jsonl",
+          "sha256": "e1bb243a82ef48150458a1bdaef007dfd00bb324aaeca9f7b4a847a473344dbe"
+        },
+        "run_config.json": {
+          "path": "outputs/formal_comparisons_v1/track_a/development/bigearthnet/rgb/V1/seed_20260728/run_config.json",
+          "sha256": "b2a353d325844b71f475c2f4efc7224bfbc4e6065d55c82af3addab529de800f"
+        },
+        "summary.json": {
+          "path": "outputs/formal_comparisons_v1/track_a/development/bigearthnet/rgb/V1/seed_20260728/summary.json",
+          "sha256": "8395b52c3d5066c7dc78a04c726f006c10419817587a1e0d1857c2b9241738b6"
+        }
+      },
+      "best_development_masked_mse": 0.0009444468850400584,
+      "best_epoch": 9,
+      "dataset": "bigearthnet",
+      "development_sample_count": 4096,
+      "modality": "rgb",
+      "model_code": "V1",
+      "model_id": "V1_gfm_swin_base",
+      "protocol_sha256": "a96324f6d911919118c72ea6e1d2d425b774fc666f6829f6060af4556f134c5a",
+      "run_dir": "outputs/formal_comparisons_v1/track_a/development/bigearthnet/rgb/V1/seed_20260728",
+      "sealed_test_forward_count": 0,
+      "seed": 20260728
+    },
+    {
+      "artifacts": {
+        "checkpoint_best.pt": {
+          "path": "outputs/formal_comparisons_v1/track_a/development/bigearthnet/rgb/V1/seed_20260729/checkpoint_best.pt",
+          "sha256": "a7c6956fec77c3b965a2594b7c348f808ab9fc5f3ecc0e8e3f2feca8e1227106"
+        },
+        "history.jsonl": {
+          "path": "outputs/formal_comparisons_v1/track_a/development/bigearthnet/rgb/V1/seed_20260729/history.jsonl",
+          "sha256": "b20ff534c5b6eada04786c8bb99ed6f35e38424b9f7788f7b5f022eda629e994"
+        },
+        "run_config.json": {
+          "path": "outputs/formal_comparisons_v1/track_a/development/bigearthnet/rgb/V1/seed_20260729/run_config.json",
+          "sha256": "47fd387616a6b73862002f5674ba92425354ada309c8e07da48636b164b11419"
+        },
+        "summary.json": {
+          "path": "outputs/formal_comparisons_v1/track_a/development/bigearthnet/rgb/V1/seed_20260729/summary.json",
+          "sha256": "e0f4cae37f1de68f9aa42a03c52c300b385e55d44958ae28a09b03749c184c93"
+        }
+      },
+      "best_development_masked_mse": 0.0009405295850414479,
+      "best_epoch": 9,
+      "dataset": "bigearthnet",
+      "development_sample_count": 4096,
+      "modality": "rgb",
+      "model_code": "V1",
+      "model_id": "V1_gfm_swin_base",
+      "protocol_sha256": "a96324f6d911919118c72ea6e1d2d425b774fc666f6829f6060af4556f134c5a",
+      "run_dir": "outputs/formal_comparisons_v1/track_a/development/bigearthnet/rgb/V1/seed_20260729",
+      "sealed_test_forward_count": 0,
+      "seed": 20260729
+    },
+    {
+      "artifacts": {
+        "checkpoint_best.pt": {
+          "path": "outputs/formal_comparisons_v1/track_a/development/bigearthnet/rgb/V2/seed_20260727/checkpoint_best.pt",
+          "sha256": "95bb791336450f57da730640d97459a86c68582cacd1afc418cbed555fcede80"
+        },
+        "history.jsonl": {
+          "path": "outputs/formal_comparisons_v1/track_a/development/bigearthnet/rgb/V2/seed_20260727/history.jsonl",
+          "sha256": "38bec836b182ec70754bb6ac6b11ca943db151b8b8f006728d028bbb3fc3ec64"
+        },
+        "run_config.json": {
+          "path": "outputs/formal_comparisons_v1/track_a/development/bigearthnet/rgb/V2/seed_20260727/run_config.json",
+          "sha256": "cb218d490d0a6cbf806797f388ef1844524875abdd6a5e161270c8e96e3f37d1"
+        },
+        "summary.json": {
+          "path": "outputs/formal_comparisons_v1/track_a/development/bigearthnet/rgb/V2/seed_20260727/summary.json",
+          "sha256": "35a44030df3b1ccd328f2d8006ebc38d512353320e384ac6190e79f0b398e6e1"
+        }
+      },
+      "best_development_masked_mse": 0.0010096458889932852,
+      "best_epoch": 9,
+      "dataset": "bigearthnet",
+      "development_sample_count": 4096,
+      "modality": "rgb",
+      "model_code": "V2",
+      "model_id": "V2_dofa_base",
+      "protocol_sha256": "a96324f6d911919118c72ea6e1d2d425b774fc666f6829f6060af4556f134c5a",
+      "run_dir": "outputs/formal_comparisons_v1/track_a/development/bigearthnet/rgb/V2/seed_20260727",
+      "sealed_test_forward_count": 0,
+      "seed": 20260727
+    },
+    {
+      "artifacts": {
+        "checkpoint_best.pt": {
+          "path": "outputs/formal_comparisons_v1/track_a/development/bigearthnet/rgb/V2/seed_20260728/checkpoint_best.pt",
+          "sha256": "c76ba00b1761876e9cfcff60bc8e349bdf2e71ed617295abb7374c133366c125"
+        },
+        "history.jsonl": {
+          "path": "outputs/formal_comparisons_v1/track_a/development/bigearthnet/rgb/V2/seed_20260728/history.jsonl",
+          "sha256": "2141d169927c9eeedc4a914c3dc83c7c0c921f2e6c2af9514e50babbadbebc31"
+        },
+        "run_config.json": {
+          "path": "outputs/formal_comparisons_v1/track_a/development/bigearthnet/rgb/V2/seed_20260728/run_config.json",
+          "sha256": "d4137ce6f19a8aae25195fcde291cfdcb89e490037c6063a20607324a1f91e2b"
+        },
+        "summary.json": {
+          "path": "outputs/formal_comparisons_v1/track_a/development/bigearthnet/rgb/V2/seed_20260728/summary.json",
+          "sha256": "84daafe5d25b43151fdb5c145a246e993ca467cf0057c4378a144f7dd8b06308"
+        }
+      },
+      "best_development_masked_mse": 0.001003685353983504,
+      "best_epoch": 9,
+      "dataset": "bigearthnet",
+      "development_sample_count": 4096,
+      "modality": "rgb",
+      "model_code": "V2",
+      "model_id": "V2_dofa_base",
+      "protocol_sha256": "a96324f6d911919118c72ea6e1d2d425b774fc666f6829f6060af4556f134c5a",
+      "run_dir": "outputs/formal_comparisons_v1/track_a/development/bigearthnet/rgb/V2/seed_20260728",
+      "sealed_test_forward_count": 0,
+      "seed": 20260728
+    },
+    {
+      "artifacts": {
+        "checkpoint_best.pt": {
+          "path": "outputs/formal_comparisons_v1/track_a/development/bigearthnet/rgb/V2/seed_20260729/checkpoint_best.pt",
+          "sha256": "6e96fed82a934ed6e586ab95aee8e3e370a487e6db95a6488a04d226b0142555"
+        },
+        "history.jsonl": {
+          "path": "outputs/formal_comparisons_v1/track_a/development/bigearthnet/rgb/V2/seed_20260729/history.jsonl",
+          "sha256": "de36736f16a06a481ca2bfcd6c9c26340fba341df29fe434c9a803ab345d1d0a"
+        },
+        "run_config.json": {
+          "path": "outputs/formal_comparisons_v1/track_a/development/bigearthnet/rgb/V2/seed_20260729/run_config.json",
+          "sha256": "a1bc9d3b2d756ab5c2f8f91a86f8e5f82176d00cde073737c967619275fe6108"
+        },
+        "summary.json": {
+          "path": "outputs/formal_comparisons_v1/track_a/development/bigearthnet/rgb/V2/seed_20260729/summary.json",
+          "sha256": "57a4f8a022de3b2048d0cdc9ad85554b50cc763ce2d13dd5bf8f9492903b825b"
+        }
+      },
+      "best_development_masked_mse": 0.0010114519814897304,
+      "best_epoch": 9,
+      "dataset": "bigearthnet",
+      "development_sample_count": 4096,
+      "modality": "rgb",
+      "model_code": "V2",
+      "model_id": "V2_dofa_base",
+      "protocol_sha256": "a96324f6d911919118c72ea6e1d2d425b774fc666f6829f6060af4556f134c5a",
+      "run_dir": "outputs/formal_comparisons_v1/track_a/development/bigearthnet/rgb/V2/seed_20260729",
+      "sealed_test_forward_count": 0,
+      "seed": 20260729
+    },
+    {
+      "artifacts": {
+        "checkpoint_best.pt": {
+          "path": "outputs/formal_comparisons_v1/track_a/development/bigearthnet/rgb/V3/seed_20260727/checkpoint_best.pt",
+          "sha256": "312701df498170a2b712e3ffa4a37e71dd8b33d4f192902967faa13a8db58c85"
+        },
+        "history.jsonl": {
+          "path": "outputs/formal_comparisons_v1/track_a/development/bigearthnet/rgb/V3/seed_20260727/history.jsonl",
+          "sha256": "6e898354a6093914e920fdd0d867e68b1fba7d735860400193ca199f2e8501d1"
+        },
+        "run_config.json": {
+          "path": "outputs/formal_comparisons_v1/track_a/development/bigearthnet/rgb/V3/seed_20260727/run_config.json",
+          "sha256": "8eb6e7c08edd1f9957b65a1a66e74ab9372786434c28c4db50c9eb6a41d08422"
+        },
+        "summary.json": {
+          "path": "outputs/formal_comparisons_v1/track_a/development/bigearthnet/rgb/V3/seed_20260727/summary.json",
+          "sha256": "9774a868d733fda68adf095076a02bc6623a976ef3b6dd62afd8b831561df5eb"
+        }
+      },
+      "best_development_masked_mse": 0.0009537509054624235,
+      "best_epoch": 9,
+      "dataset": "bigearthnet",
+      "development_sample_count": 4096,
+      "modality": "rgb",
+      "model_code": "V3",
+      "model_id": "V3_satmae_vit_base_multispec",
+      "protocol_sha256": "a96324f6d911919118c72ea6e1d2d425b774fc666f6829f6060af4556f134c5a",
+      "run_dir": "outputs/formal_comparisons_v1/track_a/development/bigearthnet/rgb/V3/seed_20260727",
+      "sealed_test_forward_count": 0,
+      "seed": 20260727
+    },
+    {
+      "artifacts": {
+        "checkpoint_best.pt": {
+          "path": "outputs/formal_comparisons_v1/track_a/development/bigearthnet/rgb/V3/seed_20260728/checkpoint_best.pt",
+          "sha256": "ebdacc7dfe853f498bb4b7c789f2638a113d800a4d241ec716f9194e878a8e9a"
+        },
+        "history.jsonl": {
+          "path": "outputs/formal_comparisons_v1/track_a/development/bigearthnet/rgb/V3/seed_20260728/history.jsonl",
+          "sha256": "ac977d6056b4f447dd72a9070c8ff565dfdf79d5585c2dec02dd65f4efef7a5d"
+        },
+        "run_config.json": {
+          "path": "outputs/formal_comparisons_v1/track_a/development/bigearthnet/rgb/V3/seed_20260728/run_config.json",
+          "sha256": "c62b3a583995cea5867ac421c5b5894d868ea90a71343e201d8b6bb3f4ece427"
+        },
+        "summary.json": {
+          "path": "outputs/formal_comparisons_v1/track_a/development/bigearthnet/rgb/V3/seed_20260728/summary.json",
+          "sha256": "4ea9c1721274d0c58129fb595dd18292b66cce094f8bfdb12fce7ab6b91e04a9"
+        }
+      },
+      "best_development_masked_mse": 0.0009609845818929552,
+      "best_epoch": 9,
+      "dataset": "bigearthnet",
+      "development_sample_count": 4096,
+      "modality": "rgb",
+      "model_code": "V3",
+      "model_id": "V3_satmae_vit_base_multispec",
+      "protocol_sha256": "a96324f6d911919118c72ea6e1d2d425b774fc666f6829f6060af4556f134c5a",
+      "run_dir": "outputs/formal_comparisons_v1/track_a/development/bigearthnet/rgb/V3/seed_20260728",
+      "sealed_test_forward_count": 0,
+      "seed": 20260728
+    },
+    {
+      "artifacts": {
+        "checkpoint_best.pt": {
+          "path": "outputs/formal_comparisons_v1/track_a/development/bigearthnet/rgb/V3/seed_20260729/checkpoint_best.pt",
+          "sha256": "fc50c8826d607d64e09aa0c864994f61cbf8cecd6cb3cf1c0f97a2e3f400d074"
+        },
+        "history.jsonl": {
+          "path": "outputs/formal_comparisons_v1/track_a/development/bigearthnet/rgb/V3/seed_20260729/history.jsonl",
+          "sha256": "3b893dc0a688af27cd52b3edb28c103ac6429a8c4fe8db8193d580f51dfa9dbf"
+        },
+        "run_config.json": {
+          "path": "outputs/formal_comparisons_v1/track_a/development/bigearthnet/rgb/V3/seed_20260729/run_config.json",
+          "sha256": "85ce43b26a2c985b73b5005bbd010a1473fef6981f2e72387fa4e19d0dc823fb"
+        },
+        "summary.json": {
+          "path": "outputs/formal_comparisons_v1/track_a/development/bigearthnet/rgb/V3/seed_20260729/summary.json",
+          "sha256": "2b91a771601dae0844ec5e8f40577e76be6e65806bccd6682a80f21e823d1106"
+        }
+      },
+      "best_development_masked_mse": 0.000959329349794631,
+      "best_epoch": 9,
+      "dataset": "bigearthnet",
+      "development_sample_count": 4096,
+      "modality": "rgb",
+      "model_code": "V3",
+      "model_id": "V3_satmae_vit_base_multispec",
+      "protocol_sha256": "a96324f6d911919118c72ea6e1d2d425b774fc666f6829f6060af4556f134c5a",
+      "run_dir": "outputs/formal_comparisons_v1/track_a/development/bigearthnet/rgb/V3/seed_20260729",
+      "sealed_test_forward_count": 0,
+      "seed": 20260729
+    },
+    {
+      "artifacts": {
+        "checkpoint_best.pt": {
+          "path": "outputs/formal_comparisons_v1/track_a/development/bigearthnet/rgb/V7/seed_20260727/checkpoint_best.pt",
+          "sha256": "75513e470796c0df4bdb3d58f5ee25f9f6146c8bb213a7829b56e2a04d4ecbc3"
+        },
+        "history.jsonl": {
+          "path": "outputs/formal_comparisons_v1/track_a/development/bigearthnet/rgb/V7/seed_20260727/history.jsonl",
+          "sha256": "2374b71c4dbc44bec15b2e771c223a4f7b6378786b462c590f3a20067737fcc1"
+        },
+        "run_config.json": {
+          "path": "outputs/formal_comparisons_v1/track_a/development/bigearthnet/rgb/V7/seed_20260727/run_config.json",
+          "sha256": "cc840d20cc8c92e10b7620a8aaec0ff2ff03bd894faaccd543bfc2b014b3b656"
+        },
+        "summary.json": {
+          "path": "outputs/formal_comparisons_v1/track_a/development/bigearthnet/rgb/V7/seed_20260727/summary.json",
+          "sha256": "7e9e32b8d65fd85e0923d1013e875aca5379b0432cb3baa1c64436ce9ea89a47"
+        }
+      },
+      "best_development_masked_mse": 0.0005380979517485066,
+      "best_epoch": 9,
+      "dataset": "bigearthnet",
+      "development_sample_count": 4096,
+      "modality": "rgb",
+      "model_code": "V7",
+      "model_id": "V7_agrimoe_stage1_epoch88",
+      "protocol_sha256": "a96324f6d911919118c72ea6e1d2d425b774fc666f6829f6060af4556f134c5a",
+      "run_dir": "outputs/formal_comparisons_v1/track_a/development/bigearthnet/rgb/V7/seed_20260727",
+      "sealed_test_forward_count": 0,
+      "seed": 20260727
+    },
+    {
+      "artifacts": {
+        "checkpoint_best.pt": {
+          "path": "outputs/formal_comparisons_v1/track_a/development/bigearthnet/rgb/V7/seed_20260728/checkpoint_best.pt",
+          "sha256": "9ac22d6fa09d5c0e1a4c8302da0f14610c0eaba4bb0698b760ad74c0187cfa5f"
+        },
+        "history.jsonl": {
+          "path": "outputs/formal_comparisons_v1/track_a/development/bigearthnet/rgb/V7/seed_20260728/history.jsonl",
+          "sha256": "87b043f6cfd2f024a1061d708a51658634af6f4b6e57312becbb805b4a7bde73"
+        },
+        "run_config.json": {
+          "path": "outputs/formal_comparisons_v1/track_a/development/bigearthnet/rgb/V7/seed_20260728/run_config.json",
+          "sha256": "7b2c5fa2d4df529f265da8b1c4f94dee2bdd52edf1d4521b09828c73e2c7100e"
+        },
+        "summary.json": {
+          "path": "outputs/formal_comparisons_v1/track_a/development/bigearthnet/rgb/V7/seed_20260728/summary.json",
+          "sha256": "5d9b0405ac73ee1ffedc3e0f12c2ea643cf1b909400dba1a52de87e4c617a001"
+        }
+      },
+      "best_development_masked_mse": 0.0005372174729717432,
+      "best_epoch": 9,
+      "dataset": "bigearthnet",
+      "development_sample_count": 4096,
+      "modality": "rgb",
+      "model_code": "V7",
+      "model_id": "V7_agrimoe_stage1_epoch88",
+      "protocol_sha256": "a96324f6d911919118c72ea6e1d2d425b774fc666f6829f6060af4556f134c5a",
+      "run_dir": "outputs/formal_comparisons_v1/track_a/development/bigearthnet/rgb/V7/seed_20260728",
+      "sealed_test_forward_count": 0,
+      "seed": 20260728
+    },
+    {
+      "artifacts": {
+        "checkpoint_best.pt": {
+          "path": "outputs/formal_comparisons_v1/track_a/development/bigearthnet/rgb/V7/seed_20260729/checkpoint_best.pt",
+          "sha256": "5233e466b714854ba4975f0fc938b97a26c220c0223d86c84a7be3bc5f5c5397"
+        },
+        "history.jsonl": {
+          "path": "outputs/formal_comparisons_v1/track_a/development/bigearthnet/rgb/V7/seed_20260729/history.jsonl",
+          "sha256": "e298fb47f1e58da83bb19acfbc0be4ced2a228cce12d1bc8795f7e1349f9b4b3"
+        },
+        "run_config.json": {
+          "path": "outputs/formal_comparisons_v1/track_a/development/bigearthnet/rgb/V7/seed_20260729/run_config.json",
+          "sha256": "1352a79d258dd564cf3062bfc0c16663cd39ad97c040b5d19987180fe5feb8a1"
+        },
+        "summary.json": {
+          "path": "outputs/formal_comparisons_v1/track_a/development/bigearthnet/rgb/V7/seed_20260729/summary.json",
+          "sha256": "d774f1792fdd2a5e9a24208f0627cca4c141076a943183ab639da7b36f064ba1"
+        }
+      },
+      "best_development_masked_mse": 0.0005376493046693757,
+      "best_epoch": 9,
+      "dataset": "bigearthnet",
+      "development_sample_count": 4096,
+      "modality": "rgb",
+      "model_code": "V7",
+      "model_id": "V7_agrimoe_stage1_epoch88",
+      "protocol_sha256": "a96324f6d911919118c72ea6e1d2d425b774fc666f6829f6060af4556f134c5a",
+      "run_dir": "outputs/formal_comparisons_v1/track_a/development/bigearthnet/rgb/V7/seed_20260729",
+      "sealed_test_forward_count": 0,
+      "seed": 20260729
+    },
+    {
+      "artifacts": {
+        "checkpoint_best.pt": {
+          "path": "outputs/formal_comparisons_v1/track_a/development/bigearthnet/msi/V2/seed_20260727/checkpoint_best.pt",
+          "sha256": "66190f3f1f0dcb30c750eccf67e29e45fdb824eb0a6eebf6630a2bad71b291e6"
+        },
+        "history.jsonl": {
+          "path": "outputs/formal_comparisons_v1/track_a/development/bigearthnet/msi/V2/seed_20260727/history.jsonl",
+          "sha256": "521556286e888fd5219ff04f84dd2f256ba00c09f59851a76529a83a69804f9e"
+        },
+        "run_config.json": {
+          "path": "outputs/formal_comparisons_v1/track_a/development/bigearthnet/msi/V2/seed_20260727/run_config.json",
+          "sha256": "5ad870bd9457c8c0b670f01bc615646e868177202db671c9473718d8ef0982e2"
+        },
+        "summary.json": {
+          "path": "outputs/formal_comparisons_v1/track_a/development/bigearthnet/msi/V2/seed_20260727/summary.json",
+          "sha256": "f7cd18e5c0cb49e59b4b1758e611a5e5544091169649c1bcf5cec5b109783c31"
+        }
+      },
+      "best_development_masked_mse": 0.0012309911891589473,
+      "best_epoch": 9,
+      "dataset": "bigearthnet",
+      "development_sample_count": 4096,
+      "modality": "msi",
+      "model_code": "V2",
+      "model_id": "V2_dofa_base",
+      "protocol_sha256": "a96324f6d911919118c72ea6e1d2d425b774fc666f6829f6060af4556f134c5a",
+      "run_dir": "outputs/formal_comparisons_v1/track_a/development/bigearthnet/msi/V2/seed_20260727",
+      "sealed_test_forward_count": 0,
+      "seed": 20260727
+    },
+    {
+      "artifacts": {
+        "checkpoint_best.pt": {
+          "path": "outputs/formal_comparisons_v1/track_a/development/bigearthnet/msi/V2/seed_20260728/checkpoint_best.pt",
+          "sha256": "6955b6ea04fdf4ee382ce9819146143cfd7fcf2f783c3ec13622b7c083aba202"
+        },
+        "history.jsonl": {
+          "path": "outputs/formal_comparisons_v1/track_a/development/bigearthnet/msi/V2/seed_20260728/history.jsonl",
+          "sha256": "8051c9b73bab6b173523019c7cc22ec2f3283ee22bc4407ff42710658c349df3"
+        },
+        "run_config.json": {
+          "path": "outputs/formal_comparisons_v1/track_a/development/bigearthnet/msi/V2/seed_20260728/run_config.json",
+          "sha256": "b96b02cbdaec56624ee029e90276e041f8b92250ad1f25dd4d8ca7fb32969e27"
+        },
+        "summary.json": {
+          "path": "outputs/formal_comparisons_v1/track_a/development/bigearthnet/msi/V2/seed_20260728/summary.json",
+          "sha256": "6134b81bab627ebe3a005c4a73809ed4027eb05f73ba20121d9e260b804d5534"
+        }
+      },
+      "best_development_masked_mse": 0.0012272180234306064,
+      "best_epoch": 9,
+      "dataset": "bigearthnet",
+      "development_sample_count": 4096,
+      "modality": "msi",
+      "model_code": "V2",
+      "model_id": "V2_dofa_base",
+      "protocol_sha256": "a96324f6d911919118c72ea6e1d2d425b774fc666f6829f6060af4556f134c5a",
+      "run_dir": "outputs/formal_comparisons_v1/track_a/development/bigearthnet/msi/V2/seed_20260728",
+      "sealed_test_forward_count": 0,
+      "seed": 20260728
+    },
+    {
+      "artifacts": {
+        "checkpoint_best.pt": {
+          "path": "outputs/formal_comparisons_v1/track_a/development/bigearthnet/msi/V2/seed_20260729/checkpoint_best.pt",
+          "sha256": "66e77bb1d6c7e6395b6a0933af5129a06aa9e7667694f31d9920b3ca939cb9cc"
+        },
+        "history.jsonl": {
+          "path": "outputs/formal_comparisons_v1/track_a/development/bigearthnet/msi/V2/seed_20260729/history.jsonl",
+          "sha256": "fd4ad28664e1bf89754204bcde66b21166bdcaa9b3a1c83ca41790d098eff09e"
+        },
+        "run_config.json": {
+          "path": "outputs/formal_comparisons_v1/track_a/development/bigearthnet/msi/V2/seed_20260729/run_config.json",
+          "sha256": "ab6d52df6458ab029384a955d296696647c737982ff0c37b533b0d73c6ecb71c"
+        },
+        "summary.json": {
+          "path": "outputs/formal_comparisons_v1/track_a/development/bigearthnet/msi/V2/seed_20260729/summary.json",
+          "sha256": "e52c5ececd55ff4541df120baa92ad4c820c9809d24fa9f3ca05476f9d2af661"
+        }
+      },
+      "best_development_masked_mse": 0.0012185631006407978,
+      "best_epoch": 9,
+      "dataset": "bigearthnet",
+      "development_sample_count": 4096,
+      "modality": "msi",
+      "model_code": "V2",
+      "model_id": "V2_dofa_base",
+      "protocol_sha256": "a96324f6d911919118c72ea6e1d2d425b774fc666f6829f6060af4556f134c5a",
+      "run_dir": "outputs/formal_comparisons_v1/track_a/development/bigearthnet/msi/V2/seed_20260729",
+      "sealed_test_forward_count": 0,
+      "seed": 20260729
+    },
+    {
+      "artifacts": {
+        "checkpoint_best.pt": {
+          "path": "outputs/formal_comparisons_v1/track_a/development/bigearthnet/msi/V3/seed_20260727/checkpoint_best.pt",
+          "sha256": "3db33a9e045ec49a95a4effcf226642e3326e147b85d3a34bff21132b903f344"
+        },
+        "history.jsonl": {
+          "path": "outputs/formal_comparisons_v1/track_a/development/bigearthnet/msi/V3/seed_20260727/history.jsonl",
+          "sha256": "e3386db050999e76069f87196eaba911d41976b45c13b7ae6158be411de96022"
+        },
+        "run_config.json": {
+          "path": "outputs/formal_comparisons_v1/track_a/development/bigearthnet/msi/V3/seed_20260727/run_config.json",
+          "sha256": "a5843fb6201ed173442aa342bbcf1aa0413a14395c28f6333de12701f98b7cea"
+        },
+        "summary.json": {
+          "path": "outputs/formal_comparisons_v1/track_a/development/bigearthnet/msi/V3/seed_20260727/summary.json",
+          "sha256": "30dc91d23e5f805fb6c18614d26bbe355a9a43ea77a740e546ce8d0a65000ffe"
+        }
+      },
+      "best_development_masked_mse": 0.0010317082954000455,
+      "best_epoch": 9,
+      "dataset": "bigearthnet",
+      "development_sample_count": 4096,
+      "modality": "msi",
+      "model_code": "V3",
+      "model_id": "V3_satmae_vit_base_multispec",
+      "protocol_sha256": "a96324f6d911919118c72ea6e1d2d425b774fc666f6829f6060af4556f134c5a",
+      "run_dir": "outputs/formal_comparisons_v1/track_a/development/bigearthnet/msi/V3/seed_20260727",
+      "sealed_test_forward_count": 0,
+      "seed": 20260727
+    },
+    {
+      "artifacts": {
+        "checkpoint_best.pt": {
+          "path": "outputs/formal_comparisons_v1/track_a/development/bigearthnet/msi/V3/seed_20260728/checkpoint_best.pt",
+          "sha256": "41f7c01f088a317f6155e96ed3dd8e377441c13ca2007a789b35ff79ffd15930"
+        },
+        "history.jsonl": {
+          "path": "outputs/formal_comparisons_v1/track_a/development/bigearthnet/msi/V3/seed_20260728/history.jsonl",
+          "sha256": "dcd3d823a5a3138528d5907791fba0d038112bd5277cd86a637a460cf0857136"
+        },
+        "run_config.json": {
+          "path": "outputs/formal_comparisons_v1/track_a/development/bigearthnet/msi/V3/seed_20260728/run_config.json",
+          "sha256": "0f79753a9f0e99f4a17e1b413748247dcd707154d8a5ee072915b798b7b77bf2"
+        },
+        "summary.json": {
+          "path": "outputs/formal_comparisons_v1/track_a/development/bigearthnet/msi/V3/seed_20260728/summary.json",
+          "sha256": "c0f2705b725eaa37058c0f5b76641a3ffcb86d2d7136e471891b4a0defad8370"
+        }
+      },
+      "best_development_masked_mse": 0.0010281543964439294,
+      "best_epoch": 9,
+      "dataset": "bigearthnet",
+      "development_sample_count": 4096,
+      "modality": "msi",
+      "model_code": "V3",
+      "model_id": "V3_satmae_vit_base_multispec",
+      "protocol_sha256": "a96324f6d911919118c72ea6e1d2d425b774fc666f6829f6060af4556f134c5a",
+      "run_dir": "outputs/formal_comparisons_v1/track_a/development/bigearthnet/msi/V3/seed_20260728",
+      "sealed_test_forward_count": 0,
+      "seed": 20260728
+    },
+    {
+      "artifacts": {
+        "checkpoint_best.pt": {
+          "path": "outputs/formal_comparisons_v1/track_a/development/bigearthnet/msi/V3/seed_20260729/checkpoint_best.pt",
+          "sha256": "f9f7d9f7dc739da663daa1efec082809e3094109dc1c04887af612d20ac364e2"
+        },
+        "history.jsonl": {
+          "path": "outputs/formal_comparisons_v1/track_a/development/bigearthnet/msi/V3/seed_20260729/history.jsonl",
+          "sha256": "bfd1214bdff87e0ec97fbce407f27233bb9eee4b9c996ea5659b2a311fa8f5ea"
+        },
+        "run_config.json": {
+          "path": "outputs/formal_comparisons_v1/track_a/development/bigearthnet/msi/V3/seed_20260729/run_config.json",
+          "sha256": "be7f1a4585afd94fd3ad6a95970783413496789d9f179265cf0d23f71efcc3f7"
+        },
+        "summary.json": {
+          "path": "outputs/formal_comparisons_v1/track_a/development/bigearthnet/msi/V3/seed_20260729/summary.json",
+          "sha256": "8f56c4365114916a68b6b7aca9d4acb177820026efc7deae1f46791714a47df9"
+        }
+      },
+      "best_development_masked_mse": 0.0010313597810426207,
+      "best_epoch": 9,
+      "dataset": "bigearthnet",
+      "development_sample_count": 4096,
+      "modality": "msi",
+      "model_code": "V3",
+      "model_id": "V3_satmae_vit_base_multispec",
+      "protocol_sha256": "a96324f6d911919118c72ea6e1d2d425b774fc666f6829f6060af4556f134c5a",
+      "run_dir": "outputs/formal_comparisons_v1/track_a/development/bigearthnet/msi/V3/seed_20260729",
+      "sealed_test_forward_count": 0,
+      "seed": 20260729
+    },
+    {
+      "artifacts": {
+        "checkpoint_best.pt": {
+          "path": "outputs/formal_comparisons_v1/track_a/development/bigearthnet/msi/V4/seed_20260727/checkpoint_best.pt",
+          "sha256": "428eb601c2248a0f89c073c245356ae359d7090bb62efa414e591beea3e6d95a"
+        },
+        "history.jsonl": {
+          "path": "outputs/formal_comparisons_v1/track_a/development/bigearthnet/msi/V4/seed_20260727/history.jsonl",
+          "sha256": "f78951a61e8d3ece79060e206985c806173dc9129192013843e01029d4e1b201"
+        },
+        "run_config.json": {
+          "path": "outputs/formal_comparisons_v1/track_a/development/bigearthnet/msi/V4/seed_20260727/run_config.json",
+          "sha256": "0714dfe5f37a8aaeb1f38bdbc29e4f2b03b2cfaa59abf71979b8f32b19d637fb"
+        },
+        "summary.json": {
+          "path": "outputs/formal_comparisons_v1/track_a/development/bigearthnet/msi/V4/seed_20260727/summary.json",
+          "sha256": "d78e0a8819ee1239bea3275ab259e8da3dda0aa2719fc71e9591ab11c8da3735"
+        }
+      },
+      "best_development_masked_mse": 0.0010980739965519633,
+      "best_epoch": 9,
+      "dataset": "bigearthnet",
+      "development_sample_count": 4096,
+      "modality": "msi",
+      "model_code": "V4",
+      "model_id": "V4_spectralgpt_plus",
+      "protocol_sha256": "a96324f6d911919118c72ea6e1d2d425b774fc666f6829f6060af4556f134c5a",
+      "run_dir": "outputs/formal_comparisons_v1/track_a/development/bigearthnet/msi/V4/seed_20260727",
+      "sealed_test_forward_count": 0,
+      "seed": 20260727
+    },
+    {
+      "artifacts": {
+        "checkpoint_best.pt": {
+          "path": "outputs/formal_comparisons_v1/track_a/development/bigearthnet/msi/V4/seed_20260728/checkpoint_best.pt",
+          "sha256": "2ec671dafdf8332533821ea8df61787f2c365fad25d3150de548d613d034d056"
+        },
+        "history.jsonl": {
+          "path": "outputs/formal_comparisons_v1/track_a/development/bigearthnet/msi/V4/seed_20260728/history.jsonl",
+          "sha256": "e6059e408d8dd71d8cb611f39eb5f239e24a539911603a2ac5a9d83bd35f7179"
+        },
+        "run_config.json": {
+          "path": "outputs/formal_comparisons_v1/track_a/development/bigearthnet/msi/V4/seed_20260728/run_config.json",
+          "sha256": "7bfba9dadb09b8752ce68e2bd111f908cbfc685001499c530793304e851b5958"
+        },
+        "summary.json": {
+          "path": "outputs/formal_comparisons_v1/track_a/development/bigearthnet/msi/V4/seed_20260728/summary.json",
+          "sha256": "881785f12e85bbf770a9d7bae9662709001c95027598036f79dcb2838abf5501"
+        }
+      },
+      "best_development_masked_mse": 0.0010725915397703217,
+      "best_epoch": 9,
+      "dataset": "bigearthnet",
+      "development_sample_count": 4096,
+      "modality": "msi",
+      "model_code": "V4",
+      "model_id": "V4_spectralgpt_plus",
+      "protocol_sha256": "a96324f6d911919118c72ea6e1d2d425b774fc666f6829f6060af4556f134c5a",
+      "run_dir": "outputs/formal_comparisons_v1/track_a/development/bigearthnet/msi/V4/seed_20260728",
+      "sealed_test_forward_count": 0,
+      "seed": 20260728
+    },
+    {
+      "artifacts": {
+        "checkpoint_best.pt": {
+          "path": "outputs/formal_comparisons_v1/track_a/development/bigearthnet/msi/V4/seed_20260729/checkpoint_best.pt",
+          "sha256": "34ca6beac97c3604c785e6b8232e363d32063f6e8afa2c2a753ee92276f2c33b"
+        },
+        "history.jsonl": {
+          "path": "outputs/formal_comparisons_v1/track_a/development/bigearthnet/msi/V4/seed_20260729/history.jsonl",
+          "sha256": "22a6ba617e439b7bc5dc39a8062b09b28d4d2fc6e9d6f686a793c624e1ca80fb"
+        },
+        "run_config.json": {
+          "path": "outputs/formal_comparisons_v1/track_a/development/bigearthnet/msi/V4/seed_20260729/run_config.json",
+          "sha256": "949b6c6ea3b6fd38ea785edaa112b8b60b501df9070eb908e7a5621ffcac8d97"
+        },
+        "summary.json": {
+          "path": "outputs/formal_comparisons_v1/track_a/development/bigearthnet/msi/V4/seed_20260729/summary.json",
+          "sha256": "c4fee829bc4b0d459509958ded4285810e5f694190b875a8b3d05a6a9b0c570e"
+        }
+      },
+      "best_development_masked_mse": 0.0010908561671493814,
+      "best_epoch": 9,
+      "dataset": "bigearthnet",
+      "development_sample_count": 4096,
+      "modality": "msi",
+      "model_code": "V4",
+      "model_id": "V4_spectralgpt_plus",
+      "protocol_sha256": "a96324f6d911919118c72ea6e1d2d425b774fc666f6829f6060af4556f134c5a",
+      "run_dir": "outputs/formal_comparisons_v1/track_a/development/bigearthnet/msi/V4/seed_20260729",
+      "sealed_test_forward_count": 0,
+      "seed": 20260729
+    },
+    {
+      "artifacts": {
+        "checkpoint_best.pt": {
+          "path": "outputs/formal_comparisons_v1/track_a/development/bigearthnet/msi/V7/seed_20260727/checkpoint_best.pt",
+          "sha256": "90163a3325315e6b1d5da2dea0024ecc98cfc24804e1d1d75ee45f8308cc863d"
+        },
+        "history.jsonl": {
+          "path": "outputs/formal_comparisons_v1/track_a/development/bigearthnet/msi/V7/seed_20260727/history.jsonl",
+          "sha256": "83b00fecbb7955aca9a0b29ffd455f12fba9d01f160ea16782b237a3e9dd6d41"
+        },
+        "run_config.json": {
+          "path": "outputs/formal_comparisons_v1/track_a/development/bigearthnet/msi/V7/seed_20260727/run_config.json",
+          "sha256": "85416c3fe8524a7e6d851b18973a1743c04616ac7f80b2f8b6945771463f229d"
+        },
+        "summary.json": {
+          "path": "outputs/formal_comparisons_v1/track_a/development/bigearthnet/msi/V7/seed_20260727/summary.json",
+          "sha256": "22792a80380cf1b20834531c00d87fd72ea291fdab77841e8387616c41766e44"
+        }
+      },
+      "best_development_masked_mse": 0.0005601288815675931,
+      "best_epoch": 9,
+      "dataset": "bigearthnet",
+      "development_sample_count": 4096,
+      "modality": "msi",
+      "model_code": "V7",
+      "model_id": "V7_agrimoe_stage1_epoch88",
+      "protocol_sha256": "a96324f6d911919118c72ea6e1d2d425b774fc666f6829f6060af4556f134c5a",
+      "run_dir": "outputs/formal_comparisons_v1/track_a/development/bigearthnet/msi/V7/seed_20260727",
+      "sealed_test_forward_count": 0,
+      "seed": 20260727
+    },
+    {
+      "artifacts": {
+        "checkpoint_best.pt": {
+          "path": "outputs/formal_comparisons_v1/track_a/development/bigearthnet/msi/V7/seed_20260728/checkpoint_best.pt",
+          "sha256": "7737237ccb58bef76156ad1a48125f5db0ceaa6236e8cb446229e80735ff6117"
+        },
+        "history.jsonl": {
+          "path": "outputs/formal_comparisons_v1/track_a/development/bigearthnet/msi/V7/seed_20260728/history.jsonl",
+          "sha256": "06adb4edabf1b04a996a23febab085747c8635fb2e5ad716cedebaa42e3ecca7"
+        },
+        "run_config.json": {
+          "path": "outputs/formal_comparisons_v1/track_a/development/bigearthnet/msi/V7/seed_20260728/run_config.json",
+          "sha256": "16db9bdc24541b4751824f4c30422f951d5e7c9e3b77429f8151e6ae0e0432d6"
+        },
+        "summary.json": {
+          "path": "outputs/formal_comparisons_v1/track_a/development/bigearthnet/msi/V7/seed_20260728/summary.json",
+          "sha256": "c4ae2274c056067f4351823cff7c4c6f0d47940fa2879da00869d42cb30c7396"
+        }
+      },
+      "best_development_masked_mse": 0.0005590020487513549,
+      "best_epoch": 9,
+      "dataset": "bigearthnet",
+      "development_sample_count": 4096,
+      "modality": "msi",
+      "model_code": "V7",
+      "model_id": "V7_agrimoe_stage1_epoch88",
+      "protocol_sha256": "a96324f6d911919118c72ea6e1d2d425b774fc666f6829f6060af4556f134c5a",
+      "run_dir": "outputs/formal_comparisons_v1/track_a/development/bigearthnet/msi/V7/seed_20260728",
+      "sealed_test_forward_count": 0,
+      "seed": 20260728
+    },
+    {
+      "artifacts": {
+        "checkpoint_best.pt": {
+          "path": "outputs/formal_comparisons_v1/track_a/development/bigearthnet/msi/V7/seed_20260729/checkpoint_best.pt",
+          "sha256": "d1ee3a1d7709b7c3e944ebc1c99a0345ae952d6a14af59c6d3dc555ecc989fe7"
+        },
+        "history.jsonl": {
+          "path": "outputs/formal_comparisons_v1/track_a/development/bigearthnet/msi/V7/seed_20260729/history.jsonl",
+          "sha256": "6978364866b5dafe06e34ed1aaec7db9255f912d1a74d9e7bdd64ee6402bb6d8"
+        },
+        "run_config.json": {
+          "path": "outputs/formal_comparisons_v1/track_a/development/bigearthnet/msi/V7/seed_20260729/run_config.json",
+          "sha256": "950330f8dc062ce96ba9fda1258df67bf6ed3d39bb789412a7b8c34005febffd"
+        },
+        "summary.json": {
+          "path": "outputs/formal_comparisons_v1/track_a/development/bigearthnet/msi/V7/seed_20260729/summary.json",
+          "sha256": "d215d65ef147f7f791a6c90694dd821c4fbf385bca3dd84abd12a1c481d5b6ab"
+        }
+      },
+      "best_development_masked_mse": 0.0005599846063070837,
+      "best_epoch": 9,
+      "dataset": "bigearthnet",
+      "development_sample_count": 4096,
+      "modality": "msi",
+      "model_code": "V7",
+      "model_id": "V7_agrimoe_stage1_epoch88",
+      "protocol_sha256": "a96324f6d911919118c72ea6e1d2d425b774fc666f6829f6060af4556f134c5a",
+      "run_dir": "outputs/formal_comparisons_v1/track_a/development/bigearthnet/msi/V7/seed_20260729",
+      "sealed_test_forward_count": 0,
+      "seed": 20260729
+    },
+    {
+      "artifacts": {
+        "checkpoint_best.pt": {
+          "path": "outputs/formal_comparisons_v1/track_a/development/salinas/hsi/V5/seed_20260727/checkpoint_best.pt",
+          "sha256": "50fd1b445f71ebb0b7147d7a8a3623e75da332ebbf11174f39e7d94307855cbf"
+        },
+        "history.jsonl": {
+          "path": "outputs/formal_comparisons_v1/track_a/development/salinas/hsi/V5/seed_20260727/history.jsonl",
+          "sha256": "a50076b06f0add088dd7e0dc39d37a02a33909af0f26ac89d5939b4c25c386ad"
+        },
+        "run_config.json": {
+          "path": "outputs/formal_comparisons_v1/track_a/development/salinas/hsi/V5/seed_20260727/run_config.json",
+          "sha256": "943521788b7f0b624c4d49c60ec8600db9ea7b9ff22dc6e297cebb3d7445cfbc"
+        },
+        "summary.json": {
+          "path": "outputs/formal_comparisons_v1/track_a/development/salinas/hsi/V5/seed_20260727/summary.json",
+          "sha256": "5c448a2fffdfc99a03f217dc3b0626ce0c4d35359e46e3ebf144a7415b137343"
+        }
+      },
+      "best_development_masked_mse": 0.0007385549246633242,
+      "best_epoch": 9,
+      "dataset": "salinas",
+      "development_sample_count": 54,
+      "modality": "hsi",
+      "model_code": "V5",
+      "model_id": "V5_hypersigma_base",
+      "protocol_sha256": "a96324f6d911919118c72ea6e1d2d425b774fc666f6829f6060af4556f134c5a",
+      "run_dir": "outputs/formal_comparisons_v1/track_a/development/salinas/hsi/V5/seed_20260727",
+      "sealed_test_forward_count": 0,
+      "seed": 20260727
+    },
+    {
+      "artifacts": {
+        "checkpoint_best.pt": {
+          "path": "outputs/formal_comparisons_v1/track_a/development/salinas/hsi/V5/seed_20260728/checkpoint_best.pt",
+          "sha256": "5643cf70171f295f7c1c6d00998bd358edb4947ac37deed9115c0fc8d66633b7"
+        },
+        "history.jsonl": {
+          "path": "outputs/formal_comparisons_v1/track_a/development/salinas/hsi/V5/seed_20260728/history.jsonl",
+          "sha256": "67c81b555f3a218b2c2e2e88ab6212b6c3bce800faf16b28037815efe1a642fb"
+        },
+        "run_config.json": {
+          "path": "outputs/formal_comparisons_v1/track_a/development/salinas/hsi/V5/seed_20260728/run_config.json",
+          "sha256": "774c6471a99ef55529af5e789c2d284f2254c6fdbbd430bc2b1e978a8062e041"
+        },
+        "summary.json": {
+          "path": "outputs/formal_comparisons_v1/track_a/development/salinas/hsi/V5/seed_20260728/summary.json",
+          "sha256": "3275194aff8ec3a47f4eab4641475b94d3367d4aca803bb8d9315aff66626672"
+        }
+      },
+      "best_development_masked_mse": 0.0007920954220486435,
+      "best_epoch": 8,
+      "dataset": "salinas",
+      "development_sample_count": 54,
+      "modality": "hsi",
+      "model_code": "V5",
+      "model_id": "V5_hypersigma_base",
+      "protocol_sha256": "a96324f6d911919118c72ea6e1d2d425b774fc666f6829f6060af4556f134c5a",
+      "run_dir": "outputs/formal_comparisons_v1/track_a/development/salinas/hsi/V5/seed_20260728",
+      "sealed_test_forward_count": 0,
+      "seed": 20260728
+    },
+    {
+      "artifacts": {
+        "checkpoint_best.pt": {
+          "path": "outputs/formal_comparisons_v1/track_a/development/salinas/hsi/V5/seed_20260729/checkpoint_best.pt",
+          "sha256": "025d162279cd71b5675faf55f12e7ae0851e4398265d43608b3223a9c915c9b1"
+        },
+        "history.jsonl": {
+          "path": "outputs/formal_comparisons_v1/track_a/development/salinas/hsi/V5/seed_20260729/history.jsonl",
+          "sha256": "5445edafb0d59cedf5de62a8f0f9a111d89642cba63d73c0ca010aae6cbaee1c"
+        },
+        "run_config.json": {
+          "path": "outputs/formal_comparisons_v1/track_a/development/salinas/hsi/V5/seed_20260729/run_config.json",
+          "sha256": "2e7037ec4ea37086fd1ed554b9c232ba172f8d18298a385721c700fcc17ba883"
+        },
+        "summary.json": {
+          "path": "outputs/formal_comparisons_v1/track_a/development/salinas/hsi/V5/seed_20260729/summary.json",
+          "sha256": "0ce297d15f65a62298a5218eb1933aed1c6ebdb8291bb534293faa64f8f1d875"
+        }
+      },
+      "best_development_masked_mse": 0.0007438978870351083,
+      "best_epoch": 7,
+      "dataset": "salinas",
+      "development_sample_count": 54,
+      "modality": "hsi",
+      "model_code": "V5",
+      "model_id": "V5_hypersigma_base",
+      "protocol_sha256": "a96324f6d911919118c72ea6e1d2d425b774fc666f6829f6060af4556f134c5a",
+      "run_dir": "outputs/formal_comparisons_v1/track_a/development/salinas/hsi/V5/seed_20260729",
+      "sealed_test_forward_count": 0,
+      "seed": 20260729
+    },
+    {
+      "artifacts": {
+        "checkpoint_best.pt": {
+          "path": "outputs/formal_comparisons_v1/track_a/development/indian_pines/hsi/V5/seed_20260727/checkpoint_best.pt",
+          "sha256": "50194e74db3d757b431dcc5cd4ada0ca630f976045ad7899b88023d72548b3a4"
+        },
+        "history.jsonl": {
+          "path": "outputs/formal_comparisons_v1/track_a/development/indian_pines/hsi/V5/seed_20260727/history.jsonl",
+          "sha256": "1e41bdcc548e5a40b2401649778a194d7b051587ca128bcb6867d1d6d183ec20"
+        },
+        "run_config.json": {
+          "path": "outputs/formal_comparisons_v1/track_a/development/indian_pines/hsi/V5/seed_20260727/run_config.json",
+          "sha256": "209e67946833a57c8d4abde7b2e18f81bcc2294c2a2a201a46dc78b78312da26"
+        },
+        "summary.json": {
+          "path": "outputs/formal_comparisons_v1/track_a/development/indian_pines/hsi/V5/seed_20260727/summary.json",
+          "sha256": "646af3244abc101d8ece7e0b4ab576be8d98ddb305158c636e2053a221e275fa"
+        }
+      },
+      "best_development_masked_mse": 0.003520577489113321,
+      "best_epoch": 6,
+      "dataset": "indian_pines",
+      "development_sample_count": 4,
+      "modality": "hsi",
+      "model_code": "V5",
+      "model_id": "V5_hypersigma_base",
+      "protocol_sha256": "a96324f6d911919118c72ea6e1d2d425b774fc666f6829f6060af4556f134c5a",
+      "run_dir": "outputs/formal_comparisons_v1/track_a/development/indian_pines/hsi/V5/seed_20260727",
+      "sealed_test_forward_count": 0,
+      "seed": 20260727
+    },
+    {
+      "artifacts": {
+        "checkpoint_best.pt": {
+          "path": "outputs/formal_comparisons_v1/track_a/development/indian_pines/hsi/V5/seed_20260728/checkpoint_best.pt",
+          "sha256": "298f983167a803df495648af221dfd5d3892788b0557e61986f431a4e1872416"
+        },
+        "history.jsonl": {
+          "path": "outputs/formal_comparisons_v1/track_a/development/indian_pines/hsi/V5/seed_20260728/history.jsonl",
+          "sha256": "84ee5f70a0c3448892ecf71f2ac52395f844a8887222d171e2dbe2d635017c98"
+        },
+        "run_config.json": {
+          "path": "outputs/formal_comparisons_v1/track_a/development/indian_pines/hsi/V5/seed_20260728/run_config.json",
+          "sha256": "87c0d7660ad5962f96b0d1d0f6a3e8ba486db7f84b2f3aa92525fdc1e38ab2c0"
+        },
+        "summary.json": {
+          "path": "outputs/formal_comparisons_v1/track_a/development/indian_pines/hsi/V5/seed_20260728/summary.json",
+          "sha256": "4da724eec150b7472e7a9aa81a0d129e544dc7f69d190089009ec10f8638528b"
+        }
+      },
+      "best_development_masked_mse": 0.0038150242396763393,
+      "best_epoch": 9,
+      "dataset": "indian_pines",
+      "development_sample_count": 4,
+      "modality": "hsi",
+      "model_code": "V5",
+      "model_id": "V5_hypersigma_base",
+      "protocol_sha256": "a96324f6d911919118c72ea6e1d2d425b774fc666f6829f6060af4556f134c5a",
+      "run_dir": "outputs/formal_comparisons_v1/track_a/development/indian_pines/hsi/V5/seed_20260728",
+      "sealed_test_forward_count": 0,
+      "seed": 20260728
+    },
+    {
+      "artifacts": {
+        "checkpoint_best.pt": {
+          "path": "outputs/formal_comparisons_v1/track_a/development/indian_pines/hsi/V5/seed_20260729/checkpoint_best.pt",
+          "sha256": "e49ac2abf243fcfbe8aa8f257500e78e18eeae794181941498ee85f126d4ceff"
+        },
+        "history.jsonl": {
+          "path": "outputs/formal_comparisons_v1/track_a/development/indian_pines/hsi/V5/seed_20260729/history.jsonl",
+          "sha256": "338b0f3a1ba80ab7cc46065e1600846b285ac2da202d569ed2fc5847a4ac9c2c"
+        },
+        "run_config.json": {
+          "path": "outputs/formal_comparisons_v1/track_a/development/indian_pines/hsi/V5/seed_20260729/run_config.json",
+          "sha256": "b45b5cdf0ca7b4aa31c3586f08848823eea3210878fceb71070e860cadd68162"
+        },
+        "summary.json": {
+          "path": "outputs/formal_comparisons_v1/track_a/development/indian_pines/hsi/V5/seed_20260729/summary.json",
+          "sha256": "a45aea67daea640be0be515b67c64b0f5b68fff598b1e693ad27af45e0205339"
+        }
+      },
+      "best_development_masked_mse": 0.003695949632294324,
+      "best_epoch": 9,
+      "dataset": "indian_pines",
+      "development_sample_count": 4,
+      "modality": "hsi",
+      "model_code": "V5",
+      "model_id": "V5_hypersigma_base",
+      "protocol_sha256": "a96324f6d911919118c72ea6e1d2d425b774fc666f6829f6060af4556f134c5a",
+      "run_dir": "outputs/formal_comparisons_v1/track_a/development/indian_pines/hsi/V5/seed_20260729",
+      "sealed_test_forward_count": 0,
+      "seed": 20260729
+    }
+  ],
+  "schema_version": 1,
+  "sealed_test_allowed": false,
+  "seeds": [
+    20260727,
+    20260728,
+    20260729
+  ],
+  "selection_rule": "minimum complete-Development masked MSE; earliest epoch tie-break",
+  "status": "frozen-development-checkpoints",
+  "task_groups": [
+    [
+      "bigearthnet",
+      "rgb",
+      "V0"
+    ],
+    [
+      "bigearthnet",
+      "rgb",
+      "V1"
+    ],
+    [
+      "bigearthnet",
+      "rgb",
+      "V2"
+    ],
+    [
+      "bigearthnet",
+      "rgb",
+      "V3"
+    ],
+    [
+      "bigearthnet",
+      "rgb",
+      "V7"
+    ],
+    [
+      "bigearthnet",
+      "msi",
+      "V2"
+    ],
+    [
+      "bigearthnet",
+      "msi",
+      "V3"
+    ],
+    [
+      "bigearthnet",
+      "msi",
+      "V4"
+    ],
+    [
+      "bigearthnet",
+      "msi",
+      "V7"
+    ],
+    [
+      "salinas",
+      "hsi",
+      "V5"
+    ],
+    [
+      "indian_pines",
+      "hsi",
+      "V5"
+    ]
+  ],
+  "training_protocol_sha256": "a96324f6d911919118c72ea6e1d2d425b774fc666f6829f6060af4556f134c5a"
+}

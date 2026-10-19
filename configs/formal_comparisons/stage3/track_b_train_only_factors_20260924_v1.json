@@ -1,0 +1,91 @@
+{
+  "schema_version": 1,
+  "status": "TRACK_B_TRAIN_ONLY_UNSEEN_CONTRACT_FACTOR_REGISTERED",
+  "scope": "72 previously unseen-to-Track-B PlantExpertVQA Train identities; no Development, Retained Test or new parameter updates",
+  "authorization": "User requested continue debugging Track B on GPU5; 2026-09-24",
+  "test_allowed": false,
+  "holdout_allowed": false,
+  "updates": 0,
+  "sample_count": 72,
+  "per_category": 8,
+  "seeds": [
+    20260911,
+    20260912,
+    20260913
+  ],
+  "source_manifest": {
+    "path": "/home/remote/lichen/code/AgriMoE/AgriMoE/outputs/qwen25_vl7b_rgb_plantexpert80k_manifest_20260920_v1/manifest.pt",
+    "sha256": "3edcb55844cb83bb8f7ed283049e9c23a349847605ffb4b554c8c690fa1e5a46"
+  },
+  "content_overlap_audit": {
+    "path": "/home/remote/lichen/code/AgriMoE/AgriMoE/outputs/agrimoe_fullscale_data_20260915_v1/identity_content_overlap_audit.json",
+    "sha256": "ddfb1cad42bf496d10e4b1220dfd1dc8c0167adcaff697678e716ba330d2e489"
+  },
+  "old_train_manifest": {
+    "path": "/home/remote/lichen/code/AgriMoE/AgriMoE/outputs/uft_data_audit_v2/uft_plantexpertvqa_train.json",
+    "sha256": "4188e042108ce58eec203d90a028203c4d8365282390c03c5623758f39e7a769"
+  },
+  "stage1_checkpoint": {
+    "path": "/home/remote/lichen/code/AgriMoE/AgriMoE/outputs/stage1_formal_v1/seed_20260727/phase_b/checkpoint_best.pt",
+    "sha256": "f2ffa5f75ece3be8ada5924fd028c4c952aea1f6c71a36e0edb232fd2194625f"
+  },
+  "dofa_checkpoint": {
+    "path": "/home/remote/lichen/code/AgriMoE/DOFA/checkpoints/hf_repo/DOFA_ViT_base_e100.pth",
+    "sha256": "4720985e42b918ac0307009eb06121a3435d9bbce6fd95446f84824a538165b1"
+  },
+  "dofa_source_root": "/home/remote/lichen/code/AgriMoE/DOFA",
+  "qwen_model": "/home/remote/lichen/code/AgriMoE/models/Qwen2.5-3B-Instruct",
+  "concept_vocabulary": {
+    "path": "/home/remote/lichen/code/AgriMoE/AgriMoE/configs/concepts/agri_vqa_unified_v1.json",
+    "sha256": "2c3e91376551f179ef5184b145e8521a48fd666f6fa1c20d47a021f3396ebe66"
+  },
+  "query_config": {
+    "path": "/home/remote/lichen/code/AgriMoE/AgriMoE/configs/stage2/concept_query.json",
+    "sha256": "4634ef2fc0aea46d084977bc06b319ecce5fc13c50b27dc884d47f2f517dfed0"
+  },
+  "moe_config": {
+    "path": "/home/remote/lichen/code/AgriMoE/AgriMoE/configs/formal_comparisons/stage3/m4_agrimoe_semantic_top2.json",
+    "sha256": "2d5164e4bd3cad83457d98dd6c192ff1a9f8c933ad6ae877f3ac285df03d126b"
+  },
+  "checkpoints": {
+    "20260911": {
+      "path": "/home/remote/lichen/code/AgriMoE/AgriMoE/outputs/stage3_agrimoe_track_b_formal_v1/seed_20260911/checkpoint_trainable.pt",
+      "sha256": "6eb8dd122a39f8f0531871adb3a8ec394eabe6e40532dc21315c12a75013a74a"
+    },
+    "20260912": {
+      "path": "/home/remote/lichen/code/AgriMoE/AgriMoE/outputs/stage3_agrimoe_track_b_formal_v1/seed_20260912/checkpoint_trainable.pt",
+      "sha256": "d538fbfaa5e46f9ad198d72cb896d3e0e3c9787b7ce01206aafe1d78f43544f3"
+    },
+    "20260913": {
+      "path": "/home/remote/lichen/code/AgriMoE/AgriMoE/outputs/stage3_agrimoe_track_b_formal_v1/seed_20260913/checkpoint_trainable.pt",
+      "sha256": "d6d6ab68819a6c9b17403a3fa92007f0429c584de15708ab5d92be013e9e3152"
+    }
+  },
+  "gpu_uuid": "GPU-6277c062-34f6-99c8-c94b-728ea2a63b82",
+  "conditions": [
+    "A_oracle_raw_right_progress0",
+    "B_blind_raw_right_progress0",
+    "C_blind_formatted_right_progress0",
+    "D_blind_formatted_left_progress0",
+    "E_blind_formatted_left_progress1"
+  ],
+  "output": "outputs/track_b_train_only_factors_20260924_v1",
+  "implementation": [
+    {
+      "path": "/home/remote/lichen/code/AgriMoE/AgriMoE/scripts/audit_track_b_train_only_factors.py",
+      "sha256": "257128176d74cb42e392535741a6c9b10825b00c5ed207fdb775382c9584f2e8"
+    },
+    {
+      "path": "/home/remote/lichen/code/AgriMoE/AgriMoE/tests/test_track_b_train_only_factors.py",
+      "sha256": "9638cf535321f029e135e9f7985d36dcccb0cfc219fd0b9f5d519da69e364898"
+    }
+  ],
+  "constraints": {
+    "one_record_per_unique_image": true,
+    "exclude_all_track_b_formal_train_image_hashes": true,
+    "source_split": "train",
+    "category_selection": "public_sha256_id_only",
+    "oracle_concepts_diagnostic_only": true,
+    "references_after_prediction_completion_only": true
+  }
+}

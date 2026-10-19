@@ -1,0 +1,70 @@
+{
+  "schema": "agrimoe.stage1_supervision.v1",
+  "seed": 20261012,
+  "science_registration": {
+    "path": "configs/development/agrimoe_diagnostics_20261012_v1.json",
+    "sha256": "f0a50ce79d95f8a16d1d98d10c329c39320a39726101264dc5958126a877f2c2"
+  },
+  "inputs": {
+    "cache": {
+      "path": "outputs/stage3_agrimoe_track_b_formal_v1/train_calibration_cache.pt",
+      "sha256": "675806c5ba923e91d1fb2f17034a6ffaf31d6f9e61a942c8ac8cc20be51dd9ef"
+    },
+    "parent": {
+      "path": "outputs/stage3_agrimoe_track_b_formal_v1/seed_20260911/checkpoint_epoch_01.pt",
+      "sha256": "5d96515d01e38d68987f673ea6d5e9426447860b1d4bd8613c322cd9580e06be"
+    },
+    "run_config": {
+      "path": "outputs/stage3_agrimoe_track_b_formal_v1/seed_20260911/run_config.json",
+      "sha256": "be44062ba0bbafcecd428e1fbf8875290aa31a72442c1054e7789b7d5c048a6b"
+    },
+    "vocabulary": {
+      "path": "configs/concepts/agri_vqa_unified_v1.json",
+      "sha256": "2c3e91376551f179ef5184b145e8521a48fd666f6fa1c20d47a021f3396ebe66"
+    },
+    "query_config": {
+      "path": "configs/stage2/concept_query.json",
+      "sha256": "4634ef2fc0aea46d084977bc06b319ecce5fc13c50b27dc884d47f2f517dfed0"
+    },
+    "moe_config": {
+      "path": "configs/formal_comparisons/stage3/agrimoe_track_b_formal_v1.json",
+      "sha256": "09d82a5b1e40fd50be15c4f405dddb1b5704a7a5df74aae6dd82b07ae7edeef4"
+    }
+  },
+  "qwen_model": "/home/remote/lichen/code/AgriMoE/models/Qwen2.5-3B-Instruct",
+  "selection": {
+    "per_dataset": {
+      "CDDM": 16,
+      "PlantExpertVQA": 16
+    },
+    "answer_tokens": 48,
+    "seed": 20261012
+  },
+  "training": {
+    "updates": 64,
+    "micro_batch": 2,
+    "accumulation": 4,
+    "learning_rates": {
+      "bridge": 0.0001,
+      "lora": 0.0001,
+      "moe": 0.0001
+    },
+    "auxiliary_weight": 0.0,
+    "router_noise": 0.0
+  },
+  "evaluation": {
+    "max_new_tokens": 96,
+    "thresholds": {
+      "language_loss_relative_drop": 0.5,
+      "final_micro_token_f1": 0.8
+    }
+  },
+  "gpu": {
+    "index": 1,
+    "uuid": "GPU-abd59f3c-32e3-aeca-8b87-94720edc5d25",
+    "memory_fraction": 0.7,
+    "min_free_mib": 30000,
+    "require_no_compute_apps": true
+  },
+  "output_dir": "/home/remote/lichen/code/AgriMoE/AgriMoE/outputs/agrimoe_supervision_diagnostic_20261012_v1"
+}

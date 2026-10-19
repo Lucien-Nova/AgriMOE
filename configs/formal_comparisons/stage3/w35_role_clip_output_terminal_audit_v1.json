@@ -1,0 +1,33 @@
+{
+  "status": "ROLE_CLIP_OUTPUT_TERMINAL_AUDIT_REGISTERED",
+  "scope": "Train-only",
+  "output_config": {
+    "path": "/home/remote/lichen/code/AgriMoE/AgriMoE/configs/formal_comparisons/stage3/w35_role_clip_outputs_gpu2_v1.json",
+    "sha256": "0224fa1b0ea7d9166add137946cab892e2cf350215a4bd1055fa9129cbe675e3"
+  },
+  "gpu_launch": {
+    "path": "/home/remote/lichen/code/AgriMoE/AgriMoE/logs/w35_role_clip_monitor_outputs_20260910_v1/gpu_launch.json",
+    "sha256": "49fe8642ffacc4372f35a3157d39d796c13a273e4fbdd54ef7ca135747d7efe5"
+  },
+  "cpu_audit": {
+    "path": "/home/remote/lichen/code/AgriMoE/AgriMoE/outputs/w35_role_clip_monitor_outputs_20260910_v1/cpu_audit.json",
+    "sha256": "dc5a6e9e43e52fe50c9bcaf63bcdc548ba9a751e521a6f7852621abea5e3087d"
+  },
+  "implementation": [
+    {
+      "path": "/home/remote/lichen/code/AgriMoE/AgriMoE/scripts/audit_w35_role_clip_outputs.py",
+      "sha256": "80bfcf944ce6f57bce7753917a260713475198f4936d5a13167c22cb4ce5c171"
+    },
+    {
+      "path": "/home/remote/lichen/code/AgriMoE/AgriMoE/tests/test_w35_role_clip_output_terminal.py",
+      "sha256": "fca04f2f4b45cd6fe180405ad3d49ba9b631f2f99f3c351923c69db0ec965fc3"
+    }
+  ],
+  "output": "/home/remote/lichen/code/AgriMoE/AgriMoE/outputs/w35_role_clip_output_terminal_audit_20260910_v1",
+  "automatic_promotion": false,
+  "automatic_training": false,
+  "new_model_forwards": 0,
+  "parameter_updates": 0,
+  "development_forwards": 0,
+  "test_forwards": 0
+}

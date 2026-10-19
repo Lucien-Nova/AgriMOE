@@ -1,0 +1,252 @@
+{
+  "format_version": 1,
+  "scope": "AgriMoE Track B three-seed frozen Retained Test inference",
+  "status": "AGRIMOE_TRACK_B_FORMAL_RETAINED_PREREGISTERED",
+  "training_boundary": {
+    "train_and_calibration_records": "CDDM and PlantExpertVQA only",
+    "retained_test_training_or_calibration": "forbidden",
+    "test_feedback_to_checkpoint_prompt_or_mapping_selection": "forbidden"
+  },
+  "model": {
+    "name": "AgriMoE",
+    "architecture": "fresh Query-Former and projector + Qwen2.5-3B + semantic Top-2 residual MoE",
+    "num_specialists": 4,
+    "top_k": 2,
+    "capacity_factor": 1.25,
+    "specialist_adapter_rank": 16
+  },
+  "runtime": {
+    "stage1_checkpoint": "outputs/stage1_formal_v1/seed_20260727/phase_b/checkpoint_best.pt",
+    "dofa_checkpoint": "../DOFA/checkpoints/hf_repo/DOFA_ViT_base_e100.pth",
+    "dofa_source_root": "../DOFA",
+    "qwen_model": "../models/Qwen2.5-3B-Instruct",
+    "concept_vocabulary": "configs/concepts/agri_vqa_unified_v1.json",
+    "query_config": "configs/stage2/concept_query.json",
+    "moe_config": "configs/formal_comparisons/stage3/m4_agrimoe_semantic_top2.json",
+    "stage1_checkpoint_sha256": "f2ffa5f75ece3be8ada5924fd028c4c952aea1f6c71a36e0edb232fd2194625f",
+    "dofa_checkpoint_sha256": "4720985e42b918ac0307009eb06121a3435d9bbce6fd95446f84824a538165b1",
+    "concept_vocabulary_sha256": "2c3e91376551f179ef5184b145e8521a48fd666f6fa1c20d47a021f3396ebe66",
+    "query_config_sha256": "4634ef2fc0aea46d084977bc06b319ecce5fc13c50b27dc884d47f2f517dfed0",
+    "moe_config_sha256": "2d5164e4bd3cad83457d98dd6c192ff1a9f8c933ad6ae877f3ac285df03d126b",
+    "qwen_files": {
+      "config.json": "eed00b17e22553979d090fa492e587e92885e328914c8e0b0b78f0a0d3576b3b",
+      "generation_config.json": "ea35dfb6fc5051b01114f9b995820d55dab01ed33ee490f6378b442af82c09f9",
+      "tokenizer.json": "c0382117ea329cdf097041132f6d735924b697924d6f6fc3945713e96ce87539",
+      "tokenizer_config.json": "5b5d4f65d0acd3b2d56a35b56d374a36cbc1c8fa5cf3b3febbbfabf22f359583",
+      "model.safetensors.index.json": "bc8aaa0c87d4335177e01c765f1de0db81661c67c1a72fbfb0d521b09f5ddc56",
+      "model-00001-of-00002.safetensors": "67347b23fb4165b652eb6611f5e1f2a06dfcddba8e909df1b2b0b1857bee06c2",
+      "model-00002-of-00002.safetensors": "a40d941d0e7e0b966ad8b62bb6d6b7c88cce1299197b599d9d0a4ce59aabfc1d"
+    }
+  },
+  "checkpoints": {
+    "20260911": {
+      "path": "outputs/stage3_agrimoe_track_b_formal_v1/seed_20260911/checkpoint_trainable.pt",
+      "sha256": "6eb8dd122a39f8f0531871adb3a8ec394eabe6e40532dc21315c12a75013a74a"
+    },
+    "20260912": {
+      "path": "outputs/stage3_agrimoe_track_b_formal_v1/seed_20260912/checkpoint_trainable.pt",
+      "sha256": "d538fbfaa5e46f9ad198d72cb896d3e0e3c9787b7ce01206aafe1d78f43544f3"
+    },
+    "20260913": {
+      "path": "outputs/stage3_agrimoe_track_b_formal_v1/seed_20260913/checkpoint_trainable.pt",
+      "sha256": "d6d6ab68819a6c9b17403a3fa92007f0429c584de15708ab5d92be013e9e3152"
+    }
+  },
+  "manifests": [
+    {
+      "name": "cddm",
+      "path": "outputs/formal_suite_v1/retained/cddm_test_diagnosis_retained.json",
+      "sha256": "6d0766dd7e488d70939a90f6a632d4d6dce5018b6ee7a5bf448457dcf287feae",
+      "records": 1168,
+      "dataset": "CDDM",
+      "split": "test_diagnosis"
+    },
+    {
+      "name": "plantexpertvqa",
+      "path": "outputs/formal_suite_v1/retained/plantexpertvqa_test_retained.json",
+      "sha256": "7047953cbfb59d39e7d9d83682ef6cd2a1ce030f70efa8877e808f5675b81154",
+      "records": 108865,
+      "dataset": "PlantExpertVQA",
+      "split": "test"
+    },
+    {
+      "name": "earthvqa",
+      "path": "outputs/formal_suite_v1/retained/earthvqa_val_retained.json",
+      "sha256": "7d19329de76e7c155d372e695da89dc5474a1553c2479a77993ae28374fd467b",
+      "records": 55893,
+      "dataset": "EarthVQA",
+      "split": "val"
+    },
+    {
+      "name": "agmmu_decodable",
+      "path": "outputs/formal_suite_v1/retained/agmmu_decodable_eval_retained.json",
+      "sha256": "7c47362bf2ef1fb34d61b510959b1680aa27667d6f76a42585e2ab83f68b41fa",
+      "records": 768,
+      "dataset": "AgMMU",
+      "split": "filtered_eval"
+    },
+    {
+      "name": "agromind_ar",
+      "path": "outputs/formal_suite_v1/retained/agromind_ar_retained.json",
+      "sha256": "3839527e40ce29860d3985e142bcff9a4d600d01dfaf2b8b6f6f8b751caaf58d",
+      "records": 1356,
+      "dataset": "AgroMind",
+      "split": "AR"
+    },
+    {
+      "name": "agromind_as",
+      "path": "outputs/formal_suite_v1/retained/agromind_as_retained.json",
+      "sha256": "693fbb138fa941f8ec6a340fb84d8d2be3d9f494f29c32125777aaf9aed43376",
+      "records": 3176,
+      "dataset": "AgroMind",
+      "split": "AS"
+    },
+    {
+      "name": "agromind_bd",
+      "path": "outputs/formal_suite_v1/retained/agromind_bd_retained.json",
+      "sha256": "1e1cc405c0c093542bdd3ac2505f4a0e3ce8c11a01d35e81d4aae1f275d42cc5",
+      "records": 1820,
+      "dataset": "AgroMind",
+      "split": "BD"
+    },
+    {
+      "name": "agromind_co",
+      "path": "outputs/formal_suite_v1/retained/agromind_co_retained.json",
+      "sha256": "09ddc050648ac29f9422a98195af97c522f49de8a5535adf29b9365c336e7c39",
+      "records": 3030,
+      "dataset": "AgroMind",
+      "split": "CO"
+    },
+    {
+      "name": "agromind_ctr",
+      "path": "outputs/formal_suite_v1/retained/agromind_ctr_retained.json",
+      "sha256": "c90a8887198b698752638cc2593e03df632926e651f00c9bf82f51423694df62",
+      "records": 956,
+      "dataset": "AgroMind",
+      "split": "CTR"
+    },
+    {
+      "name": "agromind_gsr",
+      "path": "outputs/formal_suite_v1/retained/agromind_gsr_retained.json",
+      "sha256": "cdfb5e8fa404d0a00ef612be3fbbff435cdedf3d1324f778e6105edf441bcab9",
+      "records": 600,
+      "dataset": "AgroMind",
+      "split": "GSR"
+    },
+    {
+      "name": "agromind_oc",
+      "path": "outputs/formal_suite_v1/retained/agromind_oc_retained.json",
+      "sha256": "5d275b5be3fd82b6dfcbe86f8b3e2d5f4c83f874a4234deb57991494d7fd6e08",
+      "records": 3467,
+      "dataset": "AgroMind",
+      "split": "OC"
+    },
+    {
+      "name": "agromind_pdd",
+      "path": "outputs/formal_suite_v1/retained/agromind_pdd_retained.json",
+      "sha256": "a850178c78ba30dc38670cd52146980d37a3edee6f3b8798cf46f47858aeb016",
+      "records": 1980,
+      "dataset": "AgroMind",
+      "split": "PDD"
+    },
+    {
+      "name": "agromind_pl",
+      "path": "outputs/formal_suite_v1/retained/agromind_pl_retained.json",
+      "sha256": "dd43d72df04cbbca4aff032fa76fae07f08031bd5734cca7786d033c423e8665",
+      "records": 1141,
+      "dataset": "AgroMind",
+      "split": "PL"
+    },
+    {
+      "name": "agromind_sc_visual",
+      "path": "outputs/formal_suite_v1/retained/agromind_sc_visual_retained.json",
+      "sha256": "9c6f453727121b9f14ba894eb1c76e406f21bb3a054a45e8e7912b80df7ac884",
+      "records": 1229,
+      "dataset": "AgroMind",
+      "split": "SC"
+    },
+    {
+      "name": "agromind_sl",
+      "path": "outputs/formal_suite_v1/retained/agromind_sl_retained.json",
+      "sha256": "c1df01396c3b74241e14786a822a08c4063c698f399fceddc015592803ca75ac",
+      "records": 2036,
+      "dataset": "AgroMind",
+      "split": "SL"
+    },
+    {
+      "name": "agromind_sr",
+      "path": "outputs/formal_suite_v1/retained/agromind_sr_retained.json",
+      "sha256": "2cc13ff095183566e951a0acdccf4d4b3511de242581047ab8d376e5675d16b4",
+      "records": 605,
+      "dataset": "AgroMind",
+      "split": "SR"
+    },
+    {
+      "name": "agromind_vpr",
+      "path": "outputs/formal_suite_v1/retained/agromind_vpr_retained.json",
+      "sha256": "e2d23244ac07fcf1e424294d8c55ec65d5690878463e1eec6fcf0b434786f0e4",
+      "records": 653,
+      "dataset": "AgroMind",
+      "split": "VPR"
+    }
+  ],
+  "data": {
+    "total_records": 188743,
+    "agromind_records": 22049
+  },
+  "task_assignment": {
+    "task_order": [
+      "visual_description",
+      "plant_identification",
+      "health_assessment",
+      "disease_identification",
+      "visual_symptom_analysis",
+      "diagnostic_reasoning"
+    ],
+    "rule": "fixed source-category/question-only mapping implemented in build_agrimoe_track_b_formal_test_cache.py; no reference answers or model outputs are read"
+  },
+  "cache": {
+    "path": "outputs/agrimoe_track_b_formal_test_v1/retained_test_cache.pt",
+    "audit_path": "outputs/agrimoe_track_b_formal_test_v1/cache_audit.json"
+  },
+  "execution": {
+    "cache_batch_size": 32,
+    "batch_size": 4,
+    "max_new_tokens": 96,
+    "generation": "greedy",
+    "loss_forward": false,
+    "optimizer_steps": 0,
+    "parameter_updates": 0,
+    "output_root": "outputs/agrimoe_track_b_formal_test_v1",
+    "resume": "ordered JSONL identity-checked resume only",
+    "image_hash_workers": 32
+  },
+  "reporting": {
+    "scorer": "agrimoe.evaluation.formal_vlm.score_prediction_rows",
+    "metrics": [
+      "task_correct",
+      "exact_match",
+      "token_f1",
+      "rouge_l",
+      "parse_failure",
+      "bbox_iou"
+    ],
+    "breakdowns": [
+      "dataset",
+      "answer_mode",
+      "task_category",
+      "registered_task"
+    ],
+    "aggregation": "per-seed micro and macro task metrics; aggregate script reports three-seed mean and sample standard deviation"
+  },
+  "routing_audit": {
+    "scope": "last greedy generation step per batch",
+    "collapse_gates": {
+      "minimum_expert_load_gte": 0.1,
+      "maximum_expert_load_lte": 0.6,
+      "load_cv_lte": 0.5,
+      "normalized_entropy_gte": 0.5
+    }
+  },
+  "implementation_sha256": {}
+}

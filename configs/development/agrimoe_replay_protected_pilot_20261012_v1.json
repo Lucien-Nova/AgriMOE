@@ -1,0 +1,185 @@
+{
+  "schema_version": 1,
+  "status": "AGRIMOE_REPLAY_PROTECTED_PILOT_PREREGISTERED",
+  "registered_at": "2026-10-12T18:57:20.114938+08:00",
+  "experiment": "agrimoe_replay_protected_data_expansion",
+  "scientific_question": "Does preserving 4096 original-task exposures plus 4096 new-source exposures outperform 8192 original-task replay exposures from a common parent?",
+  "seed": 20261012,
+  "arms": [
+    "control_original_mix",
+    "expanded_balanced_mix"
+  ],
+  "single_variable": "second 4096 exposure slots; first original slots identical",
+  "parent": {
+    "policy": "common_formal_seed20260911_epoch1_moe_bridge_alignment_parent",
+    "checkpoint": {
+      "path": "outputs/stage3_agrimoe_track_b_formal_v1/seed_20260911/checkpoint_epoch_01.pt",
+      "sha256": "5d96515d01e38d68987f673ea6d5e9426447860b1d4bd8613c322cd9580e06be"
+    },
+    "run_config": {
+      "path": "outputs/stage3_agrimoe_track_b_formal_v1/seed_20260911/run_config.json",
+      "sha256": "be44062ba0bbafcecd428e1fbf8875290aa31a72442c1054e7789b7d5c048a6b"
+    },
+    "optimizer_policy": "fresh_adamw_no_moment_restore"
+  },
+  "data_boundary": {
+    "parameter_updates_from": [
+      "train"
+    ],
+    "model_selection_from": [
+      "development"
+    ],
+    "retained_or_test_forwards": 0,
+    "formal_test_forwards": 0,
+    "plantdoc_confirmation_forwards": 0,
+    "plantdoc_references_read": false,
+    "automatic_test_after_training": false
+  },
+  "sources": {
+    "formal_cache": {
+      "path": "outputs/stage3_agrimoe_track_b_formal_v1/train_calibration_cache.pt",
+      "sha256": "675806c5ba923e91d1fb2f17034a6ffaf31d6f9e61a942c8ac8cc20be51dd9ef"
+    },
+    "formal_cache_audit": {
+      "path": "outputs/stage3_agrimoe_track_b_formal_v1/cache_audit.json",
+      "sha256": "39419224fac7721ef1a36a6d1418f238224cbdbac54aeb3b1f8b254962905f02"
+    },
+    "fullscale_index": {
+      "path": "outputs/agrimoe_fullscale_data_20260915_v1/index.json",
+      "sha256": "b9b42ab2676e5e6d4d4f75e40fe3a5256bf1f607db865cd11bf80fa9f8199882"
+    },
+    "fullscale_overlap_audit": {
+      "path": "outputs/agrimoe_fullscale_data_20260915_v1/identity_content_overlap_audit.json",
+      "sha256": "ddfb1cad42bf496d10e4b1220dfd1dc8c0167adcaff697678e716ba330d2e489"
+    },
+    "fullscale_preflight": {
+      "path": "outputs/agrimoe_fullscale_data_20260915_v1/cpu_preflight_pass.json",
+      "sha256": "1dc8fc9d3fd502f79fc05c0947ff44ac0802ed9736dcaaefab59837f5baf2e87"
+    },
+    "fullscale_cache_complete": {
+      "path": "outputs/agrimoe_fullscale_cache_20260915_v1/cache_complete.json",
+      "sha256": "5dee956f0050fe3c8ac4e6bf12a4c60839aadb3183a7ecf8eda0b99bb6acdf44"
+    },
+    "prior_pack": {
+      "path": "outputs/agrimoe_balanced_expansion_pilot_data_20261012_v1/train_pack.pt",
+      "sha256": "ebfaee62871b45272d07494587d10deb5d72ee40e239ff090ae881f07d46af2b"
+    },
+    "prior_selection": {
+      "path": "outputs/agrimoe_balanced_expansion_pilot_data_20261012_v1/selection.json",
+      "sha256": "c4381a19ed44e0d5f436856793b9c42c2f9bb5fd6a46adbfc7c6dabede920304"
+    },
+    "prior_audit": {
+      "path": "outputs/agrimoe_balanced_expansion_pilot_data_20261012_v1/audit.json",
+      "sha256": "cd425d524499735961b047aa07fec5071cb3323509986a2885ef637b3e49e582"
+    }
+  },
+  "mixtures": {
+    "control_original_mix": {
+      "CDDM": 4096,
+      "PlantExpertVQA": 4096
+    },
+    "expanded_balanced_mix": {
+      "CDDM": 2048,
+      "PlantExpertVQA": 2048,
+      "Agriculture-Vision": 1536,
+      "BigEarthNet-S2": 1536,
+      "SICKLE": 624,
+      "WHU-Hi": 400
+    }
+  },
+  "selection_policy": {
+    "unique_visual_group_within_arm": false,
+    "stable_hash_seed": 20261012,
+    "strata": [
+      "dataset",
+      "task_id",
+      "answer_mode"
+    ],
+    "within_stratum": "stable_hash_order",
+    "between_strata": "round_robin",
+    "raw_answer_in_selection_manifest": false,
+    "old_slots": "exact sealed prior control 4096 samples each once, same order in both arms",
+    "control_second_slots": "same 4096 samples repeated once",
+    "expanded_second_slots": "4096 unique new visual groups round-robin stratified",
+    "interleave": "alternating old and second-slot samples at every microbatch",
+    "expected_unique_visual_groups": {
+      "control_original_mix": 4096,
+      "expanded_balanced_mix": 8192
+    }
+  },
+  "training": {
+    "architecture": "canonical_token_moe",
+    "trainable_roles": [
+      "bridge",
+      "lora",
+      "moe"
+    ],
+    "top_decoder_unfrozen": false,
+    "router_noise": 0.0,
+    "updates_per_arm": 64,
+    "global_train_exposures_per_arm": 8192,
+    "world_size": 2,
+    "per_rank_micro_batch": 2,
+    "gradient_accumulation": 32,
+    "global_effective_batch": 128,
+    "max_grad_norm": 1.0,
+    "learning_rates": {
+      "bridge": 1e-05,
+      "lora": 1e-05,
+      "moe": 0.0001
+    },
+    "task_id_policy": "unsupported_as_missing_no_alias"
+  },
+  "resources": {
+    "launcher": "torchrun_ddp",
+    "physical_gpu_indices": [
+      1,
+      5
+    ],
+    "gpu_uuids": [
+      "GPU-abd59f3c-32e3-aeca-8b87-94720edc5d25",
+      "GPU-6277c062-34f6-99c8-c94b-728ea2a63b82"
+    ],
+    "gpu5_is_shared": true,
+    "do_not_signal_foreign_processes": true,
+    "minimum_free_memory_mib_per_gpu_before_load": 30000,
+    "memory_fraction": 0.62
+  },
+  "development_evaluation": {
+    "cohort": "fixed_broad_dataset_task_answer_mode_stratified",
+    "source_partition": "development",
+    "samples_per_stratum": 4,
+    "selection_seed": 20260920,
+    "expected_sample_count": 104,
+    "bootstrap_repeats": 2000,
+    "bootstrap_seed": 20261013,
+    "ordered_ids_sha256": "c33eece9699da4f48432c26169d2b760970afd79534c55c7b7a472ad0f715921",
+    "caveat": "Repeatedly used Development screening; no Agriculture-Vision coverage; not independent confirmation"
+  },
+  "acceptance": {
+    "primary": "macro_dataset_task_token_f1",
+    "minimum_gain_vs_control": 0.02,
+    "paired_bootstrap_ci_lower_must_exceed": 0.0,
+    "maximum_cddm_or_plantexpert_drop": 0.02,
+    "maximum_answer_mode_drop": 0.03,
+    "on_pass": "eligible_for_separately_preregistered_larger_development_confirmation_not_automatic_fullscale",
+    "on_fail": "STOP_THIS_REPLAY_RECIPE_WITHOUT_TEST"
+  },
+  "outputs": {
+    "data_dir": "outputs/agrimoe_replay_protected_data_20261012_v1",
+    "run_dir": "outputs/agrimoe_replay_protected_pilot_20261012_v1"
+  },
+  "budget": {
+    "maximum_accepted_updates_total": 128,
+    "maximum_accepted_exposures_total": 16384,
+    "automatic_fullscale_training": false,
+    "engineering_retry_policy": "No automatic training retry; failed exposures must be audited before amendment"
+  },
+  "limitations": [
+    "Single-seed short continuation is not final model or formal mean±std evidence.",
+    "Control repeats original groups; expanded adds novel groups: intentional diversity contrast.",
+    "Unsupported task IDs missing: no new-task specialization claim.",
+    "Equal exposures/updates are not equal tokens or FLOPs.",
+    "104-sample Development has informed recipe choice: bootstrap is conditional, not independent validation."
+  ]
+}

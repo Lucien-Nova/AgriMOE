@@ -1,0 +1,20 @@
+{
+  "protocol": "stage1-formal-v1",
+  "phase": "Stage 1B agricultural adaptation",
+  "initial_weights": "outputs/stage1_formal_v1/seed_20260727/phase_a/checkpoint_best.pt",
+  "output_dir": "outputs/stage1_formal_v1/seed_20260727/phase_b",
+  "seed": 20260727,
+  "epochs": 90,
+  "unfrozen_dofa_blocks": 4,
+  "learning_rate_new_modules": 0.0001,
+  "learning_rate_dofa_last_blocks": 0.00001,
+  "learning_rate_dynamic_patch_embedding": 0.000005,
+  "optimizer": "AdamW",
+  "weight_decay": 0.05,
+  "scheduler": "5% linear warmup plus cosine",
+  "minimum_learning_rate": 0.000001,
+  "precision": "bfloat16",
+  "selection_metric": "development total loss",
+  "stage1_total_epochs_after_completion": 100,
+  "stage1c_deep_unfreeze": false
+}

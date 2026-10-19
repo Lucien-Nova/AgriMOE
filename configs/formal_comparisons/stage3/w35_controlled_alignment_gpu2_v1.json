@@ -1,0 +1,171 @@
+{
+  "status": "TRAIN_ALIGNMENT_CONTROLLED_REGISTERED",
+  "registered_at": "2026-09-07T08:01:03.448088+00:00",
+  "source_partition": "train",
+  "test_allowed": false,
+  "development_forwards": 0,
+  "automatic_full_finetune": false,
+  "automatic_model_replacement": false,
+  "arms": [
+    "metadata_only",
+    "format_aligned"
+  ],
+  "seed": 20260907,
+  "micro_batch": 1,
+  "accumulation": 4,
+  "steps_per_arm": 320,
+  "fit_samples_per_group": 64,
+  "monitor_samples_per_group": 16,
+  "selection_salt": "W35-alignment-small-train-v1:",
+  "frozen_config": {
+    "path": "configs/formal_comparisons/stage3/w35_label_blind_development_v3.json",
+    "sha256": "425597d178e876b3ecc0f0832255223f7ddf1e5e002f29147e1c10e08cb5c5b5"
+  },
+  "tokenizer_root": "../models/Qwen2.5-3B-Instruct",
+  "tokenizer_artifacts": [
+    {
+      "path": "../models/Qwen2.5-3B-Instruct/config.json",
+      "sha256": "eed00b17e22553979d090fa492e587e92885e328914c8e0b0b78f0a0d3576b3b"
+    },
+    {
+      "path": "../models/Qwen2.5-3B-Instruct/tokenizer_config.json",
+      "sha256": "5b5d4f65d0acd3b2d56a35b56d374a36cbc1c8fa5cf3b3febbbfabf22f359583"
+    },
+    {
+      "path": "../models/Qwen2.5-3B-Instruct/tokenizer.json",
+      "sha256": "c0382117ea329cdf097041132f6d735924b697924d6f6fc3945713e96ce87539"
+    },
+    {
+      "path": "../models/Qwen2.5-3B-Instruct/merges.txt",
+      "sha256": "599bab54075088774b1733fde865d5bd747cbcc7a547c5bc12610e874e26f5e3"
+    },
+    {
+      "path": "../models/Qwen2.5-3B-Instruct/vocab.json",
+      "sha256": "ca10d7e9fb3ed18575dd1e277a2579c16d108e32f27439684afa0e10b1440910"
+    }
+  ],
+  "implementation": [
+    {
+      "path": "scripts/w35_training_alignment.py",
+      "sha256": "94935c85899e85824366208780528e0cdd125ebe2923e4baa8cb5cbf5ab99c6f"
+    },
+    {
+      "path": "scripts/audit_w35_training_alignment.py",
+      "sha256": "374d23cb35052b7971157a5e8dd2e3989b953d3424fc5079ba5d05665252795c"
+    },
+    {
+      "path": "tests/test_w35_training_alignment.py",
+      "sha256": "bb08c99a3eaf4a9dbe29fc35083359961357444091b0a4bc768d3520151ada95"
+    },
+    {
+      "path": "scripts/evaluate_w35_label_blind_development.py",
+      "sha256": "3178509967e0b33299ccc39b86a5b19f0b99dcd5032a0b71bc2193082c6d95c8"
+    },
+    {
+      "path": "scripts/w35_frozen_runtime.py",
+      "sha256": "74f3aed1fcbc6bf189ce7bd1beda831f1246b3983c583025a82f72b33f7dfed6"
+    },
+    {
+      "path": "scripts/train_uft_r2s_w29_unified_batch1.py",
+      "sha256": "b4f87ab24d40def10a08f126fa8bd0d609c706b2a4433f5cc30ddd13bf6e4e8b"
+    },
+    {
+      "path": "scripts/train_uft_r2s_w24_progressive_unfreeze.py",
+      "sha256": "28b0e1495e297135d7b2a51cc2330c3d710760f07207d4c3e851151408f599ee"
+    },
+    {
+      "path": "scripts/train_uft_r2s_w24_structured_calibration_v5.py",
+      "sha256": "c75d8ceb36e8bd7d26a85bf102ae5dca6f6b3847b93f4aed5eea4653ef57dbf7"
+    },
+    {
+      "path": "agrimoe/data/vision_language.py",
+      "sha256": "7c32437c88e8ff3c6d728f6bd74dbeb16c51dd0df346a7f6bb3e1e316046eaf2"
+    },
+    {
+      "path": "agrimoe/evaluation/formal_vlm.py",
+      "sha256": "52e0c709a428ea4580abcccf0e0e04d512bc5044b09a71438f477cc00fa977a3"
+    },
+    {
+      "path": "scripts/queue_w35_external_gpu1.py",
+      "sha256": "c6b8eecea9f2f595d0ce020c203221cdb24e73550a8e47ec041cc6a9d2a7d874"
+    },
+    {
+      "path": "scripts/w35_controlled_alignment.py",
+      "sha256": "c5741f472abcd45aad8032706d2b5ac47e4fb63807fef1b0c3a02bebba7e01e3"
+    },
+    {
+      "path": "scripts/prepare_w35_controlled_alignment.py",
+      "sha256": "4b607d98773ccb32d6c8c92f33e6de772d87031511c42bc29093ab6a61c72b76"
+    },
+    {
+      "path": "scripts/run_w35_controlled_alignment_gpu2.py",
+      "sha256": "6452433ec8e59b4e2f4c1fd7bd9b2588aeaa688f790e036866264d9705b78f8b"
+    },
+    {
+      "path": "tests/test_w35_controlled_alignment.py",
+      "sha256": "c55fc6f4714feec127d3d5cf7f79bfbf7defe868ee393a207b793255bdefbfc3"
+    }
+  ],
+  "train_phase": {
+    "name": "adapter_only_small_fit",
+    "train_roles": [
+      "w25_summary_adapter",
+      "bridge",
+      "residual",
+      "lora",
+      "expert_adapter"
+    ],
+    "top_decoder_layer_count": 0,
+    "learning_rates": {
+      "w25_summary_adapter": 2e-05,
+      "bridge": 2e-05,
+      "residual": 2e-05,
+      "lora": 1e-05,
+      "expert_adapter": 2e-05
+    }
+  },
+  "weight_decay": 0.0,
+  "ranking_margin": 0.2,
+  "gold_ce_weight": 0.5,
+  "ranking_weight": 0.5,
+  "answer_mode_weights": {
+    "generation": 1.0,
+    "short": 1.5,
+    "choice": 1.5,
+    "numeric": 1.25,
+    "numeric_range": 1.25
+  },
+  "gpu_uuid": "GPU-dbb4587e-0877-e8d9-dd1c-a1745db5d1f0",
+  "gpu_lock": "logs/w35_controlled_alignment_gpu2_20260907_v1/run.lock",
+  "audit_output": "outputs/w35_controlled_alignment_audit_20260907_v1",
+  "output": "outputs/w35_controlled_alignment_gpu2_20260907_v1",
+  "logdir": "logs/w35_controlled_alignment_gpu2_20260907_v1",
+  "policy": "Expanded Train coverage and stopping-control package after small-cohort overfit. Same two arms, parent checkpoint, seed, learning rates, trainable roles, loss, mode weights, supervision limit, formal contracts and Train-fit candidate surfaces as parent configuration. Cap each task/mode bucket at 64 fit and 16 historical-Train monitor distinct image/pair groups, use all if scarce, never pad/oversample. Same source hash ordering, same records in both arms. 2 per-bucket fit probes are a subset of fit and do not select checkpoints. Interleave task buckets without sample replacement; stop at min(320,floor(fit_count/4)) optimizer updates. Underlying imagery can occur across distinct task questions, but never across fit/monitor grouped partitions. Monitor is historical Train, NOT independent validation; no Development/Test forwards. No new model selection from Test. This is a stabilization package, not a single-variable causal ablation of sample size.",
+  "budget_note": "At most 2 x 320 x 4 = 2560 Train-fit exposures across arms. Each arm no sample replacement. Evaluate expanded monitor at step 0 and every 40 updates and final partial interval. Baseline/final fit_probe CE uses at most 52 samples, is not full fit loss and not answer accuracy. Changes to mode weights already repaired in parent; total optimized loss not directly comparable to original historical 0.4-0.5.",
+  "target_length_policy": "native_128_prefix_for_generation_only_no_sample_reselection",
+  "cuda_memory_fraction": 0.6,
+  "controlled_parent_config": {
+    "path": "configs/formal_comparisons/stage3/w35_training_alignment_small_gpu2_v1.json",
+    "sha256": "3254cb13fee70ec93fd3f03ea6d11792ae5575a513ce227ae917f896977c0ffe"
+  },
+  "diagnostic_parent_result": {
+    "path": "outputs/w35_training_alignment_small_gpu2_20260907_v1/result.json",
+    "sha256": "bb79e65a71eff2f67e1b667dcb3b2dff863eb4e6199c7606645f687a34de32f5"
+  },
+  "fit_probe_samples_per_group": 2,
+  "evaluation_interval": 40,
+  "early_stopping": {
+    "max_relative_regression": 0.1,
+    "absolute_regression_floor": 0.02,
+    "minimum_relative_improvement": 0.01,
+    "patience": 2
+  },
+  "allowed_cotenant": {
+    "pid": 2109708,
+    "start_ticks": 312188708,
+    "script": "scripts/run_external_track_b_test.py",
+    "job": "qwen_20260911"
+  },
+  "minimum_free_mib_at_launch": 32000,
+  "selection_policy": "Start best_step=0 referencing original parent. Macro gold/content CE weights dataset/task/mode groups equally, irrespective of bucket sample counts. Save new best diagnostic only if macro gold improves >=1% relative to previous best, macro content does not worsen, and neither global nor per-mode macro gold/content exceeds baseline by max(0.02,10% baseline). Immediate stop on global violation; otherwise stop after 2 successive checks without an eligible best. A per-mode guard blocks best selection but stops via patience, not immediately. Thresholds are engineering heuristics, not paper gates. A/B monitor CE cannot be interpreted as identical-input model ranking because prompts/candidate spellings differ; final independent comparison requires a separately registered common evaluation protocol. Do not auto-promote even when best_step>0."
+}

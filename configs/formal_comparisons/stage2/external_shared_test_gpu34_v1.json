@@ -1,0 +1,166 @@
+{
+  "status": "EXTERNAL_SHARED_TEST_REGISTERED",
+  "test_allowed": true,
+  "holdout_allowed": false,
+  "parameter_updates": 0,
+  "sample_count": 188743,
+  "batch_size": 1,
+  "cuda_memory_fraction": 0.45,
+  "launch_min_free_mib": 26000,
+  "runtime_min_free_mib": 6144,
+  "resource_check_every_predictions": 25,
+  "automatic_retry": false,
+  "test_based_selection": false,
+  "scoring_identity": [
+    "dataset",
+    "split",
+    "question_id"
+  ],
+  "scorer_change": "none; collision-free sample_id only in scoring copies",
+  "input_change_from_recovery": "none",
+  "weight_change": "none",
+  "decode_change": "none",
+  "family_order": [
+    "qwen",
+    "llava"
+  ],
+  "stops_model_or_other_project_processes": false,
+  "lane_resource_wait_seconds": 60,
+  "handoff_python": "/usr/bin/python3",
+  "registered_at": "2026-09-08T09:07:42.659590+00:00",
+  "source_recovery": {
+    "path": "configs/formal_comparisons/stage2/external_qwen_channels_last_recovery_v1.json",
+    "sha256": "893469feb7b046fd6cbf224057a79c392f53eeabb3e317d5415480ca2b22e379"
+  },
+  "implementation": [
+    {
+      "path": "scripts/run_external_shared_test.py",
+      "sha256": "d42ec40d1445e233ec216250b61331c6199d268e30d1c5e6a4f352585c97447d"
+    },
+    {
+      "path": "scripts/external_shared_gpu.py",
+      "sha256": "bd971a1e0f175aec530e72bb66ae188ef5dabcae05e9a2e67d1aae368b6e7b36"
+    },
+    {
+      "path": "tests/test_external_shared_test.py",
+      "sha256": "79b93d04d47a00d33190bdbc11622a15fa7eedfcf36ace58a0862892fbefeb6e"
+    },
+    {
+      "path": "tests/test_external_shared_gpu.py",
+      "sha256": "09ec0972cdcda46e22a36b158494e597601a1e49eb9007ca47585e44f0d76729"
+    },
+    {
+      "path": "scripts/external_compound_identity.py",
+      "sha256": "81d18f351b5f40260afce934a681ac0986404b7b16616ef52b0ef6a38d8086cc"
+    },
+    {
+      "path": "scripts/finalize_external_qwen_compound_cpu.py",
+      "sha256": "ee53835ea94d9e5f271289de18464e3d7dd1d85777a51171d0ca78dabeb45842"
+    },
+    {
+      "path": "tests/test_external_compound_identity.py",
+      "sha256": "63cff10f1d2d11a46a2d7068dd452df695eed2a03ba15a358c7509a1b015d967"
+    },
+    {
+      "path": "tests/test_external_qwen_compound_finalize.py",
+      "sha256": "d4fae2d47f261381e54b737e0e945fd0f4a363e7fa52794ff3d4454ff416ca4c"
+    }
+  ],
+  "protocol": {
+    "path": "outputs/external_shared_test_20260908_v1/protocol.md",
+    "sha256": "69cde72b7a02c2f3bf149966f36acb155ee11eabe7f283caa73b56c38d681b0d"
+  },
+  "lanes": {
+    "20260912": {
+      "gpu_index": 3,
+      "gpu_uuid": "GPU-7908f748-7881-e0b3-8f8a-2072cefa1d75",
+      "cotenants": [
+        {
+          "pid": 2792222,
+          "start_ticks": "337764115",
+          "argv": [
+            "python",
+            "/home/kuromi88/.virtualenvs/Gxtcode/ablation_experiment/main.py"
+          ]
+        },
+        {
+          "pid": 3227134,
+          "start_ticks": "338943833",
+          "argv": [
+            "python",
+            "Transfer-Model/main_finetune.py"
+          ]
+        }
+      ],
+      "old_waiter": {
+        "pid": 2831638,
+        "start_ticks": "337852839",
+        "argv": [
+          "/home/remote/anaconda3/envs/GFM/bin/python",
+          "-u",
+          "scripts/run_external_qwen_channel_recovery_lane.py",
+          "--lock",
+          "/home/remote/lichen/code/AgriMoE/AgriMoE/configs/formal_comparisons/stage2/external_qwen_channels_last_recovery_v1.json",
+          "--sha256",
+          "893469feb7b046fd6cbf224057a79c392f53eeabb3e317d5415480ca2b22e379",
+          "--seed",
+          "20260912"
+        ]
+      },
+      "prefix": {
+        "path": "outputs/external_track_b_formal_test_r3/qwen/seed_20260912/predictions.jsonl",
+        "sha256": "ba3ff4face51cde50ca78edc5144ba7688f3c95f84ddeaea6c4e9dd60544a937"
+      },
+      "prefix_bytes": 147243166,
+      "prefix_count": 185175,
+      "prefix_identity": {
+        "path": "outputs/external_track_b_formal_test_r3/qwen/seed_20260912/execution_identity.json",
+        "sha256": "7dd71e4011c306b61e8a27d4b0a32df6b9311615c8887df57d601b2b05ea1314"
+      }
+    },
+    "20260913": {
+      "gpu_index": 4,
+      "gpu_uuid": "GPU-a680361b-b871-e0f3-0e03-2e317749d1b6",
+      "cotenants": [
+        {
+          "pid": 2767007,
+          "start_ticks": "337714091",
+          "argv": [
+            "python",
+            "/home/kuromi88/.virtualenvs/Gxtcode/MM_duibi_experiment/main.py"
+          ]
+        }
+      ],
+      "old_waiter": {
+        "pid": 2831639,
+        "start_ticks": "337852840",
+        "argv": [
+          "/home/remote/anaconda3/envs/GFM/bin/python",
+          "-u",
+          "scripts/run_external_qwen_channel_recovery_lane.py",
+          "--lock",
+          "/home/remote/lichen/code/AgriMoE/AgriMoE/configs/formal_comparisons/stage2/external_qwen_channels_last_recovery_v1.json",
+          "--sha256",
+          "893469feb7b046fd6cbf224057a79c392f53eeabb3e317d5415480ca2b22e379",
+          "--seed",
+          "20260913"
+        ]
+      },
+      "prefix": {
+        "path": "outputs/external_track_b_formal_test_r3/qwen/seed_20260913/predictions.jsonl",
+        "sha256": "87f1066530a982e23d061cdd7814d228e3da890b79e62d4ef760f37ace2fc95a"
+      },
+      "prefix_bytes": 145978134,
+      "prefix_count": 184725,
+      "prefix_identity": {
+        "path": "outputs/external_track_b_formal_test_r3/qwen/seed_20260913/execution_identity.json",
+        "sha256": "72948b2d74172e0e70c62cf1d0cc4bc529c6e9168f31183d1b5a9c8060606e04"
+      }
+    }
+  },
+  "pre_registration_checks": {
+    "pytest_passed": 122,
+    "ruff": "pass",
+    "py_compile": "pass"
+  }
+}

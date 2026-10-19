@@ -1,0 +1,98 @@
+{
+  "status": "TRAIN_NUMERIC_FAILURE_AUDIT_REGISTERED",
+  "sample_count": 332,
+  "fit_count": 1449,
+  "cases": [
+    "parent",
+    "recent_diagnostic_lr",
+    "original_adapter_lr"
+  ],
+  "common_step": 10,
+  "decoder_variant": "aligned_native",
+  "micro_batch": 1,
+  "accumulation": 4,
+  "modes": [
+    "numeric",
+    "numeric_range"
+  ],
+  "tie_break": "first_original_candidate_index",
+  "correctness": "unchanged_formal_parser_exact_string",
+  "prediction_changes": 0,
+  "automatic_promotion": false,
+  "automatic_training": false,
+  "new_model_forwards": 0,
+  "parameter_updates": 0,
+  "development_forwards": 0,
+  "test_forwards": 0,
+  "registered_at": "2026-09-08T06:38:15.434820+00:00",
+  "source_config": {
+    "path": "configs/formal_comparisons/stage3/w35_visual_dependence_gpu2_v1.json",
+    "sha256": "8fcee59d1f166d4f4d6f45808145835e7a57d29172f6f156723aaa5524f36498"
+  },
+  "inputs": {
+    "prediction_parent": {
+      "path": "outputs/w35_complete_monitor_outputs_20260907_v2/gpu/parent_aligned_native.jsonl",
+      "sha256": "5bd6b438642c0c3545adaad5ed4d4b608cd41972833f721b0545166f66834cf7"
+    },
+    "prediction_recent_diagnostic_lr": {
+      "path": "outputs/w35_complete_monitor_outputs_20260907_v2/gpu/recent_diagnostic_lr_aligned_native.jsonl",
+      "sha256": "140d3d86583973880efd3a1adbabd0bac84922d7144bf999711b6ef8a38ce61b"
+    },
+    "prediction_original_adapter_lr": {
+      "path": "outputs/w35_complete_monitor_outputs_20260907_v2/gpu/original_adapter_lr_aligned_native.jsonl",
+      "sha256": "a456e08758703c160ad1fe152ef9473097cc3160e7349c6633745406d07b96fa"
+    },
+    "recent_diagnostic_lr_training": {
+      "path": "outputs/w35_lr_control_gpu2_20260907_v3/recent_diagnostic_lr_training.jsonl",
+      "sha256": "0ab6cd94ca7af8255eff482ff5b758dfa240304936cdae593ccf55d8a7bab27f"
+    },
+    "recent_diagnostic_lr_plan": {
+      "path": "outputs/w35_lr_control_gpu2_20260907_v3/recent_diagnostic_lr_exposure_plan.json",
+      "sha256": "984407527d44a721398298d325a1c273a8eda6ad1f81ebe1044b2e7aa3cfc0a8"
+    },
+    "recent_diagnostic_lr_before": {
+      "path": "outputs/w35_lr_control_gpu2_20260907_v3/recent_diagnostic_lr_monitor_before.json",
+      "sha256": "955d71bd46465e84c712aede61d7dad82f6732a1367009722ea751c5b4b3f89d"
+    },
+    "recent_diagnostic_lr_step10": {
+      "path": "outputs/w35_lr_control_gpu2_20260907_v3/recent_diagnostic_lr_monitor_step_0010.json",
+      "sha256": "fd66309607af33c5adfef7265e026dcba66f084d00a493a86712205b3b231041"
+    },
+    "original_adapter_lr_training": {
+      "path": "outputs/w35_lr_control_gpu2_20260907_v3/original_adapter_lr_training.jsonl",
+      "sha256": "3bba7b134da4dcd663ba63d3b94c69d75dd7036f6943ebf263716656dc29ca0c"
+    },
+    "original_adapter_lr_plan": {
+      "path": "outputs/w35_lr_control_gpu2_20260907_v3/original_adapter_lr_exposure_plan.json",
+      "sha256": "984407527d44a721398298d325a1c273a8eda6ad1f81ebe1044b2e7aa3cfc0a8"
+    },
+    "original_adapter_lr_before": {
+      "path": "outputs/w35_lr_control_gpu2_20260907_v3/original_adapter_lr_monitor_before.json",
+      "sha256": "955d71bd46465e84c712aede61d7dad82f6732a1367009722ea751c5b4b3f89d"
+    },
+    "original_adapter_lr_step10": {
+      "path": "outputs/w35_lr_control_gpu2_20260907_v3/original_adapter_lr_monitor_step_0010.json",
+      "sha256": "c95b7df3cebc5aab6e11df76a1ffbe51c83666ea8685d1c45358b5424d8610a0"
+    },
+    "training_result": {
+      "path": "outputs/w35_lr_control_gpu2_20260907_v3/result.json",
+      "sha256": "63173ffd2f5ef19fcd3e34d647b8b7775821d50d0393b978d22da57992d28dd9"
+    }
+  },
+  "implementation": [
+    {
+      "path": "scripts/w35_numeric_failure_audit.py",
+      "sha256": "4ea93638e5a0521808afdff06d32e8264ada7d3c7ee906173cd45230f27812d1"
+    },
+    {
+      "path": "scripts/audit_w35_numeric_failures.py",
+      "sha256": "a22a5bbd81bc45e21c02f12d46f00e344bc6941bdd0b28cad9c1eb61a332c071"
+    },
+    {
+      "path": "tests/test_w35_numeric_failure_audit.py",
+      "sha256": "6243756d37b8aa151008a7bcdf2ac7092f518853664cc33582798ddc724bc914"
+    }
+  ],
+  "output": "outputs/w35_numeric_failure_audit_20260908_v1",
+  "policy": "Post-hoc fixed Train diagnostic only. All 1449 fit and 332 historical monitor records, all three aligned_native cases, parent and both common-step10 deltas. Replay every original metric and reference/public identity; no new predictions, no candidate/alpha selection, no Development/Test forwards, no promotion. Reconstruct original training order and report all actual exposures plus shared first40. Formal exact parser unchanged; Decimal equivalence/distances descriptive only. Original complete4867/24group,RGB-common4683 and five final gates remain mandatory."
+}
