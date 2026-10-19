@@ -38,6 +38,13 @@ Place the upcoming datasets outside the Python package so raw data is never mixe
 code. The planned roots are `../datasets/cddm/` and `../datasets/plant_expert_vqa/`; dataset-specific
 adapters and audited manifests will be added after their actual archive structures are inspected.
 
+## Bounded autoresearch
+
+Agent workflow setup is documented in [docs/AUTORESEARCH.md](docs/AUTORESEARCH.md).
+The controller lives in the separate sibling `../autoresearch/` repository.
+Read [AGENTS.md](AGENTS.md) before editing this target project.
+The initial setup is CPU-only and does not launch training or grant GPU access.
+
 ## Attribution
 
 This project uses a runtime adapter for components from
