@@ -1,11 +1,14 @@
 from __future__ import annotations
 
+import hashlib
 import json
 from copy import deepcopy
+from io import BytesIO
 from pathlib import Path
 
 import pytest
 import torch
+from PIL import Image, ImageFile
 
 from scripts import evaluate_uft_r2s_w24_full_semantic_formal as formal
 from scripts import evaluate_uft_r2s_w24_full_semantic_formal_retry as retry
@@ -114,34 +117,49 @@ def test_formal_runner_never_bypasses_sparse_experts() -> None:
     assert '"result_use": "report_only"' in source
 
 
-def test_tolerant_retry_verifies_registered_file_and_decoded_pixels() -> None:
+@pytest.fixture
+def truncated_png(tmp_path: Path, monkeypatch) -> Path:
+    monkeypatch.setattr(ImageFile, "LOAD_TRUNCATED_IMAGES", False)
+    stream = BytesIO()
+    Image.new("RGB", (32, 32)).save(stream, format="PNG")
+    raw = stream.getvalue()
+    data_start = raw.index(b"IDAT") + 4
+    data_length = int.from_bytes(raw[data_start - 8:data_start - 4], "big")
+    path = tmp_path / "synthetic-truncated.png"
+    path.write_bytes(raw[:data_start + data_length // 2])
+    return path
+
+
+def test_tolerant_retry_verifies_registered_file_and_decoded_pixels(truncated_png: Path) -> None:
     specification = {
-        "path": "/home/remote/lichen/code/EarthGPT-main/Agri_model-main/dataset/AgMMU/images/copied_images/242912/242912_2.png",
-        "file_sha256": "393166642b389df01daeff58d2727ff7618624f499bba7c59fa471a4e02896f6",
-        "decoded_size": [4128, 2322],
-        "decoded_rgb_sha256": "f6e29cf653522f38ca5c3fa56064a104fc74956cbf1361b59acf2faa221e3ecd",
+        "path": str(truncated_png),
+        "file_sha256": hashlib.sha256(truncated_png.read_bytes()).hexdigest(),
+        "decoded_size": [32, 32],
+        "decoded_rgb_sha256": hashlib.sha256(bytes(32 * 32 * 3)).hexdigest(),
     }
 
     audit = retry._verify_tolerant_specification(specification)
 
-    assert audit["decoded_size"] == [4128, 2322]
+    assert audit["decoded_size"] == [32, 32]
     assert audit["decoded_rgb_sha256"] == specification["decoded_rgb_sha256"]
+    assert ImageFile.LOAD_TRUNCATED_IMAGES is False
     changed = {**specification, "decoded_rgb_sha256": "0" * 64}
     with pytest.raises(ValueError, match="decoded RGB SHA-256 mismatch"):
         retry._verify_tolerant_specification(changed)
+    changed = {**specification, "file_sha256": "0" * 64}
+    with pytest.raises(ValueError, match="file SHA-256 mismatch"):
+        retry._verify_tolerant_specification(changed)
+    assert ImageFile.LOAD_TRUNCATED_IMAGES is False
 
 
-def test_tolerant_retry_requires_exact_strict_failure_set() -> None:
-    truncated = Path(
-        "/home/remote/lichen/code/EarthGPT-main/Agri_model-main/dataset/AgMMU/"
-        "images/copied_images/242912/242912_2.png"
-    )
+def test_tolerant_retry_requires_exact_strict_failure_set(truncated_png: Path) -> None:
+    truncated = truncated_png
     sample = type(
         "Sample",
         (),
         {
-            "sample_id": "242912",
-            "question_id": "242912",
+            "sample_id": "synthetic",
+            "question_id": "synthetic",
             "image_paths": (truncated,),
         },
     )()
@@ -149,8 +167,8 @@ def test_tolerant_retry_requires_exact_strict_failure_set() -> None:
 
     assert retry._strict_decode_failures(dataset) == [
         {
-            "sample_id": "242912",
-            "question_id": "242912",
+            "sample_id": "synthetic",
+            "question_id": "synthetic",
             "path": str(truncated.resolve()),
             "error_type": "OSError",
         }

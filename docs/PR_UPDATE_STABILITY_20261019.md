@@ -83,3 +83,18 @@ Keep this PR draft/unmerged until all required tests/audits genuinely pass.
 The isolated portable layer also passed: **4,455 passed / 6 existing skips /
 52 historical tests deselected**. This is local code-test evidence, not a passing
 full audit or confirmation of the new remote CI result.
+
+### Remote verification correction
+
+The remote portable job at `7692736` failed on two hard-coded server-image fixtures:
+**2 failed / 4,453 passed / 6 existing skips / 52 historical tests deselected**.
+The preceding local source-copy runs were not fully asset-isolated: those two tests
+still read/decode a server image through its absolute path. No image was displayed
+or uploaded, and no corresponding label/reference/prediction or model was loaded.
+The new fixture generates a small truncated black PNG and retains strict-failure,
+tolerant-decode and file/pixel-hash rejection checks. Production retry logic is unchanged.
+Do not treat the earlier local pass as evidence of complete asset isolation.
+
+The corrected isolated portable run passed **4,455 tests / 6 existing skips /
+52 historical deselections**, with zero original-server-directory open attempts
+observed by a supplementary Python audit hook (not an OS-level sandbox).

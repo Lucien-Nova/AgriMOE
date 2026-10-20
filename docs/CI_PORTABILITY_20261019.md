@@ -158,3 +158,28 @@ The corresponding isolated portable run passed: **4,455 passed, 6 existing skips
 52 explicitly deselected historical tests**, in 75.41 seconds. Both full and portable
 runs use the existing GFM environment, not a fresh dependency installation. Remote
 results for these new commits must be verified independently after push.
+
+## Remote-only image fixture defect and isolation correction
+
+The first remote portable run at `7692736`, run `39362269223`, failed with
+**2 failed, 4,453 passed, 6 existing skips, 52 historical tests deselected**.
+Both failures were in `test_w24_full_semantic_formal.py`: two tests used an absolute
+server AgMMU image path instead of a portable fixture. Consequently the earlier local
+source-copy runs were **not fully asset-isolated**: these two tests still read/decode
+that existing image through the absolute path. The image was not displayed or uploaded;
+no corresponding labels/references/predictions were read and no model was run.
+The earlier broad no-asset-access characterization must not be relied on.
+
+The tests now create a 32x32 black PNG in pytest's temporary directory and truncate its
+IDAT payload. Strict decoding must still raise OSError; tolerant decoding must still
+verify both the actual file SHA256 and the independently known black RGB-pixel SHA256.
+Corrupt file and pixel hashes must be rejected and the Pillow global flag restored.
+The production retry implementation is unchanged; the tests remain in the portable layer.
+Focused regression: **8 passed**.
+
+At that first remote head, the full job separately reported **54 failed / 4,453 passed /
+6 existing skips** (52 historical dependencies plus the two absolute-image fixtures).
+After replacing the image fixtures, an isolated portable run passed **4,455 tests**
+with **6 existing skips / 52 historical deselections**. An additional Python `open`
+audit hook denied the original server research directory and recorded **zero attempted
+opens** during that run. This is a diagnostic guard, not an OS/subprocess sandbox.

@@ -58,3 +58,13 @@ These are existence-only observations, not permission to rewrite frozen paths or
 
 Keep PR #1 draft/unmerged. Portable tests and metadata checks do not replace the remaining
 required asset audits. No self-hosted runner or private-asset upload was configured.
+
+## Isolation limitation discovered by remote CI
+
+The existence-only inventory above did not open image content. However, remote CI
+subsequently exposed two unrelated unit tests with an absolute server image path.
+The earlier local full/source-copy runs did read/decode that image despite having
+copied no assets. Thus those runs must not be characterized as fully asset-isolated.
+The tests now use a generated truncated PNG; no real image is needed
+for subsequent validation. No image was displayed/uploaded and no labels or predictions
+were read by those two tests. See `docs/CI_PORTABILITY_20261019.md` for the correction.
