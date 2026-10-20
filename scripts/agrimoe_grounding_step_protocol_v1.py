@@ -10,6 +10,9 @@ from scripts import agrimoe_prefix_probe_protocol_v1 as shared
 ROOT = shared.ROOT
 REFERENCE, REFERENCE_SHA = shared.REFERENCE, shared.REFERENCE_SHA
 SCHEMA = "agrimoe.grounding_step.v1"
+PROJECTION_SCHEMA = "agrimoe.projection_freeze_step.v1"
+PROJECTION_OBJECTIVES = {"control": "species_pair", "candidate": "species_pair"}
+TRAINABLE_POLICY = {"control": "full_bridge", "candidate": "freeze_language_projection"}
 ARMS = ("control", "candidate")
 OBJECTIVES = {"control": "crop_ce", "candidate": "species_pair"}
 BEFORE = shared.CONDITIONS
@@ -45,9 +48,37 @@ SEALED = {
 }
 
 
+def trainable_policy(config, arm):
+    require(arm in ARMS, "Unknown arm")
+    return (
+        config["trainable_policy"][arm] if config["schema"] == PROJECTION_SCHEMA else "full_bridge"
+    )
+
+
+def select_trainable_names(bridge_names, policy):
+    require(
+        isinstance(bridge_names, list)
+        and bool(bridge_names)
+        and len(bridge_names) == len(set(bridge_names)),
+        "Invalid bridge names",
+    )
+    if policy == "full_bridge":
+        return list(bridge_names)
+    require(policy == "freeze_language_projection", "Unknown trainable policy")
+    selected = [name for name in bridge_names if not name.startswith("visual_to_language.")]
+    require(
+        bool(selected) and len(selected) < len(bridge_names), "Projection/remaining tensors missing"
+    )
+    return selected
+
+
 def validate(config, *, ready=False):
     """Metadata only: never stat/hash/load a bound data or model asset."""
-    require(isinstance(config, dict) and config.get("schema") == SCHEMA, "Wrong schema")
+    require(
+        isinstance(config, dict) and config.get("schema") in (SCHEMA, PROJECTION_SCHEMA),
+        "Wrong schema",
+    )
+    projection_trial = config["schema"] == PROJECTION_SCHEMA
     expected_keys = {
         "schema",
         "experiment_id",
@@ -70,9 +101,17 @@ def validate(config, *, ready=False):
         "learning_rate",
         "objectives",
     }
+    if projection_trial:
+        expected_keys.add("trainable_policy")
     require(set(config) == expected_keys, "Registration fields differ")
     exact(config["budget"], BUDGET, "Budget")
-    exact(config["objectives"], OBJECTIVES, "Training objective")
+    exact(
+        config["objectives"],
+        PROJECTION_OBJECTIVES if projection_trial else OBJECTIVES,
+        "Training objective",
+    )
+    if projection_trial:
+        exact(config["trainable_policy"], TRAINABLE_POLICY, "Trainable policy")
     require(
         type(config["learning_rate"]) is float and config["learning_rate"] == 1e-5,
         "Fixed stable learning rate required",
@@ -95,8 +134,13 @@ def validate(config, *, ready=False):
     )
     require(config["execution_enabled"] == config["approved_by_user"], "Authorization flags differ")
     trial = config["experiment_id"]
+    pattern = (
+        r"agrimoe_projection_freeze_step_[a-z0-9_]+"
+        if projection_trial
+        else r"agrimoe_grounding_step_[a-z0-9_]+"
+    )
     require(
-        isinstance(trial, str) and re.fullmatch(r"agrimoe_grounding_step_[a-z0-9_]+", trial),
+        isinstance(trial, str) and re.fullmatch(pattern, trial),
         "New dedicated experiment ID required",
     )
     require(config["output_dir"] == "outputs/" + trial, "Dedicated output path required")

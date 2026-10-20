@@ -213,7 +213,7 @@ def worker(config, path):
     names = p.read(paths["optimizer_audit"])["trainable_names"]
     counts = {key: 0 for key in p.BUDGET}
     measurements, updates, runtime = {}, {}, {}
-    first_active = first_frozen = None
+    first_active = first_frozen = first_full = None
     with Counter(model) as counter:
         for arm in p.ARMS:
             model.requires_grad_(False)
@@ -224,7 +224,18 @@ def worker(config, path):
                 all(torch.equal(model.state_dict()[n].cpu(), t) for n, t in initial.items()),
                 "Independent parent reset differs",
             )
-            active = crop.activate_bridge(model, names, initial)
+            initial_full = None
+            if config["schema"] == p.PROJECTION_SCHEMA:
+                initial_full = legacy.fingerprint(model.state_dict())
+                p.require(first_full in (None, initial_full), "Full parent reset differs")
+                first_full = initial_full
+            bridge_names = crop.activate_bridge(model, names, initial)
+            policy = p.trainable_policy(config, arm)
+            active = p.select_trainable_names(bridge_names, policy)
+            model.requires_grad_(False)
+            parameters = dict(model.named_parameters())
+            for name in active:
+                parameters[name].requires_grad_(True)
             crop.mode_guard(model)
             seed_everything(config["seed"])
             contracts = [
@@ -236,10 +247,11 @@ def worker(config, path):
             frozen = {n: t for n, t in model.state_dict().items() if n not in active}
             frozen_before = legacy.fingerprint(frozen)
             active_before = legacy.fingerprint({n: model.state_dict()[n] for n in active})
-            p.require(
-                first_active in (None, active_before) and first_frozen in (None, frozen_before),
-                "Arm initialization differs",
-            )
+            if config["schema"] == p.SCHEMA:
+                p.require(
+                    first_active in (None, active_before) and first_frozen in (None, frozen_before),
+                    "Arm initialization differs",
+                )
             first_active, first_frozen = active_before, frozen_before
             controls_before = runtime_contract(model)
 
@@ -336,6 +348,9 @@ def worker(config, path):
             measurements[arm] = {"before": before, "after": after}
             updates[arm] = update
             runtime[arm] = {
+                "initial_full_state_sha256": initial_full,
+                "trainable_policy": policy,
+                "trainable_parameter_elements": sum(parameters[n].numel() for n in active),
                 "initial_active_sha256": active_before,
                 "initial_frozen_sha256": frozen_before,
                 "after_frozen_sha256": frozen_after,

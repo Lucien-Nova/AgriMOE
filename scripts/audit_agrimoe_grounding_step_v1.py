@@ -167,10 +167,11 @@ def audit(config, config_sha256):
     parent = torch.load(
         legacy.checked(config["bindings"]["parent"]), map_location="cpu", weights_only=False
     )["trainable_model"]
-    active = p.read(legacy.checked(config["bindings"]["optimizer_audit"]))["trainable_names"][
+    all_bridge = p.read(legacy.checked(config["bindings"]["optimizer_audit"]))["trainable_names"][
         "bridge"
     ]
     for arm in p.ARMS:
+        active = p.select_trainable_names(all_bridge, p.trainable_policy(config, arm))
         state = runtime[arm]
         u = updates[arm]
         p.require(
@@ -179,10 +180,27 @@ def audit(config, config_sha256):
             "Runtime GPU/prefix differs",
         )
         p.require(
-            state["initial_frozen_sha256"] == state["after_frozen_sha256"]
-            and state["initial_frozen_sha256"] == runtime["control"]["initial_frozen_sha256"],
-            "Frozen runtime differs",
+            state["initial_frozen_sha256"] == state["after_frozen_sha256"], "Frozen runtime differs"
         )
+        if config["schema"] == p.PROJECTION_SCHEMA:
+            p.require(
+                p.sha(state["initial_full_state_sha256"])
+                and state["initial_full_state_sha256"]
+                == runtime["control"]["initial_full_state_sha256"]
+                and state["trainable_policy"] == p.trainable_policy(config, arm),
+                "Full reset/policy differs",
+            )
+        else:
+            p.require(
+                state["initial_frozen_sha256"] == runtime["control"]["initial_frozen_sha256"],
+                "Frozen reset differs",
+            )
+        if config["schema"] == p.PROJECTION_SCHEMA:
+            p.require(
+                type(state["trainable_parameter_elements"]) is int
+                and state["trainable_parameter_elements"] == sum(parent[n].numel() for n in active),
+                "Trainable element count differs",
+            )
         controls = state["controls"]
         p.require(
             controls["any_training"] is False

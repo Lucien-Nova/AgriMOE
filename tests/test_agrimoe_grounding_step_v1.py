@@ -106,12 +106,17 @@ class TinyBridge:
             self._suppress_visual_prefix = False
 
 
-def test_cpu_synthetic_training_worker_and_independent_audit(draft, temporary_root, monkeypatch):
+@pytest.mark.parametrize("projection_trial", [False, True])
+def test_cpu_synthetic_training_worker_and_independent_audit(
+    draft, temporary_root, monkeypatch, projection_trial
+):
     """Exercise orchestration only: every data/GPU/loader dependency is synthetic."""
     from contextlib import nullcontext
     from dataclasses import dataclass
 
     config = approved(draft)
+    if projection_trial:
+        config = projection_config(config)
     config_path, _, plan_path, campaign_path = controller_tree(temporary_root, config)
     sha = p.digest(config_path)
     paths = {key: temporary_root / (key + ".synthetic") for key in config["bindings"]}
@@ -143,6 +148,9 @@ def test_cpu_synthetic_training_worker_and_independent_audit(draft, temporary_ro
         def __init__(self):
             super().__init__()
             self.scalar = nn.Parameter(torch.ones(1))
+            self.visual_to_language = nn.Linear(1, 1, bias=False)
+            with torch.no_grad():
+                self.visual_to_language.weight.fill_(1.0)
             self.stage2_model, self.language_model = Stage2(), LM()
             self._suppress_visual_prefix = False
             self.use_vision_boundaries = False
@@ -161,11 +169,22 @@ def test_cpu_synthetic_training_worker_and_independent_audit(draft, temporary_ro
     def activate(model, names, initial):
         model.requires_grad_(False)
         model.scalar.requires_grad_(True)
+        if projection_trial:
+            model.visual_to_language.weight.requires_grad_(True)
         model.eval()
-        return ["scalar"]
+        return ["scalar", "visual_to_language.weight"] if projection_trial else ["scalar"]
 
     p.write(
-        paths["optimizer_audit"], {"trainable_names": {"bridge": ["scalar"], "lora": [], "moe": []}}
+        paths["optimizer_audit"],
+        {
+            "trainable_names": {
+                "bridge": (
+                    ["scalar", "visual_to_language.weight"] if projection_trial else ["scalar"]
+                ),
+                "lora": [],
+                "moe": [],
+            }
+        },
     )
     original_load = torch.load
     parent = {name: value.clone() for name, value in model.state_dict().items()}
@@ -199,9 +218,9 @@ def test_cpu_synthetic_training_worker_and_independent_audit(draft, temporary_ro
             else "pair_evaluation_teacher_forced_sample_forwards"
         ] += 4
         ce = 2.0 if model._suppress_visual_prefix else p.PARENT_REPLAY_CE[views]
-        return torch.tensor([[ce, 3.0], [3.0, ce]]) + (model.scalar - 1) * torch.tensor(
-            [[1.0, -1.0], [-1.0, 1.0]]
-        )
+        return torch.tensor([[ce, 3.0], [3.0, ce]]) + (
+            model.scalar - 1 + model.visual_to_language.weight.reshape(1) - 1
+        ) * torch.tensor([[1.0, -1.0], [-1.0, 1.0]])
 
     def objective(m, arm):
         ce = (m[0, 0] + m[1, 1]) / 2
@@ -279,6 +298,9 @@ def test_cpu_synthetic_training_worker_and_independent_audit(draft, temporary_ro
     assert p.read(out / "actual_budget.json") == p.BUDGET
     assert model._suppress_visual_prefix is False and model.scalar.requires_grad
     assert not torch.equal(model.scalar, parent["scalar"])
+    if projection_trial:
+        assert not model.visual_to_language.weight.requires_grad
+        assert torch.equal(model.visual_to_language.weight, parent["visual_to_language.weight"])
     torch.save({"trainable_model": parent}, paths["parent"])
     monkeypatch.setattr(torch, "load", original_load)
     monkeypatch.setenv("CUDA_VISIBLE_DEVICES", "")
@@ -288,6 +310,19 @@ def test_cpu_synthetic_training_worker_and_independent_audit(draft, temporary_ro
         report["gpu_replayed"] is False
         and report["small_checkpoints_independently_checked"] is True
     )
+    if projection_trial:
+        saved_bytes = (out / "candidate.pt").read_bytes()
+        original_seal = (out / "measurement_seal.json").read_text()
+        forged = torch.load(out / "candidate.pt", map_location="cpu", weights_only=False)
+        forged["trainable_model"]["visual_to_language.weight"].add_(1.0)
+        torch.save(forged, out / "candidate.pt")
+        manifest = p.read(out / "measurement_seal.json")
+        manifest["artifacts"]["candidate.pt"] = p.digest(out / "candidate.pt")
+        (out / "measurement_seal.json").write_text(json.dumps(manifest))
+        with pytest.raises(ValueError, match="Frozen/unused small tensor changed"):
+            auditor.audit(config, sha)
+        (out / "candidate.pt").write_bytes(saved_bytes)
+        (out / "measurement_seal.json").write_text(original_seal)
     # Re-sealing a forged checkpoint must not bypass independent update-norm checks.
     saved = torch.load(out / "control.pt", map_location="cpu", weights_only=False)
     saved["trainable_model"]["scalar"].add_(1.0)
@@ -443,3 +478,36 @@ def test_scalar_gate_can_pass_without_claiming_promotion():
     from scripts.audit_agrimoe_prefix_ablation_v1 import _compare
 
     _compare(result, auditor.recompute(values))
+
+
+def projection_config(config):
+    result = deepcopy(config)
+    result.update(
+        schema=p.PROJECTION_SCHEMA,
+        experiment_id="agrimoe_projection_freeze_step_synthetic",
+        output_dir="outputs/agrimoe_projection_freeze_step_synthetic",
+        objectives=dict(p.PROJECTION_OBJECTIVES),
+        trainable_policy=dict(p.TRAINABLE_POLICY),
+        controller_plan="../autoresearch/plans/projection_freeze_synthetic.json",
+    )
+    return result
+
+
+def test_projection_policy_is_explicit_and_old_schema_unchanged(draft):
+    new = projection_config(draft)
+    p.validate(new)
+    assert p.trainable_policy(draft, "candidate") == "full_bridge"
+    assert p.trainable_policy(new, "candidate") == "freeze_language_projection"
+    names = ["q.weight", "visual_to_language.0.weight", "visual_to_language.1.bias"]
+    assert p.select_trainable_names(names, "full_bridge") == names
+    assert p.select_trainable_names(names, "freeze_language_projection") == ["q.weight"]
+    for bad in ([], ["q.weight"], ["visual_to_language.1.weight"]):
+        with pytest.raises(ValueError):
+            p.select_trainable_names(bad, "freeze_language_projection")
+    altered = projection_config(draft)
+    altered["objectives"] = dict(p.OBJECTIVES)
+    with pytest.raises(ValueError, match="Training objective"):
+        p.validate(altered)
+    new["trainable_policy"]["candidate"] = "full_bridge"
+    with pytest.raises(ValueError, match="Trainable policy"):
+        p.validate(new)
