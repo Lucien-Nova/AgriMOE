@@ -1,0 +1,230 @@
+{
+  "experiment_id": "agrimoe_mean_residual_20261020_gpu2_v3",
+  "status": "COMPLETED_AUDITED_PILOT_GATE_REJECTED",
+  "scope": "64 Train one pass per arm;16 parent-seen Train-derived probe, no independent generalization/SOTA claim",
+  "source_commit": "c305bc8ba7630ce616386c96e2c83c795a295c2c",
+  "controller_commit": "4804cdd1350cc53aac2918df85c6acc1c3a5b080",
+  "config_sha256": "6e15bda268fea151bc2af8736838c790f188a70706fc8d3bb8dfa4b5d47f3e47",
+  "result": {
+    "claim_sota": false,
+    "independent_confirmation": false,
+    "interpretation": "16 parent-seen Train-derived probe; fixed final checkpoint, exploratory pilot only",
+    "metrics": {
+      "candidate_correct": {
+        "em": 0.0625,
+        "macro_source_f1": 0.41250000000000003,
+        "micro_f1": 0.41250000000000003,
+        "source_f1": {
+          "cddm": 0.8250000000000001,
+          "plantexpertvqa": 0.0
+        }
+      },
+      "candidate_wrong_visual": {
+        "em": 0.0625,
+        "macro_source_f1": 0.41250000000000003,
+        "micro_f1": 0.41250000000000003,
+        "source_f1": {
+          "cddm": 0.8250000000000001,
+          "plantexpertvqa": 0.0
+        }
+      },
+      "candidate_zero_visual": {
+        "em": 0.0625,
+        "macro_source_f1": 0.41250000000000003,
+        "micro_f1": 0.41250000000000003,
+        "source_f1": {
+          "cddm": 0.8250000000000001,
+          "plantexpertvqa": 0.0
+        }
+      },
+      "control_correct": {
+        "em": 0.0625,
+        "macro_source_f1": 0.41250000000000003,
+        "micro_f1": 0.41250000000000003,
+        "source_f1": {
+          "cddm": 0.8250000000000001,
+          "plantexpertvqa": 0.0
+        }
+      },
+      "control_wrong_visual": {
+        "em": 0.0625,
+        "macro_source_f1": 0.41250000000000003,
+        "micro_f1": 0.41250000000000003,
+        "source_f1": {
+          "cddm": 0.8250000000000001,
+          "plantexpertvqa": 0.0
+        }
+      },
+      "control_zero_visual": {
+        "em": 0.0625,
+        "macro_source_f1": 0.41250000000000003,
+        "micro_f1": 0.41250000000000003,
+        "source_f1": {
+          "cddm": 0.8250000000000001,
+          "plantexpertvqa": 0.0
+        }
+      },
+      "parent_correct": {
+        "em": 0.0625,
+        "macro_source_f1": 0.41250000000000003,
+        "micro_f1": 0.41250000000000003,
+        "source_f1": {
+          "cddm": 0.8250000000000001,
+          "plantexpertvqa": 0.0
+        }
+      }
+    },
+    "pilot_gate": {
+      "checks": {
+        "correct_beats_zero_and_wrong_ge_02": false,
+        "em_not_lower": true,
+        "f1_gain_both_ge_02": false,
+        "no_source_drop_over_02": true
+      },
+      "passed": false
+    },
+    "promote": false
+  },
+  "cpu_audit": {
+    "auditor_code_sha256": "15fc2de7aaa586e77559995062fdee2f70e77c9d7813bee6b3f7acefc46ed459",
+    "claim_sota": false,
+    "completion_receipt_sha256": "eb33528bab28054cde7854867c5a6279fbe2e7a88dce809be03bb965126551ff",
+    "full_frozen_base_audit": "runtime_only",
+    "gpu_replayed": false,
+    "independent_generation_score_and_request_recomputation": true,
+    "measurement_seal_sha256": "52624dd38aed3503645d402023541f3332f04d639ac4b45b6b468bc1596a1354",
+    "pilot_gate_passed": false,
+    "promote": false,
+    "small_checkpoint_and_optimizer_steps_checked": true,
+    "status": "CPU_AUDIT_PASS"
+  },
+  "actual_budget": {
+    "backward_calls": 128,
+    "generation_lm_sample_forwards": 560,
+    "generation_requests": 112,
+    "optimizer_updates": 32,
+    "stage2_sample_forwards": 388,
+    "teacher_lm_sample_forwards": 296
+  },
+  "launcher_wall_seconds": 300.2504645511508,
+  "peak_reserved_mib": 6604.0,
+  "trainable_elements": {
+    "control": 1792281,
+    "candidate": 2316569
+  },
+  "generation_collapse": {
+    "generation_collapse_aggregates": {
+      "candidate_correct": {
+        "unique_predictions": 2,
+        "row_count": 16
+      },
+      "candidate_wrong_visual": {
+        "unique_predictions": 2,
+        "row_count": 16
+      },
+      "candidate_zero_visual": {
+        "unique_predictions": 2,
+        "row_count": 16
+      },
+      "control_correct": {
+        "unique_predictions": 2,
+        "row_count": 16
+      },
+      "control_wrong_visual": {
+        "unique_predictions": 2,
+        "row_count": 16
+      },
+      "control_zero_visual": {
+        "unique_predictions": 2,
+        "row_count": 16
+      },
+      "parent_correct": {
+        "unique_predictions": 2,
+        "row_count": 16
+      }
+    },
+    "prediction_identity_fractions": {
+      "candidate_correct__control_correct": 1.0,
+      "control_correct__parent_correct": 1.0,
+      "candidate_correct__candidate_zero_visual": 1.0,
+      "candidate_correct__candidate_wrong_visual": 1.0,
+      "control_correct__control_zero_visual": 1.0,
+      "control_correct__control_wrong_visual": 1.0
+    },
+    "candidate_residual_weight_l2": 0.031865841164801935,
+    "control_residual_weight_l2": 0.0
+  },
+  "probe_mean_full_answer_ce": {
+    "candidate": {
+      "correct": 1.3058309610933065,
+      "no_prefix": 2.5672599433455616,
+      "wrong_visual": 1.32948799431324,
+      "zero_visual": 1.6015992257744074
+    },
+    "control": {
+      "correct": 1.4308038763701916,
+      "no_prefix": 2.5672599433455616,
+      "wrong_visual": 1.5517654530704021,
+      "zero_visual": 1.5397390061989427
+    }
+  },
+  "mean_micro_loss_first_last_update": {
+    "candidate": {
+      "first": 1.822273463010788,
+      "last": 0.9808415845036507
+    },
+    "control": {
+      "first": 1.822273463010788,
+      "last": 0.9938539490103722
+    }
+  },
+  "campaign_accounting": {
+    "reserved_slots": 8,
+    "reserved_seconds": 14400,
+    "completed_launcher_wall_seconds_sum": 1385.2119820225053,
+    "remaining_slots": 0,
+    "no_refunds": true
+  },
+  "decision": "Reject candidate: generation F1/EM and rowwise outputs unchanged; no image-condition advantage. NLL improvement does not pass the prospective generation pilot gate.",
+  "limitations": [
+    "Two earlier implementation failures are preserved and charged, not model performance results.",
+    "Independent CPU checks small checkpoints/optimizer steps/requests/scoring; full-base frozen evidence runtime only, no GPU replay.",
+    "High CDDM token F1 with low EM and only2 unique outputs can reflect answer-form overlap, not crop identification.",
+    "No ninth GPU run or ledger reset under this campaign."
+  ],
+  "evidence": {
+    "registration.json": {
+      "path": "outputs/agrimoe_mean_residual_20261020_gpu2_v3/registration.json",
+      "sha256": "9b684484335c3b9940ca8aa6091ff99b353f027cdab8817961ab4db7fd3d8262"
+    },
+    "provenance.json": {
+      "path": "outputs/agrimoe_mean_residual_20261020_gpu2_v3/provenance.json",
+      "sha256": "ea4a94528e3b8da3cb628ff047b62a346c4ded10649a5c847aaf742e47cf1e48"
+    },
+    "sentinel_seal.json": {
+      "path": "outputs/agrimoe_mean_residual_20261020_gpu2_v3/sentinel_seal.json",
+      "sha256": "1b36c653e86a6a086a1ac3a3b4931779921cd26a0be92b1134208ac2fe693060"
+    },
+    "measurement_seal.json": {
+      "path": "outputs/agrimoe_mean_residual_20261020_gpu2_v3/measurement_seal.json",
+      "sha256": "52624dd38aed3503645d402023541f3332f04d639ac4b45b6b468bc1596a1354"
+    },
+    "actual_budget.json": {
+      "path": "outputs/agrimoe_mean_residual_20261020_gpu2_v3/actual_budget.json",
+      "sha256": "e7fc5774bbc9ce73b6104879863aac0e928a8af5976d9addd28e4163fa2e1507"
+    },
+    "result.json": {
+      "path": "outputs/agrimoe_mean_residual_20261020_gpu2_v3/result.json",
+      "sha256": "ab65c02a0185f78b426fb8416d74329bb7c44d7c021002d09a3d0c3d2f4666f5"
+    },
+    "completion_audit.json": {
+      "path": "outputs/agrimoe_mean_residual_20261020_gpu2_v3/completion_audit.json",
+      "sha256": "ab0013ea1223bdba3185cba83290b4c87df27cec1d20d6db0fdd33fb837ff4d0"
+    }
+  },
+  "private_row_data_not_uploaded": true,
+  "promote": false,
+  "claim_sota": false,
+  "independent_confirmation": false,
+  "test_native_access": false
+}
