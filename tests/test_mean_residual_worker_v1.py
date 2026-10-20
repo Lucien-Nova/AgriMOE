@@ -283,23 +283,29 @@ def _run(tmp_path, monkeypatch):
         "scripts.tune_agrimoe_regularizer_lifecycle_v1.check_gpu_resource", lambda *a: None
     )
     out = p.validate(cfg, True)
-    with p.shared.campaign_slot(cfg, sha) as lease:
-        out.mkdir()
-        p.write(out / "registration.json", cfg)
-        p.write(
-            out / "provenance.json",
-            {
-                "config_sha256": sha,
-                "source_tree_sha256": cfg["source_tree_sha256"],
-                "plan_sha256": p.digest(plan),
-                "campaign_sha256": p.digest(cp),
-                "reservation_sha256": p.digest(lease["reservation"]),
-            },
-        )
-        monkeypatch.setenv("AGRIMOE_MEAN_RESIDUAL_WORKER", str(out))
-        monkeypatch.setenv("AGRIMOE_MEAN_RESIDUAL_FD", str(lease["fd"]))
-        monkeypatch.setenv("CUDA_VISIBLE_DEVICES", cfg["resource"]["gpu_uuid"])
-        runner.worker(cfg, config)
+    # Exercise the real launcher-generated provenance; do not handwrite field names.
+    monkeypatch.setattr(runner, "_clean_git", lambda *args: None)
+    monkeypatch.setattr(runner.subprocess, "check_output", lambda *args, **kwargs: "1" * 40)
+
+    class InlineWorker:
+        pid = 424242
+
+        def wait(self, **kwargs):
+            return 0
+
+        def poll(self):
+            return 0
+
+    def launch(command, **kwargs):
+        assert kwargs["start_new_session"] and kwargs["pass_fds"]
+        with monkeypatch.context() as child:
+            for key, value in kwargs["env"].items():
+                child.setenv(key, value)
+            runner.worker(cfg, config)
+        return InlineWorker()
+
+    monkeypatch.setattr(runner.subprocess, "Popen", launch)
+    runner.run(cfg, config, cfg["resource"]["gpu_uuid"])
     monkeypatch.setenv("CUDA_VISIBLE_DEVICES", "")
     monkeypatch.setattr(torch, "load", original_load)
     torch.save(pack, paths["train_pack"])

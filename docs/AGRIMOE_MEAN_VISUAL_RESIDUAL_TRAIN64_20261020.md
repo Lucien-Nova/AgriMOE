@@ -102,3 +102,17 @@ Existing GFM environment, not a fresh dependency installation. Shared frozen bri
 Stage2 core source remains unchanged; all behavior is opt-in. GPU outcome untested at
 this implementation checkpoint and must be reported separately, never inferred from
 the synthetic end-to-end flow. Required full historical audits remain unresolved.
+
+## First real v1 attempt failed before model/data access
+
+The real launcher wrote `controller_plan_sha256`, while the worker requested
+`plan_sha256`. v1 stopped in0.326s at this guard before asset verification/model load.
+No neural forward/update or valid metrics; this is an implementation failure, not
+evidence against the architecture. Its output/config/receipt stay immutable and one
+full slot remains charged (6/8,2 left), no refund or same-ID retry.
+
+The field is corrected to the canonical launcher spelling. The CPU orchestration
+test now invokes the actual launcher rather than hand-writing provenance and checks
+worker->training->generation->seal->independent audit. Related regression:30 passed.
+Any subsequent attempt needs a new reviewed committed registration/source hash and
+consumes another slot; no automatic resubmission of failed v1.

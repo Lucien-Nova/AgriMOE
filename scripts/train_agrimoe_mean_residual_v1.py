@@ -127,7 +127,7 @@ def worker(config, path):
     p.require(
         p.read(out / "registration.json") == config
         and pro["config_sha256"] == p.digest(path)
-        and pro["plan_sha256"] == p.digest(plan)
+        and pro["controller_plan_sha256"] == p.digest(plan)
         and pro["campaign_sha256"] == p.digest(campaign)
         and legacy.tree_digest() == config["source_tree_sha256"],
         "Registration/source changed",

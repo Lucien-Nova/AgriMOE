@@ -1,0 +1,28 @@
+{
+  "experiment_id": "agrimoe_mean_residual_20261020_gpu3_v1",
+  "status": "FAILED_PRE_MODEL_PROVENANCE_KEY_MISMATCH",
+  "source_commit": "71284bff6c6289bfb6f4e89574e676faf088d550",
+  "controller_commit": "9727491faa1495693c544a6d62f5cc6a79498c0e",
+  "config_sha256": "8efa1a496a9c432873bb1810ad835da731791518c21be7242fdfa7fde1f8c969",
+  "reason": "Launcher wrote controller_plan_sha256; worker expected plan_sha256. CPU fixture had handwritten the worker field and missed the launcher interface.",
+  "failure": {
+    "automatic_retry": false,
+    "exit_code": 1,
+    "reason": "worker_failed"
+  },
+  "launcher_wall_seconds": 0.3261199598200619,
+  "model_or_data_loaded": false,
+  "gpu_model_forwards": 0,
+  "optimizer_updates": 0,
+  "valid_performance_metrics": null,
+  "conservative_slot_charged": true,
+  "campaign_reserved_slots": 6,
+  "campaign_remaining_slots": 2,
+  "failure_record_sha256": "cd3be93d87fe90f0072dcb422eb539768806270db7d76b18ac6c0177312f2f77",
+  "provenance_sha256": "62c4bfabfd0304991b06f033dce97be19e337ae5f0c154d4cbbe3051ddc6cc6c",
+  "worker_log_sha256": "b7907c0477f385ad90ed3454c815fedcff8a0391bdaaaea246ec65d8670c35be",
+  "correction": "Canonical controller_plan_sha256 and CPU test passing through actual launcher-generated provenance; preserve v1 and use new reviewed registration for any new attempt.",
+  "automatic_retry": false,
+  "promote": false,
+  "claim_sota": false
+}
