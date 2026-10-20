@@ -1,0 +1,122 @@
+{
+  "experiment_id": "agrimoe_weighted_grounding_step_20261020_gpu6_v1",
+  "status": "COMPLETED_AUDITED_EFFECT_GATE_REJECTED",
+  "scope": "One-step four-consumed-Train mechanism test; no generalization or SOTA claim",
+  "source_commit": "704e1e5a0359464115ce37252356b09dcb1fd012",
+  "controller_commit": "0369951eac34abe6ddfb458681fc26fd051658db",
+  "config_sha256": "2cb7cb7088231fe5a810a7de32b6af8310e4477c8e3eb08049d17dce337ebc42",
+  "pair_scale": 0.1,
+  "effective_candidate_objective": "CE + .1*(original species_pair - CE)",
+  "condition_mean_crop_ce": {
+    "control": {
+      "before": {
+        "correct": 4.075058102607727,
+        "correct_replay": 4.075058102607727,
+        "no_prefix": 6.800053358078003,
+        "wrong_visual": 3.88283209502697,
+        "zero_visual": 3.832772582769394
+      },
+      "after": {
+        "correct": 3.638660252094269,
+        "no_prefix": 6.800053358078003,
+        "wrong_visual": 3.682287335395813,
+        "zero_visual": 3.5877066552639008
+      }
+    },
+    "candidate": {
+      "before": {
+        "correct": 4.075058102607727,
+        "correct_replay": 4.075058102607727,
+        "no_prefix": 6.800053358078003,
+        "wrong_visual": 3.88283209502697,
+        "zero_visual": 3.832772582769394
+      },
+      "after": {
+        "correct": 3.624664008617401,
+        "no_prefix": 6.800053358078003,
+        "wrong_visual": 3.475923255085945,
+        "zero_visual": 3.513173371553421
+      }
+    }
+  },
+  "per_pair_interaction_after": {
+    "control": [
+      -0.125,
+      0.29950833320617676
+    ],
+    "candidate": [
+      -0.24999994039535522,
+      -0.34496307373046875
+    ]
+  },
+  "effect_gate": {
+    "checks": {
+      "both_interaction_margins_improve": false,
+      "both_visual_advantages_improve": false,
+      "candidate_ce_not_worse_than_control": true,
+      "candidate_own_ce_decreases": true,
+      "neither_source_regresses": true
+    },
+    "passed": false
+  },
+  "visual_advantage_gain_vs_control": {
+    "wrong_visual": -0.19236783683300018,
+    "zero_visual": -0.06053704023361206
+  },
+  "cpu_audit": {
+    "auditor_code_sha256": "d877fb0b10b8557b982bc9191087339c920eb99fcf94eeaad2dbfcbe91d9399a",
+    "claim_sota": false,
+    "effect_gate_passed": false,
+    "full_frozen_base_audit": "runtime_only",
+    "gpu_replayed": false,
+    "independent_scalar_trace_recomputation": true,
+    "measurement_seal_sha256": "da0b803ed60ae4442eebb2a3eb5949566ff1157a58ec13a055b555393313db2d",
+    "promote": false,
+    "small_checkpoints_independently_checked": true,
+    "status": "CPU_AUDIT_PASS"
+  },
+  "training_objective_independently_recomputed": true,
+  "actual_budget": {
+    "backward_calls": 4,
+    "fresh_generations": 0,
+    "optimizer_updates": 2,
+    "pair_evaluation_stage2_sample_forwards": 72,
+    "pair_evaluation_teacher_forced_sample_forwards": 144,
+    "training_stage2_sample_forwards": 8,
+    "training_teacher_forced_sample_forwards": 16
+  },
+  "launcher_wall_seconds": 292.24465445708483,
+  "peak_reserved_mib": 7690.0,
+  "gpu_uuid": "GPU-fea86bbe-0cbb-b012-7030-805976d5eb9a",
+  "physical_gpu_index_observed_before_launch": 6,
+  "campaign_reserved_slots": 4,
+  "campaign_remaining_slots": 4,
+  "decision": "Reject: lower crop CE does not compensate for both image utility/matching failures; no gate/metric changes or fallback promotion",
+  "next_action": "Stop four-row weight search; directly diagnose source/CE-versus-paired gradients and prospectively scope larger Train/fixed evaluation. Old probe is not parent-unseen independent confirmation.",
+  "evidence": {
+    "registration.json": {
+      "path": "outputs/agrimoe_weighted_grounding_step_20261020_gpu6_v1/registration.json",
+      "sha256": "dec69b583a778b9eb6d1510e5cb14eebe2609a829a87cf5be067296e88d51fa7"
+    },
+    "provenance.json": {
+      "path": "outputs/agrimoe_weighted_grounding_step_20261020_gpu6_v1/provenance.json",
+      "sha256": "3468ed7240817998575b37bfe6ed74b0dde426b5c98808971e5a53826a8a8f54"
+    },
+    "measurement_seal.json": {
+      "path": "outputs/agrimoe_weighted_grounding_step_20261020_gpu6_v1/measurement_seal.json",
+      "sha256": "da0b803ed60ae4442eebb2a3eb5949566ff1157a58ec13a055b555393313db2d"
+    },
+    "result.json": {
+      "path": "outputs/agrimoe_weighted_grounding_step_20261020_gpu6_v1/result.json",
+      "sha256": "7c8644795cb94c71d7ad052bd5d289f3cd1c4f978663e09f53dc6fe9ce5c6f69"
+    },
+    "completion_audit.json": {
+      "path": "outputs/agrimoe_weighted_grounding_step_20261020_gpu6_v1/completion_audit.json",
+      "sha256": "247aec8a2d7f9ee0fd6aaa542e4e97d2c353746a9299dd773db632dde513e6a3"
+    }
+  },
+  "promote": false,
+  "claim_sota": false,
+  "formal_test_used": false,
+  "native_references_read": false
+}
