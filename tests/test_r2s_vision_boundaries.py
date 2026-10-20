@@ -100,3 +100,45 @@ def test_true_text_only_control_removes_every_visual_prefix_token() -> None:
     assert text_only_mask.shape == (2, 0)
     assert torch.equal(restored_queries, original_queries)
     assert torch.equal(restored_mask, original_mask)
+
+
+def test_zero_query_embeddings_are_not_a_true_text_only_control() -> None:
+    bridge = object.__new__(QwenVisionLanguageBridge)
+    nn.Module.__init__(bridge)
+    bridge.visual_to_language = nn.Linear(4, 5)
+    with torch.no_grad():
+        bridge.visual_to_language.weight.zero_()
+        bridge.visual_to_language.bias.fill_(2.0)
+    bridge.predicted_concept_residual = None
+    bridge.predicted_concept_prefix = None
+    bridge._suppress_visual_prefix = False
+    predictions = {
+        "projected_queries": torch.zeros(1, 2, 4),
+        "query_mask": torch.ones(1, 2, dtype=torch.bool),
+    }
+
+    queries, mask = bridge._prepare_visual_prefix(predictions)
+    assert torch.equal(queries, torch.full((1, 2, 5), 2.0))
+    assert mask.all()
+    with bridge.without_visual_prefix():
+        queries, mask = bridge._prepare_visual_prefix(predictions)
+    assert queries.shape == (1, 0, 5)
+    assert mask.shape == (1, 0)
+
+
+def test_text_only_context_restores_nested_state_after_exception() -> None:
+    bridge = object.__new__(QwenVisionLanguageBridge)
+    nn.Module.__init__(bridge)
+    bridge._suppress_visual_prefix = False
+    try:
+        with bridge.without_visual_prefix():
+            assert bridge._suppress_visual_prefix is True
+            with bridge.without_visual_prefix():
+                assert bridge._suppress_visual_prefix is True
+            assert bridge._suppress_visual_prefix is True
+            raise RuntimeError("synthetic evaluation failure")
+    except RuntimeError as error:
+        assert str(error) == "synthetic evaluation failure"
+    else:
+        raise AssertionError("synthetic failure was not raised")
+    assert bridge._suppress_visual_prefix is False
