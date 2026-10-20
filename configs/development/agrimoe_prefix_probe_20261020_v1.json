@@ -23,7 +23,7 @@
     "claim_sota": false
   },
   "resource": {
-    "gpu_uuid": "GPU-cda6fe81-63da-c256-362d-226bd355b6e1",
+    "gpu_uuid": "GPU-a680361b-b871-e0f3-0e03-2e317749d1b6",
     "min_free_bytes": 25165824000,
     "require_no_compute_apps": false,
     "cuda_allocator_cap_bytes": 21474836480

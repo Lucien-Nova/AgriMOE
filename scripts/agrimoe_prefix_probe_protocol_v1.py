@@ -40,7 +40,7 @@ SCOPE = {
     "claim_sota": False,
 }
 RESOURCE = {
-    "gpu_uuid": "GPU-cda6fe81-63da-c256-362d-226bd355b6e1",
+    "gpu_uuid": "GPU-a680361b-b871-e0f3-0e03-2e317749d1b6",
     "min_free_bytes": 24000 * 1024**2,
     "require_no_compute_apps": False,
     "cuda_allocator_cap_bytes": 20 * 1024**3,
@@ -52,7 +52,7 @@ ENVELOPE = {
     "max_gpu_worker_seconds_per_trial": 1800,
     "max_concurrent_jobs": 1,
     "max_automatic_retries": 0,
-    "gpu_uuid": RESOURCE["gpu_uuid"],
+    "device_selection": "least_occupied_with_memory_margin",
     "shared": True,
     "allocator_cap_mib": 20480,
     "minimum_free_mib": 24000,
@@ -98,6 +98,14 @@ def sha(value):
     return isinstance(value, str) and re.fullmatch(r"[0-9a-f]{64}", value) is not None
 
 
+def gpu_uuid(value):
+    return (
+        isinstance(value, str)
+        and re.fullmatch(r"GPU-[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}", value)
+        is not None
+    )
+
+
 def exact(value, expected, label):
     require(
         isinstance(value, dict)
@@ -134,7 +142,12 @@ def validate(config, *, ready=False):
     exact(config["budget"], BUDGET, "Budget")
     exact(config["scope"], SCOPE, "Scope")
     exact(config["parent_replay_ce"], PARENT_REPLAY_CE, "Historical parent replay")
-    exact(config["resource"], RESOURCE, "Resource")
+    resource = config["resource"]
+    require(
+        isinstance(resource, dict) and gpu_uuid(resource.get("gpu_uuid")),
+        "Valid registered GPU UUID required",
+    )
+    exact(resource, {**RESOURCE, "gpu_uuid": resource["gpu_uuid"]}, "Resource")
     for key, expected in (("timeout_seconds", 1800), ("max_retries", 0), ("seed", 20261019)):
         require(type(config[key]) is int and config[key] == expected, "Fixed " + key + " required")
     for key in ("replay_atol", "replay_rtol"):
@@ -218,6 +231,15 @@ def authorize(config, config_path):
     campaign = read(campaign_path)
     require(campaign.get("execution_enabled") is True, "Campaign execution remains disabled")
     exact(campaign.get("proposed_resource_envelope"), ENVELOPE, "Campaign envelope")
+    allowed = campaign.get("approved_gpu_uuids")
+    require(
+        isinstance(allowed, list)
+        and bool(allowed)
+        and all(gpu_uuid(value) for value in allowed)
+        and len(allowed) == len(set(allowed)),
+        "Campaign device allowlist invalid",
+    )
+    require(config["resource"]["gpu_uuid"] in allowed, "Selected GPU not approved in campaign")
     require(
         campaign.get("data_scope", {}).get("sealed_test_native_access") is False,
         "Campaign must keep Test/Native sealed",

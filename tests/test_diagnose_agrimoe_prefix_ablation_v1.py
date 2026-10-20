@@ -141,6 +141,7 @@ def controller_tree(root, config):
     campaign = {
         "execution_enabled": True,
         "proposed_resource_envelope": p.ENVELOPE,
+        "approved_gpu_uuids": [config["resource"]["gpu_uuid"]],
         "data_scope": {"sealed_test_native_access": False},
         "approved_trial_ids": [config["experiment_id"]],
     }
@@ -398,6 +399,7 @@ def sealed_synthetic_run(draft, temporary_root):
     p.write(
         out / "runtime_audit.json",
         {
+            "device_uuid": config["resource"]["gpu_uuid"],
             "before_state_dict_sha256": "b" * 64,
             "after_state_dict_sha256": "b" * 64,
             "controls_before": controls,
@@ -734,3 +736,35 @@ def test_setup_forward_guard_prevents_uncounted_inference_and_cleans_up():
         with runner.no_setup_forwards():
             module(torch.ones(1, 1))
     assert module(torch.ones(1, 1)).shape == (1, 1)
+
+
+def test_device_can_vary_but_must_be_approved_per_trial(draft, temporary_root):
+    config = approved(draft)
+    alternate = "GPU-7908f748-7881-e0b3-8f8a-2072cefa1d75"
+    config["resource"]["gpu_uuid"] = alternate
+    p.validate(config, ready=True)
+    path, controller, _, campaign_path = controller_tree(temporary_root, config)
+    campaign = p.read(campaign_path)
+    campaign["approved_gpu_uuids"] = [p.RESOURCE["gpu_uuid"]]
+    campaign_path.write_text(json.dumps(campaign))
+    with pytest.raises(ValueError, match="Selected GPU not approved"):
+        p.authorize(config, path)
+    campaign["approved_gpu_uuids"].append(alternate)
+    campaign_path.write_text(json.dumps(campaign))
+    assert p.authorize(config, path)[0] == controller
+    campaign["approved_gpu_uuids"].append(alternate)
+    campaign_path.write_text(json.dumps(campaign))
+    with pytest.raises(ValueError, match="device allowlist"):
+        p.authorize(config, path)
+
+
+def test_runtime_gpu_must_match_registration(sealed_synthetic_run):
+    config, sha, out, _ = sealed_synthetic_run
+    runtime = p.read(out / "runtime_audit.json")
+    runtime["device_uuid"] = "GPU-7908f748-7881-e0b3-8f8a-2072cefa1d75"
+    (out / "runtime_audit.json").write_text(json.dumps(runtime))
+    seal = p.read(out / "measurement_seal.json")
+    seal["artifacts"]["runtime_audit.json"] = p.digest(out / "runtime_audit.json")
+    (out / "measurement_seal.json").write_text(json.dumps(seal))
+    with pytest.raises(ValueError, match="Runtime GPU UUID differs"):
+        auditor.audit(config, sha)

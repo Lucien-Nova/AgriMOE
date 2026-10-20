@@ -196,6 +196,7 @@ def audit(config, config_sha256):
             "Audit forward trace",
         )
     runtime = p.read(out / "runtime_audit.json")
+    p.require(runtime["device_uuid"] == config["resource"]["gpu_uuid"], "Runtime GPU UUID differs")
     p.require(
         p.sha(runtime["before_state_dict_sha256"])
         and runtime["before_state_dict_sha256"] == runtime["after_state_dict_sha256"],

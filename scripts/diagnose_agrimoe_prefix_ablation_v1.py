@@ -166,7 +166,9 @@ def worker(config, path):
     controller, plan_path, campaign_path = p.authorize(config, path)
     for key, bound in (("controller_plan_sha256", plan_path), ("campaign_sha256", campaign_path)):
         p.require(p.digest(bound) == provenance[key], "Controller authorization changed")
-    p.require(os.environ.get("CUDA_VISIBLE_DEVICES") == p.RESOURCE["gpu_uuid"], "Wrong visibility")
+    p.require(
+        os.environ.get("CUDA_VISIBLE_DEVICES") == config["resource"]["gpu_uuid"], "Wrong visibility"
+    )
     paths = {key: legacy.checked(spec) for key, spec in config["bindings"].items()}
     source = p.read(paths["source_config"])
     for key in ("parent", "vocabulary", "query_config", "moe_config"):
@@ -183,11 +185,13 @@ def worker(config, path):
     check_gpu_resource(config["resource"])
     p.require(
         torch.cuda.device_count() == 1
-        and normalized_uuid(torch.cuda.get_device_properties(0).uuid) == p.RESOURCE["gpu_uuid"],
+        and normalized_uuid(torch.cuda.get_device_properties(0).uuid)
+        == config["resource"]["gpu_uuid"],
         "Actual GPU differs",
     )
     torch.cuda.set_per_process_memory_fraction(
-        p.RESOURCE["cuda_allocator_cap_bytes"] / torch.cuda.get_device_properties(0).total_memory
+        config["resource"]["cuda_allocator_cap_bytes"]
+        / torch.cuda.get_device_properties(0).total_memory
     )
     pair = legacy.load_module("prefix_pair", paths["pair_code"])
     crop = legacy.load_module("prefix_crop", paths["crop_code"])
@@ -276,6 +280,7 @@ def worker(config, path):
     )
     p.require(all(param.grad is None for param in model.parameters()), "Unexpected gradients")
     runtime = {
+        "device_uuid": normalized_uuid(torch.cuda.get_device_properties(0).uuid),
         "before_state_dict_sha256": frozen_before,
         "after_state_dict_sha256": frozen_after,
         "controls_before": controls_before,
@@ -287,7 +292,7 @@ def worker(config, path):
         "cuda_max_memory_reserved": torch.cuda.max_memory_reserved(),
     }
     p.require(
-        runtime["cuda_max_memory_reserved"] <= p.RESOURCE["cuda_allocator_cap_bytes"],
+        runtime["cuda_max_memory_reserved"] <= config["resource"]["cuda_allocator_cap_bytes"],
         "Allocator budget exceeded",
     )
     p.require(legacy.tree_digest() == config["source_tree_sha256"], "Runtime source changed")
@@ -336,7 +341,9 @@ def _clean_git(root, paths):
 
 def run(config, path, gpu_uuid):
     out = p.validate(config, ready=True)
-    p.require(gpu_uuid == p.RESOURCE["gpu_uuid"], "Explicit GPU UUID authorization required")
+    p.require(
+        gpu_uuid == config["resource"]["gpu_uuid"], "Explicit GPU UUID authorization required"
+    )
     controller, plan_path, campaign_path = p.authorize(config, path)
     _clean_git(p.ROOT, ["agrimoe", "scripts", "tests", "configs"])
     _clean_git(controller, ["program.md", "AGENTS.md", "workflow.json", "plans", "tools", "tests"])
