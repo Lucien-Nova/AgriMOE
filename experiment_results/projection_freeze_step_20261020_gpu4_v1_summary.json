@@ -1,0 +1,130 @@
+{
+  "experiment_id": "agrimoe_projection_freeze_step_20261020_gpu4_v1",
+  "status": "COMPLETED_AUDITED_EFFECT_GATE_REJECTED",
+  "scope": "Four consumed Train, one-step matched paired-loss training-policy diagnostic; not generalization/SOTA",
+  "source_commit": "9f824072cc108ef4f8afa6fb61aebc94b22b9125",
+  "controller_commit": "cb15881a3bfa575b9b7a10e30e6a5155402bf1f7",
+  "config_sha256": "417d927214222084a0042cf7df04fccb3822f6eb36783292e117373fac5acb86",
+  "objectives": {
+    "control": "species_pair",
+    "candidate": "species_pair"
+  },
+  "learning_rate": 1e-05,
+  "trainable_policy": {
+    "control": "full_bridge",
+    "candidate": "freeze_language_projection"
+  },
+  "trainable_parameter_elements": {
+    "control": 1792281,
+    "candidate": 1265433
+  },
+  "condition_mean_crop_ce": {
+    "control": {
+      "before": {
+        "correct": 4.075058102607727,
+        "correct_replay": 4.075058102607727,
+        "no_prefix": 6.800053358078003,
+        "wrong_visual": 3.88283209502697,
+        "zero_visual": 3.832772582769394
+      },
+      "after": {
+        "correct": 3.7077259719371796,
+        "no_prefix": 6.800053358078003,
+        "wrong_visual": 4.128368079662323,
+        "zero_visual": 3.724226176738739
+      }
+    },
+    "candidate": {
+      "before": {
+        "correct": 4.075058102607727,
+        "correct_replay": 4.075058102607727,
+        "no_prefix": 6.800053358078003,
+        "wrong_visual": 3.88283209502697,
+        "zero_visual": 3.832772582769394
+      },
+      "after": {
+        "correct": 3.6580455601215363,
+        "no_prefix": 6.800053358078003,
+        "wrong_visual": 3.6320166140794754,
+        "zero_visual": 3.656574621796608
+      }
+    }
+  },
+  "per_pair_interaction_after": {
+    "control": [
+      -0.25000035762786865,
+      1.9325687885284424
+    ],
+    "candidate": [
+      -0.12500005960464478,
+      0.020884275436401367
+    ]
+  },
+  "effect_gate": {
+    "checks": {
+      "both_interaction_margins_improve": false,
+      "both_visual_advantages_improve": false,
+      "candidate_ce_not_worse_than_control": true,
+      "candidate_own_ce_decreases": true,
+      "neither_source_regresses": true
+    },
+    "passed": false
+  },
+  "visual_advantage_gain_vs_control": {
+    "wrong_visual": -0.4466710537672043,
+    "zero_visual": -0.017971143126487732
+  },
+  "cpu_audit": {
+    "auditor_code_sha256": "94078bdaec2b9ca3f46ace873dcdfca1c49b5ce0a8cc38398f02d1b523fa113a",
+    "claim_sota": false,
+    "effect_gate_passed": false,
+    "full_frozen_base_audit": "runtime_only",
+    "gpu_replayed": false,
+    "independent_scalar_trace_recomputation": true,
+    "measurement_seal_sha256": "35843b47d38028f133e13676c187bb71781365df55e053edc10a543ed59842ab",
+    "promote": false,
+    "small_checkpoints_independently_checked": true,
+    "status": "CPU_AUDIT_PASS"
+  },
+  "actual_budget": {
+    "backward_calls": 4,
+    "fresh_generations": 0,
+    "optimizer_updates": 2,
+    "pair_evaluation_stage2_sample_forwards": 72,
+    "pair_evaluation_teacher_forced_sample_forwards": 144,
+    "training_stage2_sample_forwards": 8,
+    "training_teacher_forced_sample_forwards": 16
+  },
+  "launcher_wall_seconds": 396.8862748311367,
+  "peak_reserved_mib": 7690.0,
+  "campaign_reserved_slots": 3,
+  "campaign_remaining_slots": 5,
+  "decision": "Reject full projection freeze. CE improves versus paired control but image-matching advantages collapse, particularly source 2. No gate relaxation/model promotion.",
+  "next_hypothesis": "Retain learnable projection and reduce paired pressure versus matched CE; do not freeze whole map or infer per-source gradient conflict from update geometry.",
+  "evidence": {
+    "registration.json": {
+      "path": "outputs/agrimoe_projection_freeze_step_20261020_gpu4_v1/registration.json",
+      "sha256": "623f85907721927710bcdd4be0a7711d68c3ef11eee4368ab4c71177907d56f5"
+    },
+    "provenance.json": {
+      "path": "outputs/agrimoe_projection_freeze_step_20261020_gpu4_v1/provenance.json",
+      "sha256": "5305223d2de88d8d2d4614bfa3e7b7ed519a9d1920b511282b27e45c5e9cbb14"
+    },
+    "measurement_seal.json": {
+      "path": "outputs/agrimoe_projection_freeze_step_20261020_gpu4_v1/measurement_seal.json",
+      "sha256": "35843b47d38028f133e13676c187bb71781365df55e053edc10a543ed59842ab"
+    },
+    "result.json": {
+      "path": "outputs/agrimoe_projection_freeze_step_20261020_gpu4_v1/result.json",
+      "sha256": "36b972971edd4bdc5a2402f0c13c1ef5866f2e2d0b648a89735e97c8d5a60daf"
+    },
+    "completion_audit.json": {
+      "path": "outputs/agrimoe_projection_freeze_step_20261020_gpu4_v1/completion_audit.json",
+      "sha256": "53dfd982871a25eeaceb268771adf4a5bec434c2eca4aab0d87c06babeee52bc"
+    }
+  },
+  "promote": false,
+  "claim_sota": false,
+  "formal_test_used": false,
+  "native_references_read": false
+}
