@@ -53,8 +53,12 @@ on exceptions. Installed controller/decoder-adapter object identities cannot cha
 between conditions. Parameter values and controller internals are **not** fingerprinted
 by this helper: that remains the outer runner/auditor's responsibility.
 
-`summarize_conditions` independently validates all five measurements and recomputes
+Collection returns measurements and audit metadata only; it does not call the summary
+function. The outer runner must seal those measurements before explicitly calling
+`summarize_conditions`, which independently validates all five measurements and recomputes
 sample-balanced diagonal crop CE, per-pair CE and alternative-minus-correct differences.
+This separate pure recomputation interface is not an independently implemented auditor;
+the outer audit must still independently verify counts, provenance, state and summaries.
 Positive differences mean lower correct-image NLL, but there is no automatic effect,
 promotion or SOTA gate. The result always identifies `no_prefix` as **prefix ablation
 only**, never verified model-wide text-only. Presence of the known visual side channels
@@ -99,10 +103,11 @@ CUDA_VISIBLE_DEVICES='' HF_HUB_OFFLINE=1 TRANSFORMERS_OFFLINE=1 \
  tests/test_diagnose_agrimoe_update_stability_v1.py
 ```
 
-Focused result: **72 passed**, including 31 new helper tests. Covered: fixed condition
-order, actual bridge context integration, no-prefix-only scope, early per-cell replay
+After the seal-ordering review, focused result: **73 passed**, including 32 new helper
+tests. Covered: fixed condition order, actual bridge context integration, no-prefix-only scope, early per-cell replay
 failure, callback-alias protection, bad shapes/fields/types/finite values, large-number
 handling, per-pair summaries, unchanged side-channel identities, and exception restoration.
+A separate regression prevents collection from calling summary before the outer seal.
 Ruff checks pass for the new module/tests. This is synthetic CPU evidence, not a GPU
 run, real-data score, complete CI pass or benchmark/SOTA result.
 
@@ -112,3 +117,17 @@ deselections**, in 84.12 seconds. A supplementary Python open-event guard agains
 original server research directory observed zero attempted opens. This is not an
 OS/subprocess sandbox or a fresh dependency-install verification. The default complete
 CI job is unchanged; the remaining historical audits are not declared passed.
+
+### Seal-ordering review
+
+The initial helper revision returned a derived summary directly from collection. This
+was corrected before any real-data execution: only the explicit post-seal summary
+function computes aggregate effects. The earlier 4,488-test isolated pass above
+precedes this correction and its additional regression; it is not claimed as a rerun
+for the revised source. No real experiment or historical result was changed.
+
+After the correction, the same isolated portable check was rerun with the original
+server-directory Python open guard: **4,489 passed / 6 existing skips / 52 historical
+deselections**, in 78.50 seconds, with zero blocked open attempts and exit 0. The
+initial `045a74a` remote portable job passed; the revised commit's remote result must
+still be checked separately. Neither run verifies the required historical assets.

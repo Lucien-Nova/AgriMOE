@@ -68,7 +68,7 @@ def _verify_replay(correct: Rows, replay: Rows, atol: float, rtol: float) -> Non
 def summarize_conditions(
     measurements: Mapping[str, object], *, atol: float = 1e-5, rtol: float = 1e-5,
 ) -> dict:
-    """Independently recompute descriptive differences; never a promotion gate."""
+    """Recompute descriptive differences from measurements; never a promotion gate."""
     atol, rtol = _scalar(atol, "Replay atol"), _scalar(rtol, "Replay rtol")
     if not isinstance(measurements, Mapping) or set(measurements) != set(CONDITIONS):
         raise ValueError("The five fixed condition measurements are required")
@@ -148,7 +148,6 @@ def collect_conditions(
         "measurement_order": list(CONDITIONS),
         "callback_calls": len(CONDITIONS),
         "measurements": measurements,
-        "summary": summarize_conditions(measurements, atol=atol, rtol=rtol),
         "visual_side_channels": {
             "decoder_visual_summary_adapter_present":
                 getattr(model, "decoder_visual_summary_adapter", None) is not None,

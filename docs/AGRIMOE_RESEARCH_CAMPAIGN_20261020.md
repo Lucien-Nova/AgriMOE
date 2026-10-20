@@ -115,6 +115,7 @@ The paired measurement component is now implemented in
 [the source audit and measurement contract](AGRIMOE_VISUAL_CONDITION_PROBE_20261020.md).
 It distinguishes zero/wrong visual views from the scoped no-prefix ablation, verifies
 per-cell replay before proceeding, and explicitly does not claim model-wide text-only.
-The relevant synthetic CPU group passes 72 tests, including 31 new helper tests.
+The relevant synthetic CPU group passes 73 tests, including 32 new helper tests.
+Collection does not summarize before the outer runner seals measurements.
 This is not a new model score or executable/authorized GPU runner. Full resource/data
 registration, counters, watchdog, sealing and independent audit are still needed.

@@ -38,7 +38,8 @@ def test_order_views_and_prefix_state_are_fixed():
                      ("wrong_visual", False), ("correct", True)]
     assert result["measurement_order"] == list(probe.CONDITIONS)
     assert result["callback_calls"] == 5
-    assert result["summary"]["alternative_minus_correct"]["no_prefix"] == -1.0
+    summary = probe.summarize_conditions(result["measurements"])
+    assert summary["alternative_minus_correct"]["no_prefix"] == -1.0
     assert model._suppress_visual_prefix is False
 
 
@@ -215,3 +216,11 @@ def test_actual_bridge_context_supports_the_measurement_helper():
     result = probe.collect_conditions(model, lambda view: rows())
     assert result["callback_calls"] == 5
     assert model._suppress_visual_prefix is False
+
+
+def test_collection_does_not_summarize_before_outer_sealing(monkeypatch):
+    monkeypatch.setattr(probe, "summarize_conditions", lambda *args, **kwargs:
+                        pytest.fail("summary before outer measurement seal"))
+    result = probe.collect_conditions(Bridge(), lambda view: rows())
+    assert "summary" not in result
+    assert set(result["measurements"]) == set(probe.CONDITIONS)
