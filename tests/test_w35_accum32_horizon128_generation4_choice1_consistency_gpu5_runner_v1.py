@@ -1,7 +1,7 @@
 import ast
 import json
-import os
 from pathlib import Path
+from types import SimpleNamespace
 
 import pytest
 
@@ -177,14 +177,31 @@ def test_training_loop_applies_teacher_to_both_registered_modes():
     "starting,free,ready",
     [(True, 28000, True), (True, 27999, False), (False, 8192, True), (False, 8191, False)],
 )
+@pytest.mark.parametrize("foreign_uid", [None, 1001])
 def test_gpu_guard_allows_cotenant_but_keeps_memory_margin(
-    monkeypatch, starting, free, ready
+    monkeypatch, starting, free, ready, foreign_uid
 ):
     config = fixed_contract()
+    own_pid = 1234
+    monkeypatch.setattr(runner, "os", SimpleNamespace(getpid=lambda: own_pid))
+    proc_reads = []
+
+    def fake_proc_path(path):
+        assert path == "/proc/999"
+        proc_reads.append(path)
+
+        def stat():
+            if foreign_uid is None:
+                raise FileNotFoundError("synthetic missing process")
+            return SimpleNamespace(st_uid=foreign_uid)
+
+        return SimpleNamespace(stat=stat)
+
+    monkeypatch.setattr(runner, "Path", fake_proc_path)
     replies = iter(
         [
             f"{config['gpu_uuid']}, {free}\n",
-            f"{config['gpu_uuid']}, 999\n{config['gpu_uuid']}, {os.getpid()}\n",
+            f"{config['gpu_uuid']}, 999\n{config['gpu_uuid']}, {own_pid}\n",
         ]
     )
     monkeypatch.setattr(
@@ -194,10 +211,12 @@ def test_gpu_guard_allows_cotenant_but_keeps_memory_margin(
     )
     if ready:
         snapshot = runner.ensure_gpu(config, starting=starting)
+        assert snapshot["own_pid"] == own_pid
         assert snapshot["ready"] is True
         assert snapshot["foreign_processes_observed_not_signaled"] == [
-            {"pid": 999, "uid": None}
+            {"pid": 999, "uid": foreign_uid}
         ]
     else:
         with pytest.raises(RuntimeError, match="free-memory margin"):
             runner.ensure_gpu(config, starting=starting)
+    assert proc_reads == ["/proc/999"]

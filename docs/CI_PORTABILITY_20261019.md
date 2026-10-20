@@ -183,3 +183,23 @@ After replacing the image fixtures, an isolated portable run passed **4,455 test
 with **6 existing skips / 52 historical deselections**. An additional Python `open`
 audit hook denied the original server research directory and recorded **zero attempted
 opens** during that run. This is a diagnostic guard, not an OS/subprocess sandbox.
+
+## Nondeterministic host PID fixture — 2026-10-20
+
+At `1b72f96`, remote portable run `39366652813` reported **2 failed / 4,487 passed /
+6 existing skips / 52 historical deselections**. The failures were both in
+`test_gpu_guard_allows_cotenant_but_keeps_memory_margin`: the test mocked an nvidia-smi
+PID of 999 but still read the live `/proc/999` UID and assumed that PID did not exist.
+On this runner it existed with UID 0; other runners had passed. This was a fixture
+isolation defect, not evidence of a changed GPU safety policy or probe regression.
+
+The test now uses a fixed synthetic own PID and a module-local fake process-stat
+interface, covering both a missing foreign PID and a known synthetic UID. It checks
+that only the foreign PID is inspected, preserves all launch/runtime memory-margin
+accept/reject cases and verifies the own PID is excluded. No production guard,
+foreign-process policy, physical GPU binding or registration changed. No real GPU
+or process filesystem is accessed by the repaired test.
+
+Focused probe/bridge/stability/resource-guard group: **90 passed**. Existing tests
+were neither skipped nor weakened, and the historical audit manifest is unchanged.
+The new head's remote full/portable result must be independently verified.
