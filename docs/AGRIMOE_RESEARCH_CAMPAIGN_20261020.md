@@ -5,8 +5,10 @@
 The user authorized autonomous research, including module/model-architecture changes,
 losses, training strategies and hyperparameters, with PR-based delivery and conditional
 merging. This is a standing code/research mandate, not a promise of SOTA and not an
-unlimited GPU/data authorization. Current GPU execution remains disabled until a bounded
-resource envelope is explicitly confirmed. Prior v2/v3 registrations remain immutable.
+unlimited GPU/data authorization. The initial GPU execution state was disabled pending a bounded resource envelope.
+The user subsequently confirmed it and low-occupancy device selection; see the execution
+update below. Prior v2/v3 registrations remain immutable; the default setup template
+remains disabled and does not itself grant execution.
 
 The controller entry remains `../autoresearch/program.md`; its new campaign draft is
 `../autoresearch/plans/research_campaign_20261020_v1.json`. The controller is a separate
@@ -90,7 +92,7 @@ Without those prerequisites, report only the demonstrated diagnostic/development
 - Nonfinite values, frozen-state drift, resource exhaustion, provenance mismatch or budget
   exhaustion stop the current run. No automatic budget extension to pursue a better score.
 
-## Proposed first resource envelope — NOT YET APPROVED
+## Initial resource proposal — subsequently approved with flexible device selection
 
 - GPU0 UUID `GPU-cda6fe81-63da-c256-362d-226bd355b6e1`, shared use, one worker at a time.
 - Allocator cap 20 GiB; require at least 24,000 MiB free immediately before launch.
@@ -105,8 +107,8 @@ Without those prerequisites, report only the demonstrated diagnostic/development
   referenced data scope is registered within the approved campaign. Sealed Test/Native
   labels, references and predictions remain outside this envelope.
 
-These are proposed caps for approval, not measured consumption or executable commands.
-No new GPU run has started under this document.
+These were the initial proposed caps, not measured consumption or executable commands.
+The subsequent approval/execution record below supersedes the original GPU0-only proposal.
 
 ## CPU implementation progress
 
@@ -119,3 +121,27 @@ The relevant synthetic CPU group passes 73 tests, including 32 new helper tests.
 Collection does not summarize before the outer runner seals measurements.
 This is not a new model score or executable/authorized GPU runner. Full resource/data
 registration, counters, watchdog, sealing and independent audit are still needed.
+
+## Approved campaign and completed GPU4 pilot
+
+The user confirmed the bounded first campaign and explicitly allowed choosing another
+low-occupancy GPU, suggesting GPU4. Caps remain 4 GPU-wall-hours, 8x1800s conservative
+reservations, one worker, 20GiB allocator cap and no automatic execution retries.
+Select from the campaign-approved UUID set using fresh free-memory/utilization metadata;
+pin the chosen UUID in each registration/CLI and verify the actual device. Never switch
+a running worker, interfere with foreign processes or reset the ledger when changing GPU.
+
+`agrimoe_prefix_probe_20261020_gpu4_v1` completed on GPU4 UUID
+`GPU-a680361b-b871-e0f3-0e03-2e317749d1b6`, with exact 20/40 sample forwards, 0 updates
+and CPU_AUDIT_PASS. Wall time was 101.255s; one full 1800s slot is reserved, leaving 7.
+Default draft/previous registrations are not overwritten. Do not rerun this completed ID.
+
+Correct/replay CE was 4.075058103, zero visual 3.832772583, wrong visual 3.882832095,
+and no prefix 6.800053358 nats. Prefix presence helps on this four-Train diagnostic,
+but correct-image utility/grounding and generalization are not established. No-prefix
+is not verified model-wide text-only; no model promotion or SOTA claim is made.
+
+See `docs/AGRIMOE_PREFIX_ABLATION_METRICS_20261020_GPU4_V1.md` and the reviewed
+`experiment_results/prefix_ablation_20261020_gpu4_v1_summary.json`. Next research should
+preserve useful prefix/context while investigating image-specific alignment and stable
+training, in a new registration/PR. Required historical CI failures still prohibit merge.
