@@ -98,6 +98,38 @@ def recompute(data):
     }
 
 
+def verify_training_objective(update, arm, config):
+    matrices = update.get("training_matrices")
+    p.require(
+        isinstance(matrices, list) and len(matrices) == 2 and len(update["micro_losses"]) == 2,
+        "Training objective evidence missing",
+    )
+
+    def softplus(x):
+        return max(x, 0.0) + math.log1p(math.exp(-abs(x)))
+
+    for matrix, observed in zip(matrices, update["micro_losses"]):
+        p.require(
+            isinstance(matrix, list)
+            and len(matrix) == 2
+            and all(isinstance(row, list) and len(row) == 2 for row in matrix),
+            "Training matrix shape differs",
+        )
+        m = [[numeric._number(value, nonnegative=True) for value in row] for row in matrix]
+        ce = (m[0][0] + m[1][1]) / 2
+        left, right = m[0][1] - m[0][0], m[1][1] - m[1][0]
+        paired = (
+            ce
+            + 0.25 * (softplus(1 - left) + softplus(1 + right))
+            + 0.5 * softplus(1 - left + right)
+        )
+        expected = ce if arm == "control" else ce + config["pair_scale"] * (paired - ce)
+        p.require(
+            abs(numeric._number(observed) - expected) <= 1e-5 + 1e-5 * abs(expected),
+            "Recorded training objective differs",
+        )
+
+
 def audit(config, config_sha256):
     p.require(os.environ.get("CUDA_VISIBLE_DEVICES", "") == "", "CPU audit visibility required")
     out = p.validate(config, ready=True)
@@ -174,6 +206,8 @@ def audit(config, config_sha256):
         active = p.select_trainable_names(all_bridge, p.trainable_policy(config, arm))
         state = runtime[arm]
         u = updates[arm]
+        if config["schema"] == p.WEIGHTED_SCHEMA:
+            verify_training_objective(u, arm, config)
         p.require(
             state["device_uuid"] == config["resource"]["gpu_uuid"]
             and state["prefix_restored"] is True,

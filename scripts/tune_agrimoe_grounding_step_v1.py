@@ -120,6 +120,14 @@ class Counter:
         return result
 
 
+def training_loss(matrix, arm, config, pair):
+    loss, _ = pair.objective(matrix, config["objectives"][arm])
+    if config["schema"] == p.WEIGHTED_SCHEMA and arm == "candidate":
+        ce, _ = pair.objective(matrix, "crop_ce")
+        loss = ce + config["pair_scale"] * (loss - ce)
+    return loss
+
+
 def worker(config, path):
     # These checks precede torch imports and any data/weight access.
     out = p.validate(config, ready=True)
@@ -247,7 +255,7 @@ def worker(config, path):
             frozen = {n: t for n, t in model.state_dict().items() if n not in active}
             frozen_before = legacy.fingerprint(frozen)
             active_before = legacy.fingerprint({n: model.state_dict()[n] for n in active})
-            if config["schema"] == p.SCHEMA:
+            if config["schema"] != p.PROJECTION_SCHEMA:
                 p.require(
                     first_active in (None, active_before) and first_frozen in (None, frozen_before),
                     "Arm initialization differs",
@@ -304,6 +312,8 @@ def worker(config, path):
                 eps=1e-8,
             )
 
+            train_matrices = []
+
             def losses():
                 for subset in pair.PAIRS:
                     with torch.enable_grad(), torch.autocast("cuda", dtype=torch.bfloat16):
@@ -318,11 +328,15 @@ def worker(config, path):
                             counts,
                             training=True,
                         )
-                        loss, _ = pair.objective(matrix, config["objectives"][arm])
+                        loss = training_loss(matrix, arm, config, pair)
+                        if config["schema"] == p.WEIGHTED_SCHEMA:
+                            train_matrices.append(matrix.detach().float().cpu().tolist())
                     yield loss
 
             counter.start(arm, "train")
             update = legacy.audited_update(model, optimizer, active, losses)
+            if config["schema"] == p.WEIGHTED_SCHEMA:
+                update["training_matrices"] = train_matrices
             counter.end()
             counts["optimizer_updates"] += update["optimizer_updates"]
             counts["backward_calls"] += update["backward_calls"]

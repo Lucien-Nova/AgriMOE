@@ -106,15 +106,18 @@ class TinyBridge:
             self._suppress_visual_prefix = False
 
 
-@pytest.mark.parametrize("projection_trial", [False, True])
+@pytest.mark.parametrize("trial_kind", ["original", "projection", "weighted"])
 def test_cpu_synthetic_training_worker_and_independent_audit(
-    draft, temporary_root, monkeypatch, projection_trial
+    draft, temporary_root, monkeypatch, trial_kind
 ):
     """Exercise orchestration only: every data/GPU/loader dependency is synthetic."""
     from contextlib import nullcontext
     from dataclasses import dataclass
 
+    projection_trial = trial_kind == "projection"
     config = approved(draft)
+    if trial_kind == "weighted":
+        config = weighted_config(config)
     if projection_trial:
         config = projection_config(config)
     config_path, _, plan_path, campaign_path = controller_tree(temporary_root, config)
@@ -511,3 +514,59 @@ def test_projection_policy_is_explicit_and_old_schema_unchanged(draft):
     new["trainable_policy"]["candidate"] = "full_bridge"
     with pytest.raises(ValueError, match="Trainable policy"):
         p.validate(new)
+
+
+def weighted_config(config):
+    result = deepcopy(config)
+    result.update(
+        schema=p.WEIGHTED_SCHEMA,
+        experiment_id="agrimoe_weighted_grounding_step_synthetic",
+        output_dir="outputs/agrimoe_weighted_grounding_step_synthetic",
+        controller_plan="../autoresearch/plans/weighted_grounding_synthetic.json",
+        pair_scale=0.1,
+    )
+    return result
+
+
+@pytest.mark.parametrize("scale", [0.0, 1.0, True, "0.1", float("nan"), float("inf")])
+def test_weighted_scale_drift_rejected(draft, scale):
+    config = weighted_config(draft)
+    config["pair_scale"] = scale
+    with pytest.raises(ValueError, match="paired-pressure scale"):
+        p.validate(config)
+
+
+def test_weighted_loss_value_gradient_and_independent_objective_audit(draft):
+    config = weighted_config(draft)
+    p.validate(config)
+    assert p.trainable_policy(config, "candidate") == "full_bridge"
+    matrix = torch.tensor([[2.0, 3.0], [3.5, 2.5]], dtype=torch.float64, requires_grad=True)
+
+    def objective(m, arm):
+        ce = (m[0, 0] + m[1, 1]) / 2
+        left, right = m[0, 1] - m[0, 0], m[1, 1] - m[1, 0]
+        paired = (
+            ce
+            + 0.25 * (F.softplus(1 - left) + F.softplus(1 + right))
+            + 0.5 * F.softplus(1 - left + right)
+        )
+        return (ce + 0 * m.sum() if arm == "crop_ce" else paired), {}
+
+    pair = SimpleNamespace(objective=objective)
+    actual = runner.training_loss(matrix, "candidate", config, pair)
+    ce, _ = objective(matrix, "crop_ce")
+    raw, _ = objective(matrix, "species_pair")
+    expected = ce + 0.1 * (raw - ce)
+    assert torch.equal(actual, expected)
+    got = torch.autograd.grad(actual, matrix, retain_graph=True)[0]
+    want = torch.autograd.grad(expected, matrix, retain_graph=True)[0]
+    torch.testing.assert_close(got, want, rtol=1e-12, atol=1e-12)
+    assert torch.equal(runner.training_loss(matrix, "control", config, pair), ce)
+    update = {
+        "training_matrices": [matrix.detach().tolist()] * 2,
+        "micro_losses": [float(actual.detach())] * 2,
+    }
+    auditor.verify_training_objective(update, "candidate", config)
+    update["micro_losses"][1] += 0.01
+    with pytest.raises(ValueError, match="training objective differs"):
+        auditor.verify_training_objective(update, "candidate", config)

@@ -11,6 +11,7 @@ ROOT = shared.ROOT
 REFERENCE, REFERENCE_SHA = shared.REFERENCE, shared.REFERENCE_SHA
 SCHEMA = "agrimoe.grounding_step.v1"
 PROJECTION_SCHEMA = "agrimoe.projection_freeze_step.v1"
+WEIGHTED_SCHEMA = "agrimoe.weighted_grounding_step.v1"
 PROJECTION_OBJECTIVES = {"control": "species_pair", "candidate": "species_pair"}
 TRAINABLE_POLICY = {"control": "full_bridge", "candidate": "freeze_language_projection"}
 ARMS = ("control", "candidate")
@@ -75,10 +76,12 @@ def select_trainable_names(bridge_names, policy):
 def validate(config, *, ready=False):
     """Metadata only: never stat/hash/load a bound data or model asset."""
     require(
-        isinstance(config, dict) and config.get("schema") in (SCHEMA, PROJECTION_SCHEMA),
+        isinstance(config, dict)
+        and config.get("schema") in (SCHEMA, PROJECTION_SCHEMA, WEIGHTED_SCHEMA),
         "Wrong schema",
     )
     projection_trial = config["schema"] == PROJECTION_SCHEMA
+    weighted_trial = config["schema"] == WEIGHTED_SCHEMA
     expected_keys = {
         "schema",
         "experiment_id",
@@ -103,8 +106,15 @@ def validate(config, *, ready=False):
     }
     if projection_trial:
         expected_keys.add("trainable_policy")
+    if weighted_trial:
+        expected_keys.add("pair_scale")
     require(set(config) == expected_keys, "Registration fields differ")
     exact(config["budget"], BUDGET, "Budget")
+    if weighted_trial:
+        require(
+            type(config["pair_scale"]) is float and config["pair_scale"] == 0.1,
+            "Fixed paired-pressure scale required",
+        )
     exact(
         config["objectives"],
         PROJECTION_OBJECTIVES if projection_trial else OBJECTIVES,
@@ -134,11 +144,12 @@ def validate(config, *, ready=False):
     )
     require(config["execution_enabled"] == config["approved_by_user"], "Authorization flags differ")
     trial = config["experiment_id"]
-    pattern = (
-        r"agrimoe_projection_freeze_step_[a-z0-9_]+"
-        if projection_trial
-        else r"agrimoe_grounding_step_[a-z0-9_]+"
-    )
+    if projection_trial:
+        pattern = r"agrimoe_projection_freeze_step_[a-z0-9_]+"
+    elif weighted_trial:
+        pattern = r"agrimoe_weighted_grounding_step_[a-z0-9_]+"
+    else:
+        pattern = r"agrimoe_grounding_step_[a-z0-9_]+"
     require(
         isinstance(trial, str) and re.fullmatch(pattern, trial),
         "New dedicated experiment ID required",
