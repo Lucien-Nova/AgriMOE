@@ -1,0 +1,100 @@
+{
+  "experiment_id": "agrimoe_prefix_probe_20261020_gpu4_v1",
+  "status": "COMPLETED_AND_CPU_AUDITED",
+  "scope": "Four previously consumed Train examples; frozen-parent prefix ablation, no validation/generalization/SOTA claim",
+  "source_commit": "d047da06d3b70867526d9058fdb0c63091738d8b",
+  "controller_commit": "def44ad5294d586293880b3d9410b9e4a42f297b",
+  "config_sha256": "fbf012fb45eb259d253d88a7dcd7ef031558ea9a6f016d6f100f3f55eb73acee",
+  "gpu_uuid": "GPU-a680361b-b871-e0f3-0e03-2e317749d1b6",
+  "physical_gpu_index_observed_before_launch": 4,
+  "condition_mean_crop_ce": {
+    "correct": 4.075058102607727,
+    "correct_replay": 4.075058102607727,
+    "no_prefix": 6.800053358078003,
+    "wrong_visual": 3.88283209502697,
+    "zero_visual": 3.832772582769394
+  },
+  "alternative_minus_correct": {
+    "no_prefix": 2.724995255470276,
+    "wrong_visual": -0.19222600758075714,
+    "zero_visual": -0.24228551983833313
+  },
+  "actual_budget": {
+    "backward_calls": 0,
+    "fresh_generations": 0,
+    "optimizer_updates": 0,
+    "pair_evaluation_stage2_sample_forwards": 20,
+    "pair_evaluation_teacher_forced_sample_forwards": 40,
+    "training_stage2_sample_forwards": 0,
+    "training_teacher_forced_sample_forwards": 0
+  },
+  "launcher_wall_seconds": 101.2550123501569,
+  "peak_torch_allocated_mib": 6213.93896484375,
+  "peak_torch_reserved_mib": 6424.0,
+  "frozen_persistent_state_unchanged": true,
+  "cpu_audit": {
+    "auditor_code_sha256": "ed35482aaaf8a4aee741c2f437d7706b20b6653074e0b9f6b75c4829c11c610a",
+    "campaign_reservation_count": 1,
+    "campaign_reserved_seconds": 1800,
+    "claim_sota": false,
+    "completion_receipt_sha256": "cdf21a14e92347c5916d3b69c2e97ca5dea9e245989e903d9b34f1d5278800d8",
+    "full_weights_independently_verified": false,
+    "gpu_replayed": false,
+    "independent_scalar_and_trace_recomputation": true,
+    "measurement_seal_sha256": "4da7f1501422507a0ba08616f68d0c222e67ab7126fdfdc3494c217ad2f4cb9c",
+    "promote": false,
+    "runtime_frozen_fingerprints_only": true,
+    "status": "CPU_AUDIT_PASS"
+  },
+  "model_wide_text_only_verified": false,
+  "campaign_accounting": {
+    "reserved_slots": 1,
+    "reserved_seconds": 1800,
+    "max_slots": 8,
+    "max_seconds": 14400,
+    "remaining_reserved_slots": 7,
+    "no_refunds": true
+  },
+  "evidence": {
+    "registration.json": {
+      "path": "outputs/agrimoe_prefix_probe_20261020_gpu4_v1/registration.json",
+      "sha256": "fb448fae1a54c33fcf501f7e2592ac7537255857aec1a2d275beb736e82e395e"
+    },
+    "provenance.json": {
+      "path": "outputs/agrimoe_prefix_probe_20261020_gpu4_v1/provenance.json",
+      "sha256": "3e841feef22218e0ea380064f6b64d84f86aeac30a88f3fd4379b1ed098e87b9"
+    },
+    "measurement_seal.json": {
+      "path": "outputs/agrimoe_prefix_probe_20261020_gpu4_v1/measurement_seal.json",
+      "sha256": "4da7f1501422507a0ba08616f68d0c222e67ab7126fdfdc3494c217ad2f4cb9c"
+    },
+    "actual_budget.json": {
+      "path": "outputs/agrimoe_prefix_probe_20261020_gpu4_v1/actual_budget.json",
+      "sha256": "571f8ef2151d77d82971c8f1e8dc7a06d728c164f99024daecc88b8aa4a153b6"
+    },
+    "runtime_audit.json": {
+      "path": "outputs/agrimoe_prefix_probe_20261020_gpu4_v1/runtime_audit.json",
+      "sha256": "932e2d49442fbeb2a9da54b4b89dd140be3bcb5100213478748dcc8b6aad07d6"
+    },
+    "result.json": {
+      "path": "outputs/agrimoe_prefix_probe_20261020_gpu4_v1/result.json",
+      "sha256": "ec017c9db5c7c2160ebce8299377f9d2c5183d365f208166af3ff9d73bad2d61"
+    },
+    "completion_audit.json": {
+      "path": "outputs/agrimoe_prefix_probe_20261020_gpu4_v1/completion_audit.json",
+      "sha256": "7ad669dd07fd75af07c3966cfa7721e0e4ffdea847b0f38351932539cdd666f5"
+    }
+  },
+  "interpretation": "Removing prefix slots worsens crop CE on this tiny Train diagnostic, while zero/wrong visual views still beat correct views. Prefix presence helps, but useful image-specific grounding is not established. Route/position side effects remain; no-prefix is not verified whole-model text-only.",
+  "promote": false,
+  "claim_sota": false,
+  "formal_test_used": false,
+  "native_references_read": false,
+  "next_research_question": "Preserve useful prefix/context while diagnosing harmful or weak image-specific conditioning and stable optimization; do not discard the prefix or promote a zero-visual recipe from four samples.",
+  "framework_versions_before_launch": {
+    "torch": "2.7.1",
+    "transformers": "4.54.1",
+    "peft": "0.16.0",
+    "numpy": "1.26.4"
+  }
+}
