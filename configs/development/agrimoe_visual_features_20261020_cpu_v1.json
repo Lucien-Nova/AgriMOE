@@ -1,0 +1,35 @@
+{
+  "schema": "agrimoe.visual_features.v1",
+  "experiment_id": "agrimoe_visual_features_20261020_cpu_v1",
+  "execution_enabled": true,
+  "approved_by_user": true,
+  "authorization_reference": "Standing autonomous research/data-scope registration within user-approved bounded campaign; exact same pinned Train-derived pack, now explicitly 64 Train/16 parent-seen probe for CPU input audit only; no GPU/pretrained model/Test/Native, one conservative campaign slot,120s watchdog,no retries.",
+  "output_dir": "outputs/agrimoe_visual_features_20261020_cpu_v1",
+  "input_pack": {
+    "path": "outputs/agrimoe_plant_answer_margin_20261015_v1/pack.pt",
+    "sha256": "4edf0553616f5e676122c08bb41457843e6cbd9f58f5c491e8d04020ad0cacd8"
+  },
+  "source_tree_sha256": "a2b0354ca7bd63da6a1b433d8363a97d208362d4930882e33905413e41bd5140",
+  "controller_plan": "../autoresearch/plans/visual_features_20261020_cpu_v1.json",
+  "scope": {
+    "train_derived_only": true,
+    "train_rows": 64,
+    "probe_rows": 16,
+    "probe_unseen_to_parent": false,
+    "test_native_access": false,
+    "gpu_model_forwards": 0,
+    "neural_optimizer_updates": 0,
+    "classifier_fit_on_train": true,
+    "promote": false,
+    "claim_sota": false
+  },
+  "algorithm": {
+    "pooling": "mean_all_valid_rgb_tokens",
+    "standardization": "per_source_train_only",
+    "normalization": "l2",
+    "classifier": "cosine_nearest_class_centroid",
+    "tie_break": "sorted_class_order",
+    "std_floor": 1e-08
+  },
+  "timeout_seconds": 120
+}
