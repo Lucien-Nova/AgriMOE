@@ -27,3 +27,16 @@ or fallback promotion of control is allowed. No-prefix remains prefix ablation o
 Next evidence-based hypothesis: objective strength or source-gradient conflict. Larger
 data and fixed Development/independent evaluation are still required before model claims.
 PR #4 remains draft/unmerged; full required historical CI failures are not bypassed.
+
+## Posthoc update geometry (no new GPU work)
+
+An aggregate CPU comparison of the two saved update vectors found the largest
+candidate-versus-control delta difference in `visual_to_language`: L2 ~0.007042,
+update-direction cosine ~0.528. Query cross-attention cosine was ~0.661, projector
+~0.689. This is optimizer-update geometry, **not raw/source gradient cosine**;
+AdamW and clipping transform gradients, so source-gradient conflict is not proven.
+See `experiment_results/grounding_step_20261020_gpu4_v1_update_geometry.json`.
+
+A useful distinct follow-up hypothesis is preserving/anchoring the learned language
+projection or reducing paired pressure while learning image-conditioned features.
+This analysis does not change the rejected gate, select a checkpoint or promote a model.

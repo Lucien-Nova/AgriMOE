@@ -1,0 +1,59 @@
+{
+  "experiment_id": "agrimoe_grounding_step_20261020_gpu4_v1",
+  "scope": "Posthoc module-level optimizer-update geometry; not source-gradient cosine and not evidence of generalization",
+  "groups": {
+    "visual_projector": {
+      "control_delta_l2": 0.002244277822316411,
+      "candidate_delta_l2": 0.0022439280431055977,
+      "delta_direction_cosine": 0.6893845396169301,
+      "candidate_minus_control_delta_l2": 0.0017687616461356027,
+      "parameter_elements": 50816
+    },
+    "other_bridge": {
+      "control_delta_l2": 0.0018225813649808695,
+      "candidate_delta_l2": 0.0018228206830282988,
+      "delta_direction_cosine": 0.6197787275620157,
+      "candidate_minus_control_delta_l2": 0.0015894564931607344,
+      "parameter_elements": 630038
+    },
+    "query_former_other": {
+      "control_delta_l2": 0.005176320306269819,
+      "candidate_delta_l2": 0.005177267168831887,
+      "delta_direction_cosine": 0.6629688985253746,
+      "candidate_minus_control_delta_l2": 0.004250214593018289,
+      "parameter_elements": 268800
+    },
+    "query_self_attention": {
+      "control_delta_l2": 0.0035813227639614463,
+      "candidate_delta_l2": 0.0035855621553704687,
+      "delta_direction_cosine": 0.6246995775595178,
+      "candidate_minus_control_delta_l2": 0.0031045973943965963,
+      "parameter_elements": 132096
+    },
+    "query_cross_attention": {
+      "control_delta_l2": 0.003574871879386926,
+      "candidate_delta_l2": 0.00357217253606352,
+      "delta_direction_cosine": 0.6609289486503341,
+      "candidate_minus_control_delta_l2": 0.0029427745493546173,
+      "parameter_elements": 132096
+    },
+    "dynamic_generator": {
+      "control_delta_l2": 7.106713541613782e-07,
+      "candidate_delta_l2": 7.106713541613782e-07,
+      "delta_direction_cosine": 1.0,
+      "candidate_minus_control_delta_l2": 0.0,
+      "parameter_elements": 51587
+    },
+    "visual_to_language": {
+      "control_delta_l2": 0.007249792678173117,
+      "candidate_delta_l2": 0.007251153701752112,
+      "delta_direction_cosine": 0.5283604124489812,
+      "candidate_minus_control_delta_l2": 0.007041845308334359,
+      "parameter_elements": 526848
+    }
+  },
+  "interpretation": "AdamW/clipping transform gradients; update cosines do not identify per-source gradient conflict. Use only to prioritize a new registered hypothesis.",
+  "no_new_gpu_forward": true,
+  "promote": false,
+  "claim_sota": false
+}
