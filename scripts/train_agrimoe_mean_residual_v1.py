@@ -22,8 +22,10 @@ from scripts.diagnose_agrimoe_prefix_ablation_v1 import (
 
 
 class Requests:
-    def __init__(self, model):
+    def __init__(self, model, failure_path=None):
         self.model, self.records, self.active, self.handles = model, [], None, []
+        self.failure_path = failure_path
+        self.outer_depth = 0
 
     def begin(self, kind, arm, condition, index):
         p.require(self.active is None, "Nested model request")
@@ -73,29 +75,62 @@ class Requests:
         self.records.append(dict(r))
         self.active = None
 
+    def _outer_pre(self, module, args, kwargs):
+        self.observe("lm", args, kwargs)
+        self.outer_depth += 1
+
+    def _outer_post(self, module, args, output):
+        # always_call also runs when a pre-hook rejects before depth increments.
+        self.outer_depth = max(0, self.outer_depth - 1)
+
+    def _base_pre(self, module, args, kwargs):
+        if self.outer_depth == 0:
+            self.observe("lm", args, kwargs)
+
     def __enter__(self):
-        base = (
-            self.model.language_model.get_base_model()
-            if hasattr(self.model.language_model, "get_base_model")
-            else self.model.language_model
-        )
+        outer = self.model.language_model
+        base = outer.get_base_model() if hasattr(outer, "get_base_model") else outer
         try:
-            for kind, module in (("stage2", self.model.stage2_model), ("lm", base)):
+            self.handles.append(
+                self.model.stage2_model.register_forward_pre_hook(
+                    lambda module, args, kwargs: self.observe("stage2", args, kwargs),
+                    with_kwargs=True,
+                )
+            )
+            if base is outer:
                 self.handles.append(
-                    module.register_forward_pre_hook(
-                        lambda module, args, kwargs, kind=kind: self.observe(kind, args, kwargs),
-                        with_kwargs=True,
-                    )
+                    outer.register_forward_pre_hook(self._base_pre, with_kwargs=True)
+                )
+            else:
+                self.handles.append(
+                    outer.register_forward_pre_hook(self._outer_pre, with_kwargs=True)
+                )
+                self.handles.append(outer.register_forward_hook(self._outer_post, always_call=True))
+                self.handles.append(
+                    base.register_forward_pre_hook(self._base_pre, with_kwargs=True)
                 )
         except BaseException:
             self.__exit__(None, None, None)
             raise
         return self
 
-    def __exit__(self, *args):
-        for handle in self.handles:
-            handle.remove()
-        self.handles.clear()
+    def __exit__(self, exc_type, exc_value, traceback):
+        try:
+            if exc_type is not None and self.failure_path is not None:
+                p.write(
+                    self.failure_path,
+                    {
+                        "completed_requests": self.records,
+                        "active_request": self.active,
+                        "error_type": exc_type.__name__,
+                        "valid_performance_metrics": False,
+                    },
+                )
+        finally:
+            for handle in self.handles:
+                handle.remove()
+            self.handles.clear()
+            self.outer_depth = 0
 
     def budget(self, reports):
         return {
@@ -243,7 +278,7 @@ def worker(config, path):
         return sample
 
     raw, losses, reports, runtime = {}, {}, {}, {}
-    with Requests(model) as observed:
+    with Requests(model, out / "partial_request_trace.json") as observed:
         contracts = [
             crop.base.token_contract(
                 model.tokenizer, s.answer, r["entity"], model.max_answer_tokens

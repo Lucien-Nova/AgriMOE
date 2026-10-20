@@ -1,0 +1,45 @@
+{
+  "experiment_id": "agrimoe_mean_residual_20261020_gpu2_v2",
+  "status": "FAILED_INITIAL_SENTINEL_FORWARD_ACCOUNTING",
+  "source_commit": "3ce1af1d99807d5f3e607c793010a3a35d676e15",
+  "controller_commit": "f5ed9a3a3bef9099be1339cbfbb99e9a9c369428",
+  "config_sha256": "bdf0ef5a264f30f4152fed8b0339e4abf69e67d2beebf46040e83e82fae58ded",
+  "reason": "Base-Qwen-only hook missed PEFT teacher calls delegated through direct base.forward; first sentinel end refused incomplete observed LM count. Reproduced on CPU with real tiny Qwen2+PEFT.",
+  "model_and_data_loaded": true,
+  "gpu_model_forward_occurred": true,
+  "complete_runtime_forward_counts_available": false,
+  "optimizer_constructed": false,
+  "optimizer_updates": 0,
+  "valid_performance_metrics": null,
+  "launcher_wall_seconds": 37.82712516398169,
+  "failure": {
+    "automatic_retry": false,
+    "exit_code": 1,
+    "reason": "worker_failed"
+  },
+  "campaign_reserved_slots": 7,
+  "campaign_remaining_slots": 1,
+  "slot_refunded": false,
+  "correction": "Observe outer teacher entry and base generation entry with depth suppression for nested hooks, real dependency CPU regression, partial failure trace preservation.",
+  "evidence": {
+    "registration.json": {
+      "path": "outputs/agrimoe_mean_residual_20261020_gpu2_v2/registration.json",
+      "sha256": "265e697d142d8453b5d25b76c38d73adc628e075e049e6eb54e895a5fcb8775d"
+    },
+    "provenance.json": {
+      "path": "outputs/agrimoe_mean_residual_20261020_gpu2_v2/provenance.json",
+      "sha256": "fa593ff5e55b5a8987b82573b22887c14f0af8e6f79a4d907b20b249eb43ab00"
+    },
+    "failure.json": {
+      "path": "outputs/agrimoe_mean_residual_20261020_gpu2_v2/failure.json",
+      "sha256": "cd3be93d87fe90f0072dcb422eb539768806270db7d76b18ac6c0177312f2f77"
+    },
+    "run.log": {
+      "path": "outputs/agrimoe_mean_residual_20261020_gpu2_v2/run.log",
+      "sha256": "7b545dfe1be1d0079bc6e4ab188f896313a51741a0811eb64e155cd08ee83a6b"
+    }
+  },
+  "automatic_retry": false,
+  "promote": false,
+  "claim_sota": false
+}

@@ -116,3 +116,20 @@ test now invokes the actual launcher rather than hand-writing provenance and che
 worker->training->generation->seal->independent audit. Related regression:30 passed.
 Any subsequent attempt needs a new reviewed committed registration/source hash and
 consumes another slot; no automatic resubmission of failed v1.
+
+## v2 initial sentinel accounting failure and reviewed counter correction
+
+v2 loaded real weights and failed in37.827s during the initial sentinel, before any
+optimizer. Base-only hooks missed teacher calls because PEFT can delegate through
+`base.forward` directly. No complete observed call trace or valid performance metric
+was produced; do not report this as zero model execution or candidate degradation.
+The slot remains charged (7/8,1 left), old evidence/config never overwritten.
+
+A real random tiny Qwen2+PEFT CPU regression reproduced the failure before correction.
+Teacher outer entry and base generation entry are now both observed with nested-depth
+suppression (not simple double counting). Tests cover real teacher/generation, direct
+forward delegation, nested calls, cap refusal and cleanup. Partial request counts are
+written on failure with no raw inputs. Related checks:34 passed, no new GPU use.
+
+Any final v3 attempt must have a new reviewed committed registration/source and count
+the last original slot; no old-ID retry or budget enlargement. No SOTA/model claim.
