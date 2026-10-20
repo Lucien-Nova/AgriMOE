@@ -1,0 +1,83 @@
+{
+  "experiment_id": "agrimoe_visual_features_20261020_cpu_v1",
+  "status": "CPU_FEATURE_AUDIT_COMPLETE",
+  "scope": "Fixed same-pack 64 Train/16 Train-derived parent-seen probe; crop feature diagnostic, not VQA/generalization/SOTA",
+  "source_commit": "a461b0cdbcca8d2de02f4bc14bacc9ef2ed3ffab",
+  "controller_commit": "bffac5c732b5969e6bd80b1b5f60add28ca43e59",
+  "config_sha256": "2ca727923223093a1df80a8c43b93bcbe42c37b0d2587667d62ec3c83e580631",
+  "algorithm": {
+    "classifier": "cosine_nearest_class_centroid",
+    "normalization": "l2",
+    "pooling": "mean_all_valid_rgb_tokens",
+    "standardization": "per_source_train_only",
+    "std_floor": 1e-08,
+    "tie_break": "sorted_class_order"
+  },
+  "per_source": {
+    "cddm": {
+      "majority_probe_accuracy": 0.125,
+      "probe_accuracy": 0.75,
+      "probe_correct": 6,
+      "probe_count": 8,
+      "train_loo_accuracy": 0.59375,
+      "train_loo_correct": 19,
+      "train_loo_count": 32,
+      "uniform_chance": 0.125
+    },
+    "plantexpertvqa": {
+      "majority_probe_accuracy": 0.125,
+      "probe_accuracy": 0.375,
+      "probe_correct": 3,
+      "probe_count": 8,
+      "train_loo_accuracy": 0.46875,
+      "train_loo_correct": 15,
+      "train_loo_count": 32,
+      "uniform_chance": 0.125
+    }
+  },
+  "completion_check": {
+    "claim_sota": false,
+    "cuda_initialized": false,
+    "gpu_model_forwards": 0,
+    "independent_classifier_reimplementation": false,
+    "promote": false,
+    "status": "CPU_FEATURE_AUDIT_COMPLETE"
+  },
+  "launcher_wall_seconds": 3.896025659982115,
+  "gpu_model_forwards": 0,
+  "neural_optimizer_updates": 0,
+  "classical_classifier_fit": true,
+  "all_80_registered_rows_valid": true,
+  "fallback_selection_used": false,
+  "campaign_reserved_slots": 5,
+  "campaign_remaining_slots": 3,
+  "interpretation": "Cached mean visual features carry some crop information under this fixed source-stratified classifier; tiny, parent-seen probes do not establish independent generalization or LLM grounding. Low mean-feature score does not prove missing spatial information.",
+  "next_research": "Use fixed larger Train/probe scope to test image-to-language training and source handling rather than another four-row loss-weight scan; retain no-Test/Native boundary.",
+  "evidence": {
+    "registration.json": {
+      "path": "outputs/agrimoe_visual_features_20261020_cpu_v1/registration.json",
+      "sha256": "a62c674a40970e2f4d5baa316551fa8a79b867062ce125beb8937809e0a50472"
+    },
+    "provenance.json": {
+      "path": "outputs/agrimoe_visual_features_20261020_cpu_v1/provenance.json",
+      "sha256": "c5215adb2cff7d6db4a6b4962c2fe0b9bf9b0a66e3c637b4f57fd767df223101"
+    },
+    "measurement_seal.json": {
+      "path": "outputs/agrimoe_visual_features_20261020_cpu_v1/measurement_seal.json",
+      "sha256": "3e89120c08880096ac5f0488f1e3efbc296bd699b5a1f2a38e68f10fff9789ad"
+    },
+    "result.json": {
+      "path": "outputs/agrimoe_visual_features_20261020_cpu_v1/result.json",
+      "sha256": "22be9974b4d642aacd575eaab6af19391d7d7f91e48f4fc1878e6b1966159940"
+    },
+    "completion_check.json": {
+      "path": "outputs/agrimoe_visual_features_20261020_cpu_v1/completion_check.json",
+      "sha256": "312a1f8a4bb392cec9f963788ad884efb74ee5ba7f044c01d1b52f3adb6aa553"
+    }
+  },
+  "private_row_artifacts_not_uploaded": true,
+  "independent_classifier_reimplementation": false,
+  "promote": false,
+  "claim_sota": false,
+  "independent_confirmation": false
+}
