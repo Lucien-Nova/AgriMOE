@@ -42,25 +42,28 @@ def test_lock_refuses_test_authorization(tmp_path: Path) -> None:
         MODULE.load_training_lock(path, digest)
 
 
-def test_lock_rejects_calibration_winner_epoch_drift(tmp_path: Path) -> None:
-    payload = json.loads(LOCK.read_text())
+def test_lock_rejects_calibration_winner_epoch_drift(tmp_path: Path, synthetic_formal_lock) -> None:
+    fixture_path, _, root = synthetic_formal_lock(MODULE, LOCK)
+    payload = json.loads(fixture_path.read_text())
     payload["recipes"]["qwen2_5_vl_3b_instruct"]["selected_epoch"] = 3
     path, digest = write_lock(tmp_path, payload)
 
     with pytest.raises(ValueError, match="selected epoch drifted"):
-        MODULE.load_training_lock(path, digest)
+        MODULE.load_training_lock(path, digest, root=root)
 
 
-def test_run_request_rejects_unregistered_seed() -> None:
-    lock, _ = MODULE.load_training_lock(LOCK, LOCK_SHA256)
+def test_run_request_rejects_unregistered_seed(synthetic_formal_lock) -> None:
+    path, digest, root = synthetic_formal_lock(MODULE, LOCK)
+    lock, _ = MODULE.load_training_lock(path, digest, root=root)
     output = ROOT / "outputs/formal_comparisons_v1/track_b/invalid"
 
     with pytest.raises(ValueError, match="unregistered formal seed"):
         MODULE.validate_run_request(lock, "qwen2_5_vl_3b_instruct", 20260914, output)
 
 
-def test_run_request_rejects_output_drift(tmp_path: Path) -> None:
-    lock, _ = MODULE.load_training_lock(LOCK, LOCK_SHA256)
+def test_run_request_rejects_output_drift(tmp_path: Path, synthetic_formal_lock) -> None:
+    path, digest, root = synthetic_formal_lock(MODULE, LOCK)
+    lock, _ = MODULE.load_training_lock(path, digest, root=root)
 
     with pytest.raises(ValueError, match="output directory drifted"):
         MODULE.validate_run_request(lock, "llava_v1_5_7b", 20260911, tmp_path / "wrong")
@@ -73,3 +76,23 @@ def test_lock_hash_is_immutable(tmp_path: Path) -> None:
 
     with pytest.raises(ValueError, match="lock SHA-256 mismatch"):
         MODULE.load_training_lock(path, LOCK_SHA256)
+
+
+def test_synthetic_lock_passes_full_metadata_validation(synthetic_formal_lock) -> None:
+    path, digest, root = synthetic_formal_lock(MODULE, LOCK)
+    lock, observed = MODULE.load_training_lock(path, digest, root=root)
+    assert observed == digest
+    assert lock["sealed_test_allowed"] is False
+    model_id = MODULE.REGISTERED_MODELS[0]
+    seed = MODULE.REGISTERED_SEEDS[0]
+    output = root / lock["recipes"][model_id]["outputs"][str(seed)]
+    assert MODULE.validate_run_request(lock, model_id, seed, output, root=root) == lock["recipes"][model_id]
+
+
+def test_synthetic_selection_hash_is_enforced(synthetic_formal_lock) -> None:
+    path, digest, root = synthetic_formal_lock(MODULE, LOCK)
+    lock = json.loads(path.read_text())
+    entry = lock["recipes"][MODULE.REGISTERED_MODELS[0]]["calibration_selection"]
+    Path(entry["path"]).write_text("{}")
+    with pytest.raises(ValueError, match="Calibration selection SHA-256 mismatch"):
+        MODULE.load_training_lock(path, digest, root=root)

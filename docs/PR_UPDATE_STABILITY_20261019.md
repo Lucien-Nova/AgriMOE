@@ -64,3 +64,22 @@ Evidence: `experiment_results/update_stability_20261019_v3_summary.json` and
 See `docs/CI_PORTABILITY_20261019.md`. Focused regression: 73 passed; isolated full collection: 4,485 tests; diagnostic execution stopped at 824 passed / 10 failures requiring historical assets. No tests were removed, excluded or skipped. Remote full-suite rerun is pending, not claimed green.
 
 Latest CI follow-up: missing PEFT is now declared and pinned to the tested version. Full remote run `39244476227` at `8dac333` reached 4,415 passed / 64 failed / 6 existing skips with no missing-module errors. Two portable fixture defects were then fixed without altering production code; expanded focused regression: 84 passed. Historical-asset audits remain unresolved; no full-suite success or merge is claimed.
+
+### Metadata-only authorization and portable lock fixtures — 2026-10-20
+
+The user authorized existence checks and non-per-example metadata inspection only,
+not sealed Test/Native contents, predictions/references, tensor loads, GPU work or
+re-scoring. The inventory found 26 of 28 checked paths present; adjacent protocol
+files account for the two missing referenced locations. See
+`docs/CI_ASSET_INVENTORY_20261020.md` for scope and limitations.
+
+Seven tests were repaired with synthetic hash-checked metadata/static assertions;
+original real frozen-lock audits remain unchanged and passed locally (2 tests).
+The isolated default suite reached **4,455 passed / 52 failed / 6 existing skips**.
+No production scorer, model, threshold, frozen registration or historical output changed.
+The additional portable CI job is supplementary: the original full CI job remains.
+Keep this PR draft/unmerged until all required tests/audits genuinely pass.
+
+The isolated portable layer also passed: **4,455 passed / 6 existing skips /
+52 historical tests deselected**. This is local code-test evidence, not a passing
+full audit or confirmation of the new remote CI result.

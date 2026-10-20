@@ -59,13 +59,14 @@ def test_lock_rejects_candidate_test_history(tmp_path: Path) -> None:
         MODULE.load_training_lock(path, digest)
 
 
-def test_lock_rejects_calibration_winner_epoch_drift(tmp_path: Path) -> None:
-    payload = json.loads(LOCK.read_text())
+def test_lock_rejects_calibration_winner_epoch_drift(tmp_path: Path, synthetic_formal_lock) -> None:
+    fixture_path, _, root = synthetic_formal_lock(MODULE, LOCK)
+    payload = json.loads(fixture_path.read_text())
     payload["recipes"]["rs_llava"]["selected_epoch"] = 3
     path, digest = write_lock(tmp_path, payload)
 
     with pytest.raises(ValueError, match="selected epoch drifted"):
-        MODULE.load_training_lock(path, digest)
+        MODULE.load_training_lock(path, digest, root=root)
 
 
 def test_lock_rejects_model_identity_drift(tmp_path: Path) -> None:
@@ -77,16 +78,18 @@ def test_lock_rejects_model_identity_drift(tmp_path: Path) -> None:
         MODULE.load_training_lock(path, digest)
 
 
-def test_run_request_rejects_unregistered_seed() -> None:
-    lock, _ = MODULE.load_training_lock(LOCK, LOCK_SHA256)
+def test_run_request_rejects_unregistered_seed(synthetic_formal_lock) -> None:
+    path, digest, root = synthetic_formal_lock(MODULE, LOCK)
+    lock, _ = MODULE.load_training_lock(path, digest, root=root)
     output = ROOT / "outputs/formal_comparisons_v1/track_c_formal/invalid"
 
     with pytest.raises(ValueError, match="unregistered formal seed"):
         MODULE.validate_run_request(lock, "rs_llava", 20260914, output)
 
 
-def test_run_request_rejects_output_drift(tmp_path: Path) -> None:
-    lock, _ = MODULE.load_training_lock(LOCK, LOCK_SHA256)
+def test_run_request_rejects_output_drift(tmp_path: Path, synthetic_formal_lock) -> None:
+    path, digest, root = synthetic_formal_lock(MODULE, LOCK)
+    lock, _ = MODULE.load_training_lock(path, digest, root=root)
 
     with pytest.raises(ValueError, match="output directory drifted"):
         MODULE.validate_run_request(
@@ -107,7 +110,8 @@ def test_lock_hash_is_immutable(tmp_path: Path) -> None:
 
 
 def test_resource_policy_requires_exclusive_uuid_lanes() -> None:
-    lock, _ = MODULE.load_training_lock(LOCK, LOCK_SHA256)
+    assert MODULE.file_sha256(LOCK) == LOCK_SHA256
+    lock = json.loads(LOCK.read_text())
     policy = lock["resource_policy"]
     assert policy["require_exclusive_gpu"] is True
     assert policy["foreign_gpu_processes_allowed"] is False
@@ -119,3 +123,23 @@ def test_resource_policy_requires_exclusive_uuid_lanes() -> None:
         2: "GPU-dbb4587e-0877-e8d9-dd1c-a1745db5d1f0",
         4: "GPU-a680361b-b871-e0f3-0e03-2e317749d1b6",
     }
+
+
+def test_synthetic_lock_passes_full_metadata_validation(synthetic_formal_lock) -> None:
+    path, digest, root = synthetic_formal_lock(MODULE, LOCK)
+    lock, observed = MODULE.load_training_lock(path, digest, root=root)
+    assert observed == digest
+    assert lock["sealed_test_allowed"] is False
+    model_id = MODULE.REGISTERED_MODELS[0]
+    seed = MODULE.REGISTERED_SEEDS[0]
+    output = root / lock["recipes"][model_id]["outputs"][str(seed)]
+    assert MODULE.validate_run_request(lock, model_id, seed, output, root=root) == lock["recipes"][model_id]
+
+
+def test_synthetic_selection_hash_is_enforced(synthetic_formal_lock) -> None:
+    path, digest, root = synthetic_formal_lock(MODULE, LOCK)
+    lock = json.loads(path.read_text())
+    entry = lock["recipes"][MODULE.REGISTERED_MODELS[0]]["calibration_selection"]
+    Path(entry["path"]).write_text("{}")
+    with pytest.raises(ValueError, match="Calibration selection SHA-256 mismatch"):
+        MODULE.load_training_lock(path, digest, root=root)

@@ -1,0 +1,213 @@
+{
+  "schema": "agrimoe.ci-assets.v1",
+  "tests": [
+    {
+      "nodeid": "tests/test_audit_agrimoe_visual_margin_v1.py::test_real_config_metadata_only_smoke",
+      "reason": "Hash-bound historical source completion_audit.json."
+    },
+    {
+      "nodeid": "tests/test_build_external_formal_test_readable_final_v3.py::test_generated_report_contract",
+      "reason": "Historical aggregate report artifacts and source bindings under outputs/; may inspect sealed evaluation artifacts. Requires separately approved data scope."
+    },
+    {
+      "nodeid": "tests/test_build_external_formal_test_readable_final_v3.py::test_generated_cross_seed_statistics_and_long_table",
+      "reason": "Historical aggregate report artifacts and source bindings under outputs/; may inspect sealed evaluation artifacts. Requires separately approved data scope."
+    },
+    {
+      "nodeid": "tests/test_build_external_formal_test_readable_final_v3.py::test_generated_source_and_output_bindings_are_intact",
+      "reason": "Historical aggregate report artifacts and source bindings under outputs/; may inspect sealed evaluation artifacts. Requires separately approved data scope."
+    },
+    {
+      "nodeid": "tests/test_build_external_formal_test_readable_final_v3.py::test_historical_reports_remain_present",
+      "reason": "Historical aggregate report artifacts and source bindings under outputs/; may inspect sealed evaluation artifacts. Requires separately approved data scope."
+    },
+    {
+      "nodeid": "tests/test_build_external_formal_test_readable_v2.py::test_generated_report_contract",
+      "reason": "Historical aggregate report artifacts and source bindings under outputs/; may inspect sealed evaluation artifacts. Requires separately approved data scope."
+    },
+    {
+      "nodeid": "tests/test_build_external_formal_test_readable_v2.py::test_generated_cross_seed_statistics_and_long_table",
+      "reason": "Historical aggregate report artifacts and source bindings under outputs/; may inspect sealed evaluation artifacts. Requires separately approved data scope."
+    },
+    {
+      "nodeid": "tests/test_build_external_formal_test_readable_v2.py::test_v1_report_remains_present",
+      "reason": "Historical aggregate report artifacts and source bindings under outputs/; may inspect sealed evaluation artifacts. Requires separately approved data scope."
+    },
+    {
+      "nodeid": "tests/test_external_extended_formal_training_lock.py::test_frozen_extended_formal_training_lock_passes",
+      "reason": "Hash-bound historical calibration checkpoint_selection.json required by the frozen training lock."
+    },
+    {
+      "nodeid": "tests/test_external_llava_resume_gpu4_seed12_v5.py::test_registration_inherits_exact_complete_v4_prefix",
+      "reason": "Historical predictions.jsonl prefix binding. Requires separately approved data scope."
+    },
+    {
+      "nodeid": "tests/test_formal_vlm_protocol.py::test_generation_metrics_are_finite",
+      "reason": "Hash-frozen external WordNet archive; no network download permitted in CI."
+    },
+    {
+      "nodeid": "tests/test_qwen25_vl7b_rgb_plantexpert80k_protocol.py::test_answer_gate_is_retained_only_after_all_relative_checks",
+      "reason": "External frozen scale-development protocol under 实验方案/."
+    },
+    {
+      "nodeid": "tests/test_track_b_external_formal_training_lock.py::test_frozen_external_formal_training_lock_passes",
+      "reason": "Hash-bound historical calibration checkpoint_selection.json required by the frozen training lock."
+    },
+    {
+      "nodeid": "tests/test_w24_v7_efficiency_v2.py::test_fixed_real_cache_record_is_adapted_without_mutation",
+      "reason": "External registered protocol and real cache record."
+    },
+    {
+      "nodeid": "tests/test_w34_w28_retained.py::test_protocol_does_not_authorize_consumed_sets",
+      "reason": "External frozen W34 retained-evaluation protocol."
+    },
+    {
+      "nodeid": "tests/test_w35_accum32_horizon128_generation4_choice1_consistency_gpu5_output_runner_v1.py::test_template_is_read_only_and_registers_exactly_two_cases",
+      "reason": "Historical W35 training result/proposal/registration or terminal evidence under outputs/. Review the individual audit data scope before execution."
+    },
+    {
+      "nodeid": "tests/test_w35_accum32_horizon128_generation_choice_consistency_gpu2_output_runner_v1.py::test_template_is_read_only_and_registers_exactly_two_cases",
+      "reason": "Historical W35 training result/proposal/registration or terminal evidence under outputs/. Review the individual audit data scope before execution."
+    },
+    {
+      "nodeid": "tests/test_w35_accum32_horizon128_generation_weight_gpu5_output_runner_v1.py::test_template_is_read_only_and_registers_exactly_two_cases",
+      "reason": "Historical W35 training result/proposal/registration or terminal evidence under outputs/. Review the individual audit data scope before execution."
+    },
+    {
+      "nodeid": "tests/test_w35_accum32_horizon128_half_delta_output_runner.py::test_registration_template_changes_only_followup_surface",
+      "reason": "Historical W35 training result/proposal/registration or terminal evidence under outputs/. Review the individual audit data scope before execution."
+    },
+    {
+      "nodeid": "tests/test_w35_accum32_horizon128_half_delta_output_runner.py::test_registered_half_checkpoint_matches_proposal_identity",
+      "reason": "Historical W35 training result/proposal/registration or terminal evidence under outputs/. Review the individual audit data scope before execution."
+    },
+    {
+      "nodeid": "tests/test_w35_accum32_horizon128_half_delta_outputs.py::test_actual_half_delta_proposal_has_valid_train_only_lineage",
+      "reason": "Historical W35 training result/proposal/registration or terminal evidence under outputs/. Review the individual audit data scope before execution."
+    },
+    {
+      "nodeid": "tests/test_w35_accum32_horizon128_output_runner.py::test_template_is_read_only_and_registers_exactly_two_cases",
+      "reason": "Historical W35 training result/proposal/registration or terminal evidence under outputs/. Review the individual audit data scope before execution."
+    },
+    {
+      "nodeid": "tests/test_w35_accum32_horizon128_outputs.py::test_real_terminal_evidence_registers_only_parent_and_step4",
+      "reason": "Historical W35 training result/proposal/registration or terminal evidence under outputs/. Review the individual audit data scope before execution."
+    },
+    {
+      "nodeid": "tests/test_w35_accum32_horizon128_outputs.py::test_invalid_terminal_candidate_topology_is_rejected[<lambda>0]",
+      "reason": "Historical W35 training result/proposal/registration or terminal evidence under outputs/. Review the individual audit data scope before execution."
+    },
+    {
+      "nodeid": "tests/test_w35_accum32_horizon128_outputs.py::test_invalid_terminal_candidate_topology_is_rejected[<lambda>1]",
+      "reason": "Historical W35 training result/proposal/registration or terminal evidence under outputs/. Review the individual audit data scope before execution."
+    },
+    {
+      "nodeid": "tests/test_w35_accum32_horizon128_outputs.py::test_invalid_terminal_candidate_topology_is_rejected[<lambda>2]",
+      "reason": "Historical W35 training result/proposal/registration or terminal evidence under outputs/. Review the individual audit data scope before execution."
+    },
+    {
+      "nodeid": "tests/test_w35_accum32_horizon128_outputs.py::test_invalid_terminal_candidate_topology_is_rejected[<lambda>3]",
+      "reason": "Historical W35 training result/proposal/registration or terminal evidence under outputs/. Review the individual audit data scope before execution."
+    },
+    {
+      "nodeid": "tests/test_w35_accum32_horizon128_outputs.py::test_invalid_terminal_candidate_topology_is_rejected[<lambda>4]",
+      "reason": "Historical W35 training result/proposal/registration or terminal evidence under outputs/. Review the individual audit data scope before execution."
+    },
+    {
+      "nodeid": "tests/test_w35_accum32_horizon128_outputs.py::test_invalid_terminal_candidate_topology_is_rejected[<lambda>5]",
+      "reason": "Historical W35 training result/proposal/registration or terminal evidence under outputs/. Review the individual audit data scope before execution."
+    },
+    {
+      "nodeid": "tests/test_w35_accum32_horizon128_outputs.py::test_ce_selection_requires_improved_nonregressed_terminal_event",
+      "reason": "Historical W35 training result/proposal/registration or terminal evidence under outputs/. Review the individual audit data scope before execution."
+    },
+    {
+      "nodeid": "tests/test_w35_accum32_horizon128_three_eighths_output_runner.py::test_registration_template_changes_only_followup_surface",
+      "reason": "Historical W35 training result/proposal/registration or terminal evidence under outputs/. Review the individual audit data scope before execution."
+    },
+    {
+      "nodeid": "tests/test_w35_accum32_horizon128_three_eighths_output_runner.py::test_registered_half_checkpoint_matches_proposal_identity",
+      "reason": "Historical W35 training result/proposal/registration or terminal evidence under outputs/. Review the individual audit data scope before execution."
+    },
+    {
+      "nodeid": "tests/test_w35_accum32_horizon128_three_eighths_outputs.py::test_actual_three_eighths_delta_proposal_has_valid_train_only_lineage",
+      "reason": "Historical W35 training result/proposal/registration or terminal evidence under outputs/. Review the individual audit data scope before execution."
+    },
+    {
+      "nodeid": "tests/test_w35_accum32_horizon128_three_eighths_v1.py::test_actual_endpoint_projection_has_one_numeric_improvement",
+      "reason": "Historical W35 training result/proposal/registration or terminal evidence under outputs/. Review the individual audit data scope before execution."
+    },
+    {
+      "nodeid": "tests/test_w35_label_blind_development.py::test_frozen_replay_covers_all_26_dataset_task_mode_buckets",
+      "reason": "Real registered replay assets and original image location."
+    },
+    {
+      "nodeid": "tests/test_w35_role_clip_output_runner.py::test_template_is_read_only_and_independent",
+      "reason": "Historical W35 training result/proposal/registration or terminal evidence under outputs/. Review the individual audit data scope before execution."
+    },
+    {
+      "nodeid": "tests/test_w35_role_clip_output_runner.py::test_live_training_pid_prevents_terminal_reads",
+      "reason": "Historical W35 training result/proposal/registration or terminal evidence under outputs/. Review the individual audit data scope before execution."
+    },
+    {
+      "nodeid": "tests/test_w35_role_clip_output_runner.py::test_real_cpu_pack_all_snapshots_and_332_stage2_boundaries",
+      "reason": "Historical W35 training result/proposal/registration or terminal evidence under outputs/. Review the individual audit data scope before execution."
+    },
+    {
+      "nodeid": "tests/test_w35_role_clip_output_runner.py::test_gpu_main_keeps_visibility_fixed_without_initializing_cuda",
+      "reason": "Historical W35 training result/proposal/registration or terminal evidence under outputs/. Review the individual audit data scope before execution."
+    },
+    {
+      "nodeid": "tests/test_w35_role_clip_output_runner.py::test_registration_rejects_scope_or_binding_overrides[sample_request_budget-332]",
+      "reason": "Historical W35 training result/proposal/registration or terminal evidence under outputs/. Review the individual audit data scope before execution."
+    },
+    {
+      "nodeid": "tests/test_w35_role_clip_output_runner.py::test_registration_rejects_scope_or_binding_overrides[unexpected_override-True]",
+      "reason": "Historical W35 training result/proposal/registration or terminal evidence under outputs/. Review the individual audit data scope before execution."
+    },
+    {
+      "nodeid": "tests/test_w35_role_clip_output_runner.py::test_registration_rejects_scope_or_binding_overrides[allowed_cotenant-value2]",
+      "reason": "Historical W35 training result/proposal/registration or terminal evidence under outputs/. Review the individual audit data scope before execution."
+    },
+    {
+      "nodeid": "tests/test_w35_role_clip_output_runner.py::test_registration_rejects_scope_or_binding_overrides[implementation-value3]",
+      "reason": "Historical W35 training result/proposal/registration or terminal evidence under outputs/. Review the individual audit data scope before execution."
+    },
+    {
+      "nodeid": "tests/test_w35_role_clip_output_terminal_v2.py::test_registration_closes_automatic_actions",
+      "reason": "Historical W35 training result/proposal/registration or terminal evidence under outputs/. Review the individual audit data scope before execution."
+    },
+    {
+      "nodeid": "tests/test_w35_role_clip_output_terminal_v3.py::test_registration_keeps_original_and_v2_evidence_separate",
+      "reason": "Historical W35 training result/proposal/registration or terminal evidence under outputs/. Review the individual audit data scope before execution."
+    },
+    {
+      "nodeid": "tests/test_w35_summary_lr_output_runner_v2.py::test_template_is_read_only_and_independent",
+      "reason": "Historical W35 training result/proposal/registration or terminal evidence under outputs/. Review the individual audit data scope before execution."
+    },
+    {
+      "nodeid": "tests/test_w35_summary_lr_output_runner_v2.py::test_live_training_pid_prevents_terminal_reads",
+      "reason": "Historical W35 training result/proposal/registration or terminal evidence under outputs/. Review the individual audit data scope before execution."
+    },
+    {
+      "nodeid": "tests/test_w35_summary_lr_output_runner_v2.py::test_real_cpu_pack_all_snapshots_and_332_stage2_boundaries",
+      "reason": "Historical W35 training result/proposal/registration or terminal evidence under outputs/. Review the individual audit data scope before execution."
+    },
+    {
+      "nodeid": "tests/test_w35_summary_lr_output_runner_v2.py::test_registration_rejects_scope_or_binding_overrides[sample_request_budget-0]",
+      "reason": "Historical W35 training result/proposal/registration or terminal evidence under outputs/. Review the individual audit data scope before execution."
+    },
+    {
+      "nodeid": "tests/test_w35_summary_lr_output_runner_v2.py::test_registration_rejects_scope_or_binding_overrides[unexpected_override-True]",
+      "reason": "Historical W35 training result/proposal/registration or terminal evidence under outputs/. Review the individual audit data scope before execution."
+    },
+    {
+      "nodeid": "tests/test_w35_summary_lr_output_runner_v2.py::test_registration_rejects_scope_or_binding_overrides[allowed_cotenant_suite-value2]",
+      "reason": "Historical W35 training result/proposal/registration or terminal evidence under outputs/. Review the individual audit data scope before execution."
+    },
+    {
+      "nodeid": "tests/test_w35_summary_lr_output_runner_v2.py::test_registration_rejects_scope_or_binding_overrides[implementation-value3]",
+      "reason": "Historical W35 training result/proposal/registration or terminal evidence under outputs/. Review the individual audit data scope before execution."
+    }
+  ]
+}

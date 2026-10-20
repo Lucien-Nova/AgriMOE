@@ -74,3 +74,87 @@ No production model, scorer, resolver or frozen protocol was changed.
 After these fixture repairs, the expanded focused regression set passed **84 tests**.
 The latest complete remote result above belongs to the pre-fixture-fix commit; the new full
 rerun must be checked separately and is not claimed passing.
+
+## Explicit test layers (2026-10-20)
+
+A fresh tracked-source-only checkout at `456d935`, using the existing GFM environment,
+completed with **4,422 passed, 59 failed, 6 pre-existing skips**. This is a local
+result, not a new remote CI result or a fresh dependency-install verification.
+All 59 failures require historical outputs, external protocols/cache records,
+or a hash-frozen resource absent from Git. The exact node IDs and dependency reasons
+are reviewed in `.github/historical-test-assets.json`.
+
+- `python -m pytest` remains the default complete suite, with all assertions unchanged.
+- `python -m pytest --ci-layer portable` selects the complementary portable tests.
+- `python -m pytest --ci-layer historical` selects the asset-backed audits and must
+  only be executed with separately approved asset/data scope. Some inspect sealed
+  evaluation artifacts; a CPU-only setting is not sufficient authorization.
+- Both explicit layers require complete collection. Stale manifest node IDs fail closed;
+  newly added tests belong to portable by default. No test is automatically moved
+  to the historical layer based on failure or missing files at runtime.
+- The existing full `unit-tests` Actions job remains unchanged. An additional portable
+  job provides actionable code feedback, **not permission to merge**. Do not drop the
+  full check from branch protection merely because the portable check passes.
+
+The historical audit still requires a reviewed asset execution location/scope.
+No self-hosted runner was installed, no private assets were uploaded, and no historical
+report was fabricated. Thus this partition alone does not resolve the full merge gate.
+
+## Credential cache and safe re-authentication
+
+The target repository's local Git credential helper is configured for **30 days**
+(`cache --timeout=2592000`). `scripts/check_github_access.py` can check repository
+Contents write access without printing credentials. It does not confirm Actions,
+Pull Requests or Workflow permissions. Its opt-in cache operation defaults to 720 hours
+and invokes only Git's memory cache, never a plaintext credential-store helper.
+
+In an interactive Bash terminal at the project root:
+
+```bash
+read -rsp 'GitHub token (hidden): ' GITHUB_TOKEN; printf '\n'
+export GITHUB_TOKEN
+/home/remote/anaconda3/envs/GFM/bin/python -m scripts.check_github_access --cache-env-token --cache-hours 720
+unset GITHUB_TOKEN
+```
+
+Do not paste the token in chat, shell command arguments, repository files or logs.
+A token's GitHub-side expiration remains unchanged. Rebooting or stopping the cache
+process clears the memory cache early. This is not a durable one-month secret vault.
+An empty/expired cache cannot be restored without providing the token again.
+
+The isolated portable-layer run completed with **4,442 passed, 6 pre-existing skips,
+59 explicitly deselected historical audits**, in 74.57 seconds. This includes the
+initial 20 tool/layer regression tests. Two subsequently added 30-day-cache tests
+were run in the focused group (**22 passed**); they are not included in the 4,442
+count. Ruff F checks and `git diff --check` passed. No complete-suite/remote pass
+or historical audit pass is implied by these results.
+
+## Authorized metadata-only investigation and fixture repair (2026-10-20)
+
+The user approved path existence checks plus necessary registrations/protocols and
+non-per-example metadata. Sealed Test/Native contents, predictions/references, tensor
+loads, GPU work, re-scoring and historical-file modifications remain prohibited.
+See `docs/CI_ASSET_INVENTORY_20261020.md`: 28 first-hop/known calibration paths checked,
+26 present, two absent at the referenced locations but with adjacent protocol files.
+Existence is not a content/hash audit; no frozen path or hash was rewritten.
+Two existing frozen training-lock metadata audits passed locally.
+
+Seven previously failing tests are now portable: the two suites' epoch/seed/output
+rejection tests plus the extended lock's static resource-policy assertion. Synthetic
+calibration-selection JSON is created only in disposable temporary directories, with
+computed SHA256 bindings and placeholder winner identities clearly confined to fixtures.
+The real loaders still validate the complete synthetic lock; no production checks are
+mocked or disabled. Both original real frozen-lock tests remain unchanged. Four new
+regressions cover valid synthetic lock/run requests and rejection of a corrupted
+selection-file hash, for each loader.
+
+Focused lock checks: **17 portable tests passed**, plus the **2 original metadata audits**.
+A new isolated tracked-source-plus-reviewed-diff checkout (no server assets copied)
+completed the default full suite: **4,455 passed, 52 failed, 6 pre-existing skips**.
+The manifest now lists 52 remaining asset-dependent tests rather than the original 59.
+The complete CI job still executes all tests; a portable pass never authorizes merge.
+
+The corresponding isolated portable run passed: **4,455 passed, 6 existing skips,
+52 explicitly deselected historical tests**, in 75.41 seconds. Both full and portable
+runs use the existing GFM environment, not a fresh dependency installation. Remote
+results for these new commits must be verified independently after push.
