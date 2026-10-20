@@ -1,0 +1,138 @@
+{
+  "experiment_id": "agrimoe_grounding_step_20261020_gpu4_v1",
+  "status": "COMPLETED_AUDITED_EFFECT_GATE_REJECTED",
+  "scope": "One update per arm on four repeatedly consumed Train examples, no generalization/SOTA claim",
+  "source_commit": "02cb4e3e2fd7b16aee50593b15b1447caeebeba4",
+  "controller_commit": "1ebb85bedf0acd8b1b100c5919394db20c8dba37",
+  "config_sha256": "997cd83906d7f5ac377ec00f5490fa8917fa37c82664f18feea56acf57f9847b",
+  "learning_rate": 1e-05,
+  "objectives": {
+    "control": "crop_ce",
+    "candidate": "species_pair"
+  },
+  "condition_mean_crop_ce": {
+    "control": {
+      "before": {
+        "correct": 4.075058102607727,
+        "correct_replay": 4.075058102607727,
+        "no_prefix": 6.800053358078003,
+        "wrong_visual": 3.88283209502697,
+        "zero_visual": 3.832772582769394
+      },
+      "after": {
+        "correct": 3.638660252094269,
+        "no_prefix": 6.800053358078003,
+        "wrong_visual": 3.682287335395813,
+        "zero_visual": 3.5877066552639008
+      }
+    },
+    "candidate": {
+      "before": {
+        "correct": 4.075058102607727,
+        "correct_replay": 4.075058102607727,
+        "no_prefix": 6.800053358078003,
+        "wrong_visual": 3.88283209502697,
+        "zero_visual": 3.832772582769394
+      },
+      "after": {
+        "correct": 3.7077259719371796,
+        "no_prefix": 6.800053358078003,
+        "wrong_visual": 4.128368079662323,
+        "zero_visual": 3.724226176738739
+      }
+    }
+  },
+  "per_source_pair_interaction_after": {
+    "control": [
+      -0.125,
+      0.29950833320617676
+    ],
+    "candidate": [
+      -0.25000035762786865,
+      1.9325687885284424
+    ]
+  },
+  "effect_gate": {
+    "checks": {
+      "both_interaction_margins_improve": false,
+      "both_visual_advantages_improve": true,
+      "candidate_ce_not_worse_than_control": false,
+      "candidate_own_ce_decreases": true,
+      "neither_source_regresses": true
+    },
+    "passed": false
+  },
+  "visual_advantage_gain_vs_control": {
+    "wrong_visual": 0.37701502442359924,
+    "zero_visual": 0.06745380163192749
+  },
+  "actual_budget": {
+    "backward_calls": 4,
+    "fresh_generations": 0,
+    "optimizer_updates": 2,
+    "pair_evaluation_stage2_sample_forwards": 72,
+    "pair_evaluation_teacher_forced_sample_forwards": 144,
+    "training_stage2_sample_forwards": 8,
+    "training_teacher_forced_sample_forwards": 16
+  },
+  "cpu_audit": {
+    "auditor_code_sha256": "3cd1f33536cb9d33c7fd28905ee4804d93683a97792219e4d3f38a999996358c",
+    "claim_sota": false,
+    "effect_gate_passed": false,
+    "full_frozen_base_audit": "runtime_only",
+    "gpu_replayed": false,
+    "independent_scalar_trace_recomputation": true,
+    "measurement_seal_sha256": "40507c9183b1d776ade1a1fadb806410d0daae5b49563014d81a58f399c8df29",
+    "promote": false,
+    "small_checkpoints_independently_checked": true,
+    "status": "CPU_AUDIT_PASS"
+  },
+  "launcher_wall_seconds": 252.52630504919216,
+  "peak_reserved_mib": 7690.0,
+  "updates": {
+    "control": {
+      "grad_norm_before_clip": 102.61157989501953,
+      "grad_norm_after_clip": 1.0000000133299454,
+      "parameter_update_l2": 0.010645090594450771,
+      "relative_update_l2": 0.00013658209523356767,
+      "changed_element_fraction": 0.6584687334184762
+    },
+    "candidate": {
+      "grad_norm_before_clip": 213.7869873046875,
+      "grad_norm_after_clip": 1.0000000214004685,
+      "parameter_update_l2": 0.010646966082011088,
+      "relative_update_l2": 0.00013660615872258168,
+      "changed_element_fraction": 0.6584687334184762
+    }
+  },
+  "campaign_reserved_slots": 2,
+  "campaign_remaining_slots": 6,
+  "decision": "Reject candidate under the registered diagnostic gate; preserve partial alignment evidence and failures; no fallback promotion of control",
+  "next_hypothesis": "Paired objective strength or cross-source gradient conflict; do not repeat the identical failed recipe or relax gates.",
+  "evidence": {
+    "registration.json": {
+      "path": "outputs/agrimoe_grounding_step_20261020_gpu4_v1/registration.json",
+      "sha256": "639fe83743c3790116938977f6b7b89c88ff6f8d86b91ca31d0b3aa971ed8066"
+    },
+    "provenance.json": {
+      "path": "outputs/agrimoe_grounding_step_20261020_gpu4_v1/provenance.json",
+      "sha256": "81908c11486ecdcd0b20481c3f980476dee862624e91f26e88326695445116c4"
+    },
+    "measurement_seal.json": {
+      "path": "outputs/agrimoe_grounding_step_20261020_gpu4_v1/measurement_seal.json",
+      "sha256": "40507c9183b1d776ade1a1fadb806410d0daae5b49563014d81a58f399c8df29"
+    },
+    "result.json": {
+      "path": "outputs/agrimoe_grounding_step_20261020_gpu4_v1/result.json",
+      "sha256": "d2ce81ba78546b2fe5c75066634640ae71d1cc915206c8dfb8fb8abfc7466f59"
+    },
+    "completion_audit.json": {
+      "path": "outputs/agrimoe_grounding_step_20261020_gpu4_v1/completion_audit.json",
+      "sha256": "d2e838fd334139a44174c940aecdf341823bd81177e05b9d08e02f49441966a6"
+    }
+  },
+  "promote": false,
+  "claim_sota": false,
+  "formal_test_used": false,
+  "native_references_read": false
+}
