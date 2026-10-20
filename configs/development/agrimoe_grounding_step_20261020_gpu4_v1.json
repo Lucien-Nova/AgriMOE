@@ -1,0 +1,86 @@
+{
+  "schema": "agrimoe.grounding_step.v1",
+  "experiment_id": "agrimoe_grounding_step_20261020_gpu4_v1",
+  "execution_enabled": true,
+  "approved_by_user": true,
+  "authorization_reference": "Standing user-approved 4 GPU-wall-hour campaign; autonomous training/loss proposals within 8x1800s, one worker, 20GiB allocator, >=24000MiB free, zero automatic retries. Same pinned four Train, no Test/Native. User explicitly asks to continue without pausing and permits low-occupancy GPUs.",
+  "output_dir": "outputs/agrimoe_grounding_step_20261020_gpu4_v1",
+  "budget": {
+    "optimizer_updates": 2,
+    "backward_calls": 4,
+    "training_stage2_sample_forwards": 8,
+    "training_teacher_forced_sample_forwards": 16,
+    "pair_evaluation_stage2_sample_forwards": 72,
+    "pair_evaluation_teacher_forced_sample_forwards": 144,
+    "fresh_generations": 0
+  },
+  "scope": {
+    "train_only": true,
+    "development_used": false,
+    "formal_test_used": false,
+    "native_references_read": false,
+    "promote": false,
+    "claim_sota": false
+  },
+  "resource": {
+    "gpu_uuid": "GPU-a680361b-b871-e0f3-0e03-2e317749d1b6",
+    "min_free_bytes": 25165824000,
+    "require_no_compute_apps": false,
+    "cuda_allocator_cap_bytes": 21474836480
+  },
+  "timeout_seconds": 1800,
+  "max_retries": 0,
+  "seed": 20261019,
+  "replay_atol": 1e-05,
+  "replay_rtol": 1e-05,
+  "bindings": {
+    "pair_code": {
+      "path": "outputs/agrimoe_species_pair_alignment_20261019_v1/run_pair.py",
+      "sha256": "ea6f5b75b68afaa4c0b1628d55af61f31e3978228e77a6ccfb954f29a25effcf"
+    },
+    "crop_code": {
+      "path": "outputs/agrimoe_connector_crop_alignment_20261016_v1/run_alignment.py",
+      "sha256": "e75455e9ba8cdc1c21d8f038e0622168da439d9484d6c6b8746ca716bd6a96c6"
+    },
+    "blind_code": {
+      "path": "outputs/agrimoe_condition_contract_20261016_v1/label_blind_contract.py",
+      "sha256": "b99779a9ea7843e6404f58e978843522f54b94a0bd599e1022967b7575abe152"
+    },
+    "selection": {
+      "path": "outputs/agrimoe_species_pair_alignment_20261019_v1/prepare.json",
+      "sha256": "98d8e0b2fd4768dfd80dea45c1ffd4f7d0d48f6d517207a9c209bd5aeefc0a39"
+    },
+    "parent": {
+      "path": "outputs/agrimoe_label_blind_matched_20261016_v2/label_blind.pt",
+      "sha256": "fea8e3231b70c16a69ac4f0c9a8b5571c0eee87de110cd9152240ad015859aea"
+    },
+    "train_pack": {
+      "path": "outputs/agrimoe_plant_answer_margin_20261015_v1/pack.pt",
+      "sha256": "4edf0553616f5e676122c08bb41457843e6cbd9f58f5c491e8d04020ad0cacd8"
+    },
+    "source_config": {
+      "path": "configs/development/agrimoe_regularizer_lifecycle_20261013_v1.json",
+      "sha256": "3032ce1f65983fb71b42b09f3a8c5c2970c67810ed509ec2dd29ea6fbc5f70e1"
+    },
+    "optimizer_audit": {
+      "path": "outputs/agrimoe_regularizer_lifecycle_20261013_v1/fixed/optimizer_start_audit.json",
+      "sha256": "45560f0a03ae20bec26aebcaf1bb07a67ab8b53ac5a6b69ff07a8e11f3526ca9"
+    },
+    "base_bank": {
+      "path": "outputs/agrimoe_regularizer_lifecycle_20261013_v1/fixed/checkpoint_final.pt",
+      "sha256": "8a917ed9c636090ba7664d1d86a55109773acea71a5357fdf62ff308991964bb"
+    }
+  },
+  "source_tree_sha256": "807a680deb173642966273319975c95307b729627b6f21a4f8704a8e18da9a91",
+  "controller_plan": "../autoresearch/plans/grounding_step_20261020_gpu4_v1.json",
+  "parent_replay_ce": {
+    "correct": 4.075058102607727,
+    "zero_visual": 3.832772582769394,
+    "wrong_visual": 3.88283209502697
+  },
+  "learning_rate": 1e-05,
+  "objectives": {
+    "control": "crop_ce",
+    "candidate": "species_pair"
+  }
+}
