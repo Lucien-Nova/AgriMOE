@@ -107,3 +107,14 @@ Without those prerequisites, report only the demonstrated diagnostic/development
 
 These are proposed caps for approval, not measured consumption or executable commands.
 No new GPU run has started under this document.
+
+## CPU implementation progress
+
+The paired measurement component is now implemented in
+`scripts/agrimoe_visual_condition_probe_v1.py`; see
+[the source audit and measurement contract](AGRIMOE_VISUAL_CONDITION_PROBE_20261020.md).
+It distinguishes zero/wrong visual views from the scoped no-prefix ablation, verifies
+per-cell replay before proceeding, and explicitly does not claim model-wide text-only.
+The relevant synthetic CPU group passes 72 tests, including 31 new helper tests.
+This is not a new model score or executable/authorized GPU runner. Full resource/data
+registration, counters, watchdog, sealing and independent audit are still needed.
