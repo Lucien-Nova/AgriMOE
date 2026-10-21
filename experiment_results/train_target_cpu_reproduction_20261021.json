@@ -1,0 +1,15 @@
+{
+  "claim_sota": false,
+  "cuda_initialized": false,
+  "fixed_concepts_cleared": 64,
+  "fixed_training_answers_preserved": 64,
+  "inference_visible_questions_unchanged": 64,
+  "model_forwards": 0,
+  "old_training_answers_replaced": 64,
+  "promote": false,
+  "scope": "Original approved64Train only;collation contract,not full-model training or performance validation",
+  "status": "CPU_COLLATION_REPRODUCTION_PASS",
+  "train_pack_sha256": "4edf0553616f5e676122c08bb41457843e6cbd9f58f5c491e8d04020ad0cacd8",
+  "train_rows": 64,
+  "weights_loaded": false
+}
