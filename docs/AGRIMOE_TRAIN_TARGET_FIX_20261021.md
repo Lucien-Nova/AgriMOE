@@ -50,3 +50,10 @@ new campaign approval binding, current least-occupied GPU preflight, and existin
 single-worker/20GiB/startup-free constraints. No automatic retry or budget renewal.
 No claim of measured F1 benefit, SOTA, independent confirmation, full-CI pass or
 merge readiness. All original scoring/sealed Test/Native boundaries remain fixed.
+
+## Final CPU regression
+
+Frozen source6b57442:25focused tests passed;source-only isolated portable suite
+4659passed,6original skipped,52historical-asset deselected,90.73s. Python-open guard
+recorded0original-project opens (not OS/subprocess sandbox). This does not substitute
+for required full CI or real-model validation. Engineering PR#13 staysDraft.
