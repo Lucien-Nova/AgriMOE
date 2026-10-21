@@ -1,0 +1,18 @@
+{
+  "complete_ci_pass": false,
+  "log_sha256": "6bbe1fe797df842cfa7c00481545a4b822b103b838918c399c5eb9d74cc48dc3",
+  "promote": false,
+  "receipt": {
+    "denied_original_project_opens": 0,
+    "exit_code": 0,
+    "guard_scope": "Python audit hook,not OS/subprocess sandbox"
+  },
+  "result": {
+    "elapsed_seconds": 100.02,
+    "historical_deselected": 52,
+    "passed": 4643,
+    "skipped": 6
+  },
+  "source_commit": "aad57ad",
+  "source_copy": "git archive HEAD, tracked source only,no original datasets or weights copied"
+}
