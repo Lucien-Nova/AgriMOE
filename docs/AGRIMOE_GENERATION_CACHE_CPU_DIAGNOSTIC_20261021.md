@@ -22,7 +22,8 @@ CUDA_VISIBLE_DEVICES='' OMP_NUM_THREADS=1 MKL_NUM_THREADS=1 \
  tests/test_qwen_inputs_embeds_cache_contract_v1.py
 ```
 
-Result: **2 passed**, ordinary and internally masked prefix, seed731, float32 CPU.
+Initial generic-interface cases: **2 passed**, ordinary and internally masked prefix,
+seed731, float32 CPU. With the bridge cases below, this command now reports **4 passed**.
 Each case constructs a random tiny Qwen2 and active random LoRA adapter; three
 synthetic visual embeddings plus three prompt embeddings generate three tokens.
 
@@ -40,6 +41,32 @@ checkpoint, or actual 24-query research prefix. It does not establish that the
 complete AgriMoE inference pipeline is bug-free, nor that the real model uses its
 images meaningfully. It supplies no accuracy, generalization or SOTA evidence.
 It does not justify changing the frozen prompt, cache policy or scorer.
+
+## Actual bridge prefix/first-token check
+
+Two additional synthetic CPU cases (seed732) call the unchanged production
+`QwenVisionLanguageBridge.forward()` and `.generate()` with a real random tiny
+Qwen2+PEFT, synthetic Stage2/tokenizer, and the existing opt-in generation-padding
+repair. One case uses the original visual projection; the other installs the
+candidate residual with nonzero random weights. Both passed.
+
+Captured language inputs establish, for these batch1 fixtures:
+
+- The masked visual slot is removed: two valid visual slots + three prompt tokens.
+- Training's first five embeddings and attention mask exactly equal generation's
+  prefill. Training labels ignore that prefix and supervise answer IDs7,8 plus EOS1.
+- Teacher logits at the last prompt position match raw generation prefill logits
+  within the same tolerance; no answer token is present in generation prefill.
+- The generated first ID is the argmax after the fixed alphanumeric-first-token
+  restriction and minimum-new-token EOS restriction. Hooks are cleaned up.
+
+This extends coverage beyond direct decoder calls but still uses a synthetic chat
+serializer, synthetic Stage2 outputs and float32 random weights. It does not check
+the real tokenizer/template, loaded checkpoint, BF16, semantic MoE routing, batch>1,
+or task accuracy. No production fix or new model-performance claim is warranted.
+
+Remote CI for `61f430e`: runs39535386324/39535380826 both completed;
+portable-tests passed, complete unit-tests failed. No complete-suite/merge claim.
 
 ## Next discriminating studies (not authorized to execute)
 
