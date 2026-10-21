@@ -1,0 +1,17 @@
+{
+  "affected_trials": [
+    "agrimoe_decoder_lora_20261021_v1",
+    "agrimoe_visual_semantic_alignment_20261021_v1"
+  ],
+  "cause": "Both frozen runners collate crop.base.blind(samples),which replaces answers with inference-only sentinel,then train full_answer_loss on batch.answers. Original Train targets were not used.",
+  "claim_sota": false,
+  "mean_residual_boundary": "teacher explicitly supplies (sample.answer,) from original input,not batch.answers.",
+  "mean_residual_same_defect": false,
+  "model_effect_claim_valid": false,
+  "prior_audit_limitation": "LoRA CPU_AUDIT_PASS checked scorer,receipts,steps,frozen weights; did not verify original Train target identity. It is not validation of declared supervised objective.",
+  "prior_metrics_retained_as_descriptive_only": true,
+  "promote": false,
+  "sealed_original_evidence_unchanged": true,
+  "status": "POSTHOC_TRAIN_TARGET_CONTRACT_INVALIDATION",
+  "test_native_access": false
+}

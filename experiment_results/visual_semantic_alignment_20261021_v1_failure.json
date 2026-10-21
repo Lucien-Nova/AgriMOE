@@ -1,0 +1,19 @@
+{
+  "actual_counts_note": "No terminal joint seal/complete request trace;do not infer completed model counts from intended budget or control.pt.",
+  "actual_optimizer_updates": null,
+  "automatic_retry": false,
+  "claim_sota": false,
+  "config_sha256": "fa417f21840baa172fb87ff97a8eec7620f2fa0b9b41136c41fae358b189015d",
+  "controller_commit": "d197a97610939e3ed61c138294f028874a3bf9ff",
+  "corrigendum": "experiment_results/train_target_corrigendum_20261021.json",
+  "elapsed_seconds": 617.186631266959,
+  "experiment_id": "agrimoe_visual_semantic_alignment_20261021_v1",
+  "failure_receipt_sha256": "9ca8e426bc3f818bf76e702ab9e09a7aac3900f425ec04ec93207eeb4d9ae76d",
+  "launcher_succeeded": false,
+  "promote": false,
+  "reserved_seconds": 7200,
+  "source_commit": "c37a377f9c26d99d817e737ccefeeb1d04eda2d7",
+  "status": "TERMINATED_INVALID_TRAIN_TARGETS",
+  "valid_performance_metrics": false,
+  "worker_exit_code": -15
+}

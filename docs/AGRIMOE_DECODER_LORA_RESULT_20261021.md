@@ -37,3 +37,7 @@ CPU-only supervised-token aggregation on the same64Train found32rows/source,
 mean answer lengths including EOS7(CDDM)/3(PlantExpert), mean crop token fractions
 1/7 and .6354167. No weights loaded/CUDA initialized. This alone does not prove
 that template supervision explains failure; prior crop-only CE also failed.
+
+## Post-execution correction (supersedes training interpretation)
+
+**INVALID TRAIN TARGET CONTRACT**: see [critical corrigendum](AGRIMOE_TRAIN_TARGET_CORRIGENDUM_20261021.md). Original reports/evidence retained; no valid declared-objective effect claim or promotion.

@@ -63,3 +63,7 @@ Final slot4/4 of explicitly approved4x7200s campaign,28800s total reservations;
 shared least-occupied authorized GPU pinned by UUID,20GiB allocator,startupfree
 >=24000MiB,single worker,zero automatic retries,no refunds. Required CI remains
 required; portable pass does not substitute for missing historical full-CI assets.
+
+## Post-execution correction (supersedes training interpretation)
+
+**INVALID TRAIN TARGET CONTRACT**: see [critical corrigendum](AGRIMOE_TRAIN_TARGET_CORRIGENDUM_20261021.md). Original reports/evidence retained; no valid declared-objective effect claim or promotion.
