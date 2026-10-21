@@ -1,0 +1,43 @@
+{
+  "claim_sota": false,
+  "config_sha256": "bc750b3ff5552c58a7d7acd05587da5c715289475dca9f4d4e2022e7e9f83125",
+  "controller_commit": "ba372420edce843b149d012040f6187624c91685",
+  "elapsed_seconds": 164.0687268730253,
+  "experiment_id": "agrimoe_precision_contract_20261021_v1",
+  "fp32_contract_matches": false,
+  "independent_confirmation": false,
+  "interpretation": "FP32 shrinks maximal raw-logit discrepancy from.5 to.000371 but4/60 positions still fail prospective tolerance;all120 raw argmaxes match.No promotion/quality claim.",
+  "peak_reserved_bytes": 17160994816,
+  "precisions": {
+    "bf16": {
+      "all_prefixes_equal": true,
+      "checked_steps": 60,
+      "counts": {
+        "gen_lm": 60,
+        "replay_lm": 60,
+        "stage2": 12
+      },
+      "max_abs_logit_error": 0.5,
+      "mean_step_max_error": 0.24191080729166667,
+      "raw_top1_match_steps": 60,
+      "within_registered_tolerance_steps": 12
+    },
+    "fp32": {
+      "all_prefixes_equal": true,
+      "checked_steps": 60,
+      "counts": {
+        "gen_lm": 60,
+        "replay_lm": 60,
+        "stage2": 12
+      },
+      "max_abs_logit_error": 0.0003714561462402344,
+      "mean_step_max_error": 5.526145299275716e-05,
+      "raw_top1_match_steps": 60,
+      "within_registered_tolerance_steps": 56
+    }
+  },
+  "promote": false,
+  "scope": "Same parent;four consumed Train-derived probes;precision intervention is not model-quality evidence",
+  "source_commit": "542932e09aec4e5d725b9043981d96beb8d23a22",
+  "status": "CPU_AUDIT_PASS"
+}
