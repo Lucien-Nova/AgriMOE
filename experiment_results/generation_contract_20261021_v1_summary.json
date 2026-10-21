@@ -1,0 +1,57 @@
+{
+  "all_prefixes_equal": true,
+  "all_steps_within_tolerance": false,
+  "amendment": "Pinned repetition_penalty1.05 omitted in original CPU processor reconstruction; GPU/CPU float32 score tolerance2e-6+2e-7abs; no decoding/model rerun",
+  "backward_calls": 0,
+  "claim_sota": false,
+  "config_sha256": "e4b1fbe190f48a56800100bea1be61fe235e4a612887491ab6d1bda1326e2fa6",
+  "controller_commit": "f943c3cfbecc6c3d3410c16e7a4d90e8cfd67eb3",
+  "elapsed_seconds": 174.13331444910727,
+  "experiment_id": "agrimoe_generation_contract_20261021_v1",
+  "generation_metadata_sha256": "ea35dfb6fc5051b01114f9b995820d55dab01ed33ee490f6378b442af82c09f9",
+  "independent_confirmation": false,
+  "interpretation": "All first-step prefixes and all180 raw argmaxes match; only36/180 replay positions pass preregistered BF16 logit tolerance. Correct/zero/wrong alter raw logits but same greedy sequences. Not a quality improvement or complete cache agreement.",
+  "max_logit_absolute_error": 0.5,
+  "measurement_seal_sha256": "a3ba05647d981ab208b66ef5be8e23ab5d3f07b110daa7e6bce9613b0b6e6333",
+  "optimizer_updates": 0,
+  "original_audit_failure": {
+    "automatic_model_retry": false,
+    "exit_code": 1,
+    "original_auditor_preserved": true,
+    "reason": "fixed_processor_mismatch",
+    "status": "CPU_AUDIT_FAILED"
+  },
+  "original_audit_status": "CPU_AUDIT_FAILED",
+  "peak_reserved_bytes": 6614417408,
+  "promote": false,
+  "prospective_audit_pass": false,
+  "raw_top1_match_fraction": 1.0,
+  "reserved_seconds_new_campaign": 7200,
+  "reserved_slots_new_campaign": 1,
+  "scope": "Four consumed Train-derived probes; no reference-based performance selection",
+  "source_commit": "94deaab194215fc894789ad7c321e61248bbcc78",
+  "status": "POSTHOC_CPU_SUPPLEMENT_VALIDATED",
+  "supplementary_analysis_is_posthoc": true,
+  "totals": {
+    "gen_lm": 180,
+    "replay_lm": 180,
+    "stage2": 36
+  },
+  "visual_condition_contrasts": {
+    "candidate": {
+      "first_raw_logit_difference_max": 6.625,
+      "first_raw_logit_difference_min": 1.15625,
+      "same_sequence_fraction": 1.0
+    },
+    "control": {
+      "first_raw_logit_difference_max": 5.9453125,
+      "first_raw_logit_difference_min": 1.09375,
+      "same_sequence_fraction": 1.0
+    },
+    "parent": {
+      "first_raw_logit_difference_max": 7.3203125,
+      "first_raw_logit_difference_min": 1.4921875,
+      "same_sequence_fraction": 1.0
+    }
+  }
+}
