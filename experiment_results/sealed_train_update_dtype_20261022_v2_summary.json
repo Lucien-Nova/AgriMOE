@@ -1,0 +1,98 @@
+{
+  "cases": {
+    "agrimoe_grounded_lora_20261022_seed20261024_v1": {
+      "candidate": {
+        "bridge/torch.float32->torch.float32": {
+          "changed": 1180134,
+          "changed_fraction": 0.6584536688164412,
+          "delta_l2": 0.09818438580196467,
+          "delta_squared": 0.009640173615309043,
+          "elements": 1792281,
+          "parent_squared": 6074.509033272495,
+          "tensors": 91
+        },
+        "lora/torch.float32->torch.float32": {
+          "changed": 3686396,
+          "changed_fraction": 0.9999989149305556,
+          "delta_l2": 0.44297099545617025,
+          "delta_squared": 0.1962233028154304,
+          "elements": 3686400,
+          "parent_squared": 401.80027715341555,
+          "tensors": 144
+        }
+      },
+      "control": {
+        "bridge/torch.float32->torch.float32": {
+          "changed": 1180150,
+          "changed_fraction": 0.6584625959880175,
+          "delta_l2": 0.13826808073949937,
+          "delta_squared": 0.019118062151384715,
+          "elements": 1792281,
+          "parent_squared": 6074.509033272495,
+          "tensors": 91
+        },
+        "lora/torch.float32->torch.float32": {
+          "changed": 3686397,
+          "changed_fraction": 0.9999991861979166,
+          "delta_l2": 0.5457099852120066,
+          "delta_squared": 0.29779938796008854,
+          "elements": 3686400,
+          "parent_squared": 401.80027715341555,
+          "tensors": 144
+        }
+      }
+    },
+    "agrimoe_visual_semantic_alignment_20261022_seed20261027_v2": {
+      "candidate": {
+        "bridge/torch.float32->torch.float32": {
+          "changed": 1180144,
+          "changed_fraction": 0.6584592482986764,
+          "delta_l2": 0.1101143958277068,
+          "delta_squared": 0.012125180168500893,
+          "elements": 1792281,
+          "parent_squared": 6074.509033272495,
+          "tensors": 91
+        },
+        "lora/torch.float32->torch.float32": {
+          "changed": 3686396,
+          "changed_fraction": 0.9999989149305556,
+          "delta_l2": 0.5266750073100785,
+          "delta_squared": 0.2773865633250713,
+          "elements": 3686400,
+          "parent_squared": 401.80027715341555,
+          "tensors": 144
+        }
+      },
+      "control": {
+        "bridge/torch.float32->torch.float32": {
+          "changed": 1180144,
+          "changed_fraction": 0.6584592482986764,
+          "delta_l2": 0.13178218816752227,
+          "delta_squared": 0.017366545118220247,
+          "elements": 1792281,
+          "parent_squared": 6074.509033272495,
+          "tensors": 91
+        },
+        "lora/torch.float32->torch.float32": {
+          "changed": 3686396,
+          "changed_fraction": 0.9999989149305556,
+          "delta_l2": 0.5344332101141511,
+          "delta_squared": 0.28561885607291637,
+          "elements": 3686400,
+          "parent_squared": 401.80027715341555,
+          "tensors": 144
+        }
+      }
+    }
+  },
+  "claim_sota": false,
+  "evidence_seal_sha256": {
+    "agrimoe_grounded_lora_20261022_seed20261024_v1": "0cb3f761cd2b2b7a464fb83e8ec108b4b98b8e304ffac0233933895c0505cb8c",
+    "agrimoe_visual_semantic_alignment_20261022_seed20261027_v2": "aecf1279d1b26d62d6d436657918d9ea119b2d20a349d59f42732cf603044b6a"
+  },
+  "interpretation": "All examined bridge/LoRA tensors FP32;not proof of unique performance bottleneck;small-bank aggregate comparison only.",
+  "model_forwards": 0,
+  "promote": false,
+  "schema": "agrimoe.sealed_update_dtype_diagnostic.v1",
+  "selection": "First completed seed from each of the firsttwo new families,not best-performing selection"
+}
