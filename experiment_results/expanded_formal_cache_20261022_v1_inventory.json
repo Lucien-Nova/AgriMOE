@@ -1,0 +1,45 @@
+{
+  "cache_sha256": "675806c5ba923e91d1fb2f17034a6ffaf31d6f9e61a942c8ac8cc20be51dd9ef",
+  "claim_sota": false,
+  "development_count": 2283,
+  "development_task_counts": {
+    "0": 385,
+    "1": 377,
+    "2": 378,
+    "3": 385,
+    "4": 382,
+    "5": 376
+  },
+  "model_forwards": 0,
+  "model_loads": 0,
+  "opportunities_consumed": 0,
+  "promote": false,
+  "sealed_test_native_opened": 0,
+  "source_entity_inventory": {
+    "cddm": {
+      "classes": 8,
+      "eligible_rows": 535,
+      "eligible_unique_pair_ids": 535,
+      "maximum_eligible_rows_per_class": 364,
+      "minimum_eligible_rows_per_class": 10
+    },
+    "plantexpertvqa": {
+      "classes": 8,
+      "eligible_rows": 502,
+      "eligible_unique_pair_ids": 502,
+      "maximum_eligible_rows_per_class": 205,
+      "minimum_eligible_rows_per_class": 5
+    }
+  },
+  "status": "CPU_FORMAL_CACHE_SHA_VERIFIED",
+  "train_count": 23999,
+  "train_development_pair_id_overlap": 0,
+  "train_task_counts": {
+    "0": 4000,
+    "1": 4000,
+    "2": 4000,
+    "3": 4000,
+    "4": 3999,
+    "5": 4000
+  }
+}

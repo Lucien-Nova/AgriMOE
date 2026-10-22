@@ -1,0 +1,11 @@
+{
+  "claim_sota": false,
+  "model_forwards": 0,
+  "model_loads": 0,
+  "opportunities_consumed": 0,
+  "promote": false,
+  "real_collations_verified": 704,
+  "source_tree_sha256": "69796fda36b398135a23afeabc5582c7c431f7ce311216f2f3d43d0282c9a947",
+  "status": "CPU_CHECKS_PASS",
+  "tests_passed": 30
+}

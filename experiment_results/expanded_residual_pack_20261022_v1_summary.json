@@ -1,0 +1,47 @@
+{
+  "cache_sha256": "675806c5ba923e91d1fb2f17034a6ffaf31d6f9e61a942c8ac8cc20be51dd9ef",
+  "claim_sota": false,
+  "class_counts_per_source": {
+    "cddm": [
+      9,
+      12,
+      19,
+      22,
+      27,
+      31,
+      44,
+      92
+    ],
+    "plantexpertvqa": [
+      4,
+      19,
+      36,
+      39,
+      39,
+      39,
+      40,
+      40
+    ]
+  },
+  "development_count": 192,
+  "development_per_source_task": 16,
+  "development_scope": "Historical consumed Development; NOT independent confirmation",
+  "development_strata": 12,
+  "model_forwards": 0,
+  "model_loads": 0,
+  "old_pack_sha256": "4edf0553616f5e676122c08bb41457843e6cbd9f58f5c491e8d04020ad0cacd8",
+  "old_probe_overlap_new_train": 0,
+  "opportunities_consumed": 0,
+  "pack_sha256": "89f7f9acf493ee3bccf25331a39f6f78e7f9dd9109ad8e517adb6f9e1886263a",
+  "private_manifest_sha256": "6ef14dd3a4d160b17d76b40b28be561110aa33bd2da8df9df5dd8c4601e72dba",
+  "promote": false,
+  "schema": "agrimoe.expanded_residual_pack.v1",
+  "selected_development_overlap_all_formal_train_visuals": 0,
+  "status": "CPU_PACK_PREPARED",
+  "train_classes_per_source": 8,
+  "train_count": 512,
+  "train_development_selected_identity_overlap": 0,
+  "train_development_selected_visual_overlap": 0,
+  "train_sampling": "source256quota, class_round_robin_without_replacement_no_duplicate_padding",
+  "train_sources": 2
+}

@@ -1,0 +1,101 @@
+{
+  "claim_sota": false,
+  "consumption": {
+    "completed_matching_evaluations": [
+      "outputs/qwen25_vl7b_development_b0_20260920_v1/result.json",
+      "outputs/qwen25_vl7b_development_b1_20260920_v1/result.json"
+    ],
+    "historically_consumed_records": 4867,
+    "independent_confirmation_eligible": false,
+    "known_development_records": 4867,
+    "reason": "ALL_KNOWN_DEVELOPMENT_PREVIOUSLY_CONSUMED"
+  },
+  "development_audit_sha256": "443c60867f392f60fe950bbaec579dbe9b74403d67c3fb8bbe64542cd5209c40",
+  "development_dataset_counts": {
+    "AgroInstruct": 1200,
+    "BigEarthNet-S2": 24,
+    "CDDM": 1126,
+    "EarthVQA": 1200,
+    "PlantExpertVQA": 1157,
+    "SICKLE": 96,
+    "WHU-Hi-HongHu": 64
+  },
+  "development_manifest_sha256": "2cc6982f58833dae32d55440462f93a7824544cceef9034848bfdcb0487e460a",
+  "formal_audit_sha256": "39419224fac7721ef1a36a6d1418f238224cbdbac54aeb3b1f8b254962905f02",
+  "formal_cache_content_hash_verified": false,
+  "formal_cache_expected_sha256": "675806c5ba923e91d1fb2f17034a6ffaf31d6f9e61a942c8ac8cc20be51dd9ef",
+  "formal_development_count": 2283,
+  "formal_train_count": 23999,
+  "history_report_sha256": {
+    "outputs/qwen25_vl7b_development_b0_20260920_v1/result.json": "52ea46cbc50c0760291b25bace759b28a6aa510044bcfa7ab5f5acbbb7796e5b",
+    "outputs/qwen25_vl7b_development_b1_20260920_v1/result.json": "7ac476eddd9dd8904d32c7a9dbd2e970f44b590fa7b15f9e608444bd1d04fc55"
+  },
+  "limitations": [
+    "No global unused-data provenance claim",
+    "Model weight hashes/runtime still require verification",
+    "Fullscale manifests not reused because historical internal_test mixing requires isolation"
+  ],
+  "local_model_inventory": {
+    "llava_15_7b": {
+      "architecture": [
+        "LlavaLlamaForCausalLM"
+      ],
+      "config_sha256": "f112de882e31171a105f0d3f69d9e6e8700a40149f0944f4b507d3a41789e492",
+      "model_type": "llava",
+      "runtime_compatibility_verified": false,
+      "scope": "Inventory only, not model loading or baseline authorization",
+      "weight_bytes": 13560871894,
+      "weight_content_hashes_verified": false,
+      "weight_files": 3
+    },
+    "qwen25_vl_3b": {
+      "architecture": [
+        "Qwen2_5_VLForConditionalGeneration"
+      ],
+      "config_sha256": "7ed3eed5be6924cc800e8a5e53fc405c1aab1aaf36bad65c33403b36c56827f5",
+      "model_type": "qwen2_5_vl",
+      "runtime_compatibility_verified": false,
+      "scope": "Inventory only, not model loading or baseline authorization",
+      "weight_bytes": 7509337976,
+      "weight_content_hashes_verified": false,
+      "weight_files": 2
+    },
+    "qwen25_vl_7b": {
+      "architecture": [
+        "Qwen2_5_VLForConditionalGeneration"
+      ],
+      "config_sha256": "77d9ec7321cc572e3579e2c84799c9cadaded63c49ce93b101733349fc330c43",
+      "model_type": "qwen2_5_vl",
+      "runtime_compatibility_verified": false,
+      "scope": "Inventory only, not model loading or baseline authorization",
+      "weight_bytes": 16584414560,
+      "weight_content_hashes_verified": false,
+      "weight_files": 5
+    }
+  },
+  "manifest_bindings": {
+    "calibration/CDDM": {
+      "path": "outputs/stage4_data_v1/manifests_retained/cddm_development.json",
+      "sha256": "27a541ea665cf708bf0e5250f0f30e69b6c0c120604d3455e303dc232676f07b"
+    },
+    "calibration/PlantExpertVQA": {
+      "path": "outputs/stage4_data_v1/manifests_retained/plantexpertvqa_development.json",
+      "sha256": "c51267c41064b4201445c40b02ec79dd6d3130de44cd5ccd609cd6a496849d07"
+    },
+    "training/CDDM": {
+      "path": "outputs/uft_data_audit_v2/uft_cddm_train.json",
+      "sha256": "9a3e1a73eb5e1727ea346d20a76c75333b7f1cb61a6983c12bbac4e88e63d0ed"
+    },
+    "training/PlantExpertVQA": {
+      "path": "outputs/uft_data_audit_v2/uft_plantexpertvqa_train.json",
+      "sha256": "4188e042108ce58eec203d90a028203c4d8365282390c03c5623758f39e7a769"
+    }
+  },
+  "model_forwards": 0,
+  "model_loads": 0,
+  "opportunities_consumed": 0,
+  "promote": false,
+  "schema": "agrimoe.expansion_data_audit.v1",
+  "sealed_test_or_native_files_opened": 0,
+  "status": "CPU_LINEAGE_AUDIT_PASS"
+}

@@ -1,0 +1,86 @@
+{
+  "approved_by_user": true,
+  "authorization_reference": "User explicitly approves NEW maximum8trials x7200s/57600s total and existing legalTrain/Development audit/expandedtraining/development/UNCONSUMEDconfirmation construction; no sealedTest/Native,failed launches charged,no automaticaddition/retry. SameGPU4shared20GiB/singleworker; exactdata/models/counts/gates registered beforeexecution.",
+  "bindings": {
+    "base_bank": {
+      "path": "outputs/agrimoe_regularizer_lifecycle_20261013_v1/fixed/checkpoint_final.pt",
+      "sha256": "8a917ed9c636090ba7664d1d86a55109773acea71a5357fdf62ff308991964bb"
+    },
+    "blind_code": {
+      "path": "outputs/agrimoe_condition_contract_20261016_v1/label_blind_contract.py",
+      "sha256": "b99779a9ea7843e6404f58e978843522f54b94a0bd599e1022967b7575abe152"
+    },
+    "crop_code": {
+      "path": "outputs/agrimoe_connector_crop_alignment_20261016_v1/run_alignment.py",
+      "sha256": "e75455e9ba8cdc1c21d8f038e0622168da439d9484d6c6b8746ca716bd6a96c6"
+    },
+    "optimizer_audit": {
+      "path": "outputs/agrimoe_regularizer_lifecycle_20261013_v1/fixed/optimizer_start_audit.json",
+      "sha256": "45560f0a03ae20bec26aebcaf1bb07a67ab8b53ac5a6b69ff07a8e11f3526ca9"
+    },
+    "pair_code": {
+      "path": "outputs/agrimoe_species_pair_alignment_20261019_v1/run_pair.py",
+      "sha256": "ea6f5b75b68afaa4c0b1628d55af61f31e3978228e77a6ccfb954f29a25effcf"
+    },
+    "parent": {
+      "path": "outputs/agrimoe_label_blind_matched_20261016_v2/label_blind.pt",
+      "sha256": "fea8e3231b70c16a69ac4f0c9a8b5571c0eee87de110cd9152240ad015859aea"
+    },
+    "selection": {
+      "path": "outputs/agrimoe_species_pair_alignment_20261019_v1/prepare.json",
+      "sha256": "98d8e0b2fd4768dfd80dea45c1ffd4f7d0d48f6d517207a9c209bd5aeefc0a39"
+    },
+    "source_config": {
+      "path": "configs/development/agrimoe_regularizer_lifecycle_20261013_v1.json",
+      "sha256": "3032ce1f65983fb71b42b09f3a8c5c2970c67810ed509ec2dd29ea6fbc5f70e1"
+    },
+    "train_pack": {
+      "path": "outputs/agrimoe_plant_answer_margin_20261015_v1/pack.pt",
+      "sha256": "4edf0553616f5e676122c08bb41457843e6cbd9f58f5c491e8d04020ad0cacd8"
+    }
+  },
+  "budget": {
+    "backward_calls": 64,
+    "generation_lm_forwards_max": 8064,
+    "generation_requests": 84,
+    "optimizer_updates": 16,
+    "stage2_forwards": 148,
+    "training_lm_forwards": 64
+  },
+  "controller_plan": "../autoresearch/plans/expanded_contract_20261022_v1.json",
+  "execution_enabled": true,
+  "expanded_pack": {
+    "path": "outputs/agrimoe_expanded_residual_pack_20261022_v1/pack.pt",
+    "sha256": "89f7f9acf493ee3bccf25331a39f6f78e7f9dd9109ad8e517adb6f9e1886263a"
+  },
+  "experiment_id": "agrimoe_expanded_contract_20261022_v1",
+  "generation": {
+    "batch_size": 1,
+    "do_sample": false,
+    "max_new_tokens": 96,
+    "min_new_tokens": 2
+  },
+  "output_dir": "outputs/agrimoe_expanded_contract_20261022_v1",
+  "resource": {
+    "cuda_allocator_cap_bytes": 21474836480,
+    "gpu_uuid": "GPU-a680361b-b871-e0f3-0e03-2e317749d1b6",
+    "min_free_bytes": 25165824000,
+    "require_no_compute_apps": false
+  },
+  "schema": "agrimoe.expanded_contract.v1",
+  "source_tree_sha256": "69796fda36b398135a23afeabc5582c7c431f7ce311216f2f3d43d0282c9a947",
+  "training": {
+    "accumulation": 4,
+    "bridge_lora_lr": 1e-05,
+    "checkpoint": "fixed_final_8",
+    "clip": 1.0,
+    "exposures_per_arm": 32,
+    "max_answer_tokens": 256,
+    "micro_batch": 1,
+    "residual_lr": 0.001,
+    "seed": 20261040,
+    "semantic_weight": 0.1,
+    "updates_per_arm": 8,
+    "weight_decay": 0.01
+  }
+}

@@ -1,0 +1,14 @@
+{
+  "actual_visual_payloads_verified": 704,
+  "claim_sota": false,
+  "concept_condition_cleared": 704,
+  "development_rows": 192,
+  "model_forwards": 0,
+  "model_loads": 0,
+  "opportunities_consumed": 0,
+  "original_train_answers_preserved": 512,
+  "pack_sha256": "89f7f9acf493ee3bccf25331a39f6f78e7f9dd9109ad8e517adb6f9e1886263a",
+  "promote": false,
+  "status": "CPU_REAL_COLLATION_PASS",
+  "train_rows": 512
+}
