@@ -1,0 +1,118 @@
+{
+  "accounting": "Launcher wall includes startup/loading/training/evaluation, not GPU kernel active time. Reservations not refunded.",
+  "actual_launcher_elapsed_seconds": 1707.482644267846,
+  "campaign_id": "research_campaign_20261022_v1",
+  "claim_sota": false,
+  "independent_confirmation": false,
+  "interpretation": "Original-order positive did not reproduce grounding in either prospectively registered shuffled run; second shuffled run also fails source protection. Not three identically distributed shuffled-seed replicates. First short contract trial is not a full-run replication.",
+  "promote": false,
+  "reserved_seconds": 28800,
+  "reserved_slots": 4,
+  "status": "closed_four_trials_audited_lora_grounding_not_replicated",
+  "trials": [
+    {
+      "audit_status": "CPU_AUDIT_PASS",
+      "candidate_em": 0.0625,
+      "candidate_f1": 0.43333333333333335,
+      "control_f1": 0.41250000000000003,
+      "correct_minus_wrong": 0.0,
+      "correct_minus_zero": 0.020833333333333315,
+      "elapsed_seconds": 305.20468862494454,
+      "experiment_id": "agrimoe_target_contract_20261022_v1",
+      "parent_f1": 0.41250000000000003,
+      "pilot_gate": {
+        "checks": {
+          "correct_beats_zero_and_wrong_ge_02": false,
+          "em_not_lower": true,
+          "f1_gain_both_ge_02": true,
+          "no_source_drop_over_02": true
+        },
+        "passed": false
+      },
+      "source_f1": {
+        "cddm": 0.8250000000000001,
+        "plantexpertvqa": 0.04166666666666667
+      },
+      "wrong_f1": 0.43333333333333335,
+      "zero_f1": 0.41250000000000003
+    },
+    {
+      "audit_status": "CPU_AUDIT_PASS",
+      "candidate_em": 0.1875,
+      "candidate_f1": 0.5291666666666667,
+      "control_f1": 0.41250000000000003,
+      "correct_minus_wrong": 0.07499999999999996,
+      "correct_minus_zero": 0.07499999999999996,
+      "elapsed_seconds": 467.74935415713117,
+      "experiment_id": "agrimoe_decoder_lora_20261022_v1",
+      "parent_f1": 0.41250000000000003,
+      "pilot_gate": {
+        "checks": {
+          "correct_beats_zero_and_wrong_ge_02": true,
+          "em_not_lower": true,
+          "f1_gain_both_ge_02": true,
+          "no_source_drop_over_02": true
+        },
+        "passed": true
+      },
+      "source_f1": {
+        "cddm": 0.8500000000000001,
+        "plantexpertvqa": 0.20833333333333331
+      },
+      "wrong_f1": 0.4541666666666667,
+      "zero_f1": 0.4541666666666667
+    },
+    {
+      "audit_status": "CPU_AUDIT_PASS",
+      "candidate_em": 0.0625,
+      "candidate_f1": 0.4541666666666667,
+      "control_f1": 0.41250000000000003,
+      "correct_minus_wrong": 0.0,
+      "correct_minus_zero": 0.0,
+      "elapsed_seconds": 468.31775367213413,
+      "experiment_id": "agrimoe_lora_replication_20261022_seed20261022_v1",
+      "parent_f1": 0.41250000000000003,
+      "pilot_gate": {
+        "checks": {
+          "correct_beats_zero_and_wrong_ge_02": false,
+          "em_not_lower": true,
+          "f1_gain_both_ge_02": true,
+          "no_source_drop_over_02": true
+        },
+        "passed": false
+      },
+      "source_f1": {
+        "cddm": 0.8250000000000001,
+        "plantexpertvqa": 0.08333333333333333
+      },
+      "wrong_f1": 0.4541666666666667,
+      "zero_f1": 0.4541666666666667
+    },
+    {
+      "audit_status": "CPU_AUDIT_PASS",
+      "candidate_em": 0.0625,
+      "candidate_f1": 0.4625,
+      "control_f1": 0.41250000000000003,
+      "correct_minus_wrong": -0.012500000000000011,
+      "correct_minus_zero": 0.008333333333333304,
+      "elapsed_seconds": 466.21084781363606,
+      "experiment_id": "agrimoe_lora_replication_20261022_seed20261023_v1",
+      "parent_f1": 0.41250000000000003,
+      "pilot_gate": {
+        "checks": {
+          "correct_beats_zero_and_wrong_ge_02": false,
+          "em_not_lower": true,
+          "f1_gain_both_ge_02": true,
+          "no_source_drop_over_02": false
+        },
+        "passed": false
+      },
+      "source_f1": {
+        "cddm": 0.8,
+        "plantexpertvqa": 0.125
+      },
+      "wrong_f1": 0.47500000000000003,
+      "zero_f1": 0.4541666666666667
+    }
+  ]
+}
