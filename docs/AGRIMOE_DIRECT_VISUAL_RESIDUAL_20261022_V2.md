@@ -1,0 +1,75 @@
+# Direct visual-mean prefix residual: final two of eight opportunities
+
+## Why a new path
+
+Slots1–3wrongvisualcontrast and4–6correct-targetsemantic alignment allfailedfixed
+visualgrounding gates,despite somefreegenerationF1gains. Semanticauxiliarymeans
+remainnear2.093;allthreecandidatecorrect/zero/wrongscores equal. Thisdoesnotprove
+anyunique bottleneck. Sealedfirst-runchecks showbridgeandLoRAstorage/updatesFP32,
+soBF16master-weightrepair isnot supported and isnot run. Cachedfeatures previously
+carrysomeclassinformation underCPUcentroiddiagnostic,not independentVQAgeneralization.
+
+Hypothesis: a trainable directcachedvisualmean-to-languageprefix branch canlearn
+usefulvisualconditioning bypassingQuerycompression,under verifiedoriginalanswerCE
+andTrain-onlysemanticprefixsupervision. Earlierone-passmeanresidualwithoutLoRA/
+semantictrainingfailed;notpromotedorrewritten. New8pass/LoRA+semanticcomparison
+is explicitlydifferent,notproof that oldfailurewas causedby onechosenfactor.
+
+## Architecture, arms and optimizer
+
+Useexistingopt-inCachedVisualPrefixResidual,alreadyzero-installedbyboundedloader.
+No protectedqwen_bridge.py or historicalmodule modifications. Residualnormalizes
+maskedmeanrawvisualtokens(256dims),projectswithoutbias to2048languagehidden andadds
+to validprefixslots/scalesbysqrt(validslotcount). Input isonlyrealcachedvisualtensor,
+never source/class/answer/reference. Zeroinit givesexactoriginalparent behavior.
+
+Botharms restore sameoriginalparentwithW=0. Bothtrain235bridge+LoRAtensors
+(5478681elements) withCE+.1Train-onlysemanticauxiliary. ControlWfrozenzero;
+candidateaddsonlycached_visual_prefix_residual.projection.weight(524288elements),
+so6002969trainableelements. Frozenbase/MoE/router/embeddings unchanged.
+
+SharedparamsAdamWLR1e-5;newcandidateWonly fixedLR1e-3. BothWD.01/betas(.9,.999)/
+eps1e-8/globalclip1,persistent128steps,micro1accum4/8passes/512correctexposuresperarm.
+Eachstep recordsactualoptimizergroupnames/LR/WD/betas/eps;CPUauditorchecksall128
+reports. This is module+itsnewfixedoptimizer jointintervention,NOT causal isolation
+ofarchitecturefromLR. Notparameter/FLOPmatched;sameLM/update/exposurecounts.
+Wlearningratenotselectedusingprobeorintermediatemetrics. No newmodules/data/models
+are downloaded. BF16eval-with-grad,auxstage2=0/noise0/capacity2, no languagecheckpointing.
+
+## Supervision and evaluation
+
+Allsupervision identical tocorrect-targetsemanticv2exceptbotharmsauxweight.1.
+Original64Trainanswer+EOS actualcausaltargetIDs verifiedbeforeLMforward;questions
+sanitizedonce,conceptconditionscleared. Semantic8class/sourceprototypesbuiltONLY
+fromTrainentities andfrozenoriginalembeddingrows. Class/source enterTRAINLOSSonly,
+notgenerationinputs/prompts/decoderlogitsfilters/candidatelists. Protoindices andactual
+tablefingerprints perforward savedforCPUreconstruction frompinnedsafetensorrows.
+No labels inresidualbranch,no evaluationanswer-derived trainingor inferencefeatures.
+
+Twofixedseeds20261030/31 preregisteredtogetherbeforefirstmoduleGPUexecution;8fresh
+range64shuffles withcontinuingPythonRandom(seed),resetperarm/RNG. Allresultsretained,
+notbestseedselection. Twoisnotthree-seedconfirmation;no independentgeneralizationclaim.
+Final128only,noepochselection. Samehashpinned64Train/16consumedparentseenTrainprobes.
+Sameoriginalprompt/repair/scorer/greedybatch1/min2max96/probewrongdonor;
+parentcorrect16+botharmscorrect/zero/wrong16=112generations/max10752genLM.
+256updates/1024backwards/1024trainingLM/1136Stage2. Targets/semanticreceipts1024each.
+
+Originalgate:candidateF1>=bothparent/control+.02,EMnotlower,nosourcedrop>.02,
+correct>=zero/wrong+.02. AllsourceF1/EM/ablationsreported. Scoreafterjointseal.
+CPUauditalsoverifiescontrolWexactzero,candidateWfinite/nonzero/checkpointdeltas,
+whitelist/persistentoptimizer/frozenbanks/seals/requestcounts/independentscoring.
+NotindependentfullGPUbaseweightreplay. Rawweights/prototypes/targets/predictionslocalonly.
+
+## Budget, tests and integration
+
+Finalslots7and8 ofresearch_campaign_20261022_v2,max8x7200s/57600s,allloading/control/
+eval/failurecharged,norefund/noretry,singleworker/sharedGPU20GiB/startupfree24000MiB.
+PinUUIDafterfreshresourcepreflight. Contract/frozen/nonfinite/auditfailure stopsfurther
+models pendingdiagnosis,notautomaticretry. No ninthtrialauthorized. Closecampaign
+whenbothterminal. NoTest/Native/newdata/independentconfirmation. NoSOTA/autopromotion.
+FullrequiredCI mandatory;portabledoesnotreplaceit. PR18three-seedrecipefailed,
+retainednotmerged. Newhypothesis getsseparateDraftPR,mergeonlyeffect+protections+
+audit+allrequiredchecks,anddiscloseconsumedpilotlimits.
+
+RelatedCPUtests30PASS/17.35s beforefreeze;includes re-sealedtargetandoptimizergroup
+tamperingrejection. Isolatedportable sourcecheck recordedseparatelybeforeGPUlaunch.
