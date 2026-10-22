@@ -1,0 +1,30 @@
+{
+  "complete_ci_pass": false,
+  "focused_regression": {
+    "elapsed_seconds": 15.05,
+    "passed": 30
+  },
+  "log_sha256": "9cab9ca1732e234f70a88d772f6d325b245289801e0c2a11017ecebcf6fe2ca3",
+  "promote": false,
+  "real_train_semantic_cpu_preflight": {
+    "forwards": 0,
+    "model_loads": 0,
+    "status": "PASS",
+    "tables_shape_per_source": [
+      8,
+      2048
+    ]
+  },
+  "receipt": {
+    "denied_original_project_opens": 0,
+    "exit_code": 0,
+    "guard_scope": "Python audit hook,not OS/subprocess sandbox"
+  },
+  "result": {
+    "elapsed_seconds": 100.7,
+    "historical_deselected": 52,
+    "passed": 4683,
+    "skipped": 6
+  },
+  "source_commit": "8322f3b7967486d8eab727a208c5970f32b1cb78"
+}
