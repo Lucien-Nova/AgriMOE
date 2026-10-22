@@ -1,0 +1,40 @@
+{
+  "schema": "agrimoe.expanded_contract_publication.v1",
+  "pr_number": 23,
+  "pr_url": "https://github.com/Lucien-Nova/AgriMOE/pull/23",
+  "draft": true,
+  "merge_decision": "DO_NOT_MERGE",
+  "tested_project_commit": "22f41046062167fbe8a53fcdd39f7c5bac9cd871",
+  "portable_tests": {
+    "command": "CUDA_VISIBLE_DEVICES='' OMP_NUM_THREADS=1 MKL_NUM_THREADS=1 /home/remote/anaconda3/envs/GFM/bin/python -m pytest -q --ci-layer portable",
+    "exit_code": 0,
+    "passed": 4743,
+    "skipped": 1,
+    "deselected": 52,
+    "elapsed_seconds": 118.01,
+    "complete_suite": false,
+    "local_log_sha256": "99b654ed8f0cb5ff8c551552708419fd97b023ee95e213b4a4fac6784436d0dc"
+  },
+  "github_ci_at_query": {
+    "check_runs_http_status": 403,
+    "actions_runs": [
+      {
+        "id": 39770599717,
+        "status": "in_progress",
+        "conclusion": null
+      },
+      {
+        "id": 39770534052,
+        "status": "in_progress",
+        "conclusion": null
+      }
+    ],
+    "full_required_ci_confirmed_green": false
+  },
+  "gpu_execution_enabled": false,
+  "budget_used_opportunities": 1,
+  "budget_remaining_opportunities": 7,
+  "failure_summary": "experiment_results/expanded_contract_20261022_v1_failure_summary.json",
+  "new_guard_is_cpu_only_not_integrated": true,
+  "sota_claim": false
+}
