@@ -1,0 +1,162 @@
+{
+  "claim_sota": false,
+  "experiment_family": "grounded_lora_20261022_v1",
+  "independent_confirmation": false,
+  "limitation": "Same64Train/16consumedparentseenprobes;Trainnegativeonly2images/source with28/4selection;no causal attribution of failure to donor coverage alone. Sameparameter/update counts,notFLOP/all-exposure matched.",
+  "mean_candidate_correct_f1": 0.4680555555555556,
+  "mean_control_correct_f1": 0.4819444444444445,
+  "promote": false,
+  "status": "ALL_THREE_PILOT_GATES_FAIL_RETAIN_NO_MERGE",
+  "trials": [
+    {
+      "audit": "CPU_AUDIT_PASS",
+      "candidate": {
+        "em": 0.0625,
+        "macro_source_f1": 0.4541666666666667,
+        "micro_f1": 0.4541666666666667,
+        "source_f1": {
+          "cddm": 0.8250000000000001,
+          "plantexpertvqa": 0.08333333333333333
+        }
+      },
+      "control": {
+        "em": 0.0625,
+        "macro_source_f1": 0.4541666666666667,
+        "micro_f1": 0.4541666666666667,
+        "source_f1": {
+          "cddm": 0.8250000000000001,
+          "plantexpertvqa": 0.08333333333333333
+        }
+      },
+      "elapsed_seconds": 630.8747648489662,
+      "gate": {
+        "checks": {
+          "correct_beats_zero_and_wrong_ge_02": false,
+          "em_not_lower": true,
+          "f1_gain_both_ge_02": false,
+          "no_source_drop_over_02": true
+        },
+        "passed": false
+      },
+      "seed": 20261024,
+      "wrong": {
+        "em": 0.0625,
+        "macro_source_f1": 0.44375000000000003,
+        "micro_f1": 0.44375000000000003,
+        "source_f1": {
+          "cddm": 0.8250000000000001,
+          "plantexpertvqa": 0.0625
+        }
+      },
+      "zero": {
+        "em": 0.125,
+        "macro_source_f1": 0.5166666666666667,
+        "micro_f1": 0.5166666666666667,
+        "source_f1": {
+          "cddm": 0.8250000000000001,
+          "plantexpertvqa": 0.20833333333333331
+        }
+      }
+    },
+    {
+      "audit": "CPU_AUDIT_PASS",
+      "candidate": {
+        "em": 0.125,
+        "macro_source_f1": 0.47500000000000003,
+        "micro_f1": 0.47500000000000003,
+        "source_f1": {
+          "cddm": 0.8250000000000001,
+          "plantexpertvqa": 0.125
+        }
+      },
+      "control": {
+        "em": 0.125,
+        "macro_source_f1": 0.5166666666666667,
+        "micro_f1": 0.5166666666666667,
+        "source_f1": {
+          "cddm": 0.8250000000000001,
+          "plantexpertvqa": 0.20833333333333331
+        }
+      },
+      "elapsed_seconds": 635.9607610977255,
+      "gate": {
+        "checks": {
+          "correct_beats_zero_and_wrong_ge_02": false,
+          "em_not_lower": true,
+          "f1_gain_both_ge_02": false,
+          "no_source_drop_over_02": false
+        },
+        "passed": false
+      },
+      "seed": 20261025,
+      "wrong": {
+        "em": 0.125,
+        "macro_source_f1": 0.47500000000000003,
+        "micro_f1": 0.47500000000000003,
+        "source_f1": {
+          "cddm": 0.8250000000000001,
+          "plantexpertvqa": 0.125
+        }
+      },
+      "zero": {
+        "em": 0.0625,
+        "macro_source_f1": 0.43333333333333335,
+        "micro_f1": 0.43333333333333335,
+        "source_f1": {
+          "cddm": 0.8250000000000001,
+          "plantexpertvqa": 0.04166666666666667
+        }
+      }
+    },
+    {
+      "audit": "CPU_AUDIT_PASS",
+      "candidate": {
+        "em": 0.125,
+        "macro_source_f1": 0.47500000000000003,
+        "micro_f1": 0.47500000000000003,
+        "source_f1": {
+          "cddm": 0.8250000000000001,
+          "plantexpertvqa": 0.125
+        }
+      },
+      "control": {
+        "em": 0.125,
+        "macro_source_f1": 0.47500000000000003,
+        "micro_f1": 0.47500000000000003,
+        "source_f1": {
+          "cddm": 0.8250000000000001,
+          "plantexpertvqa": 0.125
+        }
+      },
+      "elapsed_seconds": 631.3089051120915,
+      "gate": {
+        "checks": {
+          "correct_beats_zero_and_wrong_ge_02": false,
+          "em_not_lower": true,
+          "f1_gain_both_ge_02": false,
+          "no_source_drop_over_02": true
+        },
+        "passed": false
+      },
+      "seed": 20261026,
+      "wrong": {
+        "em": 0.125,
+        "macro_source_f1": 0.47500000000000003,
+        "micro_f1": 0.47500000000000003,
+        "source_f1": {
+          "cddm": 0.8250000000000001,
+          "plantexpertvqa": 0.125
+        }
+      },
+      "zero": {
+        "em": 0.125,
+        "macro_source_f1": 0.47500000000000003,
+        "micro_f1": 0.47500000000000003,
+        "source_f1": {
+          "cddm": 0.8250000000000001,
+          "plantexpertvqa": 0.125
+        }
+      }
+    }
+  ]
+}
