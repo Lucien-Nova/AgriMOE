@@ -1,0 +1,13 @@
+{
+  "campaign_id": "research_campaign_20261022_v3",
+  "claim_sota": false,
+  "completed_trials": 0,
+  "elapsed_launcher_seconds": 0,
+  "failure_type": "CalledProcessError",
+  "independent_confirmation": false,
+  "promote": false,
+  "recipe_retention_gate": "All4 fresh seeds must pass all original pilot gates; otherwise recipe not stable. Even4/4 not formal promotion or SOTA. LowerLR investigated regardless performance failures; never continue after integrity failure.",
+  "scope": "64Train/16 repeatedly consumed probes; exploratory, not independent confirmation",
+  "status": "closed_queue_failure",
+  "trials": []
+}
