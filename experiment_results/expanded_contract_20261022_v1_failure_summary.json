@@ -1,0 +1,46 @@
+{
+  "schema": "agrimoe.expanded_contract_failure_summary.v1",
+  "experiment_id": "agrimoe_expanded_contract_20261022_v1",
+  "status": "FAILED_INTEGRITY_GUARD_NO_PERFORMANCE_RESULT",
+  "launcher_exit_code": 1,
+  "independent_audit": "NOT_RUN_NO_MEASUREMENT_SEAL",
+  "cause": "runtime_contract captured before per-arm gradient activation; any_requires_grad changes False to True by design. Compound guard did not record which other predicates passed; frozen tensor integrity is not proven.",
+  "candidate_started": false,
+  "completed_generation_requests": 12,
+  "completed_training_requests": 32,
+  "observed_stage2_forwards": 44,
+  "observed_lm_forwards": 329,
+  "control_optimizer_updates_inferred_from_exit_location": 8,
+  "optimizer_reports_sealed": false,
+  "performance_metrics_valid": false,
+  "automatic_retry": false,
+  "budget": {
+    "used_opportunities": 1,
+    "maximum_opportunities": 8,
+    "remaining_opportunities": 7,
+    "charged_reserved_seconds": 7200,
+    "actual_elapsed_seconds": 125.13371972506866,
+    "remaining_reserved_seconds": 50400
+  },
+  "cpu_regression": {
+    "command": "CUDA_VISIBLE_DEVICES='' OMP_NUM_THREADS=1 MKL_NUM_THREADS=1 /home/remote/anaconda3/envs/GFM/bin/python -m pytest -q tests/test_arm_integrity_v1.py tests/test_expanded_contract_v1.py",
+    "passed": 15,
+    "seconds": 5.47,
+    "new_guard_integrated_into_registered_runner": false
+  },
+  "next_model_execution": "DISABLED: no retry; require separately registered next protocol satisfying integrity gate before downstream models",
+  "sealed_test_native_accessed": false,
+  "sota_claim": false,
+  "merge_decision": "DO_NOT_MERGE",
+  "evidence_sha256": {
+    "outputs/agrimoe_expanded_contract_20261022_v1/failure.json": "c384a176a1976bc8e18d0eed7a0112576b1c4b2b09b47193a42e3ef71b034a1e",
+    "outputs/agrimoe_expanded_contract_20261022_v1/partial_request_trace.json": "81736dc69791327dbdae6e48d776b13a92b534b7784121642a640427b86e2125",
+    "outputs/agrimoe_expanded_contract_20261022_v1/provenance.json": "7615ed0d65315f00a2125f9c1c945b16249aee3d9863736d7767b8a921f91c0c",
+    "outputs/agrimoe_campaign_budget_research_campaign_20261022_v5/agrimoe_expanded_contract_20261022_v1.completion.json": "4899530bf916205a9a070dc99894be76536e405bb643c55c2d229edaff6405a7"
+  },
+  "related_cpu_tests": {
+    "passed": 40,
+    "seconds": 9.7,
+    "command": "CUDA_VISIBLE_DEVICES='' OMP_NUM_THREADS=1 MKL_NUM_THREADS=1 /home/remote/anaconda3/envs/GFM/bin/python -m pytest -q tests/test_arm_integrity_v1.py tests/test_expanded_contract_v1.py tests/test_expanded_residual_pack_v1.py tests/test_expansion_data_audit_v1.py tests/test_training_targets_v1.py tests/test_direct_visual_residual_v4.py"
+  }
+}
