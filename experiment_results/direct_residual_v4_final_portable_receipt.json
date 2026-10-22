@@ -1,0 +1,11 @@
+{
+  "claim_sota": false,
+  "denied_original_project_opens": 0,
+  "elapsed_seconds": 115.34161060396582,
+  "exit_code": 0,
+  "guard_scope": "Python audit hook,not OS/subprocess sandbox",
+  "log_sha256": "234472d3081fd4eda2c2d1de4047987981eac8f97959b8f96ded711fb32493e4",
+  "promote": false,
+  "scope": "PortableONLY,52historicaltests retained in fullrequiredCI",
+  "source_commit": "392ff6ab081afcbc0edf5a1b0129cf2e80928a48"
+}
