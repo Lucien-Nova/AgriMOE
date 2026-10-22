@@ -1,0 +1,10 @@
+{
+  "claim_sota": false,
+  "command": "CUDA_VISIBLE_DEVICES='' OMP_NUM_THREADS=1 MKL_NUM_THREADS=1 /home/remote/anaconda3/envs/GFM/bin/python -m pytest -q tests/test_residual_queue_v3.py tests/test_direct_visual_residual_v3.py tests/test_residual_campaign_v3.py tests/test_direct_visual_residual_v2.py tests/test_training_targets_v1.py tests/test_cached_visual_prefix_residual_v1.py",
+  "model_loads": 0,
+  "promote": false,
+  "real_model_forwards": 0,
+  "source_tree_sha256": "bfb33fcac58f61c0febfa4fa065d8b5d397acf51cc559f42ea1be6f1f4a6147f",
+  "status": "CPU_CHECKS_PASS",
+  "tests_passed": 36
+}
