@@ -1,0 +1,21 @@
+# Real supervised-target contract: PASS, not model promotion
+
+Runtimecb719f5/controllerbb8e687,config6105001bef7126a799eac727c0264d06df8a6079eef40e75b14af47333a57fd6.
+CPU_AUDIT_PASS:128actualcausal-targetreceipts rebuilt from pinnedTrain/tokenizer,
+32optimizerupdates/128backwards/128teacherLM/240Stage2/112generations/945genLM.
+Frozenruntimefingerprints,smallbankfrozenvalues,continuous16AdamWsteps/arm,original
+refs/scorer/seal/receiptschecked. Wall305.204689s;Torchpeak6726MiB.
+No fullfrozenbase independentGPUreplay. Allrawtokens/answers/weights remainlocal.
+
+Parent/control correctF1 .4125,EM.0625;candidatecorrect .433333,EM.0625;
+candidatewrong .433333,zero .4125. Correctdoesnotbeatwrong,sooriginalpilotgatefails.
+Contractpassisindependentofperformancegate;noimagegrounding/promotion/SOTAclaim.
+64Train/16consumedparent-seenTrain-derivedprobes,notindependentconfirmation.
+First/lastupdateloss control1.822273/.993854,candidate1.822273/1.228694;
+differentminibatches,notfullTrainaverage. Originalinvalidtrainingnotretrovalidated.
+
+Source-only portable4664pass,6skip,52historicaldeselected,93.21s;Python-open guard
+0originalprojectopens,notOS/subprocesssandbox,notsubstituteforcompleteCI.
+Slot1/4 reserves7200s,3slotsremain. Contractpassedallowsseparatelyregistered
+full8passmatchedtrial fromoriginalparent,notcontinuationofsmokecheckpoints.
+PR#14Draft,nomergeorrequiredcheckbypass.
