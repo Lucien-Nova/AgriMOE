@@ -1,0 +1,17 @@
+{
+  "complete_ci_pass": false,
+  "log_sha256": "9f0eb8fe9a1a2a9e90edf41b0af1a1f9db384131eef18179338a49a855dc100f",
+  "promote": false,
+  "receipt": {
+    "denied_original_project_opens": 0,
+    "exit_code": 0,
+    "guard_scope": "Python audit hook,not OS/subprocess sandbox"
+  },
+  "result": {
+    "elapsed_seconds": 90.68,
+    "historical_deselected": 52,
+    "passed": 4669,
+    "skipped": 6
+  },
+  "source_commit": "306df27fdf0aa02bb884697e0f67d101f2ca9104"
+}
