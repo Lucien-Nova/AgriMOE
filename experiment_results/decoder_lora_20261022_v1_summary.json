@@ -1,0 +1,139 @@
+{
+  "aggregate_train_epoch_ce": {
+    "candidate": [
+      1.5448669532779604,
+      1.2627866198308766,
+      1.1096575395204127,
+      1.0164021984674037,
+      0.9253977297339588,
+      0.8212686446495354,
+      0.7382828979752958,
+      0.6718897998798639
+    ],
+    "control": [
+      1.5873566984664649,
+      1.300379190593958,
+      1.2979043782688677,
+      1.388163520488888,
+      1.3229898670688272,
+      1.2324287777300924,
+      1.155251876451075,
+      1.1216343080159277
+    ]
+  },
+  "backward_calls": 1024,
+  "budget": {
+    "gen_lm": 623,
+    "generation_requests": 112,
+    "stage2": 1136,
+    "train_lm": 1024
+  },
+  "claim_sota": false,
+  "config_sha256": "0352cb1077c1bfc6bb49414081e3a90b540b7d8c5599722b9770fcbefa93e49d",
+  "controller_commit": "0177089efc604d84c4acfa8a00988bd5e9e160b2",
+  "decision": "PILOT_GATE_PASS_RETAIN_FOR_TRAIN_ORDER_REPLICATION_NOT_PROMOTION",
+  "elapsed_seconds": 467.74935415713117,
+  "experiment_id": "agrimoe_decoder_lora_20261022_v1",
+  "independent_confirmation": false,
+  "metrics_and_gate": {
+    "claim_sota": false,
+    "independent_confirmation": false,
+    "interpretation": "16 parent-seen Train-derived probe; fixed final checkpoint, exploratory pilot only",
+    "metrics": {
+      "candidate_correct": {
+        "em": 0.1875,
+        "macro_source_f1": 0.5291666666666667,
+        "micro_f1": 0.5291666666666667,
+        "source_f1": {
+          "cddm": 0.8500000000000001,
+          "plantexpertvqa": 0.20833333333333331
+        }
+      },
+      "candidate_wrong_visual": {
+        "em": 0.0625,
+        "macro_source_f1": 0.4541666666666667,
+        "micro_f1": 0.4541666666666667,
+        "source_f1": {
+          "cddm": 0.8250000000000001,
+          "plantexpertvqa": 0.08333333333333333
+        }
+      },
+      "candidate_zero_visual": {
+        "em": 0.0625,
+        "macro_source_f1": 0.4541666666666667,
+        "micro_f1": 0.4541666666666667,
+        "source_f1": {
+          "cddm": 0.8250000000000001,
+          "plantexpertvqa": 0.08333333333333333
+        }
+      },
+      "control_correct": {
+        "em": 0.0625,
+        "macro_source_f1": 0.41250000000000003,
+        "micro_f1": 0.41250000000000003,
+        "source_f1": {
+          "cddm": 0.8250000000000001,
+          "plantexpertvqa": 0.0
+        }
+      },
+      "control_wrong_visual": {
+        "em": 0.0625,
+        "macro_source_f1": 0.41250000000000003,
+        "micro_f1": 0.41250000000000003,
+        "source_f1": {
+          "cddm": 0.8250000000000001,
+          "plantexpertvqa": 0.0
+        }
+      },
+      "control_zero_visual": {
+        "em": 0.0625,
+        "macro_source_f1": 0.41250000000000003,
+        "micro_f1": 0.41250000000000003,
+        "source_f1": {
+          "cddm": 0.8250000000000001,
+          "plantexpertvqa": 0.0
+        }
+      },
+      "parent_correct": {
+        "em": 0.0625,
+        "macro_source_f1": 0.41250000000000003,
+        "micro_f1": 0.41250000000000003,
+        "source_f1": {
+          "cddm": 0.8250000000000001,
+          "plantexpertvqa": 0.0
+        }
+      }
+    },
+    "pilot_gate": {
+      "checks": {
+        "correct_beats_zero_and_wrong_ge_02": true,
+        "em_not_lower": true,
+        "f1_gain_both_ge_02": true,
+        "no_source_drop_over_02": true
+      },
+      "passed": true
+    },
+    "promote": false
+  },
+  "optimizer_updates": 256,
+  "peak_reserved_bytes": 7052722176,
+  "promote": false,
+  "reserved_seconds": 7200,
+  "source_commit": "3b2993975a351fb9ea6e17f486d0f53ec7b05106",
+  "status": "CPU_AUDIT_PASS",
+  "target_receipts_verified": 1024,
+  "training": {
+    "candidate": {
+      "first_update_loss": 1.822273463010788,
+      "last_update_loss": 0.5961115099489689,
+      "lora_changed": true,
+      "trainable_elements": 5478681
+    },
+    "control": {
+      "first_update_loss": 1.822273463010788,
+      "last_update_loss": 1.0528190582990646,
+      "lora_changed": false,
+      "trainable_elements": 1792281
+    }
+  }
+}
