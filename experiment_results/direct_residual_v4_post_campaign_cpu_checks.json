@@ -1,0 +1,7 @@
+{
+  "exit_code": 0,
+  "model_executions": 0,
+  "promote": false,
+  "scope": "RelatedCPUtests only after all modelworkers finished",
+  "test_count_expected": 45
+}

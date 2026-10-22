@@ -1,0 +1,121 @@
+{
+  "audit_sha256": "d0569ba7a732b034bcda8d2c6ea397dff8b1ce3e9d18c0b829de6764958ac292",
+  "audit_status": "CPU_AUDIT_PASS",
+  "claim_sota": false,
+  "config_sha256": "6014fb76a86a126eb95a1a405bd3261ed94439be20a84304490f3d20909240e7",
+  "controller_commit": "b26ea9b8f66610c5595e1b5bf33fc17a9ffad273",
+  "elapsed_seconds": 569.1981635969132,
+  "experiment_id": "agrimoe_direct_residual_low_lr_20261022_seed20261035_v4",
+  "independent_confirmation": false,
+  "metrics_and_gate": {
+    "claim_sota": false,
+    "independent_confirmation": false,
+    "interpretation": "16 parent-seen Train-derived probe; fixed final checkpoint, exploratory pilot only",
+    "metrics": {
+      "candidate_correct": {
+        "em": 0.0625,
+        "macro_source_f1": 0.4898809523809524,
+        "micro_f1": 0.4898809523809524,
+        "source_f1": {
+          "cddm": 0.8250000000000001,
+          "plantexpertvqa": 0.15476190476190477
+        }
+      },
+      "candidate_wrong_visual": {
+        "em": 0.1875,
+        "macro_source_f1": 0.5791666666666667,
+        "micro_f1": 0.5791666666666667,
+        "source_f1": {
+          "cddm": 0.8250000000000001,
+          "plantexpertvqa": 0.3333333333333333
+        }
+      },
+      "candidate_zero_visual": {
+        "em": 0.125,
+        "macro_source_f1": 0.47500000000000003,
+        "micro_f1": 0.47500000000000003,
+        "source_f1": {
+          "cddm": 0.8250000000000001,
+          "plantexpertvqa": 0.125
+        }
+      },
+      "control_correct": {
+        "em": 0.125,
+        "macro_source_f1": 0.47500000000000003,
+        "micro_f1": 0.47500000000000003,
+        "source_f1": {
+          "cddm": 0.8250000000000001,
+          "plantexpertvqa": 0.125
+        }
+      },
+      "control_wrong_visual": {
+        "em": 0.125,
+        "macro_source_f1": 0.47500000000000003,
+        "micro_f1": 0.47500000000000003,
+        "source_f1": {
+          "cddm": 0.8250000000000001,
+          "plantexpertvqa": 0.125
+        }
+      },
+      "control_zero_visual": {
+        "em": 0.0625,
+        "macro_source_f1": 0.4140822784810127,
+        "micro_f1": 0.4140822784810127,
+        "source_f1": {
+          "cddm": 0.8250000000000001,
+          "plantexpertvqa": 0.0031645569620253164
+        }
+      },
+      "parent_correct": {
+        "em": 0.0625,
+        "macro_source_f1": 0.41250000000000003,
+        "micro_f1": 0.41250000000000003,
+        "source_f1": {
+          "cddm": 0.8250000000000001,
+          "plantexpertvqa": 0.0
+        }
+      }
+    },
+    "pilot_gate": {
+      "checks": {
+        "correct_beats_zero_and_wrong_ge_02": false,
+        "em_not_lower": false,
+        "f1_gain_both_ge_02": false,
+        "no_source_drop_over_02": true
+      },
+      "passed": false
+    },
+    "promote": false
+  },
+  "peak_reserved_bytes": 6958350336,
+  "promote": false,
+  "residual_learning_rate": 0.0003,
+  "seed": 20261035,
+  "source_commit": "5775a006fd65405d40a9491368594621fdfd052f",
+  "train_loss_aggregates": {
+    "candidate": {
+      "mean_auxiliary": 2.0833740234375,
+      "mean_ce": 0.9069122250293731
+    },
+    "control": {
+      "mean_auxiliary": 2.0929412841796875,
+      "mean_ce": 1.0596582090074662
+    }
+  },
+  "training": {
+    "candidate": {
+      "direct_visual_residual_l2": 2.3043552065375468,
+      "first_update_loss": 1.0617895424365997,
+      "last_update_loss": 0.6609593629837036,
+      "lora_changed": true,
+      "trainable_elements": 6002969
+    },
+    "control": {
+      "direct_visual_residual_l2": 0.0,
+      "first_update_loss": 1.0617895424365997,
+      "last_update_loss": 1.0096477419137955,
+      "lora_changed": true,
+      "trainable_elements": 5478681
+    }
+  }
+}

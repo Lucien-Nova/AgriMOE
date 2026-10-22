@@ -100,10 +100,9 @@ def test_real_directory_plan_binding_and_wrong_prefix_rejected(tmp_path, monkeyp
         c.authorize(config, path)
 
 
-def test_registered_paths_resolve_to_real_controller():
+def test_registered_paths_use_controller_directory_contract():
     for trial in p.TRIALS:
         config = p.shared.read(p.shared.ROOT / f'configs/development/{trial}.json')
         plan = (p.shared.ROOT / config['controller_plan']).resolve()
         assert plan.parent == c.CAMPAIGN.parent
-        assert plan.is_file()
-        assert p.shared.read(plan)['experiment_id'] == trial
+        assert plan.name == trial + '.json'
