@@ -1,0 +1,289 @@
+{
+  "actual_launcher_elapsed_seconds": 4597.959777270444,
+  "campaign_id": "research_campaign_20261022_v2",
+  "claim_sota": false,
+  "cpu_audit_pass_count": 8,
+  "decision": "RETAIN_EXPLORATORY_DIRECT_RESIDUAL_CANDIDATES_REQUIRE_MORE_SEEDS_AND_CONFIRMATION",
+  "direct_residual_full_gate_passes": 1,
+  "direct_residual_visual_gate_passes": 2,
+  "execution_enabled": false,
+  "independent_confirmation": false,
+  "integration": "PR17/18/19 separateDrafts;allrequiredCI mandatory,portable not substitute. No automaticmodelpromotion.",
+  "launcher_wall_not_gpu_active_time": true,
+  "pilot_pass_count": 1,
+  "promote": false,
+  "reserved_seconds": 57600,
+  "reserved_slots": 8,
+  "schema": "agrimoe.autoresearch.eight_trial_result.v1",
+  "scope": "Same64Train/16consumedparentseenTrainprobes;allseedsretained,fixedfinal128/originalscorer/prompt/generation/gates;noTest/Native/newdata/independentconfirmation",
+  "status": "CLOSED_EIGHT_AUDITED",
+  "trials": [
+    {
+      "audit_status": "CPU_AUDIT_PASS",
+      "audit_summary_sha256": "4f0176ca11f118c10a5341590a29b9a5fab4cf12772b923d0e9f5cc10642f083",
+      "candidate_em": 0.0625,
+      "candidate_f1": 0.4541666666666667,
+      "control_f1": 0.4541666666666667,
+      "correct_minus_wrong": 0.010416666666666685,
+      "correct_minus_zero": -0.0625,
+      "delta_vs_control": 0.0,
+      "elapsed_seconds": 630.8747648489662,
+      "experiment_id": "agrimoe_grounded_lora_20261022_seed20261024_v1",
+      "parent_f1": 0.41250000000000003,
+      "peak_reserved_bytes": 7373586432,
+      "pilot_gate": {
+        "checks": {
+          "correct_beats_zero_and_wrong_ge_02": false,
+          "em_not_lower": true,
+          "f1_gain_both_ge_02": false,
+          "no_source_drop_over_02": true
+        },
+        "passed": false
+      },
+      "result_summary": "experiment_results/grounded_lora_20261022_seed20261024_v1_summary.json",
+      "seed": 20261024,
+      "source_commit": "51c3136ea6299d832f9fef6fc8cd690ee10cd5b5",
+      "source_f1": {
+        "cddm": 0.8250000000000001,
+        "plantexpertvqa": 0.08333333333333333
+      },
+      "wrong_f1": 0.44375000000000003,
+      "zero_f1": 0.5166666666666667
+    },
+    {
+      "audit_status": "CPU_AUDIT_PASS",
+      "audit_summary_sha256": "52df65d73f26dfdf39f7dc66903c819e20744ec3d22275e92bd1445e5826885b",
+      "candidate_em": 0.125,
+      "candidate_f1": 0.47500000000000003,
+      "control_f1": 0.5166666666666667,
+      "correct_minus_wrong": 0.0,
+      "correct_minus_zero": 0.041666666666666685,
+      "delta_vs_control": -0.041666666666666685,
+      "elapsed_seconds": 635.9607610977255,
+      "experiment_id": "agrimoe_grounded_lora_20261022_seed20261025_v1",
+      "parent_f1": 0.41250000000000003,
+      "peak_reserved_bytes": 7386169344,
+      "pilot_gate": {
+        "checks": {
+          "correct_beats_zero_and_wrong_ge_02": false,
+          "em_not_lower": true,
+          "f1_gain_both_ge_02": false,
+          "no_source_drop_over_02": false
+        },
+        "passed": false
+      },
+      "result_summary": "experiment_results/grounded_lora_20261022_seed20261025_v1_summary.json",
+      "seed": 20261025,
+      "source_commit": "345f2accd770c242008888e69a8aba5d1af20403",
+      "source_f1": {
+        "cddm": 0.8250000000000001,
+        "plantexpertvqa": 0.125
+      },
+      "wrong_f1": 0.47500000000000003,
+      "zero_f1": 0.43333333333333335
+    },
+    {
+      "audit_status": "CPU_AUDIT_PASS",
+      "audit_summary_sha256": "d973048d11311a04d36c118f5e5819cea8c24a4d4e8fcfef4afd0d5ce2e058b2",
+      "candidate_em": 0.125,
+      "candidate_f1": 0.47500000000000003,
+      "control_f1": 0.47500000000000003,
+      "correct_minus_wrong": 0.0,
+      "correct_minus_zero": 0.0,
+      "delta_vs_control": 0.0,
+      "elapsed_seconds": 631.3089051120915,
+      "experiment_id": "agrimoe_grounded_lora_20261022_seed20261026_v1",
+      "parent_f1": 0.41250000000000003,
+      "peak_reserved_bytes": 7386169344,
+      "pilot_gate": {
+        "checks": {
+          "correct_beats_zero_and_wrong_ge_02": false,
+          "em_not_lower": true,
+          "f1_gain_both_ge_02": false,
+          "no_source_drop_over_02": true
+        },
+        "passed": false
+      },
+      "result_summary": "experiment_results/grounded_lora_20261022_seed20261026_v1_summary.json",
+      "seed": 20261026,
+      "source_commit": "2da005331533bcc0a83346fb1d8a455a7be37992",
+      "source_f1": {
+        "cddm": 0.8250000000000001,
+        "plantexpertvqa": 0.125
+      },
+      "wrong_f1": 0.47500000000000003,
+      "zero_f1": 0.47500000000000003
+    },
+    {
+      "audit_status": "CPU_AUDIT_PASS",
+      "audit_summary_sha256": "c9e3c281f8fa63db301878ff112aff330b2d5fbcf14eca5d48ad4cd32983d2d5",
+      "candidate_em": 0.125,
+      "candidate_f1": 0.47500000000000003,
+      "control_f1": 0.5375000000000001,
+      "correct_minus_wrong": 0.0,
+      "correct_minus_zero": 0.0,
+      "delta_vs_control": -0.06250000000000006,
+      "elapsed_seconds": 524.0558900390752,
+      "experiment_id": "agrimoe_visual_semantic_alignment_20261022_seed20261027_v2",
+      "parent_f1": 0.41250000000000003,
+      "peak_reserved_bytes": 7100956672,
+      "pilot_gate": {
+        "checks": {
+          "correct_beats_zero_and_wrong_ge_02": false,
+          "em_not_lower": false,
+          "f1_gain_both_ge_02": false,
+          "no_source_drop_over_02": false
+        },
+        "passed": false
+      },
+      "result_summary": "experiment_results/visual_semantic_alignment_20261022_seed20261027_v2_summary.json",
+      "seed": 20261027,
+      "source_commit": "284aa4986f47597dd56706aff10b6b0fbac5b7e4",
+      "source_f1": {
+        "cddm": 0.8250000000000001,
+        "plantexpertvqa": 0.125
+      },
+      "wrong_f1": 0.47500000000000003,
+      "zero_f1": 0.47500000000000003
+    },
+    {
+      "audit_status": "CPU_AUDIT_PASS",
+      "audit_summary_sha256": "4f10721bb983d9c14f294daeaaaf398880b52ff623ef9e559425875b4e0cd4a5",
+      "candidate_em": 0.125,
+      "candidate_f1": 0.47500000000000003,
+      "control_f1": 0.43333333333333335,
+      "correct_minus_wrong": 0.0,
+      "correct_minus_zero": 0.0,
+      "delta_vs_control": 0.041666666666666685,
+      "elapsed_seconds": 543.2999337171204,
+      "experiment_id": "agrimoe_visual_semantic_alignment_20261022_seed20261028_v2",
+      "parent_f1": 0.41250000000000003,
+      "peak_reserved_bytes": 6958350336,
+      "pilot_gate": {
+        "checks": {
+          "correct_beats_zero_and_wrong_ge_02": false,
+          "em_not_lower": true,
+          "f1_gain_both_ge_02": true,
+          "no_source_drop_over_02": true
+        },
+        "passed": false
+      },
+      "result_summary": "experiment_results/visual_semantic_alignment_20261022_seed20261028_v2_summary.json",
+      "seed": 20261028,
+      "source_commit": "96ab167d1ddad4684ccd7524820cae37fe8ecf20",
+      "source_f1": {
+        "cddm": 0.8250000000000001,
+        "plantexpertvqa": 0.125
+      },
+      "wrong_f1": 0.47500000000000003,
+      "zero_f1": 0.47500000000000003
+    },
+    {
+      "audit_status": "CPU_AUDIT_PASS",
+      "audit_summary_sha256": "5a52ca92ac9b0d6fea984e4a0638cca735f6f16397231a38b91e801c5c04181d",
+      "candidate_em": 0.1875,
+      "candidate_f1": 0.5375000000000001,
+      "control_f1": 0.5166666666666667,
+      "correct_minus_wrong": 0.0,
+      "correct_minus_zero": 0.0,
+      "delta_vs_control": 0.02083333333333337,
+      "elapsed_seconds": 562.7129001263529,
+      "experiment_id": "agrimoe_visual_semantic_alignment_20261022_seed20261029_v2",
+      "parent_f1": 0.41250000000000003,
+      "peak_reserved_bytes": 7100956672,
+      "pilot_gate": {
+        "checks": {
+          "correct_beats_zero_and_wrong_ge_02": false,
+          "em_not_lower": true,
+          "f1_gain_both_ge_02": true,
+          "no_source_drop_over_02": true
+        },
+        "passed": false
+      },
+      "result_summary": "experiment_results/visual_semantic_alignment_20261022_seed20261029_v2_summary.json",
+      "seed": 20261029,
+      "source_commit": "90845a393dc1ed68d23b786899c77e8e6f0f9254",
+      "source_f1": {
+        "cddm": 0.8250000000000001,
+        "plantexpertvqa": 0.25
+      },
+      "wrong_f1": 0.5375000000000001,
+      "zero_f1": 0.5375000000000001
+    },
+    {
+      "audit_status": "CPU_AUDIT_PASS",
+      "audit_summary_sha256": "bf04e04dc148756f0c68ff5f41572993e889815a6e36d8539fa9394d33078936",
+      "candidate_em": 0.0625,
+      "candidate_f1": 0.49583333333333335,
+      "control_f1": 0.48750000000000004,
+      "correct_minus_wrong": 0.020833333333333315,
+      "correct_minus_zero": 0.08333333333333331,
+      "delta_vs_control": 0.008333333333333304,
+      "elapsed_seconds": 528.8999058762565,
+      "experiment_id": "agrimoe_direct_visual_residual_20261022_seed20261030_v2",
+      "parent_f1": 0.41250000000000003,
+      "peak_reserved_bytes": 6958350336,
+      "pilot_gate": {
+        "checks": {
+          "correct_beats_zero_and_wrong_ge_02": true,
+          "em_not_lower": false,
+          "f1_gain_both_ge_02": false,
+          "no_source_drop_over_02": false
+        },
+        "passed": false
+      },
+      "result_summary": "experiment_results/direct_visual_residual_20261022_seed20261030_v2_summary.json",
+      "seed": 20261030,
+      "source_commit": "8a168c7f8bc35bcc266565bb5fc88e8b312a3bd7",
+      "source_f1": {
+        "cddm": 0.8250000000000001,
+        "plantexpertvqa": 0.16666666666666666
+      },
+      "wrong_f1": 0.47500000000000003,
+      "zero_f1": 0.41250000000000003
+    },
+    {
+      "audit_status": "CPU_AUDIT_PASS",
+      "audit_summary_sha256": "d7ca765f18229624e85659325e835a7144b8c8f7e5cb786f3bf28d582133f519",
+      "candidate_em": 0.1875,
+      "candidate_f1": 0.4948412698412699,
+      "control_f1": 0.43750000000000006,
+      "correct_minus_wrong": 0.08234126984126988,
+      "correct_minus_zero": 0.07638888888888895,
+      "delta_vs_control": 0.05734126984126986,
+      "elapsed_seconds": 540.8467164528556,
+      "experiment_id": "agrimoe_direct_visual_residual_20261022_seed20261031_v2",
+      "parent_f1": 0.41250000000000003,
+      "peak_reserved_bytes": 7100956672,
+      "pilot_gate": {
+        "checks": {
+          "correct_beats_zero_and_wrong_ge_02": true,
+          "em_not_lower": true,
+          "f1_gain_both_ge_02": true,
+          "no_source_drop_over_02": true
+        },
+        "passed": true
+      },
+      "result_summary": "experiment_results/direct_visual_residual_20261022_seed20261031_v2_summary.json",
+      "seed": 20261031,
+      "source_commit": "d1d27f641fdf710711680b5a7b9b0b8d95147383",
+      "source_f1": {
+        "cddm": 0.8750000000000001,
+        "plantexpertvqa": 0.11468253968253968
+      },
+      "wrong_f1": 0.41250000000000003,
+      "zero_f1": 0.41845238095238096
+    }
+  ],
+  "verification": {
+    "closed_campaign_authorization_rejected": true,
+    "complete_ci_pass": false,
+    "historical_asset_tests_separated": 52,
+    "isolated_portable_passed": 4687,
+    "isolated_portable_skipped": 6,
+    "own_model_workers_after_final_audit": 0,
+    "protected_qwen_bridge_sha256": "7111b0e424b39deb89165d391cfbfd256ddcee911d638544ab54f3ab4feb9651",
+    "related_cpu_seconds": 15.2,
+    "related_cpu_tests_passed": 30
+  }
+}
