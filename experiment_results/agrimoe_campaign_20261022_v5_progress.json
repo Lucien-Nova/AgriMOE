@@ -1,14 +1,15 @@
 {
   "schema": "agrimoe.campaign_progress.v2",
   "campaign_id": "research_campaign_20261022_v5",
-  "status": "PAUSED_RESOURCE_CONFLICT_NO_GPU_RETRY",
+  "status": "EXHAUSTED_8_OF_8",
   "budget": {
     "maximum_opportunities": 8,
-    "used_opportunities": 5,
-    "remaining_opportunities": 3,
+    "used_opportunities": 8,
+    "remaining_opportunities": 0,
     "reserved_seconds_total": 57600,
     "reserved_seconds_remaining": 21600,
-    "automatic_retries": 0
+    "automatic_retries": 0,
+    "remaining_reserved_seconds": 0
   },
   "trials": [
     {
@@ -37,6 +38,22 @@
       "id": "agrimoe_native_baseline_qwen7b_20261024_v1",
       "status": "failed_foreign_gpu_oom",
       "charged": true
+    },
+    {
+      "id": "agrimoe_native_baseline_qwen7b_gpu0_20261024_v2",
+      "status": "completed_exploratory",
+      "primary_macro_dataset_task": 0.221765967908462,
+      "primary_micro": 0.22103831837714974
+    },
+    {
+      "id": "agrimoe_native_baseline_llava_20261024_v1",
+      "status": "failed_duplicate_image_marker"
+    },
+    {
+      "id": "agrimoe_native_baseline_llava_20261024_v2",
+      "status": "completed_exploratory",
+      "primary_macro_dataset_task": 0.16915019407210327,
+      "primary_micro": 0.17000634143289073
     }
   ],
   "current_gpu4": {
@@ -55,5 +72,5 @@
   "sealed_test_native_accessed": false,
   "sota_claim": false,
   "execution_enabled": false,
-  "next_gate": "GPU4 resource release and separately registered fixed trial; no automatic retry"
+  "next_gate": "Campaign exhausted; new user authorization required for any new campaign"
 }
