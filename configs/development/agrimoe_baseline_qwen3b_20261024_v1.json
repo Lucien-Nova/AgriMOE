@@ -527,5 +527,10 @@
     "independent_confirmation": false,
     "min_new_tokens": 2,
     "reference_passed_to_model": false
+  },
+  "experiment_id": "agrimoe_native_baseline_qwen3b_20261024_v1",
+  "controller_plan": "../autoresearch/plans/agrimoe_native_baseline_qwen3b_20261024_v1.json",
+  "resource": {
+    "gpu_uuid": "GPU-a680361b-b871-e0f3-0e03-2e317749d1b6"
   }
 }
