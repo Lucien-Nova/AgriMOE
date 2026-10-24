@@ -1,0 +1,59 @@
+{
+  "schema": "agrimoe.campaign_progress.v2",
+  "campaign_id": "research_campaign_20261022_v5",
+  "status": "PAUSED_RESOURCE_CONFLICT_NO_GPU_RETRY",
+  "budget": {
+    "maximum_opportunities": 8,
+    "used_opportunities": 5,
+    "remaining_opportunities": 3,
+    "reserved_seconds_total": 57600,
+    "reserved_seconds_remaining": 21600,
+    "automatic_retries": 0
+  },
+  "trials": [
+    {
+      "id": "agrimoe_expanded_contract_20261022_v1",
+      "status": "failed_integrity_guard",
+      "charged": true
+    },
+    {
+      "id": "agrimoe_expanded_contract_20261023_v2",
+      "status": "cpu_audit_pass_integrity_only",
+      "charged": true
+    },
+    {
+      "id": "agrimoe_native_baseline_qwen3b_20261024_v1",
+      "status": "failed_timeout_speed",
+      "charged": true
+    },
+    {
+      "id": "agrimoe_native_baseline_qwen3b_subset_20261024_v2",
+      "status": "completed_exploratory",
+      "charged": true,
+      "primary_macro_dataset_task": 0.19500612149340793,
+      "primary_micro": 0.19518696538426483
+    },
+    {
+      "id": "agrimoe_native_baseline_qwen7b_20261024_v1",
+      "status": "failed_foreign_gpu_oom",
+      "charged": true
+    }
+  ],
+  "current_gpu4": {
+    "uuid": "GPU-a680361b-b871-e0f3-0e03-2e317749d1b6",
+    "free_mib": 8575,
+    "foreign_pid": 2729397,
+    "foreign_memory_mib": 36914
+  },
+  "cpu_tests": {
+    "related_passed": 23,
+    "portable_passed": 4751,
+    "portable_skipped": 1,
+    "portable_deselected": 52,
+    "portable_elapsed_seconds": 156.96
+  },
+  "sealed_test_native_accessed": false,
+  "sota_claim": false,
+  "execution_enabled": false,
+  "next_gate": "GPU4 resource release and separately registered fixed trial; no automatic retry"
+}
