@@ -1,0 +1,33 @@
+{
+  "schema": "agrimoe.native_baseline_failure.v2",
+  "experiment_id": "agrimoe_native_baseline_qwen7b_20261024_v1",
+  "status": "FAILED_RESOURCE_CONFLICT_OOM",
+  "model": "qwen2_5_vl_7b_instruct",
+  "sample_count": 192,
+  "completed_before_failure": 0,
+  "parameter_updates": 0,
+  "performance_metrics_valid": false,
+  "independent_confirmation": false,
+  "sealed_test_native_accessed": false,
+  "automatic_retry": false,
+  "reason": "GPU4 had a foreign process occupying 36890 MiB; Qwen7B load OOMed. Foreign process was not modified. No model-quality conclusion.",
+  "foreign_process_observed": {
+    "pid": 2729397,
+    "gpu_uuid": "GPU-a680361b-b871-e0f3-0e03-2e317749d1b6",
+    "used_memory_mib": 36890,
+    "command_class": "/home/zj/.../hold.py"
+  },
+  "elapsed_seconds": 39.513840411324054,
+  "reserved_seconds": 7200,
+  "budget": {
+    "used_opportunities": 5,
+    "remaining_opportunities": 3,
+    "remaining_reserved_seconds": 21600
+  },
+  "evidence_sha256": {
+    "outputs/agrimoe_baseline_qwen7b_20261024_v1/qwen2_5_vl_7b_instruct/state.json": "9a1c725919e95c5b3db1d65ee079615e57fd8b2bc073cc98233fd8b54cd52004",
+    "outputs/agrimoe_baseline_qwen7b_20261024_v1/qwen2_5_vl_7b_instruct/identity.json": "0bfb4a9875e383adef935221c42bb5ac74a505d916d6c3ad5de341c96f5ba8e8",
+    "outputs/agrimoe_campaign_budget_research_campaign_20261022_v5/agrimoe_native_baseline_qwen7b_20261024_v1.completion.json": "85a941c09dd001d0ab6d8ead42f9c94aeaff61ed91a87d21f2ca3c3eeaba63dd"
+  },
+  "claim_sota": false
+}
