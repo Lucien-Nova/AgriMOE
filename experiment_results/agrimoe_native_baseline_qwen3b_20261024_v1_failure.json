@@ -1,0 +1,26 @@
+{
+  "schema": "agrimoe.native_baseline_failure.v1",
+  "experiment_id": "agrimoe_native_baseline_qwen3b_20261024_v1",
+  "status": "FAILED_BUDGET_SPEED_NO_COMPLETE_METRIC",
+  "sample_count_registered": 4683,
+  "completed_before_stop": 75,
+  "parameter_updates": 0,
+  "performance_metrics_valid": false,
+  "independent_confirmation": false,
+  "sealed_test_native_accessed": false,
+  "automatic_retry": false,
+  "reason": "Full 4683 Development cohort could not fit the fixed 7200-second reservation at observed native generation rate; partial predictions are not scored or reused.",
+  "elapsed_seconds": 155.51560963271186,
+  "reserved_seconds": 7200,
+  "budget": {
+    "used_opportunities": 3,
+    "remaining_opportunities": 5,
+    "remaining_reserved_seconds": 36000
+  },
+  "evidence_sha256": {
+    "outputs/agrimoe_baseline_qwen3b_20261024_v1/qwen2_5_vl_3b_instruct/state.json": "2a9c1d328882251197681554bd15a164e9a89fa14879a1c95abe53b7ef01f05b",
+    "outputs/agrimoe_baseline_qwen3b_20261024_v1/qwen2_5_vl_3b_instruct/identity.json": "d440777cfb92160d3c143ce41954e5ff2eab386f3132e726be981c62f8c00ec3",
+    "outputs/agrimoe_campaign_budget_research_campaign_20261022_v5/agrimoe_native_baseline_qwen3b_20261024_v1.completion.json": "920603bd98434261653f6bbeb4a00742a6ed2d69b91b593d91ffd8ef50a5c57a"
+  },
+  "claim_sota": false
+}
