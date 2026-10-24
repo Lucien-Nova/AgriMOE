@@ -1,0 +1,60 @@
+{
+  "schema": "agrimoe.native_baseline_aggregate.v1",
+  "experiment_id": "agrimoe_native_baseline_qwen3b_subset_20261024_v2",
+  "model": "qwen2_5_vl_3b_instruct",
+  "status": "COMPLETED_EXPLORATORY_DEVELOPMENT",
+  "sample_count": 192,
+  "parameter_updates": 0,
+  "elapsed_seconds": 111.84946090402082,
+  "primary": {
+    "macro_dataset_task": 0.19500612149340793,
+    "macro_answer_mode": 0.15729344713051358,
+    "micro": 0.19518696538426483
+  },
+  "dataset_task_primary": {
+    "AgroInstruct::visual_description": 0.1849598856663286,
+    "CDDM::diagnostic_reasoning": 0.29751278480056065,
+    "CDDM::disease_identification": 0.1094114219114219,
+    "CDDM::health_assessment": 0.16231298657769247,
+    "CDDM::plant_identification": 0.2555555555555556,
+    "CDDM::visual_description": 0.14138647547738456,
+    "CDDM::visual_symptom_analysis": 0.09319223911822377,
+    "EarthVQA::geographic_context": 0.5454545454545454,
+    "EarthVQA::land_cover_description": 0.0,
+    "EarthVQA::land_cover_presence": 0.45454545454545453,
+    "EarthVQA::spatial_relation": 0.0,
+    "PlantExpertVQA::diagnostic_reasoning": 0.10179213504506741,
+    "PlantExpertVQA::disease_identification": 0.035573602303092325,
+    "PlantExpertVQA::health_assessment": 0.2727272727272727,
+    "PlantExpertVQA::plant_identification": 0.2727272727272727,
+    "PlantExpertVQA::visual_description": 0.03220022401840583,
+    "PlantExpertVQA::visual_symptom_analysis": 0.35575220945965647
+  },
+  "answer_mode_primary": {
+    "generation": 0.16250712185538765,
+    "numeric": 0.0,
+    "numeric_range": 0.2,
+    "short": 0.26666666666666666
+  },
+  "dataset_primary": {
+    "AgroInstruct": 0.1849598856663286,
+    "CDDM": 0.17825541209563514,
+    "EarthVQA": 0.25,
+    "PlantExpertVQA": 0.17846211938012796
+  },
+  "reference_passed_to_model": false,
+  "independent_confirmation": false,
+  "sealed_test_native_accessed": false,
+  "claim_sota": false,
+  "promotion": false,
+  "budget": {
+    "used_opportunities": 4,
+    "remaining_opportunities": 4,
+    "remaining_reserved_seconds": 28800
+  },
+  "evidence_sha256": {
+    "outputs/agrimoe_baseline_qwen3b_subset_20261024_v2/qwen2_5_vl_3b_instruct/result.json": "4b735e91b2e8a2263ae8e12caa9139b0058d5877751dbf3d99dd2a053ab2c8b5",
+    "outputs/agrimoe_baseline_qwen3b_subset_20261024_v2/qwen2_5_vl_3b_instruct/completion.json": "46df0068f1fd264fe523243402fe7b155c9cdda6c2d380f68797cd117f25e455",
+    "outputs/agrimoe_campaign_budget_research_campaign_20261022_v5/agrimoe_native_baseline_qwen3b_subset_20261024_v2.completion.json": "d863d0b34a0b6368e4c17e4becacc653e1bc6fbaa99b40e628b6c66e8bde96ca"
+  }
+}
