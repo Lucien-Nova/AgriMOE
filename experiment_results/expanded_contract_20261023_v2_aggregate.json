@@ -1,0 +1,49 @@
+{
+  "schema": "agrimoe.expanded_contract_v2_aggregate.v1",
+  "experiment_id": "agrimoe_expanded_contract_20261023_v2",
+  "status": "CPU_AUDIT_PASS_INTEGRITY_ONLY",
+  "performance_scoring_performed": false,
+  "promotion": false,
+  "claim_sota": false,
+  "sealed_test_native_accessed": false,
+  "counts": {
+    "optimizer_updates": 16,
+    "backward_calls": 64,
+    "generation_requests": 84,
+    "training_target_receipts_verified": 64,
+    "semantic_receipts_verified": 64,
+    "visual_receipts_verified": 148
+  },
+  "runtime": {
+    "elapsed_seconds": 384.6250670957379,
+    "reserved_seconds": 7200,
+    "source_commit": "26d9756e4167c93f72de356700f4be594b227d35",
+    "controller_commit": "84ed3ebb246c7f55a57953eb7a4ae37601ee22e6",
+    "config_sha256": "e6b8484643bb91c0c3230562babc5db71eabe2c287ccf1ac72f2946b8410fd2f"
+  },
+  "arms": {
+    "control": {
+      "trainable_elements": 5478681,
+      "residual_l2": 0.0
+    },
+    "candidate": {
+      "trainable_elements": 6002969,
+      "residual_l2": 2.4285720288094543
+    }
+  },
+  "integrity": "PASS",
+  "independent_confirmation": false,
+  "limitation": "CPU receipts and sealed banks, not independent GPU weight replay; no performance metric.",
+  "budget": {
+    "used_opportunities": 2,
+    "remaining_opportunities": 6,
+    "remaining_reserved_seconds": 43200,
+    "automatic_retry": false
+  },
+  "evidence_sha256": {
+    "outputs/agrimoe_expanded_contract_20261023_v2/audit_summary.json": "0a1ae5982bd19fdaa298d73f5d50f09177e1ac68ca8d79f670b57a43fd477faf",
+    "outputs/agrimoe_expanded_contract_20261023_v2/provenance.json": "541262a7f37c65ef0db7d22cbf2585d6e97ed31e56cda61c359cb732ccd811cd",
+    "outputs/agrimoe_expanded_contract_20261023_v2/measurement_seal.json": "f4542dbd0a50ed95ceae7043f34935ccc57ae8d3041a14cfb625fb6c741866cd",
+    "outputs/agrimoe_campaign_budget_research_campaign_20261022_v5/agrimoe_expanded_contract_20261023_v2.completion.json": "4e5edd1fb96bf6bc25ccd79750cd76d76b98584d911c957882e355a6d26e03e1"
+  }
+}
