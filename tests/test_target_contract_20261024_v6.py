@@ -242,7 +242,7 @@ def test_first_contract_gate(tmp_path, monkeypatch):
             "first_trial_contract_passed": False,
         },
     )
-    with pytest.raises(ValueError, match="First contract"):
+    with pytest.raises(ValueError, match="Continuation"):
         c.authorize(config, configfile)
 
 

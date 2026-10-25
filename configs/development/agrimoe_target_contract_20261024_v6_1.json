@@ -64,7 +64,7 @@
     "require_no_compute_apps": false
   },
   "schema": "agrimoe.target_contract_train64.v2",
-  "source_tree_sha256": "14dcd9679296b5ef8da624888b78ba95ded63a6505535516de69489cb6159184",
+  "source_tree_sha256": "177e0282611548d5f22582e94038287dba105d5c84235365b83ea6f431a9d2b9",
   "training": {
     "accumulation": 4,
     "betas": [

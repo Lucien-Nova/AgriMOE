@@ -42,7 +42,7 @@ def authorize(config, path):
         "Device unapproved",
     )
     if config["experiment_id"] != campaign["first_trial_id"]:
-        require(campaign.get("first_trial_contract_passed") is True, "First contract audit required")
+        require(campaign.get("continuation_authorized_by_user") is True, "Continuation not explicitly authorized")
     plan = (ROOT / config["controller_plan"]).resolve()
     require(plan.parent == CAMPAIGN.parent, "Plan escaped")
     trial = read(plan)

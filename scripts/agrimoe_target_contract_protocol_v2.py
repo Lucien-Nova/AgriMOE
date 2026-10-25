@@ -2,7 +2,7 @@
 
 from scripts import agrimoe_bounded_checkpoint_v8 as shared
 
-TRIAL = "agrimoe_target_contract_20261024_v6_1"
+TRIALS = {f"agrimoe_target_contract_20261024_v6_{i}" for i in range(1, 9)}
 TRAINING = {
     "updates_per_arm": 16,
     "max_answer_tokens": 256,
@@ -54,8 +54,9 @@ SEALED = (
 
 def validate(config, ready=False):
     out = shared.validate_common(
-        config, TRIAL, "agrimoe.target_contract_train64.v2", ready
+        config, config["experiment_id"], "agrimoe.target_contract_train64.v2", ready
     )
+    shared.require(config["experiment_id"] in TRIALS, "Registered v6 target-contract trial")
     shared.require(
         set(config)
         == {
