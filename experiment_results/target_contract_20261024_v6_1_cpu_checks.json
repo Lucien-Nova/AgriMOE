@@ -1,0 +1,12 @@
+{
+  "config_sha256": "076ecd9e8727b34d2502b8a0f61a39b6bb0c968ca3ed3d4c8e45b1bec111d1fe",
+  "controller_plan_sha256": "f44e75eaf9cb400c9b7df722fdbc85f90f26c0db419dcb2ec69a0e7b0872f77a",
+  "data_scope": "64 Train /16 consumed parent-seen Train-derived probes",
+  "dependency_installations": 0,
+  "gpu_model_calls": 0,
+  "registered_asset_hashes_verified": 22,
+  "related_tests_passed": 16,
+  "source_tree_sha256": "14dcd9679296b5ef8da624888b78ba95ded63a6505535516de69489cb6159184",
+  "status": "CPU_PREFLIGHT_PASS",
+  "test_native_accessed": false
+}
