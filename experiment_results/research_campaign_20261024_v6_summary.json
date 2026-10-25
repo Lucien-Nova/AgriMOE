@@ -1,0 +1,102 @@
+{
+  "schema": "agrimoe.research_campaign.v6_summary.v1",
+  "campaign_id": "research_campaign_20261024_v6",
+  "status": "EXHAUSTED_8_OF_8",
+  "slots_used": 8,
+  "remaining_opportunities": 0,
+  "reserved_seconds_total": 57600,
+  "test_native_accessed": false,
+  "native_references_read": false,
+  "claim_sota": false,
+  "promotion": false,
+  "scope": "Corrected target-contract repeated as independently registered integrity trials on original64 Train /16 consumed parent-seen Train-derived probes; no independent confirmation.",
+  "trials": [
+    {
+      "experiment_id": "agrimoe_target_contract_20261024_v6_1",
+      "charged": true,
+      "test_native_accessed": false,
+      "status": "failed_launcher_receipt",
+      "audit_status": "NOT_RUN",
+      "reason": "launcher session interrupted after worker seal before completion receipt",
+      "audit_summary_present": false
+    },
+    {
+      "experiment_id": "agrimoe_target_contract_20261024_v6_2",
+      "charged": true,
+      "test_native_accessed": false,
+      "status": "completed",
+      "audit_status": "CPU_AUDIT_PASS",
+      "elapsed_seconds": 369.4985703919083,
+      "audit_summary_sha256": "22cfe8ceab77c4d91f6ff406ad4a36183ad058d7ed4a349ff4774c484b7171e9",
+      "contract_gate_passed": true,
+      "performance_scoring": false
+    },
+    {
+      "experiment_id": "agrimoe_target_contract_20261024_v6_3",
+      "charged": true,
+      "test_native_accessed": false,
+      "status": "completed",
+      "audit_status": "CPU_AUDIT_PASS",
+      "elapsed_seconds": 828.5096405320801,
+      "audit_summary_sha256": "23bb3107de8c0b85f28c0ae8cd11d01cf820180122fe8c1722bf847b11c88a13",
+      "contract_gate_passed": true,
+      "performance_scoring": false
+    },
+    {
+      "experiment_id": "agrimoe_target_contract_20261024_v6_4",
+      "charged": true,
+      "test_native_accessed": false,
+      "status": "completed",
+      "audit_status": "CPU_AUDIT_PASS",
+      "elapsed_seconds": 370.11968768620864,
+      "audit_summary_sha256": "7a3bb3145ac0f4d8c6f256f256dfcbe98bd62fbe29d53e73ac5ce600f27a2393",
+      "contract_gate_passed": true,
+      "performance_scoring": false
+    },
+    {
+      "experiment_id": "agrimoe_target_contract_20261024_v6_5",
+      "charged": true,
+      "test_native_accessed": false,
+      "status": "completed",
+      "audit_status": "CPU_AUDIT_PASS",
+      "elapsed_seconds": 361.34050472127274,
+      "audit_summary_sha256": "75e29813bf10268350efcf1f84fa7b30e3fac544488b31fa236a9fe78c7d8f85",
+      "contract_gate_passed": true,
+      "performance_scoring": false
+    },
+    {
+      "experiment_id": "agrimoe_target_contract_20261024_v6_6",
+      "charged": true,
+      "test_native_accessed": false,
+      "status": "completed",
+      "audit_status": "CPU_AUDIT_PASS",
+      "elapsed_seconds": 364.70220453711227,
+      "audit_summary_sha256": "3ccea0d066cb781ebf1eb4c211ba0bef05fea5e1308c75629c3b79c03bd21f8f",
+      "contract_gate_passed": true,
+      "performance_scoring": false
+    },
+    {
+      "experiment_id": "agrimoe_target_contract_20261024_v6_7",
+      "charged": true,
+      "test_native_accessed": false,
+      "status": "completed",
+      "audit_status": "CPU_AUDIT_PASS",
+      "elapsed_seconds": 397.7574482439086,
+      "audit_summary_sha256": "caad9b27873e3badc199d59616025bcd8f9bd47dcb2a589e3dacf06cc34a527c",
+      "contract_gate_passed": true,
+      "performance_scoring": false
+    },
+    {
+      "experiment_id": "agrimoe_target_contract_20261024_v6_8",
+      "charged": true,
+      "test_native_accessed": false,
+      "status": "completed",
+      "audit_status": "CPU_AUDIT_PASS",
+      "elapsed_seconds": 467.179613746237,
+      "audit_summary_sha256": "96c418af0afd18909ab8455335e66c71347c97795f8c4891f763d53914a66784",
+      "contract_gate_passed": true,
+      "performance_scoring": false
+    }
+  ],
+  "decision": "Campaign exhausted; v6-1 launcher failure retained, v6-2 through v6-8 CPU_AUDIT_PASS. No automatic retry, no further GPU work without a new user authorization and registration."
+}

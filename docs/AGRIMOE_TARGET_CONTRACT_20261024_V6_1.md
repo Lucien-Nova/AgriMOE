@@ -34,3 +34,9 @@ CUDA_VISIBLE_DEVICES='' /home/remote/anaconda3/envs/GFM/bin/python -m scripts.tr
 正式 run/audit 命令以及 SHA 绑定见 `../autoresearch/plans/target_contract_20261024_v6_1.json`。
 首次模型执行前提交两仓库源码/注册，launcher 记录两 commit、源码/注册/计划/campaign/预约 SHA。
 仅保存聚合结果和审计摘要到 Git，预测、references、逐步报告和小权重留在本地忽略目录。
+
+## 最终关闭
+
+v6-1 的 worker 已封存全部测量，但 launcher 在写 completion receipt 前被会话中断，按失败保留并计费；没有伪造成功 receipt，也没有重跑原 ID。用户随后明确要求用完八次，因此 v6-2 至 v6-8 以独立 ID 重新注册，全部完成并通过 CPU_AUDIT_PASS。
+
+汇总：`experiment_results/research_campaign_20261024_v6_summary.json`。campaign 已关闭，执行开关为 false；没有后台 worker、没有 Test/Native 访问，也没有晋级或 SOTA 声明。
