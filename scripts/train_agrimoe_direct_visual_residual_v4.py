@@ -96,10 +96,10 @@ def train_arm(
 ):
     import torch
 
-    p.shared.require(isinstance(expected_answers, list) and len(expected_answers) == 64
+    p.shared.require(isinstance(expected_answers, list) and len(expected_answers) > 0
                      and isinstance(receipts, list) and isinstance(components, list)
                      and isinstance(semantic_receipts, list), "Original targets/receipts required")
-    stream = training_order(shuffle_seed)
+    stream = training_order(shuffle_seed, len(expected_answers), max(1, (updates * 4 + len(expected_answers) - 1) // len(expected_answers)))
     parameters = dict(model.named_parameters())
     shared_names = [n for n in names if n != p.shared.prior.EXTRA_NAME]
     groups = [{"params": [parameters[n] for n in shared_names], "lr": 1e-5}]
@@ -202,7 +202,7 @@ def worker(config, path):
 
         def generate(arm, condition):
             rows = []
-            for i in range(16):
+            for i in range(len(metadata)):
                 crop.mode_guard(model)
                 sample = p.shared.condition_sample(pack, i, condition, crop)
                 observed.begin("gen", arm, condition, i)

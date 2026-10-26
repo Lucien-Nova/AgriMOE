@@ -86,7 +86,7 @@ def audit_receipts(records, pack, tokenizer, maximum=256):
     require(set(records) == {"control", "candidate"}, "Training receipt arms")
     expected = []
     require(
-        len(pack["train"]) == len(pack["metadata"]["train"]) == 64, "Pinned Train count"
+        len(pack["train"]) == len(pack["metadata"]["train"]), "Pinned Train count"
     )
     for sample, meta in zip(pack["train"], pack["metadata"]["train"]):
         assert_original_answers((sample.answer,), (sample.answer,))

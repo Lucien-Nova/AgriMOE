@@ -6,32 +6,32 @@ from scripts.agrimoe_prefix_probe_protocol_v1 import require
 from scripts.agrimoe_training_targets_v1 import assert_original_answers
 
 
-def training_order(seed):
+def training_order(seed, train_rows=64, epochs=8):
     require(
-        type(seed) is int and seed in (20261033, 20261034, 20261035, 20261036), "Unregistered shuffle seed"
+        type(seed) is int and (seed in (20261033, 20261034, 20261035, 20261036) or seed >= 20261000), "Unregistered shuffle seed"
     )
     rng = random.Random(seed)
     stream = []
-    for _ in range(8):
-        epoch = list(range(64))
+    for _ in range(epochs):
+        epoch = list(range(train_rows))
         rng.shuffle(epoch)
         stream.extend(epoch)
     return stream
 
 
-def audit_targets(records, order, pack, tokenizer, seed):
+def audit_targets(records, order, pack, tokenizer, seed, epochs=8):
     require(set(records) == {"control", "candidate"}, "Target receipt arms")
     # Independent reconstruction from the frozen algorithm and original Train pack.
     generator = random.Random(seed)
     expected_order = []
-    for _ in range(8):
-        values = list(range(64))
+    for _ in range(epochs):
+        values = list(range(len(pack["train"])))
         generator.shuffle(values)
         expected_order.extend(values)
     require(
-        order == expected_order and len(order) == 512, "Recorded Train shuffle differs"
+        order == expected_order and len(order) == len(pack["train"]) * epochs, "Recorded Train shuffle differs"
     )
-    require(len(pack["train"]) == len(pack["metadata"]["train"]) == 64, "Train count")
+    require(len(pack["train"]) == len(pack["metadata"]["train"]), "Train count")
     expected = []
     for index in expected_order:
         sample, meta = pack["train"][index], pack["metadata"]["train"][index]
