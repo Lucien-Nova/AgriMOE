@@ -60,14 +60,14 @@ def check_reports(reports, names, states, updates=128):
         )
 
 
-def expected_trace():
-    rows = [("gen", "parent", "correct", i) for i in range(16)]
+def expected_trace(train_rows=64, probe_rows=16, updates=128):
+    rows = [("gen", "parent", "correct", i) for i in range(probe_rows)]
     for arm in ("control", "candidate"):
-        rows += [("train", arm, "correct", i) for i in range(512)]
+        rows += [("train", arm, "correct", i) for i in range(train_rows * 8)]
         rows += [
             ("gen", arm, c, i)
             for c in ("correct", "zero_visual", "wrong_visual")
-            for i in range(16)
+            for i in range(probe_rows)
         ]
     return rows
 
