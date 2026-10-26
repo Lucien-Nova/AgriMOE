@@ -1,0 +1,36 @@
+{
+  "schema": "agrimoe.full_training_readiness.v1",
+  "status": "STAGE_A_DATA_READY_STAGE_B_CONFIRMATION_BLOCKED",
+  "proposed_recipe": "agrimoe_direct_residual_replicate_20261022_seed20261034_v4",
+  "recipe_evidence": "experiment_results/agrimoe_direct_residual_replicate_20261022_seed20261034_v4_summary.json",
+  "stage_a": {
+    "train_pack": "outputs/agrimoe_expanded_residual_pack_20261022_v1/pack.pt",
+    "train_count": 512,
+    "development_count": 192,
+    "development_previously_consumed": true,
+    "independent_confirmation": false,
+    "pack_sha256": "89f7f9acf493ee3bccf25331a39f6f78e7f9dd9109ad8e517adb6f9e1886263a",
+    "planned_seeds": [
+      20261041,
+      20261042,
+      20261043
+    ],
+    "planned_residual_learning_rate": 0.001,
+    "planned_shared_learning_rate": 1e-05
+  },
+  "stage_b": {
+    "formal_train_count": 23999,
+    "formal_development_count": 2283,
+    "known_development_records": 4867,
+    "independent_confirmation_eligible": false,
+    "reason": "ALL_KNOWN_DEVELOPMENT_PREVIOUSLY_CONSUMED",
+    "required_next_asset": "new provenance and hash-pinned confirmation manifest outside consumed Development/Test/Native"
+  },
+  "scope": {
+    "test_native_accessed": false,
+    "native_references_read": false,
+    "model_forwards": 0,
+    "gpu_training_started": false
+  },
+  "decision": "Do not start full-scale training or formal evaluation until the new confirmation provenance is independently audited. Stage A needs a new registered 512-row runner before GPU execution."
+}
