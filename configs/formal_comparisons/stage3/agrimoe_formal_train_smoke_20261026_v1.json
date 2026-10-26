@@ -1,0 +1,17 @@
+{
+  "schema": "agrimoe.formal_train_smoke.registration.v1",
+  "experiment_id": "agrimoe_formal_train_smoke_20261026_v1",
+  "script": "scripts/agrimoe_formal_train_smoke_20261026.py",
+  "cache": "outputs/stage3_agrimoe_track_b_formal_v1/train_calibration_cache.pt",
+  "cache_partition": "train",
+  "formal_train_count": 23999,
+  "smoke_train_rows": 4,
+  "updates": 2,
+  "seed": 20261051,
+  "resource": {"gpu_index": 0, "gpu_uuid": "GPU-cda6fe81-63da-c256-362d-226bd355b6e1", "max_reserved_gib": 20},
+  "forbidden_partitions": ["calibration", "Development", "Test", "Native"],
+  "development_is_consumed": true,
+  "independent_confirmation": false,
+  "execution_enabled": true,
+  "output_dir": "outputs/agrimoe_formal_train_smoke_20261026_v1"
+}
