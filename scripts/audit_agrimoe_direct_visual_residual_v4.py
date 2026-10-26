@@ -61,9 +61,13 @@ def check_reports(reports, names, states, updates=128):
 
 
 def expected_trace(train_rows=64, probe_rows=16, updates=128):
+    p.shared.require(
+        all(type(v) is int and v > 0 for v in (train_rows, probe_rows, updates)),
+        "Trace dimensions",
+    )
     rows = [("gen", "parent", "correct", i) for i in range(probe_rows)]
     for arm in ("control", "candidate"):
-        rows += [("train", arm, "correct", i) for i in range(train_rows * 8)]
+        rows += [("train", arm, "correct", i) for i in range(updates * 4)]
         rows += [
             ("gen", arm, c, i)
             for c in ("correct", "zero_visual", "wrong_visual")

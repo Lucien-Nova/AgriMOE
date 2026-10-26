@@ -1,4 +1,4 @@
-"""Explicit persistent-AdamW step auditing for a fixed four-micro update."""
+"""Explicit persistent-AdamW step auditing with an explicit micro-batch count per update."""
 
 from __future__ import annotations
 
@@ -48,20 +48,22 @@ class AccumulatedStepAudit:
                 raise ValueError("Persistent optimizer step state changed/reset")
         return parameters, optimized
 
-    def step(self, losses):
+    def step(self, losses, micro_count=4):
+        if type(micro_count) is not int or micro_count <= 0:
+            raise ValueError("Positive micro count required")
         parameters, optimized = self._guard()
         for p in parameters.values():
             p.grad = None
         values = []
         for loss in losses():
-            if len(values) >= 4:
+            if len(values) >= micro_count:
                 raise ValueError("Micro/backward budget exceeded")
             if loss.ndim != 0 or not bool(torch.isfinite(loss)):
                 raise ValueError("Invalid scalar loss")
             values.append(float(loss.detach()))
-            (loss / 4).backward()
-        if len(values) != 4:
-            raise ValueError("Exactly four micro losses required")
+            (loss / micro_count).backward()
+        if len(values) != micro_count:
+            raise ValueError("Exact registered micro count required")
         if any(p.grad is not None for n, p in parameters.items() if n not in self.names):
             raise ValueError("Frozen parameter gradient")
         with_grad = [p for p in optimized if p.grad is not None]
@@ -90,7 +92,7 @@ class AccumulatedStepAudit:
         self.completed += 1
         return {
             "step": self.completed,
-            "backward_calls": 4,
+            "backward_calls": micro_count,
             "optimizer_updates": 1,
             "micro_losses": values,
             "grad_norm_before_clip": norm,

@@ -1,0 +1,85 @@
+{
+  "schema": "agrimoe.formal_residual.v1",
+  "campaign_id": "agrimoe_direct_residual_formal_full_20261026_v2",
+  "execution_enabled": true,
+  "approved_by_user": true,
+  "authorization_reference": "User explicitly requests starting all three registered seeds on GPU4/6/7 and states there is no runtime upper limit: finish the fixed workload; submit current changes as a PR. Current conversation 2026-10-26. No extra epochs, seeds, retries, or Test/Native access.",
+  "source_tree_sha256": "8d7a541a3b806e021c0aed7d386b4638661fa39572062d8d0119a74f51e9b6f1",
+  "cache": {
+    "path": "outputs/stage3_agrimoe_track_b_formal_v1/train_calibration_cache.pt",
+    "sha256": "675806c5ba923e91d1fb2f17034a6ffaf31d6f9e61a942c8ac8cc20be51dd9ef",
+    "train_count": 23999,
+    "development_count": 2283,
+    "audit": {
+      "path": "outputs/stage3_agrimoe_track_b_formal_v1/cache_audit.json",
+      "sha256": "39419224fac7721ef1a36a6d1418f238224cbdbac54aeb3b1f8b254962905f02"
+    }
+  },
+  "parent_registration": {
+    "path": "configs/development/agrimoe_direct_residual_replicate_20261022_seed20261034_v4.json",
+    "sha256": "ea4a2bd3709ebf2312be2a0f4f5397c1756dc1d0eb1e7a67669974ac87fba88c"
+  },
+  "trials": [
+    {
+      "trial_id": "agrimoe_direct_residual_formal_full_20261026_seed20261052_v2",
+      "seed": 20261052,
+      "gpu_index": 4,
+      "gpu_uuid": "GPU-a680361b-b871-e0f3-0e03-2e317749d1b6"
+    },
+    {
+      "trial_id": "agrimoe_direct_residual_formal_full_20261026_seed20261053_v2",
+      "seed": 20261053,
+      "gpu_index": 6,
+      "gpu_uuid": "GPU-fea86bbe-0cbb-b012-7030-805976d5eb9a"
+    },
+    {
+      "trial_id": "agrimoe_direct_residual_formal_full_20261026_seed20261054_v2",
+      "seed": 20261054,
+      "gpu_index": 7,
+      "gpu_uuid": "GPU-1de8deba-8f38-86a3-1300-f9fbf0d5527b"
+    }
+  ],
+  "training": {
+    "epochs": 4,
+    "updates": 752,
+    "sample_exposures": 95996,
+    "micro_batch": 1,
+    "gradient_accumulation": 128,
+    "shared_learning_rate": 1e-05,
+    "residual_learning_rate": 0.001,
+    "weight_decay": 0.01,
+    "max_answer_tokens": 256,
+    "semantic_weight": 0.1,
+    "semantic_policy": "pinned_train8_entities_else_ce_only",
+    "checkpoint": "fixed_final",
+    "epoch_tail": "mean_actual_rows_no_padding"
+  },
+  "generation": {
+    "max_new_tokens": 96,
+    "min_new_tokens": 2,
+    "do_sample": false
+  },
+  "evaluation": {
+    "partition": "calibration",
+    "count": 2283,
+    "development_historically_consumed": true,
+    "donors": "same_source_task_different_pair"
+  },
+  "resource": {
+    "allocator_cap_bytes": 21474836480,
+    "minimum_free_bytes": 25165824000,
+    "automatic_retries": 0,
+    "seconds_per_trial": null,
+    "total_reserved_seconds": null,
+    "wall_time_unlimited": true,
+    "max_concurrent_jobs": 3,
+    "shared": true
+  },
+  "forbidden_partitions": [
+    "Test",
+    "Native"
+  ],
+  "independent_confirmation": false,
+  "output_root": "outputs/agrimoe_direct_residual_formal_full_20261026_v2",
+  "controller_plan": "../autoresearch/plans/agrimoe_direct_residual_formal_full_20261026_v2.json"
+}
