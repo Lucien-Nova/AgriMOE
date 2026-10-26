@@ -1,0 +1,35 @@
+{
+  "schema": "agrimoe.direct_visual_residual_formal_full.v1",
+  "campaign_id": "agrimoe_direct_residual_formal_full_20261026_v1",
+  "status": "REGISTERED_CPU_AUDIT_PENDING",
+  "recipe": "best_exploratory_direct_visual_residual_v4",
+  "cache": {
+    "path": "outputs/stage3_agrimoe_track_b_formal_v1/train_calibration_cache.pt",
+    "sha256": "675806c5ba923e91d1fb2f17034a6ffaf31d6f9e61a942c8ac8cc20be51dd9ef",
+    "train_count": 23999,
+    "development_count": 2283,
+    "development_historically_consumed": true
+  },
+  "trials": [
+    {"trial_id": "agrimoe_direct_residual_formal_full_20261026_seed20261052", "seed": 20261052, "gpu_index": 4, "gpu_uuid": "GPU-a680361b-b871-e0f3-0e03-2e317749d1b6"},
+    {"trial_id": "agrimoe_direct_residual_formal_full_20261026_seed20261053", "seed": 20261053, "gpu_index": 6, "gpu_uuid": "GPU-fea86bbe-0cbb-b012-7030-805976d5eb9a"},
+    {"trial_id": "agrimoe_direct_residual_formal_full_20261026_seed20261054", "seed": 20261054, "gpu_index": 7, "gpu_uuid": "GPU-1de8deba-8f38-86a3-1300-f9fbf0d5527b"}
+  ],
+  "training": {
+    "train_partition_only": true,
+    "updates": 752,
+    "sample_exposures": 95996,
+    "micro_batch": 1,
+    "gradient_accumulation": 128,
+    "shared_learning_rate": 0.00001,
+    "residual_learning_rate": 0.001,
+    "weight_decay": 0.01,
+    "precision": "bfloat16",
+    "max_answer_tokens": 256
+  },
+  "evaluation": {"partition": "calibration", "count": 2283, "test_forwards": 0, "native_references_read": false},
+  "forbidden_partitions": ["Test", "Native"],
+  "independent_confirmation": false,
+  "execution_enabled": false,
+  "output_root": "outputs/agrimoe_direct_residual_formal_full_20261026_v1"
+}
