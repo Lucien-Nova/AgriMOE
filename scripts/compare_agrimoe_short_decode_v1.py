@@ -210,13 +210,21 @@ def load_model(config, record, asset_root):
 
     from scripts import agrimoe_direct_residual_protocol_v4 as old
     from scripts.diagnose_agrimoe_prefix_ablation_v1 import no_setup_forwards
+    from scripts.diagnose_agrimoe_update_stability_v1 import fingerprint
+    from scripts.run_agrimoe_track_b import seed_everything
 
-    original, _ = verify_run_assets(config, record, asset_root)
+    original, original_out = verify_run_assets(config, record, asset_root)
     parent = read(checked(asset_root, original["parent_registration"]))
     old.validate(parent, True)
+    seed_everything(record["seed"])
     with original_asset_paths(asset_root):
         model, base, collator, unused, crop, blind = old.shared.load_parent(parent)
     del unused
+    expected_initial = read(original_out / "runtime.json")["arms"]["candidate"]["initial_full"]
+    require(
+        fingerprint(model.state_dict()) == expected_initial,
+        "Original full initialization differs; no generation allowed",
+    )
     saved = torch.load(
         checked(asset_root, record["checkpoint"]), map_location="cpu", weights_only=False
     )

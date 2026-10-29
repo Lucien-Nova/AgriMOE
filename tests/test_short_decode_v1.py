@@ -36,7 +36,7 @@ def ready_config():
 
 def test_closed_registration_has_zero_training_and_exact_workload():
     value = config()
-    assert value["execution_enabled"] is False and value["approved_by_user"] is False
+    value.update(execution_enabled=False, approved_by_user=False)
     runner.validate(value)
     with pytest.raises(ValueError, match="not authorized"):
         runner.validate(value, True)
@@ -533,3 +533,57 @@ def test_audit_rejects_failed_receipt_before_scoring(tmp_path, monkeypatch):
     monkeypatch.setenv("CUDA_VISIBLE_DEVICES", "")
     with pytest.raises(ValueError, match="Failed decode run"):
         runner.audit(value, path, tmp_path)
+
+
+@pytest.mark.parametrize("drift", [False, True])
+def test_model_loading_reseeds_and_checks_full_historical_initialization(
+    tmp_path, monkeypatch, drift
+):
+    from scripts import agrimoe_direct_residual_protocol_v4 as old
+    from scripts import run_agrimoe_track_b as source
+    from scripts.diagnose_agrimoe_update_stability_v1 import fingerprint
+
+    seed = 20261053
+    with torch.random.fork_rng(devices=[]):
+        torch.manual_seed(seed)
+        initial = nn.Linear(2, 2)
+        expected = fingerprint(initial.state_dict())
+    runner.write(tmp_path / "parent.json", {})
+    runner.write(
+        tmp_path / "runtime.json",
+        {"arms": {"candidate": {"initial_full": "0" * 64 if drift else expected}}},
+    )
+    bank = {n: torch.ones_like(v) for n, v in initial.state_dict().items()}
+    torch.save({"trainable_model": bank}, tmp_path / "candidate.pt")
+    record = {
+        "seed": seed,
+        "checkpoint": {"path": "candidate.pt", "sha256": runner.digest(tmp_path / "candidate.pt")},
+    }
+    parent = {
+        "parent_registration": {
+            "path": "parent.json",
+            "sha256": runner.digest(tmp_path / "parent.json"),
+        }
+    }
+    monkeypatch.setattr(runner, "verify_run_assets", lambda *a: (parent, tmp_path))
+    monkeypatch.setattr(old, "validate", lambda *a: None)
+    reseeds = []
+
+    def reseed(value):
+        reseeds.append(value)
+        torch.manual_seed(value)
+
+    def build(*args):
+        model = nn.Linear(2, 2).requires_grad_(False).eval()
+        return model, dict(model.state_dict()), None, None, None, None
+
+    monkeypatch.setattr(source, "seed_everything", reseed)
+    monkeypatch.setattr(old.shared, "load_parent", build)
+    if drift:
+        with pytest.raises(ValueError, match="Original full initialization differs"):
+            runner.load_model({}, record, tmp_path)
+    else:
+        model, *_ = runner.load_model({}, record, tmp_path)
+        assert all(torch.equal(model.state_dict()[n], v) for n, v in bank.items())
+        assert not any(p.requires_grad for p in model.parameters())
+    assert reseeds == [seed]

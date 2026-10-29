@@ -4,7 +4,8 @@
 
 唯一因素：固定 candidate checkpoint 上的 `min_new_tokens=2` versus `1`。
 不改模型参数、prompt、scorer、最大生成长度或样本，不运行 SFT/DPO/GRPO。
-本PR新增独立入口/测试/关闭态注册，既有桥接、生成、训练及scorer源文件均不改。
+本PR新增独立入口/测试/注册，既有桥接、生成、训练及scorer源文件均不改。
+最初关闭态草案已在2026-10-29获用户明确批准，资源见下。
 在独立 Git worktree 中开发/执行；`--asset-root` 指向原项目，只读固定资产。
 结果写入**执行工作区自身**的全新 `outputs/agrimoe_short_decode_20261028_v1`，
 不覆盖正式训练目录、历史score、GPU4失败证据或GPU5重跑产物。
@@ -34,14 +35,17 @@
 | GPU并发 | 1 |
 | 自动重试 | 0 |
 
-显存上限20GiB，启动空闲至少24000MiB。**GPU UUID和墙钟预算尚未确认，
-execution_enabled=false、approved_by_user=false**。旧三seed“无墙钟上限”授权不继承到本试验。
-运行前需另行批准具体GPU/预算，刷新新版本注册和控制计划的config/source SHA并提交。
+2026-10-29用户明确批准：**GPU6，最多24小时（86400秒），20GiB显存上限，
+启动空闲至少24000MiB**；固定9132生成请求、单并发、零更新、零自动重试。
+GPU UUID：`GPU-fea86bbe-0cbb-b012-7030-805976d5eb9a`。
+执行注册现为`execution_enabled=true、approved_by_user=true`；source/config/控制计划SHA重新冻结并提交。
+这是一项新的明确授权，不继承旧三seed训练的无墙钟上限政策。
 缺授权、资源、固定资产、重放一致性或冻结检查即停止；不自动换设备/追跑/进入下一阶段。
 
 ## 证据、评分与结果解释
 
 - 请求钩子逐条验证每个Stage2调用和LM forward；禁止teacher/training request。
+- checkpoint加载前恢复各自seed的RNG，并核对历史完整初始化指纹，提前阻断恢复差异。
 - checkpoint加载不允许setup forward；候选小参数库按原拓扑/shape/dtype/finite精确恢复。
 - 参数全部冻结，no_grad生成；每臂前后完整state fingerprint、梯度状态和运行控制不变。
 - raw predictions/references、prompt identity、trace、runtime联合seal，worker本身不评分。
@@ -78,7 +82,7 @@ CUDA_VISIBLE_DEVICES='' "$PY" -m scripts.compare_agrimoe_short_decode_v1 \
   --mode preflight --config "$CONFIG" --config-sha256 "$SHA" --asset-root "$ASSETS"
 ```
 
-GPU入口（当前注册会拒绝，不能直接执行）：同模块 `--mode run --config ... --config-sha256 ...
+GPU入口（仅按上述已提交注册执行，不得重复启动/覆盖）：同模块 `--mode run --config ... --config-sha256 ...
 --asset-root ... --authorize-gpu-uuid ...`。完成后以`CUDA_VISIBLE_DEVICES=''`执行`--mode audit`，
 所有预测和权重留本地ignored outputs，Git只保存经审查的源码、注册及聚合结果。
 
@@ -87,5 +91,13 @@ GPU入口（当前注册会拒绝，不能直接执行）：同模块 `--mode ru
 - 129项相关CPU测试通过，其中新增解码对照测试43项；14条既有依赖弃用warning，耗时20.26秒。
 - 两个真实candidate checkpoint的原seal/receipt、CPU audit及完整2283条数据身份预检通过。
 - 新文件Ruff、py_compile通过；未运行真实GPU生成、完整CI或任何SFT/DPO/GRPO。
-- 新控制计划为原控制仓库的`plans/agrimoe_short_decode_20261028_v1.json`（draft、execution关闭）；
-  不加入已批准运行列表、不替换GPU5活跃计划。该控制仓库不向其上游推送。
+- 控制计划为原控制仓库的`plans/agrimoe_short_decode_20261028_v1.json`，本轮批准后登记到运行列表；
+  GPU5原计划及源码不改。该控制仓库不向其上游推送。
+
+## 2026-10-29执行授权更新
+
+本轮在隔离工作区更新授权并增加加载时RNG/初始化指纹检查；不改GPU5源码。
+真实GPU结果仍须运行完成、seal/receipt及CPU审计后才成立，不自动进入SFT/DPO/GRPO。
+
+本轮执行前验证：131项相关CPU测试通过（其中解码对照45项，14条既有warning，19.24秒）；
+真实固定资产和完整2283条cohort再次CPU预检通过。新增初始化指纹漂移会在任何生成前被拒绝。

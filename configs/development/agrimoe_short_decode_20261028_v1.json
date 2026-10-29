@@ -1,10 +1,10 @@
 {
   "schema": "agrimoe.short_decode.v1",
   "experiment_id": "agrimoe_short_decode_20261028_v1",
-  "execution_enabled": false,
-  "approved_by_user": false,
-  "authorization_reference": "",
-  "source_tree_sha256": "9ed390aa88956bff02d1910176b34801bd3585b8045a84f3670a24fd43dcc21d",
+  "execution_enabled": true,
+  "approved_by_user": true,
+  "authorization_reference": "2026-10-29 current user explicitly confirms GPU6, shared20GiB cap, maximum24hours, fixed9132 generation requests, zero updates and no automatic retry for the PR26 min_new_tokens2 versus1 comparison. Do not alter GPU5 formal training or automatically start SFT/DPO/GRPO.",
+  "source_tree_sha256": "3b067026180104be747169076613b6704f5b080b4344e90dd955f0d816a25903",
   "controller_plan": "../autoresearch/plans/agrimoe_short_decode_20261028_v1.json",
   "formal_registration": {
     "path": "configs/formal_comparisons/stage3/agrimoe_direct_residual_full_20261026_v2.json",
@@ -68,8 +68,8 @@
     "automatic_retries": 0
   },
   "resource": {
-    "gpu_uuid": null,
-    "seconds": null,
+    "gpu_uuid": "GPU-fea86bbe-0cbb-b012-7030-805976d5eb9a",
+    "seconds": 86400,
     "allocator_cap_bytes": 21474836480,
     "minimum_free_bytes": 25165824000,
     "max_concurrent_jobs": 1
