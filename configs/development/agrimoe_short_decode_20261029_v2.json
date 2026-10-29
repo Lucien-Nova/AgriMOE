@@ -1,10 +1,10 @@
 {
   "schema": "agrimoe.short_decode.v1",
   "experiment_id": "agrimoe_short_decode_20261029_v2",
-  "execution_enabled": false,
-  "approved_by_user": false,
-  "authorization_reference": null,
-  "source_tree_sha256": "94b9276a9a027d7c605bfddb48a634a87628fc20e04ea10db58016d1588d8c18",
+  "execution_enabled": true,
+  "approved_by_user": true,
+  "authorization_reference": "2026-10-29 user explicitly approves starting v2 on GPU7, shared20GiB allocator cap and maximum24hours. Fixed9132 generation requests, zero updates/backwards and zero automatic retries; preserve v1 failure and GPU5 formal training; no automatic SFT/DPO/GRPO.",
+  "source_tree_sha256": "f81e9779d8dcb835239d871886f6f589b9a774ca5b0dc2cd250fe2448c52e2ec",
   "controller_plan": "../autoresearch/plans/agrimoe_short_decode_20261029_v2.json",
   "formal_registration": {
     "path": "configs/formal_comparisons/stage3/agrimoe_direct_residual_full_20261026_v2.json",
@@ -68,7 +68,7 @@
     "automatic_retries": 0
   },
   "resource": {
-    "gpu_uuid": "GPU-fea86bbe-0cbb-b012-7030-805976d5eb9a",
+    "gpu_uuid": "GPU-1de8deba-8f38-86a3-1300-f9fbf0d5527b",
     "seconds": 86400,
     "allocator_cap_bytes": 21474836480,
     "minimum_free_bytes": 25165824000,

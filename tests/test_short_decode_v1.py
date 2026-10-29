@@ -355,12 +355,14 @@ def test_parent_asset_preflight_checks_nested_dependencies_without_model(
         runner.verify_parent_assets(original, tmp_path)
 
 
-def test_v2_registration_is_separate_and_not_authorized():
+def test_v2_registration_is_separate_and_rejects_unauthorized_execution():
     value = runner.read(CONFIG.with_name("agrimoe_short_decode_20261029_v2.json"))
     runner.validate(value)
     assert value["experiment_id"] != config()["experiment_id"]
     assert value["output_dir"] != config()["output_dir"]
-    assert value["approved_by_user"] is value["execution_enabled"] is False
+    if value["approved_by_user"] and value["execution_enabled"]:
+        runner.validate(value, True)
+    value.update(approved_by_user=False, execution_enabled=False, authorization_reference=None)
     assert value["runs"] == config()["runs"]
     assert value["generation"] == config()["generation"]
     assert value["budget"] == config()["budget"]
