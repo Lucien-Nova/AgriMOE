@@ -23,6 +23,7 @@ from scripts.agrimoe_prefix_probe_protocol_v1 import digest, read, require, sha,
 
 ROOT = Path(__file__).resolve().parents[1]
 TRIAL = "agrimoe_short_decode_20261028_v1"
+TRIALS = (TRIAL, "agrimoe_short_decode_20261029_v2")
 SEEDS = (20261053, 20261054)
 GENERATION = {"max_new_tokens": 96, "do_sample": False, "batch_size": 1}
 SCOPE = {
@@ -48,7 +49,7 @@ SEALED = (
 
 def validate(config, ready=False):
     require(
-        config["schema"] == "agrimoe.short_decode.v1" and config["experiment_id"] == TRIAL,
+        config["schema"] == "agrimoe.short_decode.v1" and config["experiment_id"] in TRIALS,
         "Decode identity",
     )
     require(
@@ -71,7 +72,9 @@ def validate(config, ready=False):
         },
         "Decode budget",
     )
-    require(config["output_dir"] == "outputs/" + TRIAL, "New decode output required")
+    require(
+        config["output_dir"] == "outputs/" + config["experiment_id"], "New decode output required"
+    )
     out = ROOT / config["output_dir"]
     require(out.resolve() == out, "Output escape")
     r = config["resource"]
@@ -108,14 +111,38 @@ def checked(root, specification):
 def original_asset_paths(asset_root):
     """Adapt only read-only legacy asset resolution, not its validation/algorithms."""
     from scripts import agrimoe_formal_residual_v1 as formal
+    from scripts import audit_agrimoe_visual_margin_v1 as audit
     from scripts import diagnose_agrimoe_update_stability_v1 as legacy
+    from scripts import tune_agrimoe_regularizer_lifecycle_v1 as source
 
-    before = formal.ROOT, legacy.ROOT
-    formal.ROOT, legacy.ROOT = asset_root, asset_root
+    modules = (formal, legacy, source, audit)
+    before = [module.ROOT for module in modules]
     try:
+        for module in modules:
+            module.ROOT = asset_root
         yield
     finally:
-        formal.ROOT, legacy.ROOT = before
+        for module, root in zip(modules, before):
+            module.ROOT = root
+
+
+def verify_parent_assets(original, asset_root):
+    """Check the actual nested loader's pinned paths without constructing a model."""
+    from scripts import agrimoe_direct_residual_protocol_v4 as old
+    from scripts import audit_agrimoe_visual_margin_v1 as audit
+    from scripts import diagnose_agrimoe_update_stability_v1 as legacy
+    from scripts import tune_agrimoe_visual_margin_v1 as visual
+
+    parent = read(checked(asset_root, original["parent_registration"]))
+    old.validate(parent, True)
+    with original_asset_paths(asset_root):
+        paths = {name: legacy.checked(spec) for name, spec in parent["bindings"].items()}
+        source = read(paths["source_config"])
+        for name in ("parent", "vocabulary", "query_config", "moe_config"):
+            visual.checked(source["inputs"][name])
+        for name, expected in source["qwen"]["files"].items():
+            legacy.checked({"path": str(Path(source["qwen"]["path"]) / name), "sha256": expected})
+        audit.checked(parent["bindings"]["base_bank"])
 
 
 def verify_run_assets(config, record, asset_root):
@@ -155,6 +182,15 @@ def preflight(config, asset_root):
 
     checked(ROOT, config["scorer"])
     originals = [verify_run_assets(config, r, asset_root) for r in config["runs"]]
+    verified_parents = set()
+    for registration, _ in originals:
+        identity = (
+            registration["parent_registration"]["path"],
+            registration["parent_registration"]["sha256"],
+        )
+        if identity not in verified_parents:
+            verify_parent_assets(registration, asset_root)
+            verified_parents.add(identity)
     original = originals[0][0]
     require(
         all(c["cache"] == original["cache"] for c, _ in originals), "Cache differs across seeds"

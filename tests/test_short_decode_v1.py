@@ -276,6 +276,101 @@ def test_legacy_path_adaptation_is_scoped_even_on_failure(tmp_path):
     assert (formal.ROOT, legacy.ROOT) == before
 
 
+@pytest.mark.parametrize("exceptional_exit", [False, True])
+def test_nested_model_asset_resolvers_use_asset_root_and_restore(tmp_path, exceptional_exit):
+    from scripts import audit_agrimoe_visual_margin_v1 as audit
+    from scripts import tune_agrimoe_regularizer_lifecycle_v1 as source
+    from scripts import tune_agrimoe_visual_margin_v1 as visual
+
+    artifact = tmp_path / "outputs" / "parent.pt"
+    artifact.parent.mkdir()
+    artifact.write_bytes(b"synthetic pinned asset")
+    spec = {"path": "outputs/parent.pt", "sha256": runner.digest(artifact)}
+    before = source.ROOT, audit.ROOT, runner.ROOT
+
+    def resolve():
+        with runner.original_asset_paths(tmp_path):
+            assert visual.checked(spec) == audit.checked(spec) == artifact
+            assert runner.ROOT == before[2]
+            with runner.original_asset_paths(tmp_path / "nested"):
+                assert source.ROOT == audit.ROOT == tmp_path / "nested"
+            assert source.ROOT == audit.ROOT == tmp_path
+            with pytest.raises(ValueError, match="SHA-256 mismatch|SHA256 mismatch"):
+                visual.checked({**spec, "sha256": "0" * 64})
+            if exceptional_exit:
+                raise RuntimeError("synthetic load failure")
+
+    if exceptional_exit:
+        with pytest.raises(RuntimeError, match="synthetic load failure"):
+            resolve()
+    else:
+        resolve()
+    assert (source.ROOT, audit.ROOT, runner.ROOT) == before
+
+
+@pytest.mark.parametrize("mutation", [None, "missing_parent", "changed_bank"])
+def test_parent_asset_preflight_checks_nested_dependencies_without_model(
+    tmp_path, monkeypatch, mutation
+):
+    from scripts import agrimoe_direct_residual_protocol_v4 as old
+    from scripts import run_agrimoe_track_b as training
+
+    def forbidden(*args, **kwargs):
+        pytest.fail("CPU asset preflight must not construct a model or deserialize weights")
+
+    monkeypatch.setattr(training, "build_model", forbidden)
+    monkeypatch.setattr(torch, "load", forbidden)
+    monkeypatch.setattr(old, "validate", lambda *args: None)
+
+    def pin(name, data):
+        artifact = tmp_path / name
+        artifact.parent.mkdir(parents=True, exist_ok=True)
+        artifact.write_bytes(data)
+        return {"path": name, "sha256": runner.digest(artifact)}
+
+    source = {
+        "inputs": {
+            name: pin(f"inputs/{name}", b"synthetic")
+            for name in ("parent", "vocabulary", "query_config", "moe_config")
+        },
+        "qwen": {"path": str(tmp_path / "qwen"), "files": {}},
+    }
+    shard = pin("qwen/shard", b"synthetic shard")
+    source["qwen"]["files"]["shard"] = shard["sha256"]
+    parent = {
+        "bindings": {
+            "source_config": pin("source.json", json.dumps(source).encode()),
+            "base_bank": pin("outputs/base.pt", b"synthetic bank"),
+        }
+    }
+    original = {"parent_registration": pin("parent.json", json.dumps(parent).encode())}
+    if mutation == "missing_parent":
+        (tmp_path / source["inputs"]["parent"]["path"]).unlink()
+    elif mutation == "changed_bank":
+        (tmp_path / "outputs/base.pt").write_bytes(b"tampered")
+    if mutation:
+        with pytest.raises((ValueError, FileNotFoundError)):
+            runner.verify_parent_assets(original, tmp_path)
+    else:
+        runner.verify_parent_assets(original, tmp_path)
+
+
+def test_v2_registration_is_separate_and_not_authorized():
+    value = runner.read(CONFIG.with_name("agrimoe_short_decode_20261029_v2.json"))
+    runner.validate(value)
+    assert value["experiment_id"] != config()["experiment_id"]
+    assert value["output_dir"] != config()["output_dir"]
+    assert value["approved_by_user"] is value["execution_enabled"] is False
+    assert value["runs"] == config()["runs"]
+    assert value["generation"] == config()["generation"]
+    assert value["budget"] == config()["budget"]
+    with pytest.raises(ValueError, match="not authorized"):
+        runner.validate(value, True)
+    value["experiment_id"] += "_unregistered"
+    with pytest.raises(ValueError, match="Decode identity"):
+        runner.validate(value)
+
+
 def sealed_fixture(tmp_path):
     value = ready_config()
     path = tmp_path / "config.json"

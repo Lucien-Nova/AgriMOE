@@ -1,0 +1,78 @@
+{
+  "schema": "agrimoe.short_decode.v1",
+  "experiment_id": "agrimoe_short_decode_20261029_v2",
+  "execution_enabled": false,
+  "approved_by_user": false,
+  "authorization_reference": null,
+  "source_tree_sha256": "94b9276a9a027d7c605bfddb48a634a87628fc20e04ea10db58016d1588d8c18",
+  "controller_plan": "../autoresearch/plans/agrimoe_short_decode_20261029_v2.json",
+  "formal_registration": {
+    "path": "configs/formal_comparisons/stage3/agrimoe_direct_residual_full_20261026_v2.json",
+    "sha256": "60a43851608d677cdb5dc22908c5d5b82a848eadb64722fdfba01e77aa953551"
+  },
+  "runs": [
+    {
+      "seed": 20261053,
+      "output_dir": "outputs/agrimoe_direct_residual_formal_full_20261026_v2/agrimoe_direct_residual_formal_full_20261026_seed20261053_v2",
+      "checkpoint": {
+        "path": "outputs/agrimoe_direct_residual_formal_full_20261026_v2/agrimoe_direct_residual_formal_full_20261026_seed20261053_v2/candidate.pt",
+        "sha256": "37ed5898cebbf05fe34014ad5b1714b9dd1ec25d0389b497b2dbab86a7c37175"
+      },
+      "audit": {
+        "path": "outputs/agrimoe_direct_residual_formal_full_20261026_v2/partial_two_seed_review_20261028_v1/seed20261053_audit.json",
+        "sha256": "d30c8d8cdd741eb5c905bac2b269c6a9a7a1dfce040a43f9d21bb80dfe7c8128"
+      }
+    },
+    {
+      "seed": 20261054,
+      "output_dir": "outputs/agrimoe_direct_residual_formal_full_20261026_v2/agrimoe_direct_residual_formal_full_20261026_seed20261054_v2",
+      "checkpoint": {
+        "path": "outputs/agrimoe_direct_residual_formal_full_20261026_v2/agrimoe_direct_residual_formal_full_20261026_seed20261054_v2/candidate.pt",
+        "sha256": "5f7f5faf2b080f1cd2975c79cfb13943ce7c325f4258b88966a73765af95a303"
+      },
+      "audit": {
+        "path": "outputs/agrimoe_direct_residual_formal_full_20261026_v2/partial_two_seed_review_20261028_v1/seed20261054_audit.json",
+        "sha256": "dc01b131fa599c917682f45b7c2ba8c0dfaca416f17906dd3ebef415c7ca9228"
+      }
+    }
+  ],
+  "scorer": {
+    "path": "scripts/evaluate_uft_r2s_w24_development_answer_modes.py",
+    "sha256": "f8abedcd0ef674726284c246178549a80d565ec6f8050b66f44f6670705115ba"
+  },
+  "scope": {
+    "partition": "calibration",
+    "sample_count": 2283,
+    "development_historically_consumed": true,
+    "optimizer_updates": 0,
+    "backward_calls": 0,
+    "test_native_access": false,
+    "independent_confirmation": false,
+    "automatic_next_stage": false
+  },
+  "generation": {
+    "max_new_tokens": 96,
+    "do_sample": false,
+    "batch_size": 1
+  },
+  "min_new_tokens": [
+    2,
+    1
+  ],
+  "budget": {
+    "generation_requests": 9132,
+    "stage2_forwards": 9132,
+    "generation_lm_forwards_max": 876672,
+    "optimizer_updates": 0,
+    "backward_calls": 0,
+    "automatic_retries": 0
+  },
+  "resource": {
+    "gpu_uuid": "GPU-fea86bbe-0cbb-b012-7030-805976d5eb9a",
+    "seconds": 86400,
+    "allocator_cap_bytes": 21474836480,
+    "minimum_free_bytes": 25165824000,
+    "max_concurrent_jobs": 1
+  },
+  "output_dir": "outputs/agrimoe_short_decode_20261029_v2"
+}

@@ -1,0 +1,27 @@
+{
+  "schema": "agrimoe.short_decode.failure.v1",
+  "experiment_id": "agrimoe_short_decode_20261028_v1",
+  "status": "FAILED_BEFORE_GENERATION",
+  "project_commit": "fe0e6682654c4707267ab2ccadac4044f083a12d",
+  "config_sha256": "c8370c6cd4f14d69a2c42da568f46fdaff73e1b4f0f910edf559160bd93bdd70",
+  "source_tree_sha256": "3b067026180104be747169076613b6704f5b080b4344e90dd955f0d816a25903",
+  "elapsed_seconds": 83.08925288775936,
+  "exit_code": 1,
+  "automatic_retry": false,
+  "model_initialization_started": true,
+  "generation_started": false,
+  "measurement_seal_present": false,
+  "progress_present": false,
+  "failure_reason": "Nested model asset resolvers retained the isolated code ROOT instead of the read-only original asset_root; relative historical parent checkpoint not found.",
+  "metrics_available": false,
+  "artifacts_sha256": {
+    "registration.json": "c8370c6cd4f14d69a2c42da568f46fdaff73e1b4f0f910edf559160bd93bdd70",
+    "provenance.json": "57b84a6d6bd31ccc97e75eabae363e4803fb83735b5fdefcb3dc607610dbbbc1",
+    "completion_receipt.json": "c3588bf48dd1eed0bbaba5ca987cad342cfc0d56726dba281fb11f4907f42322",
+    "failure.json": "c46cd636b654dfdabdbb22852e122d9a91cec8e664df97133607eca83598d002",
+    "run.log": "c1d83938fd1b6425a6f65549bbb1ef4ec5406cc1e2baaffa61cdf8569fec969f"
+  },
+  "live_gpu5_source_modified": false,
+  "replacement_registration": "configs/development/agrimoe_short_decode_20261029_v2.json",
+  "replacement_execution_approved": false
+}
