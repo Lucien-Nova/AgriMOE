@@ -226,3 +226,151 @@ def test_failed_receipt_blocks_assets_or_scoring(tmp_path, monkeypatch):
     monkeypatch.setenv("CUDA_VISIBLE_DEVICES", "")
     with pytest.raises(ValueError, match="Failed SFT"):
         s.audit(c, tmp_path / "config.json", tmp_path)
+
+
+@pytest.mark.parametrize("arm", s.ARMS)
+def test_independent_arm_trace_and_seal_exclude_other_arm(arm):
+    plans = {label: [[0, 1]] for label in s.ARMS}
+    rows = [
+        {
+            "kind": "gen",
+            "arm": "baseline",
+            "condition": "correct",
+            "position": 0,
+            "stage2": 1,
+            "lm": 2,
+        }
+    ]
+    rows += [
+        {"kind": "train", "arm": arm, "condition": "correct", "position": i, "stage2": 1, "lm": 1}
+        for i in range(2)
+    ]
+    rows += [
+        {"kind": "gen", "arm": arm, "condition": "correct", "position": 0, "stage2": 1, "lm": 2}
+    ]
+    counts = s.trace_budget(rows, plans, dev_count=1, arms=(arm,))
+    assert counts["generation_requests"] == 2 and counts["backward_calls"] == 2
+    assert f"{arm}.pt" in s.sealed_files((arm,))
+    assert all(f"{other}.pt" not in s.sealed_files((arm,)) for other in s.ARMS if other != arm)
+
+
+@pytest.mark.parametrize("mutation", ["same_device", "concurrency", "wall_budget"])
+def test_parallel_resources_reject_device_aliasing_or_budget_expansion(mutation):
+    c = s.d.read(CONFIG)
+    c.update(
+        execution_enabled=True,
+        approved_by_user=True,
+        authorization_reference="synthetic",
+        source_tree_sha256="a" * 64,
+    )
+    if mutation == "same_device":
+        c["resource"]["gpu_uuids"]["weighted"] = c["resource"]["gpu_uuids"]["uniform"]
+    elif mutation == "concurrency":
+        c["resource"]["max_concurrent_jobs"] = 3
+    else:
+        c["resource"]["seconds_per_arm"] = 86400
+    with pytest.raises(ValueError, match="resource budget"):
+        s.validate(c, True)
+
+
+@pytest.mark.parametrize(
+    "mode", ["success", "exit", "running_peer", "timeout", "missing_seal", "spawn_error"]
+)
+def test_parallel_launcher_owns_both_leases_and_preserves_failures(tmp_path, monkeypatch, mode):
+    from scripts import diagnose_agrimoe_prefix_ablation_v1 as prefix
+    from scripts import diagnose_agrimoe_update_stability_v1 as legacy
+    from scripts import tune_agrimoe_regularizer_lifecycle_v1 as resource
+
+    c = s.d.read(CONFIG)
+    c.update(
+        execution_enabled=True,
+        approved_by_user=True,
+        authorization_reference="synthetic",
+        source_tree_sha256="a" * 64,
+    )
+    config = tmp_path / "config.json"
+    s.d.write(config, c)
+    assets = tmp_path / "project"
+    assets.mkdir()
+    controller = tmp_path / "autoresearch/plans"
+    controller.mkdir(parents=True)
+    s.d.write(
+        controller / Path(c["controller_plan"]).name,
+        {
+            "execution_enabled": True,
+            "approved_by_user": True,
+            "runtime_registration_sha256": s.d.digest(config),
+            "resource": c["resource"],
+        },
+    )
+    monkeypatch.setattr(s, "ROOT", tmp_path)
+    monkeypatch.setattr(prefix, "_clean_git", lambda *a: None)
+    monkeypatch.setattr(legacy, "tree_digest", lambda: "a" * 64)
+    checked, spawned, killed = [], [], []
+    monkeypatch.setattr(resource, "check_gpu_resource", lambda value: checked.append(value))
+    monkeypatch.setattr(s.subprocess, "check_output", lambda *a, **kw: "f" * 40)
+    monkeypatch.setattr(s.os, "killpg", lambda pid, sig: killed.append(pid))
+    if mode == "timeout":
+        times = iter([100.0, 100.0, 43301.0, 43302.0, 43303.0])
+        monkeypatch.setattr(s.time, "monotonic", lambda: next(times))
+    out = tmp_path / c["output_dir"]
+
+    class Process:
+        def __init__(self, cmd, **kw):
+            self.arm = cmd[cmd.index("--arm") + 1]
+            spawned.append(self.arm)
+            self.pid = 101 if self.arm == "uniform" else 102
+            assert kw["env"]["CUDA_VISIBLE_DEVICES"] == c["resource"]["gpu_uuids"][self.arm]
+            assert int(kw["env"]["AGRIMOE_SFT_LEASE"]) in kw["pass_fds"]
+            if mode == "spawn_error" and self.arm == "weighted":
+                raise OSError("synthetic spawn failure")
+            self.returncode = 0
+            if mode == "timeout" or (mode == "running_peer" and self.arm == "weighted"):
+                self.returncode = None
+            elif (mode == "exit" and self.arm == "weighted") or (
+                mode == "running_peer" and self.arm == "uniform"
+            ):
+                self.returncode = 1
+            if self.returncode == 0 and not (mode == "missing_seal" and self.arm == "weighted"):
+                child = out / self.arm
+                for name in s.sealed_files((self.arm,)):
+                    if not (child / name).exists():
+                        (child / name).write_bytes(b"synthetic evidence")
+                s.d.write(
+                    child / "measurement_seal.json",
+                    {n: s.d.digest(child / n) for n in s.sealed_files((self.arm,))},
+                )
+
+        def poll(self):
+            return self.returncode
+
+        def wait(self):
+            self.returncode = -9
+            return -9
+
+    monkeypatch.setattr(s.subprocess, "Popen", Process)
+    uuids = list(c["resource"]["gpu_uuids"].values())
+    if mode == "success":
+        s.launch(c, config, assets, uuids)
+        s.verify_campaign(c, config, out)
+        for arm in s.ARMS:
+            s.verify_measurement(c, config, out / arm, arms=(arm,))
+    else:
+        with pytest.raises((ValueError, OSError, TimeoutError)):
+            s.launch(c, config, assets, uuids)
+        assert (out / "failure.json").exists()
+        with pytest.raises(ValueError, match="Failed SFT"):
+            s.verify_campaign(c, config, out)
+    assert spawned == ["uniform", "weighted"]
+    assert len(checked) == 2
+    assert s.d.read(out / "completion_receipt.json")["launcher_succeeded"] is (mode == "success")
+    for arm in s.ARMS:
+        assert (out / arm / "completion_receipt.json").exists()
+    if mode == "running_peer":
+        assert killed == [102]
+    if mode == "timeout":
+        assert killed == [101, 102]
+    if mode != "timeout":
+        with pytest.raises(ValueError, match="No overwrite"):
+            s.launch(c, config, assets, uuids)
+    assert len(spawned) == 2

@@ -2,10 +2,10 @@
   "schema": "agrimoe.task_weighted_sft.v1",
   "experiment_id": "agrimoe_task_weighted_sft_20261030_v1",
   "seed": 20261053,
-  "execution_enabled": false,
-  "approved_by_user": false,
-  "authorization_reference": null,
-  "source_tree_sha256": "8416b889782889bdbd8ea879b793454e1bbff713cc144a7ded0a4d7faac01f50",
+  "execution_enabled": true,
+  "approved_by_user": true,
+  "authorization_reference": "2026-10-30 user explicitly selects GPU5 and GPU6 for the matched SFT experiment. Uniform on GPU5 and weighted on GPU6, shared20GiB per GPU/startfree24000MiB, each at most12hours, at most24 aggregate GPU-hours, no automatic retries or next stage. Training remains512 updates/16384 exposures; independent per-GPU historical baseline replay raises generation budget to9132 requests.",
+  "source_tree_sha256": "a4e9455c8959f11aa9dd457480ed2dceeb70ae76e395d7edcd859b2d5b72271a",
   "controller_plan": "../autoresearch/plans/agrimoe_task_weighted_sft_20261030_v1.json",
   "parent_registration": {
     "path": "configs/development/agrimoe_short_decode_20261029_v2.json",
@@ -63,9 +63,9 @@
     "optimizer_updates": 512,
     "backward_calls": 16384,
     "training_lm_forwards": 16384,
-    "generation_requests": 6849,
-    "stage2_forwards": 23233,
-    "generation_lm_forwards_max": 657504,
+    "generation_requests": 9132,
+    "stage2_forwards": 25516,
+    "generation_lm_forwards_max": 876672,
     "automatic_retries": 0
   },
   "generation": {
@@ -83,11 +83,15 @@
     "automatic_next_stage": false
   },
   "resource": {
-    "gpu_uuid": null,
+    "gpu_uuids": {
+      "uniform": "GPU-6277c062-34f6-99c8-c94b-728ea2a63b82",
+      "weighted": "GPU-fea86bbe-0cbb-b012-7030-805976d5eb9a"
+    },
     "allocator_cap_bytes": 21474836480,
     "minimum_free_bytes": 25165824000,
-    "seconds": 86400,
-    "max_concurrent_jobs": 1
+    "seconds_per_arm": 43200,
+    "total_gpu_seconds": 86400,
+    "max_concurrent_jobs": 2
   },
   "output_dir": "outputs/agrimoe_task_weighted_sft_20261030_v1"
 }

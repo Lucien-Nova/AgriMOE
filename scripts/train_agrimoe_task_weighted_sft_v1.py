@@ -39,9 +39,9 @@ BUDGET = {
     "optimizer_updates": 512,
     "backward_calls": 16384,
     "training_lm_forwards": 16384,
-    "generation_requests": 6849,
-    "stage2_forwards": 23233,
-    "generation_lm_forwards_max": 657504,
+    "generation_requests": 9132,
+    "stage2_forwards": 25516,
+    "generation_lm_forwards_max": 876672,
     "automatic_retries": 0,
 }
 SEALED = (
@@ -148,12 +148,14 @@ def validate(c, ready=False):
         )
         d.require(
             d.sha(c["source_tree_sha256"])
-            and gpu_uuid(r["gpu_uuid"])
+            and set(r["gpu_uuids"]) == set(ARMS)
+            and all(gpu_uuid(value) for value in r["gpu_uuids"].values())
+            and len(set(r["gpu_uuids"].values())) == 2
             and r["allocator_cap_bytes"] == 20 * 1024**3
             and r["minimum_free_bytes"] == 24000 * 1024**2
-            and type(r["seconds"]) is int
-            and r["seconds"] > 0
-            and r["max_concurrent_jobs"] == 1,
+            and r["seconds_per_arm"] == 43200
+            and r["total_gpu_seconds"] == 86400
+            and r["max_concurrent_jobs"] == 2,
             "Explicit resource budget",
         )
     return out
@@ -194,9 +196,9 @@ def inputs(c, assets):
     return source, record, original, train, dev, refs, plans, expected
 
 
-def trace_budget(trace, plans, dev_count=2283):
+def trace_budget(trace, plans, dev_count=2283, arms=ARMS):
     expected = [("gen", "baseline", i) for i in range(dev_count)]
-    for arm in ARMS:
+    for arm in arms:
         expected += [("train", arm, i) for i in range(sum(map(len, plans[arm])))]
         expected += [("gen", arm, i) for i in range(dev_count)]
     d.require(len(trace) == len(expected), "Request count")
@@ -220,7 +222,7 @@ def trace_budget(trace, plans, dev_count=2283):
     }
 
 
-def worker(c, path, assets):
+def worker(c, path, assets, assigned_arm):
     import torch
 
     from scripts.agrimoe_arm_integrity_v1 import assert_arm_integrity, capture_arm_integrity
@@ -231,7 +233,8 @@ def worker(c, path, assets):
     from scripts.run_agrimoe_track_b import seed_everything
     from scripts.train_agrimoe_mean_residual_v1 import Requests
 
-    out = validate(c, True)
+    d.require(assigned_arm in ARMS, "Explicit assigned arm required")
+    out = validate(c, True) / assigned_arm
     d.require(os.environ.get("AGRIMOE_SFT_WORKER") == str(out), "Launcher required")
     fd = int(os.environ.get("AGRIMOE_SFT_LEASE", "-1"))
     held, wanted = os.fstat(fd), (out / "launcher.lock").stat()
@@ -243,7 +246,8 @@ def worker(c, path, assets):
     )
     props = torch.cuda.get_device_properties(0)
     d.require(
-        torch.cuda.device_count() == 1 and normalized_uuid(props.uuid) == c["resource"]["gpu_uuid"],
+        torch.cuda.device_count() == 1
+        and normalized_uuid(props.uuid) == c["resource"]["gpu_uuids"][assigned_arm],
         "Actual GPU",
     )
     torch.cuda.set_per_process_memory_fraction(
@@ -311,7 +315,7 @@ def worker(c, path, assets):
 
         generate("baseline")
         d.require(raw["baseline"] == expected, "Historical min1 replay differs; no training")
-        for arm in ARMS:
+        for arm in (assigned_arm,):
             for p in model.parameters():
                 p.grad = None
             d.restore_bank(model, parent)
@@ -358,7 +362,7 @@ def worker(c, path, assets):
             for p in model.parameters():
                 p.grad = None
             generate(arm)
-        budget = trace_budget(observed.records, plans)
+        budget = trace_budget(observed.records, plans, arms=(assigned_arm,))
     d.require(tree_digest() == c["source_tree_sha256"], "Source changed")
     runtime = {
         **budget,
@@ -375,18 +379,31 @@ def worker(c, path, assets):
         ("runtime.json", runtime),
     ]:
         d.write(out / name, value)
-    d.write(out / "measurement_seal.json", {n: d.digest(out / n) for n in SEALED})
+    d.write(
+        out / "measurement_seal.json", {n: d.digest(out / n) for n in sealed_files((assigned_arm,))}
+    )
 
 
-def launch(c, path, assets, uuid):
+def sealed_files(arms):
+    excluded = {f"{arm}.pt" for arm in ARMS if arm not in arms}
+    return tuple(name for name in SEALED if name not in excluded)
+
+
+def launch(c, path, assets, uuids):
     import fcntl
+    from contextlib import ExitStack
 
     from scripts.diagnose_agrimoe_prefix_ablation_v1 import _clean_git
     from scripts.diagnose_agrimoe_update_stability_v1 import tree_digest
     from scripts.tune_agrimoe_regularizer_lifecycle_v1 import check_gpu_resource
 
     out = validate(c, True)
-    d.require(uuid == c["resource"]["gpu_uuid"], "Explicit GPU UUID")
+    d.require(
+        uuids is not None
+        and len(uuids) == 2
+        and set(uuids) == set(c["resource"]["gpu_uuids"].values()),
+        "Both explicit GPU UUIDs",
+    )
     _clean_git(ROOT, ["scripts", "agrimoe", "tests", "configs"])
     d.require(tree_digest() == c["source_tree_sha256"], "Unfrozen source")
     plan_path = assets / c["controller_plan"]
@@ -399,106 +416,193 @@ def launch(c, path, assets, uuid):
         "Controller authorization",
     )
     _clean_git(assets.parent / "autoresearch", ["plans/" + plan_path.name])
-    check_gpu_resource(
-        {
-            "gpu_uuid": uuid,
-            "min_free_bytes": c["resource"]["minimum_free_bytes"],
-            "require_no_compute_apps": False,
-        }
-    )
+    for uuid in c["resource"]["gpu_uuids"].values():
+        check_gpu_resource(
+            {
+                "gpu_uuid": uuid,
+                "min_free_bytes": c["resource"]["minimum_free_bytes"],
+                "require_no_compute_apps": False,
+            }
+        )
     d.require(not out.exists(), "No overwrite/retry")
     out.mkdir(parents=True)
     (out / "registration.json").write_bytes(path.read_bytes())
-    d.write(
-        out / "provenance.json",
-        {
-            "config_sha256": d.digest(path),
-            "source_tree_sha256": tree_digest(),
-            "controller_plan_sha256": d.digest(plan_path),
-            "project_commit": subprocess.check_output(
-                ["git", "rev-parse", "HEAD"], cwd=ROOT, text=True
-            ).strip(),
-            "controller_commit": subprocess.check_output(
-                ["git", "rev-parse", "HEAD"], cwd=assets.parent / "autoresearch", text=True
-            ).strip(),
-        },
-    )
-    env = {
+    provenance = {
+        "config_sha256": d.digest(path),
+        "source_tree_sha256": tree_digest(),
+        "controller_plan_sha256": d.digest(plan_path),
+        "project_commit": subprocess.check_output(
+            ["git", "rev-parse", "HEAD"], cwd=ROOT, text=True
+        ).strip(),
+        "controller_commit": subprocess.check_output(
+            ["git", "rev-parse", "HEAD"], cwd=assets.parent / "autoresearch", text=True
+        ).strip(),
+    }
+    d.write(out / "provenance.json", provenance)
+    base_env = {
         k: v
         for k, v in os.environ.items()
         if k
         not in {"GITHUB_TOKEN", "GH_TOKEN", "OPENAI_API_KEY", "HF_TOKEN", "HUGGING_FACE_HUB_TOKEN"}
     }
-    env.update(
-        CUDA_VISIBLE_DEVICES=uuid,
+    base_env.update(
         HF_HUB_OFFLINE="1",
         TRANSFORMERS_OFFLINE="1",
         HF_HUB_DISABLE_TELEMETRY="1",
         OMP_NUM_THREADS="1",
         MKL_NUM_THREADS="1",
-        AGRIMOE_SFT_WORKER=str(out),
     )
-    cmd = [
-        sys.executable,
-        "-u",
-        "-m",
-        "scripts.train_agrimoe_task_weighted_sft_v1",
-        "--mode",
-        "worker",
-        "--config",
-        str(path),
-        "--config-sha256",
-        d.digest(path),
-        "--asset-root",
-        str(assets),
-    ]
-    start, code = time.monotonic(), None
+    processes, started, codes, elapsed = {}, {}, {}, {}
+    good = False
+    limit = c["resource"]["seconds_per_arm"]
     try:
-        with (out / "launcher.lock").open("x") as lease, (out / "run.log").open("x") as log:
-            fcntl.flock(lease, fcntl.LOCK_EX | fcntl.LOCK_NB)
-            env["AGRIMOE_SFT_LEASE"] = str(lease.fileno())
-            proc = subprocess.Popen(
-                cmd,
-                cwd=ROOT,
-                env=env,
-                stdout=log,
-                stderr=subprocess.STDOUT,
-                start_new_session=True,
-                pass_fds=(lease.fileno(),),
-            )
-            try:
-                code = proc.wait(
-                    timeout=max(0, c["resource"]["seconds"] - (time.monotonic() - start))
+        with ExitStack() as stack:
+            for arm in ARMS:
+                child = out / arm
+                child.mkdir()
+                (child / "registration.json").write_bytes(path.read_bytes())
+                uuid = c["resource"]["gpu_uuids"][arm]
+                d.write(child / "provenance.json", {**provenance, "arm": arm, "gpu_uuid": uuid})
+                lease = stack.enter_context((child / "launcher.lock").open("x"))
+                log = stack.enter_context((child / "run.log").open("x"))
+                fcntl.flock(lease, fcntl.LOCK_EX | fcntl.LOCK_NB)
+                env = {
+                    **base_env,
+                    "CUDA_VISIBLE_DEVICES": uuid,
+                    "AGRIMOE_SFT_WORKER": str(child),
+                    "AGRIMOE_SFT_LEASE": str(lease.fileno()),
+                }
+                cmd = [
+                    sys.executable,
+                    "-u",
+                    "-m",
+                    "scripts.train_agrimoe_task_weighted_sft_v1",
+                    "--mode",
+                    "worker",
+                    "--arm",
+                    arm,
+                    "--config",
+                    str(path),
+                    "--config-sha256",
+                    d.digest(path),
+                    "--asset-root",
+                    str(assets),
+                ]
+                started[arm] = time.monotonic()
+                processes[arm] = subprocess.Popen(
+                    cmd,
+                    cwd=ROOT,
+                    env=env,
+                    stdout=log,
+                    stderr=subprocess.STDOUT,
+                    start_new_session=True,
+                    pass_fds=(lease.fileno(),),
                 )
-            except BaseException:
-                if proc.poll() is None:
-                    os.killpg(proc.pid, signal.SIGKILL)
-                    proc.wait()
-                code = proc.returncode
-                raise
+            while len(codes) < 2:
+                for arm, proc in processes.items():
+                    if arm in codes:
+                        continue
+                    code = proc.poll()
+                    duration = time.monotonic() - started[arm]
+                    if code is not None:
+                        codes[arm], elapsed[arm] = code, duration
+                        d.require(
+                            code == 0
+                            and duration <= limit
+                            and (out / arm / "measurement_seal.json").exists(),
+                            f"Worker {arm} failed/incomplete; stopping both, no retry",
+                        )
+                    elif duration >= limit:
+                        raise TimeoutError(f"Worker {arm} exceeded registered wall limit")
+                if len(codes) < 2:
+                    time.sleep(0.25)
+            good = sum(elapsed.values()) <= c["resource"]["total_gpu_seconds"]
     finally:
-        elapsed = time.monotonic() - start
-        good = (
-            code == 0
-            and elapsed <= c["resource"]["seconds"]
-            and (out / "measurement_seal.json").exists()
-        )
+        for arm in ARMS:
+            child = out / arm
+            child.mkdir(exist_ok=True)
+            proc = processes.get(arm)
+            if proc is not None and proc.poll() is None:
+                os.killpg(proc.pid, signal.SIGKILL)
+                proc.wait()
+            if arm not in codes:
+                codes[arm] = proc.returncode if proc is not None else None
+                elapsed[arm] = time.monotonic() - started[arm] if arm in started else 0
+            successful = (
+                codes[arm] == 0
+                and elapsed[arm] <= limit
+                and (child / "measurement_seal.json").exists()
+            )
+            receipt = {
+                "arm": arm,
+                "exit_code": codes[arm],
+                "launcher_succeeded": successful,
+                "elapsed_seconds": elapsed[arm],
+                "config_sha256": d.digest(path),
+            }
+            if (child / "provenance.json").exists():
+                receipt["provenance_sha256"] = d.digest(child / "provenance.json")
+            if (child / "measurement_seal.json").exists():
+                receipt["measurement_seal_sha256"] = d.digest(child / "measurement_seal.json")
+            d.write(child / "completion_receipt.json", receipt)
+            if not successful:
+                d.write(child / "failure.json", {"automatic_retry": False, "exit_code": codes[arm]})
+            good = good and successful
         receipt = {
-            "exit_code": code,
             "launcher_succeeded": good,
-            "elapsed_seconds": elapsed,
             "config_sha256": d.digest(path),
+            "gpu_elapsed_seconds_total": sum(elapsed.values()),
+            "child_receipts": {
+                arm: d.digest(out / arm / "completion_receipt.json") for arm in ARMS
+            },
             "provenance_sha256": d.digest(out / "provenance.json"),
         }
-        if (out / "measurement_seal.json").exists():
+        if good:
+            files = ["registration.json", "provenance.json"] + [
+                f"{arm}/{name}"
+                for arm in ARMS
+                for name in ("measurement_seal.json", "completion_receipt.json")
+            ]
+            d.write(out / "measurement_seal.json", {n: d.digest(out / n) for n in files})
             receipt["measurement_seal_sha256"] = d.digest(out / "measurement_seal.json")
+        else:
+            d.write(out / "failure.json", {"automatic_retry": False, "codes": codes})
         d.write(out / "completion_receipt.json", receipt)
-        if not good:
-            d.write(out / "failure.json", {"automatic_retry": False, "exit_code": code})
-    d.require(good, "SFT worker failed; no automatic retry")
+    d.require(good, "Parallel SFT failed; no automatic retry")
 
 
-def verify_measurement(c, path, out):
+def verify_campaign(c, path, out):
+    d.require(not (out / "failure.json").exists(), "Failed SFT run")
+    receipt = d.read(out / "completion_receipt.json")
+    pro = d.read(out / "provenance.json")
+    d.require(
+        receipt["launcher_succeeded"] is True
+        and receipt["config_sha256"] == d.digest(path)
+        and receipt["provenance_sha256"] == d.digest(out / "provenance.json")
+        and receipt["measurement_seal_sha256"] == d.digest(out / "measurement_seal.json")
+        and pro["source_tree_sha256"] == c["source_tree_sha256"]
+        and pro["config_sha256"] == d.digest(path)
+        and 0 <= receipt["gpu_elapsed_seconds_total"] <= c["resource"]["total_gpu_seconds"]
+        and set(receipt["child_receipts"]) == set(ARMS)
+        and all(
+            d.digest(out / arm / "completion_receipt.json") == h
+            for arm, h in receipt["child_receipts"].items()
+        ),
+        "Campaign receipt/provenance",
+    )
+    expected = {"registration.json", "provenance.json"} | {
+        f"{arm}/{name}"
+        for arm in ARMS
+        for name in ("measurement_seal.json", "completion_receipt.json")
+    }
+    seal = d.read(out / "measurement_seal.json")
+    d.require(
+        set(seal) == expected and all(d.digest(out / n) == h for n, h in seal.items()),
+        "Campaign joint seal",
+    )
+
+
+def verify_measurement(c, path, out, arms=ARMS):
     d.require(not (out / "failure.json").exists(), "Failed SFT run")
     d.require(
         d.read(out / "registration.json") == c
@@ -514,14 +618,17 @@ def verify_measurement(c, path, out):
         and receipt["measurement_seal_sha256"] == d.digest(out / "measurement_seal.json")
         and type(receipt["elapsed_seconds"]) in (int, float)
         and math.isfinite(receipt["elapsed_seconds"])
-        and 0 <= receipt["elapsed_seconds"] <= c["resource"]["seconds"]
+        and 0 <= receipt["elapsed_seconds"] <= c["resource"]["seconds_per_arm"]
         and pro["source_tree_sha256"] == c["source_tree_sha256"]
-        and pro["config_sha256"] == d.digest(path),
+        and pro["config_sha256"] == d.digest(path)
+        and pro["arm"] == arms[0]
+        and pro["gpu_uuid"] == c["resource"]["gpu_uuids"][arms[0]],
         "Completion provenance",
     )
     seal = d.read(out / "measurement_seal.json")
     d.require(
-        set(seal) == set(SEALED) and all(d.digest(out / n) == h for n, h in seal.items()),
+        set(seal) == set(sealed_files(arms))
+        and all(d.digest(out / n) == h for n, h in seal.items()),
         "Joint measurement seal",
     )
 
@@ -536,7 +643,7 @@ def optimizer_groups(names):
     ]
 
 
-def audit_training(out, train, plans, parent, roles, tokenizer, targets, runtime):
+def audit_training(out, train, plans, parent, roles, tokenizer, targets, runtime, arms=ARMS):
     import torch
 
     from scripts.agrimoe_mean_residual_protocol_v1 import EXTRA_NAME
@@ -573,7 +680,7 @@ def audit_training(out, train, plans, parent, roles, tokenizer, targets, runtime
                 "table_sha256": table_sha,
             }
         )
-    for arm in ARMS:
+    for arm in arms:
         checkpoint = torch.load(out / f"{arm}.pt", map_location="cpu", weights_only=False)
         values = checkpoint["trainable_model"]
         d.require(
@@ -663,19 +770,11 @@ def audit(c, path, assets):
 
     d.require(os.environ.get("CUDA_VISIBLE_DEVICES", "") == "", "CPU audit required")
     out = validate(c, True)
-    verify_measurement(c, path, out)
+    verify_campaign(c, path, out)
+    for arm in ARMS:
+        verify_measurement(c, path, out / arm, arms=(arm,))
     d.require(not (out / "audit_summary.json").exists(), "No audit overwrite")
     _, _, original, train, dev, refs, plans, expected = inputs(c, assets)
-    budget = trace_budget(d.read(out / "request_trace.json"), plans)
-    runtime = d.read(out / "runtime.json")
-    d.require(
-        all(runtime[k] == value for k, value in budget.items())
-        and runtime["optimizer_updates"] == 512
-        and 0 <= runtime["peak_reserved_bytes"] <= c["resource"]["allocator_cap_bytes"]
-        and runtime["arms"]["uniform"]["initial_full"]
-        == runtime["arms"]["weighted"]["initial_full"],
-        "Runtime budget/initialization",
-    )
     parent = torch.load(d.checked(assets, c["checkpoint"]), map_location="cpu", weights_only=False)[
         "trainable_model"
     ]
@@ -687,13 +786,6 @@ def audit(c, path, assets):
     targets = torch.load(
         d.checked(assets, c["semantic_targets"]), map_location="cpu", weights_only=False
     )
-    audit_training(out, train, plans, parent, roles, tokenizer, targets, runtime)
-    d.require(d.read(out / "private_references.json") == refs, "Development reference identity")
-    raw = d.read(out / "private_predictions.json")
-    d.require(
-        set(raw) == {"baseline", *ARMS} and raw["baseline"] == expected, "Historical min1 replay"
-    )
-    evidence = d.read(out / "generation_inputs.json")
     expected_inputs = [
         {
             "visual_sha256": visual_sha(s),
@@ -701,12 +793,38 @@ def audit(c, path, assets):
         }
         for s in dev
     ]
-    d.require(
-        set(evidence) == set(raw) and all(v == expected_inputs for v in evidence.values()),
-        "Generation input identity",
-    )
+    all_raw, initial, budgets = {}, [], []
+    for arm in ARMS:
+        child = out / arm
+        budget = trace_budget(d.read(child / "request_trace.json"), plans, arms=(arm,))
+        runtime = d.read(child / "runtime.json")
+        d.require(
+            all(runtime[k] == value for k, value in budget.items())
+            and runtime["optimizer_updates"] == 256
+            and set(runtime["arms"]) == {arm}
+            and 0 <= runtime["peak_reserved_bytes"] <= c["resource"]["allocator_cap_bytes"],
+            "Runtime budget",
+        )
+        initial.append(runtime["arms"][arm]["initial_full"])
+        audit_training(child, train, plans, parent, roles, tokenizer, targets, runtime, arms=(arm,))
+        d.require(d.read(child / "private_references.json") == refs, "Development references")
+        raw = d.read(child / "private_predictions.json")
+        d.require(
+            set(raw) == {"baseline", arm} and raw["baseline"] == expected,
+            "Historical min1 replay on each GPU",
+        )
+        evidence = d.read(child / "generation_inputs.json")
+        d.require(
+            set(evidence) == set(raw) and all(v == expected_inputs for v in evidence.values()),
+            "Generation input identity",
+        )
+        if arm == "uniform":
+            all_raw["baseline"] = raw["baseline"]
+        all_raw[arm] = raw[arm]
+        budgets.append(budget)
+    d.require(initial[0] == initial[1], "Common cross-GPU full initialization")
     metrics = {}
-    for arm, predictions in raw.items():
+    for arm, predictions in all_raw.items():
         d.require(
             len(predictions) == len(refs)
             and all(
@@ -720,11 +838,17 @@ def audit(c, path, assets):
                 [{**ref, "prediction": p["prediction"]} for ref, p in zip(refs, predictions)]
             )
         )
+    total = {key: sum(b[key] for b in budgets) for key in budgets[0]}
+    d.require(
+        all(total[key] == c["budget"][key] for key in total if key != "generation_lm_forwards")
+        and total["generation_lm_forwards"] <= c["budget"]["generation_lm_forwards_max"],
+        "Whole parallel budget",
+    )
     result = {
         "status": "CPU_AUDIT_PASS",
         "experiment_id": TRIAL,
         "metrics": metrics,
-        "budget": {**budget, "optimizer_updates": 512},
+        "budget": {**total, "optimizer_updates": 512},
         "checks": checks(metrics),
         "measurement_seal_sha256": d.digest(out / "measurement_seal.json"),
         "config_sha256": d.digest(path),
@@ -734,7 +858,7 @@ def audit(c, path, assets):
         "automatic_next_stage": False,
         "limitation": (
             "Consumed Development, one seed; CPU receipts/banks audit, "
-            "not full independent GPU replay"
+            "not independent full GPU replay"
         ),
     }
     d.write(out / "audit_summary.json", result)
@@ -751,7 +875,8 @@ def main():
     p.add_argument(
         "--asset-root", type=Path, default=Path("/home/remote/lichen/code/AgriMoE/AgriMoE")
     )
-    p.add_argument("--authorize-gpu-uuid")
+    p.add_argument("--authorize-gpu-uuid", action="append")
+    p.add_argument("--arm", choices=ARMS)
     args = p.parse_args()
     path, assets = args.config.resolve(), args.asset_root.resolve()
     c = d.read(path)
@@ -783,7 +908,7 @@ def main():
     elif args.mode == "run":
         launch(c, path, assets, args.authorize_gpu_uuid)
     elif args.mode == "worker":
-        worker(c, path, assets)
+        worker(c, path, assets, args.arm)
     else:
         audit(c, path, assets)
 

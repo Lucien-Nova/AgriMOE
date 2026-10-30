@@ -1,4 +1,4 @@
-# 匹配预算的任务加权 SFT 续训（关闭态草案）
+# 匹配预算的任务加权 SFT 续训（GPU5/GPU6获批并行）
 
 本轮依据已有Train/Development诊断：Plant来源并非低采样（12000/23999），
 min1已修复相当部分短答案结束问题，但物种、疾病识别与推理任务仍有较多错误。
@@ -32,7 +32,7 @@ Plant task1/3/5各1536条、task0/2/4各512条。采样只依据Train来源、ta
 
 1. 检查Train23999/Development2283边界、原checkpoint/receipt/seal、Train语义表与原min1审计资产。
 2. GPU执行前冻结提交、源码/config/控制计划SHA和具体资源；新建独立输出。
-3. 使用当前冻结checkpoint在原2283条Development上完整重放min1。
+3. 每张GPU使用当前冻结checkpoint在原2283条Development上独立完整重放min1。
    **必须与历史min1逐条字符串一致才开始训练**；漂移停止，禁止借此解释成训练收益。
 4. 两组分别恢复相同完整初始化指纹、相同小参数库，清空梯度，fresh优化器，执行固定Train流。
 5. 每组最终checkpoint使用同样min1/greedy/max96、batch1评估完整2283条Development。
@@ -45,9 +45,9 @@ Plant task1/3/5各1536条、task0/2/4各512条。采样只依据Train来源、ta
 |---|---:|
 | optimizer updates | 512 |
 | Train曝光/backward/teacher LM forward | 16384 |
-| generation requests（baseline+两组） | 6849 |
-| Stage2 forwards | 23233 |
-| generation LM forwards上限 | 657504 |
+| generation requests（两卡各baseline+各自训练后） | 9132 |
+| Stage2 forwards | 25516 |
+| generation LM forwards上限 | 876672 |
 | 自动重试/自动下一阶段 | 0 |
 
 ## 固定描述性检查
@@ -61,14 +61,22 @@ CDDM任一任务primary下降不超过.02。
 
 ## 执行状态与验证
 
-`execution_enabled=false`、`approved_by_user=false`；GPU UUID暂为null。
-本轮开发/PR获用户同意，真实训练设备与资源预算仍需单独确认，不能继承已结束Test pilot授权。
-提议shared20GiB、启动空闲24000MiB、单worker、最多24小时、零自动重试。
-当前无真实GPU训练或新性能分数。
+2026-10-30用户明确批准GPU5和GPU6：均匀组绑定GPU5 UUID
+`GPU-6277c062-34f6-99c8-c94b-728ea2a63b82`，加权组绑定GPU6 UUID
+`GPU-fea86bbe-0cbb-b012-7030-805976d5eb9a`。
+`execution_enabled=true`、`approved_by_user=true`，每卡20GiB、启动空闲至少24000MiB。
+每组最多12小时，并发2，总GPU墙钟预算仍不超过24小时，零自动重试。
+每张卡完整重放一次基线，总生成量比串行草案增加2283条；训练512更新/16384曝光不变。
 
-108项相关CPU测试通过（含实际CPU AdamW、采样不读取答案、两组相同residual白名单、
-预算/目标/冻结与失败拒绝回归），14条既有warning。真实资产CPU preflight通过；
-Ruff和py_compile通过。完整CI和真实GPU行为未宣称通过。
+两个worker各自新建子目录uniform/weighted、保存初始化指纹与原始产物；
+launcher记录每组实际退出与耗时，一组失败/超时即停止另一组，失败全部留档。
+两个子seal与receipt齐备后再联合封存，由CPU auditor检查跨GPU初始化一致、
+各自精确重放、Train目标/优化器与总预算，然后汇总三种模型状态的指标。
+
+119项相关CPU测试通过，14条既有warning；新增分卡/并发/聚合预算与真实launcher
+拒绝路径测试（CPU mock子进程，无GPU forward），其余包含实际CPU AdamW检查。
+真实资产预检通过，Ruff和py_compile通过。完整CI不宣称通过；
+真实GPU启动状态及训练结果须按实际运行另行报告。
 
 运行工作区：`/home/remote/lichen/code/AgriMoE/.worktrees/task-weighted-sft-20261030-v1`。
 原项目只读资产root：`/home/remote/lichen/code/AgriMoE/AgriMoE`。
@@ -79,7 +87,7 @@ Ruff和py_compile通过。完整CI和真实GPU行为未宣称通过。
 CUDA_VISIBLE_DEVICES='' OMP_NUM_THREADS=1 MKL_NUM_THREADS=1 \
   /home/remote/anaconda3/envs/GFM/bin/python -m scripts.train_agrimoe_task_weighted_sft_v1 \
   --mode preflight --config configs/development/agrimoe_task_weighted_sft_20261030_v1.json \
-  --config-sha256 eff73887dab386c26ff262e737b06d78ef60ae3bdf5c7a245b1e808eea21cb7d \
+  --config-sha256 e04eb792424ea24fe4ed8e9e512c052b9c65a757b5ed38693f3f970bdd87c607 \
   --asset-root /home/remote/lichen/code/AgriMoE/AgriMoE
 ```
 
