@@ -44,3 +44,42 @@ Plant差值是描述性参考，不输出伪配对置信区间，也不当作正
 
 CPU检查：63项相关测试通过（12项小Test测试、51项解码回归），14条既有依赖warning；
 Ruff与py_compile通过。真实缓存与资产prepare结果在PR执行状态记录，完整CI不冒称通过。
+
+
+## 运行结果（2026-10-30）
+
+GPU5于11:45:43启动，约13:07:31（Asia/Shanghai）结束，实际4908.29秒
+（1小时21分48秒）。2336次生成/Stage2 forwards、54338次LM forwards，零更新/反向。
+worker exit0、联合seal、实际completion receipt及CPU audit均通过；收尾复核hash一致。
+
+| 模型 | CDDM Token F1 | PlantExpertVQA Token F1 |
+|---|---:|---:|
+| RSGPT | 92.93% | 57.86% |
+| GeoChat-7B | 85.98% | 49.17% |
+| SkySenseGPT-7B | 85.85% | 49.46% |
+| AgriChat-7B | 88.05% | 45.52% |
+| SkyEyeGPT | 55.15% | 24.01% |
+| 本次固定candidate seed20261053，min1 | **82.25%** | **35.41%** |
+
+本模型与外部完整成绩的数值差（百分点）：
+
+| 相对模型 | CDDM | PlantExpertVQA |
+|---|---:|---:|
+| RSGPT | -10.67 | -22.45 |
+| GeoChat-7B | -3.73 | -13.76 |
+| SkySenseGPT-7B | -3.60 | -14.05 |
+| AgriChat-7B | -5.80 | -10.11 |
+| SkyEyeGPT | +27.10 | +11.40 |
+
+本模型CDDM exact/task-correct为50.51%；Plant子集为8.13%，Plant macro-task F1为42.61%。
+表格使用micro Token F1，与外部已完成正式报告字段一致；不混入此前混合primary分数。
+CDDM为完全相同的1168条正式Test；Plant为1168条比例子集，外部为108865条完整Test，
+后者差值仅为描述性参考。只报告单个预先固定seed，不代表三seed Test均值。
+
+本结果将此前粗对照中的Development参考行替换为实际Test行，原Development与历史结果保留。
+CDDM82.25%不能与此前六训练任务混合平均70.43%当作同一项指标比较；
+Plant35.41%也不能把Development参考45.12%的差直接解释成同cohort退化。
+此次未追平RSGPT/GeoChat/SkySenseGPT/AgriChat的表内分数，不宣称SOTA，未追加训练或选模。
+
+聚合产物及hash：`experiment_results/agrimoe_test_pilot_20261030_v1_result.json`。
+逐样本预测与reference继续仅留在ignored outputs；外部模型成绩未修改。

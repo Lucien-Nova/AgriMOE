@@ -1,0 +1,781 @@
+{
+  "automatic_next_stage": false,
+  "backward_calls": 0,
+  "candidate_test_subset": {
+    "CDDM": {
+      "bbox": null,
+      "macro_task": {
+        "exact_match": 0.5051369863013698,
+        "parse_failure": 0.0,
+        "rouge_l": 0.8206958984224152,
+        "task_correct": 0.5051369863013698,
+        "token_f1": 0.8225407471841742
+      },
+      "micro": {
+        "exact_match": 0.5051369863013698,
+        "parse_failure": 0.0,
+        "rouge_l": 0.8206958984224152,
+        "task_correct": 0.5051369863013698,
+        "token_f1": 0.8225407471841742
+      },
+      "per_task": {
+        "CDDM::disease_diagnosis": {
+          "exact_match": 0.5051369863013698,
+          "parse_failure": 0.0,
+          "rouge_l": 0.8206958984224152,
+          "sample_count": 1168,
+          "task_correct": 0.5051369863013698,
+          "token_f1": 0.8225407471841742
+        }
+      },
+      "sample_count": 1168
+    },
+    "PlantExpertVQA": {
+      "bbox": null,
+      "macro_task": {
+        "exact_match": 0.17346975827367983,
+        "parse_failure": 0.0,
+        "rouge_l": 0.3762202426323442,
+        "task_correct": 0.17346975827367983,
+        "token_f1": 0.4261238350041282
+      },
+      "micro": {
+        "exact_match": 0.08133561643835617,
+        "parse_failure": 0.0,
+        "rouge_l": 0.3037395301357089,
+        "task_correct": 0.08133561643835617,
+        "token_f1": 0.35410023435438404
+      },
+      "per_task": {
+        "PlantExpertVQA::Causal Reasoning": {
+          "exact_match": 0.0,
+          "parse_failure": 0.0,
+          "rouge_l": 0.2307127391586362,
+          "sample_count": 174,
+          "task_correct": 0.0,
+          "token_f1": 0.3034985830078971
+        },
+        "PlantExpertVQA::Comprehensive Description": {
+          "exact_match": 0.0,
+          "parse_failure": 0.0,
+          "rouge_l": 0.23921376852164836,
+          "sample_count": 127,
+          "task_correct": 0.0,
+          "token_f1": 0.32234481121360886
+        },
+        "PlantExpertVQA::Counterfactual Reasoning": {
+          "exact_match": 0.0,
+          "parse_failure": 0.0,
+          "rouge_l": 0.30359596074010237,
+          "sample_count": 104,
+          "task_correct": 0.0,
+          "token_f1": 0.37914366604609573
+        },
+        "PlantExpertVQA::Detailed Verification": {
+          "exact_match": 0.0,
+          "parse_failure": 0.0,
+          "rouge_l": 0.2995110082822034,
+          "sample_count": 145,
+          "task_correct": 0.0,
+          "token_f1": 0.3820134021890529
+        },
+        "PlantExpertVQA::Existence & Sanity Check": {
+          "exact_match": 0.7142857142857143,
+          "parse_failure": 0.0,
+          "rouge_l": 0.8457792207792207,
+          "sample_count": 7,
+          "task_correct": 0.7142857142857143,
+          "token_f1": 0.8457792207792207
+        },
+        "PlantExpertVQA::General Health Assessment": {
+          "exact_match": 0.44285714285714284,
+          "parse_failure": 0.0,
+          "rouge_l": 0.5994691981047336,
+          "sample_count": 70,
+          "task_correct": 0.44285714285714284,
+          "token_f1": 0.6006596742952098
+        },
+        "PlantExpertVQA::Plant Species Identification": {
+          "exact_match": 0.3790849673202614,
+          "parse_failure": 0.0,
+          "rouge_l": 0.4341269841269842,
+          "sample_count": 153,
+          "task_correct": 0.3790849673202614,
+          "token_f1": 0.4341269841269842
+        },
+        "PlantExpertVQA::Specific Disease Identification": {
+          "exact_match": 0.0,
+          "parse_failure": 0.0,
+          "rouge_l": 0.25192490493976827,
+          "sample_count": 348,
+          "task_correct": 0.0,
+          "token_f1": 0.28548590071266333
+        },
+        "PlantExpertVQA::Visual Attribute Grounding": {
+          "exact_match": 0.025,
+          "parse_failure": 0.0,
+          "rouge_l": 0.18164839903780056,
+          "sample_count": 40,
+          "task_correct": 0.025,
+          "token_f1": 0.2820622726664207
+        }
+      },
+      "sample_count": 1168
+    }
+  },
+  "claim_sota": false,
+  "comparison_scope": "CDDM identical full Test cohort; Plant subset versus full Test is descriptive, not paired or a formal superiority test",
+  "config_sha256": "72775c6d72bb7cf2856d21e88fb77be778c152f565b69808677dfccb72dbd0d9",
+  "elapsed_seconds": 4908.294127846137,
+  "evidence_sha256": {
+    "audit_summary.json": "5db68d15c02cd693de0990e876f6f90d3ed066d081ddfd244bdf269515bff943",
+    "completion_receipt.json": "9bedb96d44e20999541164148c69b7d4d1b72239c43ef3b97e09aa85e4aadd29",
+    "measurement_seal.json": "bf9d2caa54c7e85339629ee3d16107ecac404055e434b2cd5ce6f2ecc1db62e8",
+    "provenance.json": "c8ba684107626e21adf3042b9cdaf6130f555ea1aebf039721e34391451b0aad"
+  },
+  "execution_commit": "3f973bf297f7288f1fd1a81380aa5dfd92684167",
+  "experiment_id": "agrimoe_test_pilot_20261030_v1",
+  "external_full_unchanged": {
+    "agrichat_7b": {
+      "CDDM": {
+        "bbox": null,
+        "macro_task": {
+          "exact_match": 0.613013698630137,
+          "parse_failure": 0.0,
+          "rouge_l": 0.8772304742771183,
+          "task_correct": 0.613013698630137,
+          "token_f1": 0.8805154495416092
+        },
+        "micro": {
+          "exact_match": 0.613013698630137,
+          "parse_failure": 0.0,
+          "rouge_l": 0.8772304742771183,
+          "task_correct": 0.613013698630137,
+          "token_f1": 0.8805154495416092
+        },
+        "per_task": {
+          "CDDM::disease_diagnosis": {
+            "exact_match": 0.613013698630137,
+            "parse_failure": 0.0,
+            "rouge_l": 0.8772304742771183,
+            "sample_count": 1168,
+            "task_correct": 0.613013698630137,
+            "token_f1": 0.8805154495416092
+          }
+        },
+        "sample_count": 1168
+      },
+      "PlantExpertVQA": {
+        "bbox": null,
+        "macro_task": {
+          "exact_match": 0.1444238504945322,
+          "parse_failure": 0.0,
+          "rouge_l": 0.4748776039820395,
+          "task_correct": 0.1444238504945322,
+          "token_f1": 0.5154258176891181
+        },
+        "micro": {
+          "exact_match": 0.09427272309741423,
+          "parse_failure": 0.0,
+          "rouge_l": 0.4097822351942617,
+          "task_correct": 0.09427272309741423,
+          "token_f1": 0.4551749752478642
+        },
+        "per_task": {
+          "PlantExpertVQA::Causal Reasoning": {
+            "exact_match": 0.0,
+            "parse_failure": 0.0,
+            "rouge_l": 0.2873540406636472,
+            "sample_count": 16201,
+            "task_correct": 0.0,
+            "token_f1": 0.3499259026747023
+          },
+          "PlantExpertVQA::Comprehensive Description": {
+            "exact_match": 0.0,
+            "parse_failure": 0.0,
+            "rouge_l": 0.27802041726034377,
+            "sample_count": 11876,
+            "task_correct": 0.0,
+            "token_f1": 0.3463803448152867
+          },
+          "PlantExpertVQA::Counterfactual Reasoning": {
+            "exact_match": 0.0,
+            "parse_failure": 0.0,
+            "rouge_l": 0.35257477758055367,
+            "sample_count": 9739,
+            "task_correct": 0.0,
+            "token_f1": 0.43401392353252394
+          },
+          "PlantExpertVQA::Detailed Verification": {
+            "exact_match": 0.0048961424332344215,
+            "parse_failure": 0.0,
+            "rouge_l": 0.3630178856717484,
+            "sample_count": 13480,
+            "task_correct": 0.0048961424332344215,
+            "token_f1": 0.4174214189537357
+          },
+          "PlantExpertVQA::Existence & Sanity Check": {
+            "exact_match": 0.5682888540031397,
+            "parse_failure": 0.0,
+            "rouge_l": 0.5822409580651339,
+            "sample_count": 637,
+            "task_correct": 0.5682888540031397,
+            "token_f1": 0.5822409580651339
+          },
+          "PlantExpertVQA::General Health Assessment": {
+            "exact_match": 0.02584493041749503,
+            "parse_failure": 0.0,
+            "rouge_l": 0.8373997145163257,
+            "sample_count": 6539,
+            "task_correct": 0.02584493041749503,
+            "token_f1": 0.8427044810402274
+          },
+          "PlantExpertVQA::Plant Species Identification": {
+            "exact_match": 0.671327197358252,
+            "parse_failure": 0.0,
+            "rouge_l": 0.7566225341538091,
+            "sample_count": 14233,
+            "task_correct": 0.671327197358252,
+            "token_f1": 0.7634331946921231
+          },
+          "PlantExpertVQA::Specific Disease Identification": {
+            "exact_match": 6.16294835449279e-05,
+            "parse_failure": 0.0,
+            "rouge_l": 0.3020694681402055,
+            "sample_count": 32452,
+            "task_correct": 6.16294835449279e-05,
+            "token_f1": 0.3416930655889635
+          },
+          "PlantExpertVQA::Visual Attribute Grounding": {
+            "exact_match": 0.029395900755124056,
+            "parse_failure": 0.0,
+            "rouge_l": 0.5145986397865888,
+            "sample_count": 3708,
+            "task_correct": 0.029395900755124056,
+            "token_f1": 0.5610190698393658
+          }
+        },
+        "sample_count": 108865
+      }
+    },
+    "geochat_7b": {
+      "CDDM": {
+        "bbox": null,
+        "macro_task": {
+          "exact_match": 0.5787671232876712,
+          "parse_failure": 0.0,
+          "rouge_l": 0.8579914604800436,
+          "task_correct": 0.5787671232876712,
+          "token_f1": 0.8598237542924921
+        },
+        "micro": {
+          "exact_match": 0.5787671232876712,
+          "parse_failure": 0.0,
+          "rouge_l": 0.8579914604800436,
+          "task_correct": 0.5787671232876712,
+          "token_f1": 0.8598237542924921
+        },
+        "per_task": {
+          "CDDM::disease_diagnosis": {
+            "exact_match": 0.5787671232876712,
+            "parse_failure": 0.0,
+            "rouge_l": 0.8579914604800436,
+            "sample_count": 1168,
+            "task_correct": 0.5787671232876712,
+            "token_f1": 0.8598237542924921
+          }
+        },
+        "sample_count": 1168
+      },
+      "PlantExpertVQA": {
+        "bbox": null,
+        "macro_task": {
+          "exact_match": 0.13539876078377056,
+          "parse_failure": 0.0,
+          "rouge_l": 0.5363053515486835,
+          "task_correct": 0.13539876078377056,
+          "token_f1": 0.570458340276964
+        },
+        "micro": {
+          "exact_match": 0.07091351674091766,
+          "parse_failure": 0.0,
+          "rouge_l": 0.4523920936211393,
+          "task_correct": 0.07091351674091766,
+          "token_f1": 0.49165605942598417
+        },
+        "per_task": {
+          "PlantExpertVQA::Causal Reasoning": {
+            "exact_match": 6.172458490216653e-05,
+            "parse_failure": 0.0,
+            "rouge_l": 0.3875849187627138,
+            "sample_count": 16201,
+            "task_correct": 6.172458490216653e-05,
+            "token_f1": 0.446080757845437
+          },
+          "PlantExpertVQA::Comprehensive Description": {
+            "exact_match": 8.42034355001684e-05,
+            "parse_failure": 0.0,
+            "rouge_l": 0.4084497008305528,
+            "sample_count": 11876,
+            "task_correct": 8.42034355001684e-05,
+            "token_f1": 0.47929925598775236
+          },
+          "PlantExpertVQA::Counterfactual Reasoning": {
+            "exact_match": 0.002258958825341411,
+            "parse_failure": 0.0,
+            "rouge_l": 0.523447889127204,
+            "sample_count": 9739,
+            "task_correct": 0.002258958825341411,
+            "token_f1": 0.5753950600989111
+          },
+          "PlantExpertVQA::Detailed Verification": {
+            "exact_match": 0.0035608308605341245,
+            "parse_failure": 0.0,
+            "rouge_l": 0.40115230743847385,
+            "sample_count": 13480,
+            "task_correct": 0.0035608308605341245,
+            "token_f1": 0.45575730124046865
+          },
+          "PlantExpertVQA::Existence & Sanity Check": {
+            "exact_match": 0.6295133437990581,
+            "parse_failure": 0.0,
+            "rouge_l": 0.681569639049554,
+            "sample_count": 637,
+            "task_correct": 0.6295133437990581,
+            "token_f1": 0.6821925988561873
+          },
+          "PlantExpertVQA::General Health Assessment": {
+            "exact_match": 0.022786358770454197,
+            "parse_failure": 0.0,
+            "rouge_l": 0.7627890565912143,
+            "sample_count": 6539,
+            "task_correct": 0.022786358770454197,
+            "token_f1": 0.7684430911460414
+          },
+          "PlantExpertVQA::Plant Species Identification": {
+            "exact_match": 0.47699009344481136,
+            "parse_failure": 0.0,
+            "rouge_l": 0.5726256871612186,
+            "sample_count": 14233,
+            "task_correct": 0.47699009344481136,
+            "token_f1": 0.5726298200586691
+          },
+          "PlantExpertVQA::Specific Disease Identification": {
+            "exact_match": 0.0,
+            "parse_failure": 0.0,
+            "rouge_l": 0.348022270770276,
+            "sample_count": 32452,
+            "task_correct": 0.0,
+            "token_f1": 0.38156666489608054
+          },
+          "PlantExpertVQA::Visual Attribute Grounding": {
+            "exact_match": 0.08333333333333333,
+            "parse_failure": 0.0,
+            "rouge_l": 0.741106694206945,
+            "sample_count": 3708,
+            "task_correct": 0.08333333333333333,
+            "token_f1": 0.7727605123631284
+          }
+        },
+        "sample_count": 108865
+      }
+    },
+    "rsgpt_reproduction_track_b": {
+      "CDDM": {
+        "bbox": null,
+        "macro_task": {
+          "exact_match": 0.773972602739726,
+          "parse_failure": 0.0,
+          "rouge_l": 0.9268681694535791,
+          "task_correct": 0.773972602739726,
+          "token_f1": 0.9292834350313074
+        },
+        "micro": {
+          "exact_match": 0.773972602739726,
+          "parse_failure": 0.0,
+          "rouge_l": 0.9268681694535791,
+          "task_correct": 0.773972602739726,
+          "token_f1": 0.9292834350313074
+        },
+        "per_task": {
+          "CDDM::disease_diagnosis": {
+            "exact_match": 0.773972602739726,
+            "parse_failure": 0.0,
+            "rouge_l": 0.9268681694535791,
+            "sample_count": 1168,
+            "task_correct": 0.773972602739726,
+            "token_f1": 0.9292834350313074
+          }
+        },
+        "sample_count": 1168
+      },
+      "PlantExpertVQA": {
+        "bbox": null,
+        "macro_task": {
+          "exact_match": 0.18474762344993892,
+          "parse_failure": 0.0,
+          "rouge_l": 0.6071493264322387,
+          "task_correct": 0.18474762344993892,
+          "token_f1": 0.6477508511796677
+        },
+        "micro": {
+          "exact_match": 0.10137326046020301,
+          "parse_failure": 0.0,
+          "rouge_l": 0.532282601782669,
+          "task_correct": 0.10137326046020301,
+          "token_f1": 0.5786247278231293
+        },
+        "per_task": {
+          "PlantExpertVQA::Causal Reasoning": {
+            "exact_match": 0.001049317943336831,
+            "parse_failure": 0.0,
+            "rouge_l": 0.5420968743544894,
+            "sample_count": 16201,
+            "task_correct": 0.001049317943336831,
+            "token_f1": 0.6011028897231158
+          },
+          "PlantExpertVQA::Comprehensive Description": {
+            "exact_match": 0.0021892893230043785,
+            "parse_failure": 0.0,
+            "rouge_l": 0.4413549367484121,
+            "sample_count": 11876,
+            "task_correct": 0.0021892893230043785,
+            "token_f1": 0.5160509490912936
+          },
+          "PlantExpertVQA::Counterfactual Reasoning": {
+            "exact_match": 0.0,
+            "parse_failure": 0.0,
+            "rouge_l": 0.4732180240820613,
+            "sample_count": 9739,
+            "task_correct": 0.0,
+            "token_f1": 0.5396002549813004
+          },
+          "PlantExpertVQA::Detailed Verification": {
+            "exact_match": 0.005341246290801187,
+            "parse_failure": 0.0,
+            "rouge_l": 0.41001726791890636,
+            "sample_count": 13480,
+            "task_correct": 0.005341246290801187,
+            "token_f1": 0.48293895370674567
+          },
+          "PlantExpertVQA::Existence & Sanity Check": {
+            "exact_match": 0.8869701726844584,
+            "parse_failure": 0.0,
+            "rouge_l": 0.9777659884903592,
+            "sample_count": 637,
+            "task_correct": 0.8869701726844584,
+            "token_f1": 0.9783867496153221
+          },
+          "PlantExpertVQA::General Health Assessment": {
+            "exact_match": 0.039914359993882854,
+            "parse_failure": 0.0,
+            "rouge_l": 0.66663835532613,
+            "sample_count": 6539,
+            "task_correct": 0.039914359993882854,
+            "token_f1": 0.6799360238911435
+          },
+          "PlantExpertVQA::Plant Species Identification": {
+            "exact_match": 0.6936696409751985,
+            "parse_failure": 0.0,
+            "rouge_l": 0.7876887387753324,
+            "sample_count": 14233,
+            "task_correct": 0.6936696409751985,
+            "token_f1": 0.7876887387753324
+          },
+          "PlantExpertVQA::Specific Disease Identification": {
+            "exact_match": 0.003389621594971034,
+            "parse_failure": 0.0,
+            "rouge_l": 0.46173567674905075,
+            "sample_count": 32452,
+            "task_correct": 0.003389621594971034,
+            "token_f1": 0.5032789900785017
+          },
+          "PlantExpertVQA::Visual Attribute Grounding": {
+            "exact_match": 0.030204962243797196,
+            "parse_failure": 0.0,
+            "rouge_l": 0.7038280754454068,
+            "sample_count": 3708,
+            "task_correct": 0.030204962243797196,
+            "token_f1": 0.7407741107542534
+          }
+        },
+        "sample_count": 108865
+      }
+    },
+    "skyeyegpt": {
+      "CDDM": {
+        "bbox": null,
+        "macro_task": {
+          "exact_match": 0.1558219178082192,
+          "parse_failure": 0.0,
+          "rouge_l": 0.5278815554367493,
+          "task_correct": 0.1558219178082192,
+          "token_f1": 0.5514967227691909
+        },
+        "micro": {
+          "exact_match": 0.1558219178082192,
+          "parse_failure": 0.0,
+          "rouge_l": 0.5278815554367493,
+          "task_correct": 0.1558219178082192,
+          "token_f1": 0.5514967227691909
+        },
+        "per_task": {
+          "CDDM::disease_diagnosis": {
+            "exact_match": 0.1558219178082192,
+            "parse_failure": 0.0,
+            "rouge_l": 0.5278815554367493,
+            "sample_count": 1168,
+            "task_correct": 0.1558219178082192,
+            "token_f1": 0.5514967227691909
+          }
+        },
+        "sample_count": 1168
+      },
+      "PlantExpertVQA": {
+        "bbox": null,
+        "macro_task": {
+          "exact_match": 0.02935146541882932,
+          "parse_failure": 0.0,
+          "rouge_l": 0.19003038203038256,
+          "task_correct": 0.02935146541882932,
+          "token_f1": 0.23151660280352107
+        },
+        "micro": {
+          "exact_match": 0.029678960180039498,
+          "parse_failure": 0.0,
+          "rouge_l": 0.19920138809902782,
+          "task_correct": 0.029678960180039498,
+          "token_f1": 0.2400846870629653
+        },
+        "per_task": {
+          "PlantExpertVQA::Causal Reasoning": {
+            "exact_match": 0.0,
+            "parse_failure": 0.0,
+            "rouge_l": 0.1831047541276858,
+            "sample_count": 16201,
+            "task_correct": 0.0,
+            "token_f1": 0.23647272117601562
+          },
+          "PlantExpertVQA::Comprehensive Description": {
+            "exact_match": 0.0,
+            "parse_failure": 0.0,
+            "rouge_l": 0.178742131205619,
+            "sample_count": 11876,
+            "task_correct": 0.0,
+            "token_f1": 0.21949565691452752
+          },
+          "PlantExpertVQA::Counterfactual Reasoning": {
+            "exact_match": 0.0,
+            "parse_failure": 0.0,
+            "rouge_l": 0.27371115457441764,
+            "sample_count": 9739,
+            "task_correct": 0.0,
+            "token_f1": 0.34222296212737474
+          },
+          "PlantExpertVQA::Detailed Verification": {
+            "exact_match": 0.000370919881305638,
+            "parse_failure": 0.0,
+            "rouge_l": 0.2440758789679945,
+            "sample_count": 13480,
+            "task_correct": 0.000370919881305638,
+            "token_f1": 0.32943345327384427
+          },
+          "PlantExpertVQA::Existence & Sanity Check": {
+            "exact_match": 0.026687598116169546,
+            "parse_failure": 0.0,
+            "rouge_l": 0.05275223642570582,
+            "sample_count": 637,
+            "task_correct": 0.026687598116169546,
+            "token_f1": 0.06510552939124367
+          },
+          "PlantExpertVQA::General Health Assessment": {
+            "exact_match": 0.014528215323443951,
+            "parse_failure": 0.0,
+            "rouge_l": 0.17684117829794763,
+            "sample_count": 6539,
+            "task_correct": 0.014528215323443951,
+            "token_f1": 0.1827834971545552
+          },
+          "PlantExpertVQA::Plant Species Identification": {
+            "exact_match": 0.21745239935361485,
+            "parse_failure": 0.0,
+            "rouge_l": 0.30536180622295667,
+            "sample_count": 14233,
+            "task_correct": 0.21745239935361485,
+            "token_f1": 0.30539421115696463
+          },
+          "PlantExpertVQA::Specific Disease Identification": {
+            "exact_match": 0.0,
+            "parse_failure": 0.0,
+            "rouge_l": 0.13945317473454427,
+            "sample_count": 32452,
+            "task_correct": 0.0,
+            "token_f1": 0.16868173166321648
+          },
+          "PlantExpertVQA::Visual Attribute Grounding": {
+            "exact_match": 0.005124056094929882,
+            "parse_failure": 0.0,
+            "rouge_l": 0.15623112371657163,
+            "sample_count": 3708,
+            "task_correct": 0.005124056094929882,
+            "token_f1": 0.23405966237394776
+          }
+        },
+        "sample_count": 108865
+      }
+    },
+    "skysensegpt_7b": {
+      "CDDM": {
+        "bbox": null,
+        "macro_task": {
+          "exact_match": 0.5676369863013698,
+          "parse_failure": 0.0,
+          "rouge_l": 0.8572506380081644,
+          "task_correct": 0.5676369863013698,
+          "token_f1": 0.8585360562608862
+        },
+        "micro": {
+          "exact_match": 0.5676369863013698,
+          "parse_failure": 0.0,
+          "rouge_l": 0.8572506380081644,
+          "task_correct": 0.5676369863013698,
+          "token_f1": 0.8585360562608862
+        },
+        "per_task": {
+          "CDDM::disease_diagnosis": {
+            "exact_match": 0.5676369863013698,
+            "parse_failure": 0.0,
+            "rouge_l": 0.8572506380081644,
+            "sample_count": 1168,
+            "task_correct": 0.5676369863013698,
+            "token_f1": 0.8585360562608862
+          }
+        },
+        "sample_count": 1168
+      },
+      "PlantExpertVQA": {
+        "bbox": null,
+        "macro_task": {
+          "exact_match": 0.13499058258810137,
+          "parse_failure": 0.0,
+          "rouge_l": 0.5427815133356533,
+          "task_correct": 0.13499058258810137,
+          "token_f1": 0.5761825628349176
+        },
+        "micro": {
+          "exact_match": 0.07029807559821798,
+          "parse_failure": 0.0,
+          "rouge_l": 0.45607922066377216,
+          "task_correct": 0.07029807559821798,
+          "token_f1": 0.4945613709566292
+        },
+        "per_task": {
+          "PlantExpertVQA::Causal Reasoning": {
+            "exact_match": 6.172458490216653e-05,
+            "parse_failure": 0.0,
+            "rouge_l": 0.39649191897714536,
+            "sample_count": 16201,
+            "task_correct": 6.172458490216653e-05,
+            "token_f1": 0.4567601830879693
+          },
+          "PlantExpertVQA::Comprehensive Description": {
+            "exact_match": 8.42034355001684e-05,
+            "parse_failure": 0.0,
+            "rouge_l": 0.4039921003524817,
+            "sample_count": 11876,
+            "task_correct": 8.42034355001684e-05,
+            "token_f1": 0.4678415230851565
+          },
+          "PlantExpertVQA::Counterfactual Reasoning": {
+            "exact_match": 0.0027723585583735496,
+            "parse_failure": 0.0,
+            "rouge_l": 0.537419454475799,
+            "sample_count": 9739,
+            "task_correct": 0.0027723585583735496,
+            "token_f1": 0.5897463238877694
+          },
+          "PlantExpertVQA::Detailed Verification": {
+            "exact_match": 0.004451038575667656,
+            "parse_failure": 0.0,
+            "rouge_l": 0.4357504484293133,
+            "sample_count": 13480,
+            "task_correct": 0.004451038575667656,
+            "token_f1": 0.48547012306120413
+          },
+          "PlantExpertVQA::Existence & Sanity Check": {
+            "exact_match": 0.6436420722135008,
+            "parse_failure": 0.0,
+            "rouge_l": 0.7446284797379082,
+            "sample_count": 637,
+            "task_correct": 0.6436420722135008,
+            "token_f1": 0.7449139085947656
+          },
+          "PlantExpertVQA::General Health Assessment": {
+            "exact_match": 0.021257072946933783,
+            "parse_failure": 0.0,
+            "rouge_l": 0.74803675348282,
+            "sample_count": 6539,
+            "task_correct": 0.021257072946933783,
+            "token_f1": 0.7545529679312986
+          },
+          "PlantExpertVQA::Plant Species Identification": {
+            "exact_match": 0.47516335277172767,
+            "parse_failure": 0.0,
+            "rouge_l": 0.5866839834504927,
+            "sample_count": 14233,
+            "task_correct": 0.47516335277172767,
+            "token_f1": 0.5867331231363566
+          },
+          "PlantExpertVQA::Specific Disease Identification": {
+            "exact_match": 6.16294835449279e-05,
+            "parse_failure": 0.0,
+            "rouge_l": 0.3402122755850824,
+            "sample_count": 32452,
+            "task_correct": 6.16294835449279e-05,
+            "token_f1": 0.37433118398756815
+          },
+          "PlantExpertVQA::Visual Attribute Grounding": {
+            "exact_match": 0.0674217907227616,
+            "parse_failure": 0.0,
+            "rouge_l": 0.6918182055298375,
+            "sample_count": 3708,
+            "task_correct": 0.0674217907227616,
+            "token_f1": 0.7252937287421702
+          }
+        },
+        "sample_count": 108865
+      }
+    }
+  },
+  "finished_at_approx": "2026-10-30T13:07:31.319917+08:00",
+  "generation_requests": 2336,
+  "independent_confirmation": false,
+  "lm_forwards": 54338,
+  "measurement_seal_sha256": "bf9d2caa54c7e85339629ee3d16107ecac404055e434b2cd5ce6f2ecc1db62e8",
+  "optimizer_updates": 0,
+  "preparation_seal_sha256": "865c4a4bd3d47a768a2e081da8dff680e6de472d014bb597dd5b7810dabb8392",
+  "reference_difference_token_f1_pp": {
+    "agrichat_7b": {
+      "CDDM": -5.797470235743496,
+      "PlantExpertVQA": -10.107474089348017
+    },
+    "geochat_7b": {
+      "CDDM": -3.728300710831789,
+      "PlantExpertVQA": -13.755582507160014
+    },
+    "rsgpt_reproduction_track_b": {
+      "CDDM": -10.674268784713314,
+      "PlantExpertVQA": -22.45244934687453
+    },
+    "skyeyegpt": {
+      "CDDM": 27.104402441498333,
+      "PlantExpertVQA": 11.401554729141875
+    },
+    "skysensegpt_7b": {
+      "CDDM": -3.5995309076712,
+      "PlantExpertVQA": -14.046113660224519
+    }
+  },
+  "started_at": "2026-10-30T11:45:43.025789+08:00",
+  "status": "CPU_AUDIT_PASS"
+}
