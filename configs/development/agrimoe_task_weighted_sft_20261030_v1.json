@@ -5,7 +5,7 @@
   "execution_enabled": false,
   "approved_by_user": false,
   "authorization_reference": null,
-  "source_tree_sha256": "12f4dc9c2a840f06ce6e215e4c8824460505bc2a4c7334b8e0b1ca8e80abdf2c",
+  "source_tree_sha256": "8416b889782889bdbd8ea879b793454e1bbff713cc144a7ded0a4d7faac01f50",
   "controller_plan": "../autoresearch/plans/agrimoe_task_weighted_sft_20261030_v1.json",
   "parent_registration": {
     "path": "configs/development/agrimoe_short_decode_20261029_v2.json",

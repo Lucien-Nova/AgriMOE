@@ -71,6 +71,7 @@ def test_sampler_rejects_invalid_data_or_budget(problem):
 def test_registration_fixes_single_factor_and_stays_closed(mutation):
     c = s.d.read(CONFIG)
     s.validate(c)
+    c.update(execution_enabled=False, approved_by_user=False, authorization_reference=None)
     with pytest.raises(ValueError, match="not authorized"):
         s.validate(c, True)
     if mutation == "updates":

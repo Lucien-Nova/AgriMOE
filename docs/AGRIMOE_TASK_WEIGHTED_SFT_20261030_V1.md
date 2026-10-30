@@ -79,7 +79,7 @@ Ruff和py_compile通过。完整CI和真实GPU行为未宣称通过。
 CUDA_VISIBLE_DEVICES='' OMP_NUM_THREADS=1 MKL_NUM_THREADS=1 \
   /home/remote/anaconda3/envs/GFM/bin/python -m scripts.train_agrimoe_task_weighted_sft_v1 \
   --mode preflight --config configs/development/agrimoe_task_weighted_sft_20261030_v1.json \
-  --config-sha256 df5cdbef1fae461ebb0526d65b2b88136b08de1266ae525354ab31fec154af15 \
+  --config-sha256 eff73887dab386c26ff262e737b06d78ef60ae3bdf5c7a245b1e808eea21cb7d \
   --asset-root /home/remote/lichen/code/AgriMoE/AgriMoE
 ```
 
