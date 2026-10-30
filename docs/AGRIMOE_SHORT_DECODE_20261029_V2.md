@@ -52,3 +52,38 @@ CPU 预检通过不能证明 GPU 初始化指纹或 min2 重放通过；真实�
 - Ruff、py_compile、git diff --check通过；完整CI和独立GPU重放尚未完成。
 - v2 source tree SHA：`f81e9779d8dcb835239d871886f6f589b9a774ca5b0dc2cd250fe2448c52e2ec`。
 - v2在本轮获批，启动前重新验证并提交；真实结果须运行及CPU审计后报告。
+
+
+## 2026-10-30 完成结果
+
+GPU7 worker 成功完成全部9132次生成，实际耗时24634.13秒（6小时50分34秒），
+约于2026-10-29 21:09:53（Asia/Shanghai）结束。两个seed的min2均与对应历史输出
+逐行精确一致，随后完成min1；联合seal、真实exit0 receipt及CPU audit均通过。
+实际Stage2 forwards9132、generation LM forwards226823、optimizer updates/backwards均为0。
+本次复核当前seal/receipt及聚合报告hash一致。
+
+| 指标 | seed | min2 | min1 | 变化（百分点） |
+|---|---|---:|---:|---:|
+| Plant short task-correct（382条/seed） | 20261053 | 29.32% | 55.50% | +26.18 |
+| Plant short task-correct（382条/seed） | 20261054 | 35.08% | 62.30% | +27.23 |
+| Plant short task-correct，两个seed均值 | 两者 | 32.20% | 58.90% | +26.70 |
+| 全cohort primary macro dataset-task | 两者 | 51.17% | 56.85% | +5.69 |
+| Plant来源 primary | 两者 | 31.67% | 42.94% | +11.28 |
+| CDDM来源 token F1 | 两者 | 70.43% | 70.43% | 0.00 |
+
+两个seed的CDDM六项任务指标全部不变；空输出四组均为0，三个预注册描述性检查均通过。
+Plant仍有小幅退化：task3的F1下降0.064/0.193个百分点，task5下降0.482/0.335个百分点
+（seed53/54）；task0不变。short两任务明显改善，generation task4也改善。
+不能把整体改善描述为每个Plant任务都改善。
+
+109条Plant short二元参考子集：seed53的精确正确数21→92，seed54为12→92；
+首词正确但继续多答的数量70/80→0。这些是固定原scorer之后的辅助诊断，未放宽正确性标准。
+
+结论：单token后EOS被min2阻断，确实造成了较大的输出合同损失；
+固定checkpoint无需训练就能恢复相当部分短答案表现。min1后平均正确率仍为58.90%，
+不能推断全部剩余错误都是格式问题。该结论仅适用于已消费Development上的两个candidate，
+没有覆盖control/parent的min1公平比较、第三seed的min1或独立确认，不宣称SOTA。
+保留原正式min2分数与v1失败，未自动替换模型或启动SFT/DPO/GRPO。
+
+可提交聚合结果及证据hash：`experiment_results/agrimoe_short_decode_20261029_v2_result.json`。
+完整逐样本证据继续只保存在本地ignored outputs。
