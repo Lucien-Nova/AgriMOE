@@ -1,0 +1,93 @@
+{
+  "schema": "agrimoe.task_weighted_sft.v1",
+  "experiment_id": "agrimoe_task_weighted_sft_20261030_v1",
+  "seed": 20261053,
+  "execution_enabled": false,
+  "approved_by_user": false,
+  "authorization_reference": null,
+  "source_tree_sha256": "12f4dc9c2a840f06ce6e215e4c8824460505bc2a4c7334b8e0b1ca8e80abdf2c",
+  "controller_plan": "../autoresearch/plans/agrimoe_task_weighted_sft_20261030_v1.json",
+  "parent_registration": {
+    "path": "configs/development/agrimoe_short_decode_20261029_v2.json",
+    "sha256": "1c8834195ccef92d59aa7c8651ba6026248ce20e3fe7fb076df4ad18c3e24d65"
+  },
+  "checkpoint": {
+    "path": "outputs/agrimoe_direct_residual_formal_full_20261026_v2/agrimoe_direct_residual_formal_full_20261026_seed20261053_v2/candidate.pt",
+    "sha256": "37ed5898cebbf05fe34014ad5b1714b9dd1ec25d0389b497b2dbab86a7c37175"
+  },
+  "semantic_targets": {
+    "path": "outputs/agrimoe_direct_residual_formal_full_20261026_v2/agrimoe_direct_residual_formal_full_20261026_seed20261053_v2/private_semantic_targets.pt",
+    "sha256": "d827ca05e7eacf66d087de0036719c6d761dd614420bcf742a7c12bc2eef007f"
+  },
+  "baseline_decode_output": "/home/remote/lichen/code/AgriMoE/.worktrees/short-decode-20261029-v2/outputs/agrimoe_short_decode_20261029_v2",
+  "baseline_audit": {
+    "path": "/home/remote/lichen/code/AgriMoE/.worktrees/short-decode-20261029-v2/outputs/agrimoe_short_decode_20261029_v2/audit_summary.json",
+    "sha256": "b539da0541ff45abf4317eb093a9d8e9c7eee7a1744492f49d171453e6c28d54"
+  },
+  "scorer": {
+    "path": "scripts/evaluate_uft_r2s_w24_development_answer_modes.py",
+    "sha256": "f8abedcd0ef674726284c246178549a80d565ec6f8050b66f44f6670705115ba"
+  },
+  "training": {
+    "updates_per_arm": 256,
+    "accumulation": 32,
+    "micro_batch": 1,
+    "exposures_per_arm": 8192,
+    "shared_lr": 1e-05,
+    "residual_lr": 0.001,
+    "semantic_weight": 0.1,
+    "weight_decay": 0.01,
+    "max_answer_tokens": 256,
+    "optimizer": "fresh_adamw_each_arm",
+    "checkpoint": "fixed_final",
+    "roles": [
+      "bridge",
+      "lora",
+      "cached_visual_residual"
+    ],
+    "mode": "eval_with_grad_bf16"
+  },
+  "sampling": {
+    "uniform": "seeded_shuffle_train_without_replacement",
+    "weighted_cddm_per_batch": 8,
+    "weighted_plant_task_quotas": [
+      2,
+      6,
+      2,
+      6,
+      2,
+      6
+    ]
+  },
+  "budget": {
+    "optimizer_updates": 512,
+    "backward_calls": 16384,
+    "training_lm_forwards": 16384,
+    "generation_requests": 6849,
+    "stage2_forwards": 23233,
+    "generation_lm_forwards_max": 657504,
+    "automatic_retries": 0
+  },
+  "generation": {
+    "max_new_tokens": 96,
+    "do_sample": false,
+    "batch_size": 1,
+    "min_new_tokens": 1
+  },
+  "scope": {
+    "train": 23999,
+    "development": 2283,
+    "test_access": false,
+    "native_access": false,
+    "independent_confirmation": false,
+    "automatic_next_stage": false
+  },
+  "resource": {
+    "gpu_uuid": null,
+    "allocator_cap_bytes": 21474836480,
+    "minimum_free_bytes": 25165824000,
+    "seconds": 86400,
+    "max_concurrent_jobs": 1
+  },
+  "output_dir": "outputs/agrimoe_task_weighted_sft_20261030_v1"
+}
