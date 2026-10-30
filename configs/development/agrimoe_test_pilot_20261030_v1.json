@@ -1,0 +1,87 @@
+{
+  "schema": "agrimoe.test_pilot.v1",
+  "experiment_id": "agrimoe_test_pilot_20261030_v1",
+  "seed": 20261053,
+  "sample_counts": {
+    "CDDM": 1168,
+    "PlantExpertVQA": 1168
+  },
+  "sampling_seed": 20261030,
+  "execution_enabled": true,
+  "approved_by_user": true,
+  "authorization_reference": "2026-10-30 user explicitly requests only our fixed model on full CDDM Test plus equal-size Plant Test, then comparison to unchanged full external summaries, and instructs submit PR then directly launch on available GPU5/6/7. Selected GPU5, shared20GiB/startfree24000MiB, singleworker, at most24h, zero updates and zero automatic retries.",
+  "controller_plan": "../autoresearch/plans/agrimoe_test_pilot_20261030_v1.json",
+  "source_tree_sha256": "5bd629e3cfeb6aaf8c333ea69ee578fbad4b6e783d8af314bfad090038064e62",
+  "candidate_registration": {
+    "path": "configs/development/agrimoe_short_decode_20261029_v2.json",
+    "sha256": "1c8834195ccef92d59aa7c8651ba6026248ce20e3fe7fb076df4ad18c3e24d65"
+  },
+  "checkpoint": {
+    "path": "outputs/agrimoe_direct_residual_formal_full_20261026_v2/agrimoe_direct_residual_formal_full_20261026_seed20261053_v2/candidate.pt",
+    "sha256": "37ed5898cebbf05fe34014ad5b1714b9dd1ec25d0389b497b2dbab86a7c37175"
+  },
+  "cache": {
+    "path": "outputs/agrimoe_track_b_formal_test_v1/retained_test_cache.pt",
+    "sha256": "d4be117328a4d19a70fa6ed8255a421b6fed394fe08c76edb3a0e03ca7fa0fe0"
+  },
+  "cache_audit": {
+    "path": "outputs/agrimoe_track_b_formal_test_v1/cache_audit.json",
+    "sha256": "2df8e038aa3db07fdc2d03f03467e5221d44a402f555cdf44aa6c579c8023adb"
+  },
+  "scorer": {
+    "path": "agrimoe/evaluation/formal_vlm.py",
+    "sha256": "52e0c709a428ea4580abcccf0e0e04d512bc5044b09a71438f477cc00fa977a3"
+  },
+  "generation": {
+    "max_new_tokens": 96,
+    "min_new_tokens": 1,
+    "do_sample": false,
+    "batch_size": 1
+  },
+  "budget": {
+    "generation_requests": 2336,
+    "lm_forwards_max": 224256,
+    "optimizer_updates": 0,
+    "backward_calls": 0,
+    "automatic_retries": 0
+  },
+  "resource": {
+    "gpu_uuid": "GPU-6277c062-34f6-99c8-c94b-728ea2a63b82",
+    "allocator_cap_bytes": 21474836480,
+    "minimum_free_bytes": 25165824000,
+    "seconds": 86400,
+    "max_concurrent_jobs": 1
+  },
+  "external_reports": {
+    "rsgpt_reproduction_track_b": {
+      "path": "outputs/external_single_run_formal_test_v1/rsgpt_reproduction_track_b/formal_test_summary.json",
+      "sha256": "b3a2797a8d4ee7965ef7b4b3f2dcd1e802d2f862e11ff2de61c86fc13ec95929"
+    },
+    "geochat_7b": {
+      "path": "outputs/external_single_run_formal_test_v1/geochat_7b/formal_test_summary.json",
+      "sha256": "9a0f8bc12f504f8a8d43c73d9aaf9aa8d64e4483ff500ac05912dd0f384f7d1b"
+    },
+    "skysensegpt_7b": {
+      "path": "outputs/external_single_run_formal_test_v1/skysensegpt_7b/formal_test_summary.json",
+      "sha256": "1aa96db9ddffb187dcc0ea0d1ec6e5e8ea67f6f8925a5733381729d8c3710595"
+    },
+    "agrichat_7b": {
+      "path": "outputs/external_single_run_formal_test_v1/agrichat_7b/formal_test_summary.json",
+      "sha256": "98492a60a707daa71c94b5c38babb5c4345819beaa29315d6e70a4fe9097ab18"
+    },
+    "skyeyegpt": {
+      "path": "outputs/external_single_run_formal_test_v1/skyeyegpt/formal_test_summary.json",
+      "sha256": "98d637e7be9941666d37baf42663ac34af8e0dfa3a5a60e94bb90d650b62a5f9"
+    }
+  },
+  "output_dir": "outputs/agrimoe_test_pilot_20261030_v1",
+  "comparison_policy": "Own full CDDM Test and proportional1168 Plant Test subset versus unchanged complete external summaries; descriptive gap only, no paired CI or SOTA claim; preserve prior Development row separately; no Test-based training/checkpoint selection.",
+  "formal_test_registration": {
+    "path": "configs/formal_comparisons/stage3/agrimoe_track_b_formal_test_v1.json",
+    "sha256": "4c9fe030bccc88c5d770ab7a455f206d21c66821b2ee20ce83109d3977ef2f89"
+  },
+  "comparison_audit": {
+    "path": "outputs/agrimoe_formal_comparison_audit_20261010_v2/comparison_report.json",
+    "sha256": "550e8b39c58d491f1c881608b879ad803f92defcfb089aad2010f821ba3f077c"
+  }
+}
