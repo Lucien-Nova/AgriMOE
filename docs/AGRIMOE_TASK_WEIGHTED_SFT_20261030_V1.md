@@ -92,3 +92,45 @@ CUDA_VISIBLE_DEVICES='' OMP_NUM_THREADS=1 MKL_NUM_THREADS=1 \
 ```
 
 原始答案、逐样本预测、权重和receipts只存本地ignored outputs；Git保存源码、注册与经审查汇总。
+
+
+## 运行结果（2026-10-30）
+
+两个worker均成功完成256更新/8192曝光与完整Development最终生成。
+均匀组耗时11944.35秒（3小时19分），加权组11732.06秒（3小时16分）；
+约于17:33/17:30（Asia/Shanghai）完成。累计GPU墙钟23676.41秒（6.58GPU小时），
+低于24GPU小时上限；两组及联合seal、实际exit0 receipts、CPU audit均通过。
+实际512 updates/16384 backwards、9132 generation requests、217223 generation LM forwards、
+25516 Stage2 forwards，均在注册预算内；收尾时已复核当前artifact/receipt哈希一致。
+
+以下全部是固定seed20261053、同一2283条已消费Development、同一min1/scorer的结果，
+不能混入此前两种子平均或Test pilot成绩。总体/Plant来源primary仍为generation F1与short
+正确率按原scorer的汇总；CDDM全为generation，因此来源primary即micro token F1。
+
+| 指标 | 初始candidate | 均匀续训 | 加权续训 |
+|---|---:|---:|---:|
+| 总体macro dataset-task primary |56.17%|**57.95%**|57.32%|
+| CDDM来源token F1 |70.41%|70.23%|68.63%|
+| Plant来源primary |41.62%|45.33%|**45.68%**|
+| Plant short task-correct |55.50%|62.83%|**63.09%**|
+
+均匀组相对起点：总体+1.78个百分点、Plant primary+3.72、short+7.33；
+CDDM来源-0.18个百分点，任一CDDM任务退化均不超过2个百分点（最大1.72）。
+这支持本seed上的额外SFT续训有探索性收益，不代表多seed/Test上的提升已成立。
+
+加权组相对均匀组：Plant primary仅+0.35个百分点，short仅多正确1/382条；
+总体-0.63个百分点、CDDM来源-1.60个百分点。
+相对起点，CDDM task0下降6.00个百分点、task1下降2.35、task5下降2.10，
+超过预注册任务保护线。相对均匀组，task0下降6.10、task5下降2.30个百分点。
+
+预注册检查：
+
+- weighted vs baseline：Plant gain、overall、short检查通过；CDDM task保护失败。
+- weighted vs uniform：Plant gain>=2个百分点与overall检查失败，CDDM task保护失败；short通过。
+
+**本轮加权方案判为未通过，保留负结果，不采用、不自动合并。**
+均匀续训是本次对照中更稳的候选，仅作一个seed/已消费Development上的观察；
+它不是本轮预注册的自动晋级方案，仍需另行验证，不自动评测Test或启动下一轮。
+
+结果与证据hash：`experiment_results/agrimoe_task_weighted_sft_20261030_v1_result.json`。
+历史baseline、两组checkpoint、全部逐样本证据保留在本地ignored outputs，未提交权重或原始答案。
