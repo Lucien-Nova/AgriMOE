@@ -132,14 +132,25 @@ def test_failed_campaign_blocks_asset_reads_and_scoring(tmp_path, monkeypatch):
 
 
 @pytest.mark.parametrize(
-    "mode", ["success", "exit", "running_peer", "timeout", "missing_seal", "spawn_error"]
+    "serial,mode",
+    [
+        (serial, mode)
+        for serial in (False, True)
+        for mode in ("success", "exit", "running_peer", "timeout", "missing_seal", "spawn_error")
+    ]
+    + [(True, "busy_second")],
 )
-def test_launcher_parallel_leases_fail_fast_and_no_retry(tmp_path, monkeypatch, mode):
+def test_launcher_parallel_leases_fail_fast_and_no_retry(tmp_path, monkeypatch, mode, serial):
     from scripts import diagnose_agrimoe_prefix_ablation_v1 as prefix
     from scripts import diagnose_agrimoe_update_stability_v1 as legacy
     from scripts import tune_agrimoe_regularizer_lifecycle_v1 as resource
 
     c = config()
+    if serial:
+        c["experiment_id"] = s.SERIAL_TRIAL
+        c["output_dir"] = "outputs/" + s.SERIAL_TRIAL
+        c["resource"]["max_concurrent_jobs"] = 1
+        c["resource"]["gpu_uuids"]["20261054"] = c["resource"]["gpu_uuids"]["20261052"]
     path = tmp_path / "config.json"
     s.d.write(path, c)
     assets = tmp_path / "project"
@@ -162,8 +173,14 @@ def test_launcher_parallel_leases_fail_fast_and_no_retry(tmp_path, monkeypatch, 
     monkeypatch.setattr(prefix, "_clean_git", lambda *a: None)
     monkeypatch.setattr(legacy, "tree_digest", lambda: "a" * 64)
     monkeypatch.setattr(s.subprocess, "check_output", lambda *a, **kw: "f" * 40)
-    checked, spawned, killed = [], [], []
-    monkeypatch.setattr(resource, "check_gpu_resource", lambda r: checked.append(r))
+    checked, spawned, killed, completed = [], [], [], []
+
+    def check_resource(r):
+        checked.append(r)
+        if mode == "busy_second" and len(checked) == 3:
+            raise ValueError("GPU became occupied before queued worker")
+
+    monkeypatch.setattr(resource, "check_gpu_resource", check_resource)
     monkeypatch.setattr(s.os, "killpg", lambda pid, sig: killed.append(pid))
     if mode == "timeout":
         times = iter((100.0, 100.0, 43301.0, 43302.0, 43303.0))
@@ -173,6 +190,8 @@ def test_launcher_parallel_leases_fail_fast_and_no_retry(tmp_path, monkeypatch, 
     class Process:
         def __init__(self, cmd, **kw):
             seed = int(cmd[cmd.index("--seed") + 1])
+            if serial and seed == 20261054:
+                assert 20261052 in completed, "Second worker must wait for first exit"
             spawned.append(seed)
             self.pid = seed
             assert kw["env"]["CUDA_VISIBLE_DEVICES"] == c["resource"]["gpu_uuids"][str(seed)]
@@ -196,6 +215,8 @@ def test_launcher_parallel_leases_fail_fast_and_no_retry(tmp_path, monkeypatch, 
                 )
 
         def poll(self):
+            if self.returncode is not None:
+                completed.append(self.pid)
             return self.returncode
 
         def wait(self):
@@ -203,7 +224,7 @@ def test_launcher_parallel_leases_fail_fast_and_no_retry(tmp_path, monkeypatch, 
             return -9
 
     monkeypatch.setattr(s.subprocess, "Popen", Process)
-    uuids = list(c["resource"]["gpu_uuids"].values())
+    uuids = list(set(c["resource"]["gpu_uuids"].values()))
     if mode == "success":
         s.launch(c, path, assets, uuids)
         s.verify_campaign(c, path, out)
@@ -216,19 +237,25 @@ def test_launcher_parallel_leases_fail_fast_and_no_retry(tmp_path, monkeypatch, 
             s.launch(c, path, assets, uuids)
         with pytest.raises(ValueError, match="Failed replication"):
             s.verify_campaign(c, path, out)
-    assert spawned == list(s.SEEDS)
-    assert len(checked) == 2 and all(r["require_no_compute_apps"] for r in checked)
+    expected_spawned = (
+        [20261052]
+        if serial and mode in ("running_peer", "timeout", "busy_second")
+        else list(s.SEEDS)
+    )
+    assert spawned == expected_spawned
+    assert len(checked) == len(uuids) + len(spawned) + int(mode == "busy_second")
+    assert all(r["require_no_compute_apps"] for r in checked)
     receipt = s.d.read(out / "completion_receipt.json")
     assert receipt["launcher_succeeded"] is (mode == "success")
     assert math.isfinite(receipt["gpu_elapsed_seconds_total"])
     for seed in s.SEEDS:
         assert (out / f"seed{seed}/completion_receipt.json").exists()
     if mode == "running_peer":
-        assert killed == [20261054]
+        assert killed == ([] if serial else [20261054])
     if mode != "timeout":
         with pytest.raises(ValueError, match="No overwrite"):
             s.launch(c, path, assets, uuids)
-    assert spawned == list(s.SEEDS)
+    assert spawned == expected_spawned
 
 
 def test_historical_replay_mismatch_cannot_be_sealed_as_baseline(tmp_path):

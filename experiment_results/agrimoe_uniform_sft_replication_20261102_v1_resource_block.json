@@ -1,0 +1,13 @@
+{
+  "status": "RESOURCE_PREFLIGHT_SUPERSEDED",
+  "experiment_id": "agrimoe_uniform_sft_replication_20261102_v1",
+  "observed_at": "2026-11-02T16:00:40+08:00",
+  "source_commit": "83e3702",
+  "config_sha256": "c8b4346fd9ef2c113ae9807e83da4d9b384ac8db55e7b9fcdf6b29b76f9a5e22",
+  "launcher_started": false,
+  "workers_started": 0,
+  "gpu_forwards": 0,
+  "optimizer_updates": 0,
+  "valid_scores": false,
+  "reason": "GPU3 and GPU4 now host other compute apps; preserve their work. Only GPU0 idle. No output directory was created and no execution attempt consumed. New serial registration v2 supersedes v1."
+}

@@ -19,6 +19,7 @@ from scripts import train_agrimoe_task_weighted_sft_v1 as prior
 
 ROOT = Path(__file__).resolve().parents[1]
 TRIAL = "agrimoe_uniform_sft_replication_20261102_v1"
+SERIAL_TRIAL = "agrimoe_uniform_sft_replication_20261102_v2"
 SEEDS = (20261052, 20261054)
 BUDGET = dict(prior.BUDGET)
 SCOPE = {
@@ -34,7 +35,8 @@ SEALED = prior.sealed_files(("uniform",)) + ("baseline_predictions.json", "basel
 
 def validate(c, ready=False):
     d.require(
-        c["schema"] == "agrimoe.uniform_sft_replication.v1" and c["experiment_id"] == TRIAL,
+        c["schema"] == "agrimoe.uniform_sft_replication.v1"
+        and c["experiment_id"] in (TRIAL, SERIAL_TRIAL),
         "Replication identity",
     )
     d.require(
@@ -54,7 +56,7 @@ def validate(c, ready=False):
         all((r["historical_min1"] is None) == (r["seed"] == 20261052) for r in c["runs"]),
         "Historical baseline policy",
     )
-    d.require(c["output_dir"] == "outputs/" + TRIAL, "Fresh replication output")
+    d.require(c["output_dir"] == "outputs/" + c["experiment_id"], "Fresh replication output")
     out = ROOT / c["output_dir"]
     d.require(out.resolve() == out, "Output escape")
     if ready:
@@ -71,12 +73,13 @@ def validate(c, ready=False):
             d.sha(c["source_tree_sha256"])
             and set(r["gpu_uuids"]) == {str(seed) for seed in SEEDS}
             and all(gpu_uuid(u) for u in r["gpu_uuids"].values())
-            and len(set(r["gpu_uuids"].values())) == 2
+            and len(set(r["gpu_uuids"].values()))
+            == (1 if c["experiment_id"] == SERIAL_TRIAL else 2)
             and r["allocator_cap_bytes"] == 20 * 1024**3
             and r["minimum_free_bytes"] == 24000 * 1024**2
             and r["seconds_per_seed"] == 43200
             and r["total_gpu_seconds"] == 86400
-            and r["max_concurrent_jobs"] == 2
+            and r["max_concurrent_jobs"] == (1 if c["experiment_id"] == SERIAL_TRIAL else 2)
             and r["require_no_compute_apps"] is True,
             "Explicit resource budget",
         )
@@ -316,9 +319,9 @@ def launch(c, path, assets, uuids):
     out = validate(c, True)
     d.require(
         uuids is not None
-        and len(uuids) == 2
+        and len(uuids) == len(set(c["resource"]["gpu_uuids"].values()))
         and set(uuids) == set(c["resource"]["gpu_uuids"].values()),
-        "Both explicit GPU UUIDs",
+        "Explicit registered GPU UUIDs",
     )
     _clean_git(ROOT, ["scripts", "agrimoe", "tests", "configs"])
     d.require(tree_digest() == c["source_tree_sha256"], "Unfrozen source")
@@ -337,7 +340,7 @@ def launch(c, path, assets, uuids):
         "Controller authorization",
     )
     _clean_git(controller, ["plans/" + plan_path.name])
-    for uuid in c["resource"]["gpu_uuids"].values():
+    for uuid in set(c["resource"]["gpu_uuids"].values()):
         check_gpu_resource(
             {
                 "gpu_uuid": uuid,
@@ -378,48 +381,61 @@ def launch(c, path, assets, uuids):
     limit = c["resource"]["seconds_per_seed"]
     try:
         with ExitStack() as stack:
-            for seed in SEEDS:
-                child = out / f"seed{seed}"
-                child.mkdir()
-                (child / "registration.json").write_bytes(path.read_bytes())
-                uuid = c["resource"]["gpu_uuids"][str(seed)]
-                d.write(child / "provenance.json", {**provenance, "seed": seed, "gpu_uuid": uuid})
-                lease = stack.enter_context((child / "launcher.lock").open("x"))
-                log = stack.enter_context((child / "run.log").open("x"))
-                fcntl.flock(lease, fcntl.LOCK_EX | fcntl.LOCK_NB)
-                env = {
-                    **base_env,
-                    "CUDA_VISIBLE_DEVICES": uuid,
-                    "AGRIMOE_SFT_WORKER": str(child),
-                    "AGRIMOE_SFT_LEASE": str(lease.fileno()),
-                }
-                cmd = [
-                    sys.executable,
-                    "-u",
-                    "-m",
-                    "scripts.train_agrimoe_uniform_sft_replicates_v1",
-                    "--mode",
-                    "worker",
-                    "--config",
-                    str(path),
-                    "--config-sha256",
-                    d.digest(path),
-                    "--asset-root",
-                    str(assets),
-                    "--seed",
-                    str(seed),
-                ]
-                started[seed] = time.monotonic()
-                processes[seed] = subprocess.Popen(
-                    cmd,
-                    cwd=ROOT,
-                    env=env,
-                    stdout=log,
-                    stderr=subprocess.STDOUT,
-                    pass_fds=(lease.fileno(),),
-                    start_new_session=True,
-                )
+            pending = list(SEEDS)
             while len(codes) < len(SEEDS):
+                while (
+                    pending and len(processes) - len(codes) < c["resource"]["max_concurrent_jobs"]
+                ):
+                    seed = pending.pop(0)
+                    check_gpu_resource(
+                        {
+                            "gpu_uuid": c["resource"]["gpu_uuids"][str(seed)],
+                            "min_free_bytes": c["resource"]["minimum_free_bytes"],
+                            "require_no_compute_apps": True,
+                        }
+                    )
+                    child = out / f"seed{seed}"
+                    child.mkdir()
+                    (child / "registration.json").write_bytes(path.read_bytes())
+                    uuid = c["resource"]["gpu_uuids"][str(seed)]
+                    d.write(
+                        child / "provenance.json", {**provenance, "seed": seed, "gpu_uuid": uuid}
+                    )
+                    lease = stack.enter_context((child / "launcher.lock").open("x"))
+                    log = stack.enter_context((child / "run.log").open("x"))
+                    fcntl.flock(lease, fcntl.LOCK_EX | fcntl.LOCK_NB)
+                    env = {
+                        **base_env,
+                        "CUDA_VISIBLE_DEVICES": uuid,
+                        "AGRIMOE_SFT_WORKER": str(child),
+                        "AGRIMOE_SFT_LEASE": str(lease.fileno()),
+                    }
+                    cmd = [
+                        sys.executable,
+                        "-u",
+                        "-m",
+                        "scripts.train_agrimoe_uniform_sft_replicates_v1",
+                        "--mode",
+                        "worker",
+                        "--config",
+                        str(path),
+                        "--config-sha256",
+                        d.digest(path),
+                        "--asset-root",
+                        str(assets),
+                        "--seed",
+                        str(seed),
+                    ]
+                    started[seed] = time.monotonic()
+                    processes[seed] = subprocess.Popen(
+                        cmd,
+                        cwd=ROOT,
+                        env=env,
+                        stdout=log,
+                        stderr=subprocess.STDOUT,
+                        pass_fds=(lease.fileno(),),
+                        start_new_session=True,
+                    )
                 for seed, proc in processes.items():
                     if seed in codes:
                         continue
@@ -491,7 +507,7 @@ def launch(c, path, assets, uuids):
         else:
             d.write(out / "failure.json", {"automatic_retry": False, "codes": codes})
         d.write(out / "completion_receipt.json", receipt)
-    d.require(good, "Parallel replication failed; no automatic retry")
+    d.require(good, "Replication failed; no automatic retry")
 
 
 def verify_campaign(c, path, out):
@@ -712,7 +728,7 @@ def audit(c, path, assets):
     metrics["20261053"] = {k: prev_audit["metrics"][k] for k in ("baseline", "uniform")}
     result = {
         "status": "CPU_AUDIT_PASS",
-        "experiment_id": TRIAL,
+        "experiment_id": c["experiment_id"],
         "metrics": metrics,
         "three_seed_summary": summarize(metrics),
         "checks": {seed: checks(v) for seed, v in metrics.items()},
