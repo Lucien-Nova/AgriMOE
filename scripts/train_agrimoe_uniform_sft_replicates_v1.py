@@ -147,7 +147,7 @@ def freeze_baseline(out, rows, expected, initial_full, checkpoint):
     )
 
 
-def worker(c, path, assets, seed):
+def worker(c, path, assets, seed, *, validated_output_root=None):
     import torch
 
     from scripts.agrimoe_arm_integrity_v1 import assert_arm_integrity, capture_arm_integrity
@@ -160,7 +160,9 @@ def worker(c, path, assets, seed):
 
     d.require(seed in SEEDS, "Explicit assigned seed required")
     assigned_arm = "uniform"
-    out = validate(c, True) / f"seed{seed}"
+    out = (
+        validate(c, True) if validated_output_root is None else validated_output_root
+    ) / f"seed{seed}"
     d.require(os.environ.get("AGRIMOE_SFT_WORKER") == str(out), "Launcher required")
     fd = int(os.environ.get("AGRIMOE_SFT_LEASE", "-1"))
     held, wanted = os.fstat(fd), (out / "launcher.lock").stat()
