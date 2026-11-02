@@ -1,0 +1,27 @@
+{
+  "experiment_id": "agrimoe_uniform_sft_replication_20261102_v2",
+  "status": "RUNNING",
+  "started_at": "2026-11-02T16:08:14.453425+08:00",
+  "recorded_at": "2026-11-02T16:09:56.686014+08:00",
+  "pr": "https://github.com/Lucien-Nova/AgriMOE/pull/30",
+  "provenance": {
+    "config_sha256": "6175bb598f04d9efd060dfebb83c0a469d5682a344c818fbdb2a29277127a498",
+    "controller_commit": "51fa1869efa4d9d041807249acc85651c6dea693",
+    "controller_plan_sha256": "9696bad71e258d7fc22cc1fb9de4841ad3a6c8323431425640fa24b057c44f1c",
+    "project_commit": "af70e1d351398a2e57a87db1fdfe0d2f89e31f40",
+    "source_tree_sha256": "958fef62819e0f145ce04164b1208c4214880c41ae8e84503ca844ac165945b7"
+  },
+  "supervisor_pid": 3576384,
+  "seed_order": [
+    20261052,
+    20261054
+  ],
+  "gpu_uuid": "GPU-cda6fe81-63da-c256-362d-226bd355b6e1",
+  "max_concurrent_jobs": 1,
+  "automatic_retries": 0,
+  "workdir": "/home/remote/lichen/code/AgriMoE/.worktrees/uniform-sft-replication-20261102",
+  "output_dir": "outputs/agrimoe_uniform_sft_replication_20261102_v2",
+  "after_success": "CPU audit and three-seed aggregate; no automatic Test/training/promotion",
+  "scores_available": false,
+  "audit_status": "PENDING"
+}
