@@ -1,0 +1,39 @@
+{
+  "experiment_id": "agrimoe_uniform_sft_gpu7_transfer_20261102_v1",
+  "status": "RUNNING",
+  "started_at": "2026-11-02T16:29:59.459855+08:00",
+  "provenance": {
+    "config_sha256": "dc8dd481ca53fd8022b249611804bc692da064c131644bd73fdd2f2a5a56eb40",
+    "controller_commit": "5fd96fe27f998d2a2dbc2e9fa84069acc75d07f1",
+    "controller_plan_sha256": "f16a387308c4b3185c06773ff9ca97d930d4b78bc05ae76bf3ca41e1c3dff0ec",
+    "project_commit": "21d1a2ac2061d6d458edb92c809e13a94f3bece9",
+    "source_tree_sha256": "5fd17b8483e2421e9a814509182148b90ac8cdcc400c241ba4dc0e750f66eb5c"
+  },
+  "processes": {
+    "gpu7_worker_pid": 3718784,
+    "inherited": {
+      "launcher_pid": 3576385,
+      "launcher_start_ticks": 312098051,
+      "output_dir": "/home/remote/lichen/code/AgriMoE/.worktrees/uniform-sft-replication-20261102/outputs/agrimoe_uniform_sft_replication_20261102_v2",
+      "registration": {
+        "path": "/home/remote/lichen/code/AgriMoE/.worktrees/uniform-sft-replication-20261102/configs/development/agrimoe_uniform_sft_replication_20261102_v2.json",
+        "sha256": "6175bb598f04d9efd060dfebb83c0a469d5682a344c818fbdb2a29277127a498"
+      },
+      "supervisor_pid": 3576384,
+      "supervisor_start_ticks": 312098046,
+      "worker_pid": 3576547,
+      "worker_start_ticks": 312098342
+    }
+  },
+  "gpu_assignment": {
+    "20261052": 0,
+    "20261054": 7
+  },
+  "original_seed52_restarted": false,
+  "old_gpu0_seed54_queue_cancelled": true,
+  "scores_available": false,
+  "audit_status": "PENDING",
+  "output_dir": "outputs/agrimoe_uniform_sft_gpu7_transfer_20261102_v1",
+  "workdir": "/home/remote/lichen/code/AgriMoE/.worktrees/uniform-sft-gpu7-transfer-20261102",
+  "pr": "https://github.com/Lucien-Nova/AgriMOE/pull/30"
+}
