@@ -1,0 +1,971 @@
+{
+  "claim_sota": false,
+  "conclusions": [
+    "Only3/1157 Plant Development references exceed96 standalone tokens; no Train reference exceeds256. Global low performance is not explained by a universal length mismatch.",
+    "Generation tasks show limited primary gains and low lexical coverage; factual correctness and image sufficiency remain unverified.",
+    "Plant task4 repetition flag rises33/192 to51/192; repeated trigrams are a descriptive flag,not proven pathological loops.",
+    "Two Train visual/question groups have differing normalized answers; no label edit or broad data-quality conclusion follows.",
+    "Candidate benefits on short tasks do not establish generation-content improvement or a promoted model."
+  ],
+  "config_sha256": "d00e388e04ebf2874e373a1cbd25a04bcddf855ffe2ba658faf9b6aab4aebb54",
+  "execution_commit": "d1bf9b4",
+  "experiment_id": "agrimoe_plant_content_diagnosis_20261103_v1",
+  "independent_confirmation": false,
+  "limitations": [
+    "Lexical precision/recall and answer overlap are not semantic or factual correctness.",
+    "Standalone reference token length is a cap-pressure flag, not proof of actual truncation or a hard score ceiling.",
+    "Same visual/question with different answers flags annotation variation, not proven contradiction.",
+    "No new model execution, visual sufficiency judgment, Test/Native access or independent confirmation.",
+    "Train-seen answer strata use existing Train text only for diagnosis; never as inference features."
+  ],
+  "next_hypothesis": "With identical LoRA-only updates,total exposure and CDDM per-step replay,increase generation-task sampling within Plant to test content learning.",
+  "next_sampling_cpu": {
+    "arms": {
+      "candidate": {
+        "counts": {
+          "cddm::0": 346,
+          "cddm::1": 369,
+          "cddm::2": 294,
+          "cddm::3": 333,
+          "cddm::4": 357,
+          "cddm::5": 349,
+          "plantexpertvqa::0": 384,
+          "plantexpertvqa::1": 256,
+          "plantexpertvqa::2": 256,
+          "plantexpertvqa::3": 384,
+          "plantexpertvqa::4": 384,
+          "plantexpertvqa::5": 384
+        },
+        "ordered_train_identity_sha256": "d1a57aebaab880881705eb017fe01dfa2d45bd6b0b08d260fc6259f910268ed5"
+      },
+      "control": {
+        "counts": {
+          "cddm::0": 346,
+          "cddm::1": 369,
+          "cddm::2": 294,
+          "cddm::3": 333,
+          "cddm::4": 357,
+          "cddm::5": 349,
+          "plantexpertvqa::0": 256,
+          "plantexpertvqa::1": 512,
+          "plantexpertvqa::2": 512,
+          "plantexpertvqa::3": 256,
+          "plantexpertvqa::4": 256,
+          "plantexpertvqa::5": 256
+        },
+        "ordered_train_identity_sha256": "9fd5b207b1244557018506a1107349892fa7883d19a8e22eecd590e9c6dfdc38"
+      }
+    },
+    "cddm_per_update_membership_identical": true,
+    "control_exactly_replays_previous_stream": true,
+    "exposures_per_arm": 4096,
+    "model_forwards": 0,
+    "sampling_sha256": "83fa728336d7301a4bd2fcbb3fdbf9b51eea11405fea53bc69c93e6b4305cba6",
+    "seed": 20261052,
+    "status": "CPU_CONTENT_REPLAY_SCHEDULE_PASS",
+    "updates_per_arm": 128
+  },
+  "next_sampling_summary_sha256": "91045fb6fb2a12c16c4376dffa101f332235387763a4f112f7830473510637a0",
+  "next_training_started": false,
+  "scope": {
+    "automatic_next_stage": false,
+    "development": 2283,
+    "model_forwards": 0,
+    "optimizer_updates": 0,
+    "test_native_access": false,
+    "train": 23999
+  },
+  "source_audit_sha256": "72abdecb5522da4dbd9c6ac9dba357045b6c9f72125c088d3b959d71f82b82f1",
+  "source_measurement_seal_sha256": "f7e9bb346609b6e293043ee7161141f68b7d2f2531d657854c1b7e6d3a1d7ad5",
+  "source_summary_sha256": "23108344ae6f6ef17ad50cac218d20d278871380e6f1be144ce6041f30d4ba1f",
+  "status": "CPU_CONTENT_DIAGNOSIS_PASS",
+  "strong_baseline_inventory": [
+    {
+      "direct_comparison_to_current_2283_dev_valid": false,
+      "model": "llava_v1_5_7b",
+      "reason": "Different192-row Development subset; no matched2283 strong-baseline inference or tuned baseline verified here.",
+      "sample_count": 192,
+      "sha256": "90d9dbd09de1e27d3094f7bf6e0dbf592ad968a54ddf5c709eafbd16192db9bc",
+      "status": "COMPLETED_EXPLORATORY_DEVELOPMENT",
+      "summary": "experiment_results/agrimoe_native_baseline_llava_20261024_v2_aggregate.json"
+    },
+    {
+      "direct_comparison_to_current_2283_dev_valid": false,
+      "model": "qwen2_5_vl_3b_instruct",
+      "reason": "Different192-row Development subset; no matched2283 strong-baseline inference or tuned baseline verified here.",
+      "sample_count": 192,
+      "sha256": "29276d53bfdf1286909b4dd2bdfb0a5d79af8b94f037200427a743ed4363b9d2",
+      "status": "COMPLETED_EXPLORATORY_DEVELOPMENT",
+      "summary": "experiment_results/agrimoe_native_baseline_qwen3b_subset_20261024_v2_aggregate.json"
+    },
+    {
+      "direct_comparison_to_current_2283_dev_valid": false,
+      "model": "qwen2_5_vl_7b_instruct",
+      "reason": "Different192-row Development subset; no matched2283 strong-baseline inference or tuned baseline verified here.",
+      "sample_count": 192,
+      "sha256": "d6a8d97349949858ff88fb36d3789042114f90339dc3d82520ee65a4362ad83e",
+      "status": "COMPLETED_EXPLORATORY_DEVELOPMENT",
+      "summary": "experiment_results/agrimoe_native_baseline_qwen7b_gpu0_20261024_v2_aggregate.json"
+    }
+  ],
+  "tasks": {
+    "plantexpertvqa::0": {
+      "development": {
+        "answer_seen_count": 65,
+        "answer_tokens_without_eos": {
+          "count": 194,
+          "max": 81,
+          "mean": 43.077319587628864,
+          "median": 49.0,
+          "p90": 66
+        },
+        "answer_words": {
+          "count": 194,
+          "max": 65,
+          "mean": 33.15979381443299,
+          "median": 38.0,
+          "p90": 52
+        },
+        "distinct_normalized_answers": 159,
+        "distinct_question_contracts": 90,
+        "exact_visual_seen_count": 0,
+        "largest_answer_share": 0.06701030927835051,
+        "question_answer_seen_count": 29,
+        "question_contract_seen_count": 193,
+        "reference_tokens_over_generation_96": 0,
+        "reference_tokens_over_training_256": 0,
+        "sample_count": 194,
+        "visual_question_groups": 194,
+        "visual_question_groups_with_different_answers": 0,
+        "visual_question_seen_count": 0
+      },
+      "model_outputs": {
+        "baseline": {
+          "at_cap_count": 2,
+          "count": 194,
+          "empty_count": 0,
+          "prediction_words": {
+            "count": 194,
+            "max": 74,
+            "mean": 25.90721649484536,
+            "median": 24.0,
+            "p90": 47
+          },
+          "primary": 0.3140692192964343,
+          "reference_words": {
+            "count": 194,
+            "max": 65,
+            "mean": 33.15979381443299,
+            "median": 38.0,
+            "p90": 52
+          },
+          "repeat_count": 4,
+          "token_f1": 0.3140692192964343,
+          "token_precision": 0.3798309061413273,
+          "token_recall": 0.29045806841003524,
+          "zero_overlap_count": 6
+        },
+        "candidate": {
+          "at_cap_count": 1,
+          "count": 194,
+          "empty_count": 0,
+          "prediction_words": {
+            "count": 194,
+            "max": 70,
+            "mean": 26.31958762886598,
+            "median": 27.0,
+            "p90": 44
+          },
+          "primary": 0.3072217716489983,
+          "reference_words": {
+            "count": 194,
+            "max": 65,
+            "mean": 33.15979381443299,
+            "median": 38.0,
+            "p90": 52
+          },
+          "repeat_count": 2,
+          "token_f1": 0.3072217716489983,
+          "token_precision": 0.363012605382185,
+          "token_recall": 0.2881691897491359,
+          "zero_overlap_count": 7
+        },
+        "control": {
+          "at_cap_count": 0,
+          "count": 194,
+          "empty_count": 0,
+          "prediction_words": {
+            "count": 194,
+            "max": 60,
+            "mean": 25.396907216494846,
+            "median": 26.0,
+            "p90": 45
+          },
+          "primary": 0.2993825267019564,
+          "reference_words": {
+            "count": 194,
+            "max": 65,
+            "mean": 33.15979381443299,
+            "median": 38.0,
+            "p90": 52
+          },
+          "repeat_count": 3,
+          "token_f1": 0.2993825267019564,
+          "token_precision": 0.3663391951061044,
+          "token_recall": 0.27740104224488443,
+          "zero_overlap_count": 5
+        }
+      },
+      "paired_candidate_minus_baseline": {
+        "count": 194,
+        "improved": 54,
+        "unchanged": 70,
+        "worsened": 70
+      },
+      "train": {
+        "answer_tokens_without_eos": {
+          "count": 2000,
+          "max": 91,
+          "mean": 40.1245,
+          "median": 46.0,
+          "p90": 65
+        },
+        "answer_words": {
+          "count": 2000,
+          "max": 71,
+          "mean": 30.4745,
+          "median": 36.0,
+          "p90": 50
+        },
+        "distinct_normalized_answers": 1310,
+        "distinct_question_contracts": 173,
+        "largest_answer_share": 0.0385,
+        "reference_tokens_over_generation_96": 0,
+        "reference_tokens_over_training_256": 0,
+        "sample_count": 2000,
+        "visual_question_groups": 2000,
+        "visual_question_groups_with_different_answers": 0
+      }
+    },
+    "plantexpertvqa::1": {
+      "development": {
+        "answer_seen_count": 187,
+        "answer_tokens_without_eos": {
+          "count": 192,
+          "max": 38,
+          "mean": 3.125,
+          "median": 2.0,
+          "p90": 6
+        },
+        "answer_words": {
+          "count": 192,
+          "max": 30,
+          "mean": 1.9583333333333333,
+          "median": 1.0,
+          "p90": 4
+        },
+        "distinct_normalized_answers": 46,
+        "distinct_question_contracts": 33,
+        "exact_visual_seen_count": 0,
+        "largest_answer_share": 0.14583333333333334,
+        "question_answer_seen_count": 184,
+        "question_contract_seen_count": 192,
+        "reference_tokens_over_generation_96": 0,
+        "reference_tokens_over_training_256": 0,
+        "sample_count": 192,
+        "visual_question_groups": 192,
+        "visual_question_groups_with_different_answers": 0,
+        "visual_question_seen_count": 0
+      },
+      "model_outputs": {
+        "baseline": {
+          "at_cap_count": 0,
+          "count": 192,
+          "empty_count": 0,
+          "prediction_words": {
+            "count": 192,
+            "max": 5,
+            "mean": 1.8072916666666667,
+            "median": 1.0,
+            "p90": 4
+          },
+          "primary": 0.4739583333333333,
+          "reference_words": {
+            "count": 192,
+            "max": 30,
+            "mean": 1.9583333333333333,
+            "median": 1.0,
+            "p90": 4
+          },
+          "repeat_count": 0,
+          "token_f1": 0.5728492347648181,
+          "token_precision": 0.5891493055555556,
+          "token_recall": 0.6060414411976912,
+          "zero_overlap_count": 63
+        },
+        "candidate": {
+          "at_cap_count": 0,
+          "count": 192,
+          "empty_count": 0,
+          "prediction_words": {
+            "count": 192,
+            "max": 5,
+            "mean": 1.3072916666666667,
+            "median": 1.0,
+            "p90": 3
+          },
+          "primary": 0.5,
+          "reference_words": {
+            "count": 192,
+            "max": 30,
+            "mean": 1.9583333333333333,
+            "median": 1.0,
+            "p90": 4
+          },
+          "repeat_count": 0,
+          "token_f1": 0.5683601474632307,
+          "token_precision": 0.6217013888888889,
+          "token_recall": 0.5708851911976912,
+          "zero_overlap_count": 66
+        },
+        "control": {
+          "at_cap_count": 0,
+          "count": 192,
+          "empty_count": 0,
+          "prediction_words": {
+            "count": 192,
+            "max": 6,
+            "mean": 1.421875,
+            "median": 1.0,
+            "p90": 4
+          },
+          "primary": 0.4583333333333333,
+          "reference_words": {
+            "count": 192,
+            "max": 30,
+            "mean": 1.9583333333333333,
+            "median": 1.0,
+            "p90": 4
+          },
+          "repeat_count": 0,
+          "token_f1": 0.5247221303877136,
+          "token_precision": 0.5663194444444445,
+          "token_recall": 0.5306547619047619,
+          "zero_overlap_count": 76
+        }
+      },
+      "paired_candidate_minus_baseline": {
+        "count": 192,
+        "improved": 20,
+        "unchanged": 157,
+        "worsened": 15
+      },
+      "train": {
+        "answer_tokens_without_eos": {
+          "count": 2000,
+          "max": 40,
+          "mean": 2.707,
+          "median": 2.0,
+          "p90": 6
+        },
+        "answer_words": {
+          "count": 2000,
+          "max": 30,
+          "mean": 1.736,
+          "median": 1.0,
+          "p90": 3
+        },
+        "distinct_normalized_answers": 138,
+        "distinct_question_contracts": 59,
+        "largest_answer_share": 0.137,
+        "reference_tokens_over_generation_96": 0,
+        "reference_tokens_over_training_256": 0,
+        "sample_count": 2000,
+        "visual_question_groups": 2000,
+        "visual_question_groups_with_different_answers": 0
+      }
+    },
+    "plantexpertvqa::2": {
+      "development": {
+        "answer_seen_count": 187,
+        "answer_tokens_without_eos": {
+          "count": 190,
+          "max": 48,
+          "mean": 20.173684210526314,
+          "median": 31.0,
+          "p90": 36
+        },
+        "answer_words": {
+          "count": 190,
+          "max": 31,
+          "mean": 15.26842105263158,
+          "median": 18.0,
+          "p90": 28
+        },
+        "distinct_normalized_answers": 17,
+        "distinct_question_contracts": 69,
+        "exact_visual_seen_count": 0,
+        "largest_answer_share": 0.4368421052631579,
+        "question_answer_seen_count": 179,
+        "question_contract_seen_count": 187,
+        "reference_tokens_over_generation_96": 0,
+        "reference_tokens_over_training_256": 0,
+        "sample_count": 190,
+        "visual_question_groups": 190,
+        "visual_question_groups_with_different_answers": 0,
+        "visual_question_seen_count": 0
+      },
+      "model_outputs": {
+        "baseline": {
+          "at_cap_count": 0,
+          "count": 190,
+          "empty_count": 0,
+          "prediction_words": {
+            "count": 190,
+            "max": 37,
+            "mean": 14.5,
+            "median": 14.0,
+            "p90": 28
+          },
+          "primary": 0.7473684210526316,
+          "reference_words": {
+            "count": 190,
+            "max": 31,
+            "mean": 15.26842105263158,
+            "median": 18.0,
+            "p90": 28
+          },
+          "repeat_count": 0,
+          "token_f1": 0.8238332455807729,
+          "token_precision": 0.839031273202102,
+          "token_recall": 0.8210199466000502,
+          "zero_overlap_count": 12
+        },
+        "candidate": {
+          "at_cap_count": 0,
+          "count": 190,
+          "empty_count": 0,
+          "prediction_words": {
+            "count": 190,
+            "max": 34,
+            "mean": 14.873684210526315,
+            "median": 16.0,
+            "p90": 28
+          },
+          "primary": 0.7736842105263158,
+          "reference_words": {
+            "count": 190,
+            "max": 31,
+            "mean": 15.26842105263158,
+            "median": 18.0,
+            "p90": 28
+          },
+          "repeat_count": 0,
+          "token_f1": 0.8483436031588482,
+          "token_precision": 0.8593659660660603,
+          "token_recall": 0.8472857850002777,
+          "zero_overlap_count": 11
+        },
+        "control": {
+          "at_cap_count": 0,
+          "count": 190,
+          "empty_count": 0,
+          "prediction_words": {
+            "count": 190,
+            "max": 34,
+            "mean": 15.58421052631579,
+            "median": 27.0,
+            "p90": 28
+          },
+          "primary": 0.6421052631578947,
+          "reference_words": {
+            "count": 190,
+            "max": 31,
+            "mean": 15.26842105263158,
+            "median": 18.0,
+            "p90": 28
+          },
+          "repeat_count": 3,
+          "token_f1": 0.8140994976043135,
+          "token_precision": 0.816329219757605,
+          "token_recall": 0.8163663862742517,
+          "zero_overlap_count": 15
+        }
+      },
+      "paired_candidate_minus_baseline": {
+        "count": 190,
+        "improved": 8,
+        "unchanged": 179,
+        "worsened": 3
+      },
+      "train": {
+        "answer_tokens_without_eos": {
+          "count": 2000,
+          "max": 50,
+          "mean": 17.512,
+          "median": 10.0,
+          "p90": 36
+        },
+        "answer_words": {
+          "count": 2000,
+          "max": 37,
+          "mean": 13.3395,
+          "median": 7.0,
+          "p90": 28
+        },
+        "distinct_normalized_answers": 79,
+        "distinct_question_contracts": 200,
+        "largest_answer_share": 0.371,
+        "reference_tokens_over_generation_96": 0,
+        "reference_tokens_over_training_256": 0,
+        "sample_count": 2000,
+        "visual_question_groups": 1998,
+        "visual_question_groups_with_different_answers": 1
+      }
+    },
+    "plantexpertvqa::3": {
+      "development": {
+        "answer_seen_count": 93,
+        "answer_tokens_without_eos": {
+          "count": 196,
+          "max": 66,
+          "mean": 35.892857142857146,
+          "median": 37.0,
+          "p90": 53
+        },
+        "answer_words": {
+          "count": 196,
+          "max": 43,
+          "mean": 23.387755102040817,
+          "median": 24.5,
+          "p90": 34
+        },
+        "distinct_normalized_answers": 173,
+        "distinct_question_contracts": 69,
+        "exact_visual_seen_count": 0,
+        "largest_answer_share": 0.030612244897959183,
+        "question_answer_seen_count": 77,
+        "question_contract_seen_count": 195,
+        "reference_tokens_over_generation_96": 0,
+        "reference_tokens_over_training_256": 0,
+        "sample_count": 196,
+        "visual_question_groups": 196,
+        "visual_question_groups_with_different_answers": 0,
+        "visual_question_seen_count": 0
+      },
+      "model_outputs": {
+        "baseline": {
+          "at_cap_count": 0,
+          "count": 196,
+          "empty_count": 0,
+          "prediction_words": {
+            "count": 196,
+            "max": 53,
+            "mean": 18.142857142857142,
+            "median": 14.0,
+            "p90": 38
+          },
+          "primary": 0.2973842714328223,
+          "reference_words": {
+            "count": 196,
+            "max": 43,
+            "mean": 23.387755102040817,
+            "median": 24.5,
+            "p90": 34
+          },
+          "repeat_count": 2,
+          "token_f1": 0.2973842714328223,
+          "token_precision": 0.3956046687992064,
+          "token_recall": 0.280478897539463,
+          "zero_overlap_count": 11
+        },
+        "candidate": {
+          "at_cap_count": 0,
+          "count": 196,
+          "empty_count": 0,
+          "prediction_words": {
+            "count": 196,
+            "max": 62,
+            "mean": 19.270408163265305,
+            "median": 18.0,
+            "p90": 35
+          },
+          "primary": 0.3036868481491199,
+          "reference_words": {
+            "count": 196,
+            "max": 43,
+            "mean": 23.387755102040817,
+            "median": 24.5,
+            "p90": 34
+          },
+          "repeat_count": 10,
+          "token_f1": 0.3036868481491199,
+          "token_precision": 0.3741319028623492,
+          "token_recall": 0.29305182871342444,
+          "zero_overlap_count": 9
+        },
+        "control": {
+          "at_cap_count": 0,
+          "count": 196,
+          "empty_count": 0,
+          "prediction_words": {
+            "count": 196,
+            "max": 52,
+            "mean": 23.739795918367346,
+            "median": 23.5,
+            "p90": 40
+          },
+          "primary": 0.2879557195236645,
+          "reference_words": {
+            "count": 196,
+            "max": 43,
+            "mean": 23.387755102040817,
+            "median": 24.5,
+            "p90": 34
+          },
+          "repeat_count": 3,
+          "token_f1": 0.2879557195236645,
+          "token_precision": 0.3189959781003003,
+          "token_recall": 0.3001886217010527,
+          "zero_overlap_count": 8
+        }
+      },
+      "paired_candidate_minus_baseline": {
+        "count": 196,
+        "improved": 76,
+        "unchanged": 68,
+        "worsened": 52
+      },
+      "train": {
+        "answer_tokens_without_eos": {
+          "count": 2000,
+          "max": 74,
+          "mean": 34.8155,
+          "median": 37.0,
+          "p90": 51
+        },
+        "answer_words": {
+          "count": 2000,
+          "max": 45,
+          "mean": 22.4625,
+          "median": 24.0,
+          "p90": 33
+        },
+        "distinct_normalized_answers": 1302,
+        "distinct_question_contracts": 196,
+        "largest_answer_share": 0.015,
+        "reference_tokens_over_generation_96": 0,
+        "reference_tokens_over_training_256": 0,
+        "sample_count": 2000,
+        "visual_question_groups": 1999,
+        "visual_question_groups_with_different_answers": 1
+      }
+    },
+    "plantexpertvqa::4": {
+      "development": {
+        "answer_seen_count": 56,
+        "answer_tokens_without_eos": {
+          "count": 192,
+          "max": 110,
+          "mean": 49.140625,
+          "median": 62.5,
+          "p90": 78
+        },
+        "answer_words": {
+          "count": 192,
+          "max": 76,
+          "mean": 33.390625,
+          "median": 41.0,
+          "p90": 53
+        },
+        "distinct_normalized_answers": 146,
+        "distinct_question_contracts": 91,
+        "exact_visual_seen_count": 0,
+        "largest_answer_share": 0.125,
+        "question_answer_seen_count": 39,
+        "question_contract_seen_count": 182,
+        "reference_tokens_over_generation_96": 3,
+        "reference_tokens_over_training_256": 0,
+        "sample_count": 192,
+        "visual_question_groups": 192,
+        "visual_question_groups_with_different_answers": 0,
+        "visual_question_seen_count": 0
+      },
+      "model_outputs": {
+        "baseline": {
+          "at_cap_count": 8,
+          "count": 192,
+          "empty_count": 0,
+          "prediction_words": {
+            "count": 192,
+            "max": 74,
+            "mean": 29.375,
+            "median": 30.0,
+            "p90": 55
+          },
+          "primary": 0.47730328004337047,
+          "reference_words": {
+            "count": 192,
+            "max": 76,
+            "mean": 33.390625,
+            "median": 41.0,
+            "p90": 53
+          },
+          "repeat_count": 33,
+          "token_f1": 0.47730328004337047,
+          "token_precision": 0.5181017111988433,
+          "token_recall": 0.46618273099755514,
+          "zero_overlap_count": 4
+        },
+        "candidate": {
+          "at_cap_count": 13,
+          "count": 192,
+          "empty_count": 0,
+          "prediction_words": {
+            "count": 192,
+            "max": 76,
+            "mean": 31.192708333333332,
+            "median": 33.0,
+            "p90": 59
+          },
+          "primary": 0.47800983105413514,
+          "reference_words": {
+            "count": 192,
+            "max": 76,
+            "mean": 33.390625,
+            "median": 41.0,
+            "p90": 53
+          },
+          "repeat_count": 51,
+          "token_f1": 0.47800983105413514,
+          "token_precision": 0.5106246160303134,
+          "token_recall": 0.471398644307201,
+          "zero_overlap_count": 4
+        },
+        "control": {
+          "at_cap_count": 5,
+          "count": 192,
+          "empty_count": 0,
+          "prediction_words": {
+            "count": 192,
+            "max": 75,
+            "mean": 29.244791666666668,
+            "median": 31.0,
+            "p90": 54
+          },
+          "primary": 0.46726731167337043,
+          "reference_words": {
+            "count": 192,
+            "max": 76,
+            "mean": 33.390625,
+            "median": 41.0,
+            "p90": 53
+          },
+          "repeat_count": 40,
+          "token_f1": 0.46726731167337043,
+          "token_precision": 0.5070934048188633,
+          "token_recall": 0.4540485874367235,
+          "zero_overlap_count": 4
+        }
+      },
+      "paired_candidate_minus_baseline": {
+        "count": 192,
+        "improved": 63,
+        "unchanged": 64,
+        "worsened": 65
+      },
+      "train": {
+        "answer_tokens_without_eos": {
+          "count": 2000,
+          "max": 116,
+          "mean": 46.106,
+          "median": 56.0,
+          "p90": 80
+        },
+        "answer_words": {
+          "count": 2000,
+          "max": 74,
+          "mean": 31.3555,
+          "median": 38.0,
+          "p90": 53
+        },
+        "distinct_normalized_answers": 1366,
+        "distinct_question_contracts": 334,
+        "largest_answer_share": 0.154,
+        "reference_tokens_over_generation_96": 46,
+        "reference_tokens_over_training_256": 0,
+        "sample_count": 2000,
+        "visual_question_groups": 2000,
+        "visual_question_groups_with_different_answers": 0
+      }
+    },
+    "plantexpertvqa::5": {
+      "development": {
+        "answer_seen_count": 46,
+        "answer_tokens_without_eos": {
+          "count": 193,
+          "max": 75,
+          "mean": 45.41968911917098,
+          "median": 49,
+          "p90": 62
+        },
+        "answer_words": {
+          "count": 193,
+          "max": 56,
+          "mean": 34.031088082901555,
+          "median": 37,
+          "p90": 46
+        },
+        "distinct_normalized_answers": 184,
+        "distinct_question_contracts": 96,
+        "exact_visual_seen_count": 0,
+        "largest_answer_share": 0.02072538860103627,
+        "question_answer_seen_count": 18,
+        "question_contract_seen_count": 182,
+        "reference_tokens_over_generation_96": 0,
+        "reference_tokens_over_training_256": 0,
+        "sample_count": 193,
+        "visual_question_groups": 193,
+        "visual_question_groups_with_different_answers": 0,
+        "visual_question_seen_count": 0
+      },
+      "model_outputs": {
+        "baseline": {
+          "at_cap_count": 2,
+          "count": 193,
+          "empty_count": 0,
+          "prediction_words": {
+            "count": 193,
+            "max": 72,
+            "mean": 32.3160621761658,
+            "median": 34,
+            "p90": 53
+          },
+          "primary": 0.34222657849935784,
+          "reference_words": {
+            "count": 193,
+            "max": 56,
+            "mean": 34.031088082901555,
+            "median": 37,
+            "p90": 46
+          },
+          "repeat_count": 13,
+          "token_f1": 0.34222657849935784,
+          "token_precision": 0.3804442206027208,
+          "token_recall": 0.3351648306123298,
+          "zero_overlap_count": 5
+        },
+        "candidate": {
+          "at_cap_count": 3,
+          "count": 193,
+          "empty_count": 0,
+          "prediction_words": {
+            "count": 193,
+            "max": 76,
+            "mean": 33.92746113989637,
+            "median": 34,
+            "p90": 54
+          },
+          "primary": 0.3464946431850017,
+          "reference_words": {
+            "count": 193,
+            "max": 56,
+            "mean": 34.031088082901555,
+            "median": 37,
+            "p90": 46
+          },
+          "repeat_count": 16,
+          "token_f1": 0.3464946431850017,
+          "token_precision": 0.374584317641959,
+          "token_recall": 0.34588707179169204,
+          "zero_overlap_count": 5
+        },
+        "control": {
+          "at_cap_count": 2,
+          "count": 193,
+          "empty_count": 0,
+          "prediction_words": {
+            "count": 193,
+            "max": 73,
+            "mean": 34.18652849740933,
+            "median": 33,
+            "p90": 56
+          },
+          "primary": 0.3308258154501485,
+          "reference_words": {
+            "count": 193,
+            "max": 56,
+            "mean": 34.031088082901555,
+            "median": 37,
+            "p90": 46
+          },
+          "repeat_count": 13,
+          "token_f1": 0.3308258154501485,
+          "token_precision": 0.3650104493432981,
+          "token_recall": 0.3345473491532638,
+          "zero_overlap_count": 3
+        }
+      },
+      "paired_candidate_minus_baseline": {
+        "count": 193,
+        "improved": 81,
+        "unchanged": 48,
+        "worsened": 64
+      },
+      "train": {
+        "answer_tokens_without_eos": {
+          "count": 2000,
+          "max": 85,
+          "mean": 43.6485,
+          "median": 47.0,
+          "p90": 61
+        },
+        "answer_words": {
+          "count": 2000,
+          "max": 61,
+          "mean": 32.4135,
+          "median": 35.0,
+          "p90": 46
+        },
+        "distinct_normalized_answers": 1492,
+        "distinct_question_contracts": 301,
+        "largest_answer_share": 0.0215,
+        "reference_tokens_over_generation_96": 0,
+        "reference_tokens_over_training_256": 0,
+        "sample_count": 2000,
+        "visual_question_groups": 2000,
+        "visual_question_groups_with_different_answers": 0
+      }
+    }
+  },
+  "training_exposures": {
+    "candidate": {
+      "cddm::0": 346,
+      "cddm::1": 369,
+      "cddm::2": 294,
+      "cddm::3": 333,
+      "cddm::4": 357,
+      "cddm::5": 349,
+      "plantexpertvqa::0": 256,
+      "plantexpertvqa::1": 512,
+      "plantexpertvqa::2": 512,
+      "plantexpertvqa::3": 256,
+      "plantexpertvqa::4": 256,
+      "plantexpertvqa::5": 256
+    },
+    "control": {
+      "cddm::0": 346,
+      "cddm::1": 369,
+      "cddm::2": 294,
+      "cddm::3": 333,
+      "cddm::4": 357,
+      "cddm::5": 349,
+      "plantexpertvqa::0": 256,
+      "plantexpertvqa::1": 512,
+      "plantexpertvqa::2": 512,
+      "plantexpertvqa::3": 256,
+      "plantexpertvqa::4": 256,
+      "plantexpertvqa::5": 256
+    }
+  }
+}
