@@ -1,0 +1,57 @@
+{
+  "experiment_id": "agrimoe_lora_retention_sft_20261103_v1",
+  "status": "RUNNING",
+  "started_at": "2026-11-03T11:54:30.472642+08:00",
+  "worker_started_at": "2026-11-03T11:55:10.552610+08:00",
+  "observed_at": "2026-11-03T11:58:55.121672+08:00",
+  "controller_pid": 2911680,
+  "worker_pid": 2915809,
+  "gpu_index": 0,
+  "gpu_uuid": "GPU-cda6fe81-63da-c256-362d-226bd355b6e1",
+  "resource": {
+    "allocator_cap_bytes": 21474836480,
+    "gpu_uuid": "GPU-cda6fe81-63da-c256-362d-226bd355b6e1",
+    "max_concurrent_jobs": 1,
+    "minimum_free_bytes": 25165824000,
+    "require_no_compute_apps": true,
+    "seconds_total": 43200
+  },
+  "registered_budget": {
+    "automatic_retries": 0,
+    "backward_calls": 8192,
+    "generation_lm_forwards_max": 657504,
+    "generation_requests": 6849,
+    "optimizer_updates": 256,
+    "stage2_forwards": 15041,
+    "training_lm_forwards": 8192
+  },
+  "observed_progress": {
+    "phase": "generation",
+    "updated_unix": 1793678315.9748044,
+    "arm": "baseline",
+    "completed": 75,
+    "total": 2283
+  },
+  "provenance": {
+    "config_sha256": "53d411203899355221e61190989f26f1a9e29ada73a67d359ec25b7834982f1e",
+    "controller_commit": "5f76cc3beef8426346505f7da640ff3ff79a9f5f",
+    "controller_plan_sha256": "03c33051805e3ab6e7b53c65482ed0ecc7f2ae08f4c8ce91624fe195e9cfd417",
+    "gpu_uuid": "GPU-cda6fe81-63da-c256-362d-226bd355b6e1",
+    "project_commit": "f65b6530217ada48a8661eabfb6fd4c69563b819",
+    "source_tree_sha256": "c839d719bdbba5df4f6b0e335f8953237d8a44289af411ae9df847a4fe532ffe"
+  },
+  "trainable_parameter_counts": {
+    "control": 6002969,
+    "candidate": 3686400
+  },
+  "training_updates_observed": 0,
+  "baseline_replay_complete": false,
+  "audit_status": "PENDING",
+  "scores_available": false,
+  "automatic_next_stage": false,
+  "workdir": "/home/remote/lichen/code/AgriMoE/.worktrees/lora-retention-sft-20261103",
+  "output_dir": "outputs/agrimoe_lora_retention_sft_20261103_v1",
+  "controller_log": "/home/remote/lichen/code/AgriMoE/.worktrees/lora-retention-sft-20261103/logs/agrimoe_lora_retention_sft_20261103_v1_controller.log",
+  "pr": "https://github.com/Lucien-Nova/AgriMOE/pull/32",
+  "note": "Launch snapshot only; baseline generation is real GPU execution. Full baseline replay must pass before training. Source/config/plan remain frozen."
+}
