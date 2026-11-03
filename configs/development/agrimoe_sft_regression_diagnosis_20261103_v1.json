@@ -1,0 +1,167 @@
+{
+  "experiment_id": "agrimoe_sft_regression_diagnosis_20261103_v1",
+  "scope": {
+    "train_rows": 23999,
+    "development_rows": 2283,
+    "model_forwards": 0,
+    "optimizer_updates": 0,
+    "test_native_access": false,
+    "automatic_next_stage": false
+  },
+  "output_dir": "outputs/agrimoe_sft_regression_diagnosis_20261103_v1",
+  "cohort_audit": {
+    "path": "/home/remote/lichen/code/AgriMoE/.worktrees/uniform-sft-gpu7-transfer-20261102/outputs/agrimoe_uniform_sft_gpu7_transfer_20261102_v1/audit_summary.json",
+    "sha256": "4695f8e4ebf04a03d76d3bb5c924ab3f82cb5bbaf3f4ad5a3a473424c139db92"
+  },
+  "cache": {
+    "path": "/home/remote/lichen/code/AgriMoE/AgriMoE/outputs/stage3_agrimoe_track_b_formal_v1/train_calibration_cache.pt",
+    "sha256": "675806c5ba923e91d1fb2f17034a6ffaf31d6f9e61a942c8ac8cc20be51dd9ef"
+  },
+  "cache_audit": {
+    "path": "/home/remote/lichen/code/AgriMoE/AgriMoE/outputs/stage3_agrimoe_track_b_formal_v1/cache_audit.json",
+    "sha256": "39419224fac7721ef1a36a6d1418f238224cbdbac54aeb3b1f8b254962905f02"
+  },
+  "tokenizer_dir": "/home/remote/lichen/code/AgriMoE/models/Qwen2.5-3B-Instruct",
+  "tokenizer_files": {
+    "config.json": {
+      "path": "/home/remote/lichen/code/AgriMoE/models/Qwen2.5-3B-Instruct/config.json",
+      "sha256": "eed00b17e22553979d090fa492e587e92885e328914c8e0b0b78f0a0d3576b3b"
+    },
+    "generation_config.json": {
+      "path": "/home/remote/lichen/code/AgriMoE/models/Qwen2.5-3B-Instruct/generation_config.json",
+      "sha256": "ea35dfb6fc5051b01114f9b995820d55dab01ed33ee490f6378b442af82c09f9"
+    },
+    "merges.txt": {
+      "path": "/home/remote/lichen/code/AgriMoE/models/Qwen2.5-3B-Instruct/merges.txt",
+      "sha256": "599bab54075088774b1733fde865d5bd747cbcc7a547c5bc12610e874e26f5e3"
+    },
+    "tokenizer.json": {
+      "path": "/home/remote/lichen/code/AgriMoE/models/Qwen2.5-3B-Instruct/tokenizer.json",
+      "sha256": "c0382117ea329cdf097041132f6d735924b697924d6f6fc3945713e96ce87539"
+    },
+    "tokenizer_config.json": {
+      "path": "/home/remote/lichen/code/AgriMoE/models/Qwen2.5-3B-Instruct/tokenizer_config.json",
+      "sha256": "5b5d4f65d0acd3b2d56a35b56d374a36cbc1c8fa5cf3b3febbbfabf22f359583"
+    },
+    "vocab.json": {
+      "path": "/home/remote/lichen/code/AgriMoE/models/Qwen2.5-3B-Instruct/vocab.json",
+      "sha256": "ca10d7e9fb3ed18575dd1e277a2579c16d108e32f27439684afa0e10b1440910"
+    }
+  },
+  "implementation": {
+    "scripts/diagnose_agrimoe_sft_regression_v1.py": {
+      "path": "/home/remote/lichen/code/AgriMoE/.worktrees/sft-regression-diagnosis-20261103/scripts/diagnose_agrimoe_sft_regression_v1.py",
+      "sha256": "adf1afb2004d77ca728409e72b91c3fc0f9507223adfae79e6ec84a685ee1f12"
+    },
+    "agrimoe/evaluation/formal_vlm.py": {
+      "path": "/home/remote/lichen/code/AgriMoE/.worktrees/sft-regression-diagnosis-20261103/agrimoe/evaluation/formal_vlm.py",
+      "sha256": "52e0c709a428ea4580abcccf0e0e04d512bc5044b09a71438f477cc00fa977a3"
+    }
+  },
+  "runs": [
+    {
+      "seed": 20261052,
+      "files": {
+        "registration.json": {
+          "path": "/home/remote/lichen/code/AgriMoE/.worktrees/uniform-sft-replication-20261102/outputs/agrimoe_uniform_sft_replication_20261102_v2/seed20261052/registration.json",
+          "sha256": "6175bb598f04d9efd060dfebb83c0a469d5682a344c818fbdb2a29277127a498"
+        },
+        "measurement_seal.json": {
+          "path": "/home/remote/lichen/code/AgriMoE/.worktrees/uniform-sft-replication-20261102/outputs/agrimoe_uniform_sft_replication_20261102_v2/seed20261052/measurement_seal.json",
+          "sha256": "927164da3163b94c9248557ba22b4208291fc457ffe2a23f5fc6b396e340af7e"
+        },
+        "private_predictions.json": {
+          "path": "/home/remote/lichen/code/AgriMoE/.worktrees/uniform-sft-replication-20261102/outputs/agrimoe_uniform_sft_replication_20261102_v2/seed20261052/private_predictions.json",
+          "sha256": "be5cd3bb4c72355956f72f52353b01e3b44a27caa4ff32fe4580eb036f980758"
+        },
+        "private_references.json": {
+          "path": "/home/remote/lichen/code/AgriMoE/.worktrees/uniform-sft-replication-20261102/outputs/agrimoe_uniform_sft_replication_20261102_v2/seed20261052/private_references.json",
+          "sha256": "21e319d64c39549eedbf7c769b590d04d91ed4806cfcd283fc4ecdae6208e47f"
+        },
+        "private_training.json": {
+          "path": "/home/remote/lichen/code/AgriMoE/.worktrees/uniform-sft-replication-20261102/outputs/agrimoe_uniform_sft_replication_20261102_v2/seed20261052/private_training.json",
+          "sha256": "85341fba7cf47c60c41c0971786ee6b26c82c7017cdb01fbd72d7e66c1021211"
+        },
+        "request_trace.json": {
+          "path": "/home/remote/lichen/code/AgriMoE/.worktrees/uniform-sft-replication-20261102/outputs/agrimoe_uniform_sft_replication_20261102_v2/seed20261052/request_trace.json",
+          "sha256": "b6d3ec83b1ff79844023648c177e036bcf98491200305f507f7a5e12415f71e5"
+        },
+        "generation_inputs.json": {
+          "path": "/home/remote/lichen/code/AgriMoE/.worktrees/uniform-sft-replication-20261102/outputs/agrimoe_uniform_sft_replication_20261102_v2/seed20261052/generation_inputs.json",
+          "sha256": "c2fe2d46c7b5a394d3704b3381d8b6622d1b08e547461a298532617995f8d931"
+        }
+      }
+    },
+    {
+      "seed": 20261053,
+      "files": {
+        "registration.json": {
+          "path": "/home/remote/lichen/code/AgriMoE/.worktrees/task-weighted-sft-20261030-v1/outputs/agrimoe_task_weighted_sft_20261030_v1/uniform/registration.json",
+          "sha256": "e04eb792424ea24fe4ed8e9e512c052b9c65a757b5ed38693f3f970bdd87c607"
+        },
+        "measurement_seal.json": {
+          "path": "/home/remote/lichen/code/AgriMoE/.worktrees/task-weighted-sft-20261030-v1/outputs/agrimoe_task_weighted_sft_20261030_v1/uniform/measurement_seal.json",
+          "sha256": "fa20a9314769659393194409a08dd10d3c514a2c09983bcb659be465a3482751"
+        },
+        "private_predictions.json": {
+          "path": "/home/remote/lichen/code/AgriMoE/.worktrees/task-weighted-sft-20261030-v1/outputs/agrimoe_task_weighted_sft_20261030_v1/uniform/private_predictions.json",
+          "sha256": "f2392a9a817cd9de9e8afd6c78f824c97fb13bf98d61e62b8ca8482f722e2436"
+        },
+        "private_references.json": {
+          "path": "/home/remote/lichen/code/AgriMoE/.worktrees/task-weighted-sft-20261030-v1/outputs/agrimoe_task_weighted_sft_20261030_v1/uniform/private_references.json",
+          "sha256": "21e319d64c39549eedbf7c769b590d04d91ed4806cfcd283fc4ecdae6208e47f"
+        },
+        "private_training.json": {
+          "path": "/home/remote/lichen/code/AgriMoE/.worktrees/task-weighted-sft-20261030-v1/outputs/agrimoe_task_weighted_sft_20261030_v1/uniform/private_training.json",
+          "sha256": "2551476daa49c96f6031627fc481d9eb27a3f92d5f7aa002bb6b3f92bcf43ac9"
+        },
+        "request_trace.json": {
+          "path": "/home/remote/lichen/code/AgriMoE/.worktrees/task-weighted-sft-20261030-v1/outputs/agrimoe_task_weighted_sft_20261030_v1/uniform/request_trace.json",
+          "sha256": "a91eb6ecf9a0cbe3e2031afb405429c2e51080af4922399e7d5027c3a2bd6c61"
+        },
+        "generation_inputs.json": {
+          "path": "/home/remote/lichen/code/AgriMoE/.worktrees/task-weighted-sft-20261030-v1/outputs/agrimoe_task_weighted_sft_20261030_v1/uniform/generation_inputs.json",
+          "sha256": "c2fe2d46c7b5a394d3704b3381d8b6622d1b08e547461a298532617995f8d931"
+        }
+      }
+    },
+    {
+      "seed": 20261054,
+      "files": {
+        "registration.json": {
+          "path": "/home/remote/lichen/code/AgriMoE/.worktrees/uniform-sft-gpu7-transfer-20261102/outputs/agrimoe_uniform_sft_gpu7_transfer_20261102_v1/seed20261054/registration.json",
+          "sha256": "dc8dd481ca53fd8022b249611804bc692da064c131644bd73fdd2f2a5a56eb40"
+        },
+        "measurement_seal.json": {
+          "path": "/home/remote/lichen/code/AgriMoE/.worktrees/uniform-sft-gpu7-transfer-20261102/outputs/agrimoe_uniform_sft_gpu7_transfer_20261102_v1/seed20261054/measurement_seal.json",
+          "sha256": "ffd201eb8744e79aad8913d4acc0b9b597984ac39d510cc9ae77192dee0c3939"
+        },
+        "private_predictions.json": {
+          "path": "/home/remote/lichen/code/AgriMoE/.worktrees/uniform-sft-gpu7-transfer-20261102/outputs/agrimoe_uniform_sft_gpu7_transfer_20261102_v1/seed20261054/private_predictions.json",
+          "sha256": "fa6bd5916e4d11e1bcb7849cdfe9f05097ef02784367fcd050329bcb95ca35a9"
+        },
+        "private_references.json": {
+          "path": "/home/remote/lichen/code/AgriMoE/.worktrees/uniform-sft-gpu7-transfer-20261102/outputs/agrimoe_uniform_sft_gpu7_transfer_20261102_v1/seed20261054/private_references.json",
+          "sha256": "21e319d64c39549eedbf7c769b590d04d91ed4806cfcd283fc4ecdae6208e47f"
+        },
+        "private_training.json": {
+          "path": "/home/remote/lichen/code/AgriMoE/.worktrees/uniform-sft-gpu7-transfer-20261102/outputs/agrimoe_uniform_sft_gpu7_transfer_20261102_v1/seed20261054/private_training.json",
+          "sha256": "efdc325915c126afe8cf58a4f539b47c76da4cfe20f1acc16e0b5f82ba16ae56"
+        },
+        "request_trace.json": {
+          "path": "/home/remote/lichen/code/AgriMoE/.worktrees/uniform-sft-gpu7-transfer-20261102/outputs/agrimoe_uniform_sft_gpu7_transfer_20261102_v1/seed20261054/request_trace.json",
+          "sha256": "0e409cca1bba27579e9c2071b892c1ec355ae8c6ada1cfd940558177dda712a4"
+        },
+        "generation_inputs.json": {
+          "path": "/home/remote/lichen/code/AgriMoE/.worktrees/uniform-sft-gpu7-transfer-20261102/outputs/agrimoe_uniform_sft_gpu7_transfer_20261102_v1/seed20261054/generation_inputs.json",
+          "sha256": "c2fe2d46c7b5a394d3704b3381d8b6622d1b08e547461a298532617995f8d931"
+        }
+      }
+    }
+  ],
+  "interpretation": {
+    "lexical_flags_are_not_semantic_judgments": true,
+    "cap_is_not_proof_of_truncation": true,
+    "ce_quarters_use_different_examples": true
+  }
+}
