@@ -1,0 +1,584 @@
+{
+  "audit_completed_at_approx": "2026-11-02T20:01:47.553146+08:00",
+  "automatic_next_stage": false,
+  "budget": {
+    "backward_calls": 16384,
+    "generation_lm_forwards": 224221,
+    "generation_requests": 9132,
+    "optimizer_updates": 512,
+    "stage2_forwards": 25516,
+    "training_lm_forwards": 16384
+  },
+  "checks": {
+    "20261052": {
+      "cddm_no_task_drop_over_02": false,
+      "overall_gain_positive": false,
+      "plant_gain_ge_02": false,
+      "plant_short_not_lower": false
+    },
+    "20261053": {
+      "cddm_no_task_drop_over_02": true,
+      "overall_gain_positive": true,
+      "plant_gain_ge_02": true,
+      "plant_short_not_lower": true
+    },
+    "20261054": {
+      "cddm_no_task_drop_over_02": false,
+      "overall_gain_positive": false,
+      "plant_gain_ge_02": false,
+      "plant_short_not_lower": false
+    }
+  },
+  "claim_sota": false,
+  "config_sha256": "dc8dd481ca53fd8022b249611804bc692da064c131644bd73fdd2f2a5a56eb40",
+  "controller_plan_sha256": "f16a387308c4b3185c06773ff9ca97d930d4b78bc05ae76bf3ca41e1c3dff0ec",
+  "decision": "rejected_by_registered_replication_checks",
+  "deltas_uniform_minus_baseline": {
+    "20261052": {
+      "answer_mode/short": -0.07853403141361248,
+      "dataset/cddm": -0.014514171866651493,
+      "dataset/plantexpertvqa": -0.023370783203971568,
+      "dataset_task/cddm::0": -0.012898586772438159,
+      "dataset_task/cddm::1": -0.02017374517374515,
+      "dataset_task/cddm::2": -0.04448602305627536,
+      "dataset_task/cddm::3": -0.018225561349409225,
+      "dataset_task/cddm::4": 0.02350092930731351,
+      "dataset_task/cddm::5": -0.015324359180014069,
+      "dataset_task/plantexpertvqa::0": -0.0038295503722081126,
+      "dataset_task/plantexpertvqa::1": -0.14583333333333331,
+      "dataset_task/plantexpertvqa::2": -0.010526315789473717,
+      "dataset_task/plantexpertvqa::3": 0.0032560477711170432,
+      "dataset_task/plantexpertvqa::4": 0.009303597724149792,
+      "dataset_task/plantexpertvqa::5": 0.00662414755978008,
+      "macro_dataset_task": -0.01905106272204471,
+      "micro": -0.019002607835674423
+    },
+    "20261053": {
+      "answer_mode/short": 0.0732984293193717,
+      "dataset/cddm": -0.0017720009262947034,
+      "dataset/plantexpertvqa": 0.03718895257759092,
+      "dataset_task/cddm::0": 0.001013045655042455,
+      "dataset_task/cddm::1": -0.00828348724900474,
+      "dataset_task/cddm::2": -0.017198150759427988,
+      "dataset_task/cddm::3": -0.00577544910831862,
+      "dataset_task/cddm::4": 0.017349272404838023,
+      "dataset_task/cddm::5": 0.0020335018867226884,
+      "dataset_task/plantexpertvqa::0": 0.006931560060005892,
+      "dataset_task/plantexpertvqa::1": 0.026041666666666685,
+      "dataset_task/plantexpertvqa::2": 0.1210526315789473,
+      "dataset_task/plantexpertvqa::3": 0.04136079577745738,
+      "dataset_task/plantexpertvqa::4": 0.00675661114788495,
+      "dataset_task/plantexpertvqa::5": 0.022170519004434897,
+      "macro_dataset_task": 0.01778770975543742,
+      "micro": 0.017972993906817725
+    },
+    "20261054": {
+      "answer_mode/short": -0.0680628272251309,
+      "dataset/cddm": -0.009727147446616624,
+      "dataset/plantexpertvqa": -0.0250537376182966,
+      "dataset_task/cddm::0": -0.00941619840477459,
+      "dataset_task/cddm::1": -0.00884988884988891,
+      "dataset_task/cddm::2": -0.025786756883193207,
+      "dataset_task/cddm::3": -0.013082270201945079,
+      "dataset_task/cddm::4": -0.003311895573491569,
+      "dataset_task/cddm::5": 0.0023643433268984992,
+      "dataset_task/plantexpertvqa::0": -0.02084612291732918,
+      "dataset_task/plantexpertvqa::1": -0.06770833333333337,
+      "dataset_task/plantexpertvqa::2": -0.06842105263157894,
+      "dataset_task/plantexpertvqa::3": 0.016366617164796038,
+      "dataset_task/plantexpertvqa::4": -0.017344777478791207,
+      "dataset_task/plantexpertvqa::5": 0.006110433850884556,
+      "macro_dataset_task": -0.01749382516097886,
+      "micro": -0.01749449953975446
+    }
+  },
+  "elapsed_time_definition": "Sum of worker elapsed wall times; includes baseline generation, training, final generation and local sealing, not GPU kernel active time.",
+  "evidence_sha256": {
+    "audit_summary.json": "4695f8e4ebf04a03d76d3bb5c924ab3f82cb5bbaf3f4ad5a3a473424c139db92",
+    "completion_receipt.json": "98db72ef733891fdb46bc08d1b03302623d919d3e35d6cdf6ddf3e7e47fefd31",
+    "measurement_seal.json": "7c537add2d01c1a1e772613decd9a1318ce454538ca5ce2ddbe2a891c8056462",
+    "provenance.json": "f377ff042bfaffb9c3ad3a8dd517793ff9e90343bd2e0dc60b6fab4c76c71b94",
+    "registration.json": "dc8dd481ca53fd8022b249611804bc692da064c131644bd73fdd2f2a5a56eb40",
+    "seed20261052_adopted_receipt.json": "6992695efa26d16df16f1b88dd3b9a68c59bb81d5de5411f4081f54d93c13d26"
+  },
+  "execution_commit": "21d1a2ac2061d6d458edb92c809e13a94f3bece9",
+  "experiment_id": "agrimoe_uniform_sft_gpu7_transfer_20261102_v1",
+  "gpu_worker_elapsed_seconds_total": 24676.912323374767,
+  "independent_confirmation": false,
+  "limitations": [
+    "Consumed Development only; seed53 selected the recipe, so the three-seed mean is descriptive, not independent confirmation.",
+    "CPU receipts/banks audit passed; no independent full GPU replay.",
+    "No statistical significance or SOTA claim. Full CI not verified.",
+    "Seed52/54 fail every registered per-seed check; retain pre-continuation model and all negative evidence. No extra run or automatic merge."
+  ],
+  "metric_definition": {
+    "dataset": "sample-weighted primary within each dataset",
+    "overall": "primary.macro_dataset_task; unweighted mean of 12 dataset-task primary scores",
+    "primary": "generation=token_f1; short=task_correct",
+    "seed_summary": "unweighted seed mean and sample standard deviation; three seeds retained",
+    "short": "PlantExpertVQA short task_correct, sample-weighted"
+  },
+  "metrics": {
+    "20261052": {
+      "baseline": {
+        "answer_mode": {
+          "generation": 0.5611603444621512,
+          "short": 0.6099476439790575
+        },
+        "dataset": {
+          "cddm": 0.7014716782055994,
+          "plantexpertvqa": 0.44071625338206105
+        },
+        "dataset_task": {
+          "cddm::0": 0.628219827771359,
+          "cddm::1": 0.951941031941032,
+          "cddm::2": 0.805647866714743,
+          "cddm::3": 0.8318857313711245,
+          "cddm::4": 0.1908241742020854,
+          "cddm::5": 0.8131870840228091,
+          "plantexpertvqa::0": 0.3140692192964343,
+          "plantexpertvqa::1": 0.4739583333333333,
+          "plantexpertvqa::2": 0.7473684210526316,
+          "plantexpertvqa::3": 0.29738427143282237,
+          "plantexpertvqa::4": 0.47730328004337047,
+          "plantexpertvqa::5": 0.34222657849935784
+        },
+        "definition": "generation=token_f1; all structured/short modes=task_correct",
+        "macro_answer_mode": 0.5855539942206044,
+        "macro_dataset_task": 0.5728346516400918,
+        "micro": 0.5693236157786026
+      },
+      "uniform": {
+        "answer_mode": {
+          "generation": 0.5541203898651788,
+          "short": 0.5314136125654451
+        },
+        "dataset": {
+          "cddm": 0.6869575063389479,
+          "plantexpertvqa": 0.4173454701780895
+        },
+        "dataset_task": {
+          "cddm::0": 0.6153212409989208,
+          "cddm::1": 0.9317672867672868,
+          "cddm::2": 0.7611618436584676,
+          "cddm::3": 0.8136601700217153,
+          "cddm::4": 0.2143251035093989,
+          "cddm::5": 0.7978627248427951,
+          "plantexpertvqa::0": 0.31023966892422616,
+          "plantexpertvqa::1": 0.328125,
+          "plantexpertvqa::2": 0.7368421052631579,
+          "plantexpertvqa::3": 0.3006403192039394,
+          "plantexpertvqa::4": 0.48660687776752026,
+          "plantexpertvqa::5": 0.3488507260591379
+        },
+        "definition": "generation=token_f1; all structured/short modes=task_correct",
+        "macro_answer_mode": 0.5427670012153119,
+        "macro_dataset_task": 0.5537835889180471,
+        "micro": 0.5503210079429282
+      }
+    },
+    "20261053": {
+      "baseline": {
+        "answer_mode": {
+          "generation": 0.5588228786184989,
+          "short": 0.5549738219895288
+        },
+        "dataset": {
+          "cddm": 0.7041115993579125,
+          "plantexpertvqa": 0.41615612046392114
+        },
+        "dataset_task": {
+          "cddm::0": 0.6551940198070814,
+          "cddm::1": 0.9555703755703757,
+          "cddm::2": 0.8096610299013797,
+          "cddm::3": 0.8163261400788296,
+          "cddm::4": 0.1962023709831877,
+          "cddm::5": 0.8039711422413861,
+          "plantexpertvqa::0": 0.30812061623320325,
+          "plantexpertvqa::1": 0.4583333333333333,
+          "plantexpertvqa::2": 0.6526315789473685,
+          "plantexpertvqa::3": 0.282083036944695,
+          "plantexpertvqa::4": 0.47982622958456145,
+          "plantexpertvqa::5": 0.32280995080890856
+        },
+        "definition": "generation=token_f1; all structured/short modes=task_correct",
+        "macro_answer_mode": 0.5568983503040139,
+        "macro_dataset_task": 0.5617274853695259,
+        "micro": 0.5581788402338004
+      },
+      "uniform": {
+        "answer_mode": {
+          "generation": 0.5656783994439932,
+          "short": 0.6282722513089005
+        },
+        "dataset": {
+          "cddm": 0.7023395984316178,
+          "plantexpertvqa": 0.45334507304151206
+        },
+        "dataset_task": {
+          "cddm::0": 0.6562070654621238,
+          "cddm::1": 0.947286888321371,
+          "cddm::2": 0.7924628791419517,
+          "cddm::3": 0.810550690970511,
+          "cddm::4": 0.21355164338802574,
+          "cddm::5": 0.8060046441281088,
+          "plantexpertvqa::0": 0.31505217629320914,
+          "plantexpertvqa::1": 0.484375,
+          "plantexpertvqa::2": 0.7736842105263158,
+          "plantexpertvqa::3": 0.3234438327221524,
+          "plantexpertvqa::4": 0.4865828407324464,
+          "plantexpertvqa::5": 0.34498046981334346
+        },
+        "definition": "generation=token_f1; all structured/short modes=task_correct",
+        "macro_answer_mode": 0.5969753253764469,
+        "macro_dataset_task": 0.5795151951249633,
+        "micro": 0.5761518341406181
+      }
+    },
+    "20261054": {
+      "baseline": {
+        "answer_mode": {
+          "generation": 0.5615146006970312,
+          "short": 0.6230366492146597
+        },
+        "dataset": {
+          "cddm": 0.7044778041958959,
+          "plantexpertvqa": 0.44269425099436277
+        },
+        "dataset_task": {
+          "cddm::0": 0.640565995074096,
+          "cddm::1": 0.953955773955774,
+          "cddm::2": 0.8022539012250658,
+          "cddm::3": 0.8154057084698908,
+          "cddm::4": 0.21452140484004428,
+          "cddm::5": 0.8126645083763825,
+          "plantexpertvqa::0": 0.3112047159457444,
+          "plantexpertvqa::1": 0.4947916666666667,
+          "plantexpertvqa::2": 0.7526315789473684,
+          "plantexpertvqa::3": 0.27198918458320337,
+          "plantexpertvqa::4": 0.4877223115595346,
+          "plantexpertvqa::5": 0.3464817073018898
+        },
+        "definition": "generation=token_f1; all structured/short modes=task_correct",
+        "macro_answer_mode": 0.5922756249558454,
+        "macro_dataset_task": 0.575349038078805,
+        "micro": 0.5718086972952503
+      },
+      "uniform": {
+        "answer_mode": {
+          "generation": 0.5541816483302456,
+          "short": 0.5549738219895288
+        },
+        "dataset": {
+          "cddm": 0.6947506567492793,
+          "plantexpertvqa": 0.41764051337606617
+        },
+        "dataset_task": {
+          "cddm::0": 0.6311497966693214,
+          "cddm::1": 0.9451058851058851,
+          "cddm::2": 0.7764671443418726,
+          "cddm::3": 0.8023234382679457,
+          "cddm::4": 0.21120950926655271,
+          "cddm::5": 0.815028851703281,
+          "plantexpertvqa::0": 0.2903585930284152,
+          "plantexpertvqa::1": 0.4270833333333333,
+          "plantexpertvqa::2": 0.6842105263157895,
+          "plantexpertvqa::3": 0.2883558017479994,
+          "plantexpertvqa::4": 0.4703775340807434,
+          "plantexpertvqa::5": 0.3525921411527744
+        },
+        "definition": "generation=token_f1; all structured/short modes=task_correct",
+        "macro_answer_mode": 0.5545777351598873,
+        "macro_dataset_task": 0.5578552129178261,
+        "micro": 0.5543141977554958
+      }
+    }
+  },
+  "pr": "https://github.com/Lucien-Nova/AgriMOE/pull/30",
+  "prior_seed20261053_audit_sha256": "95c5592bb22546f0bdf76ef932f7b70299aec5cea9c7cb78ebb7ac1a4472f72e",
+  "promote": false,
+  "scope": {
+    "development_rows_per_evaluation": 2283,
+    "native_access": false,
+    "new_seeds": [
+      20261052,
+      20261054
+    ],
+    "prior_seed": 20261053,
+    "test_access": false,
+    "train_rows": 23999
+  },
+  "seal_entries_reverified": {
+    "20261052": 12,
+    "20261054": 12,
+    "joint": 8,
+    "prior_seed53_joint": 6,
+    "prior_seed53_uniform": 10,
+    "prior_seed53_weighted": 10
+  },
+  "source_tree_sha256": "5fd17b8483e2421e9a814509182148b90ac8cdcc400c241ba4dc0e750f66eb5c",
+  "status": "CPU_AUDIT_PASS",
+  "three_seed_summary": {
+    "answer_mode/short": {
+      "baseline": {
+        "mean": 0.5959860383944153,
+        "sample_std": 0.036115535927704834
+      },
+      "delta": {
+        "mean": -0.024432809773123898,
+        "sample_std": 0.08479951562482609
+      },
+      "uniform": {
+        "mean": 0.5715532286212914,
+        "sample_std": 0.050512934165467004
+      }
+    },
+    "dataset/cddm": {
+      "baseline": {
+        "mean": 0.7033536939198026,
+        "sample_std": 0.0016401261711287284
+      },
+      "delta": {
+        "mean": -0.00867110674652094,
+        "sample_std": 0.006436392354301608
+      },
+      "uniform": {
+        "mean": 0.6946825871732817,
+        "sample_std": 0.007691271961595579
+      }
+    },
+    "dataset/plantexpertvqa": {
+      "baseline": {
+        "mean": 0.43318887494678165,
+        "sample_std": 0.014783915671892257
+      },
+      "delta": {
+        "mean": -0.003745189414892417,
+        "sample_std": 0.035459992518128994
+      },
+      "uniform": {
+        "mean": 0.4294436855318892,
+        "sample_std": 0.020699734449650155
+      }
+    },
+    "dataset_task/cddm::0": {
+      "baseline": {
+        "mean": 0.6413266142175121,
+        "sample_std": 0.013503172408956552
+      },
+      "delta": {
+        "mean": -0.007100579840723431,
+        "sample_std": 0.007239126066036307
+      },
+      "uniform": {
+        "mean": 0.6342260343767887,
+        "sample_std": 0.020615772828918997
+      }
+    },
+    "dataset_task/cddm::1": {
+      "baseline": {
+        "mean": 0.9538223938223939,
+        "sample_std": 0.001818344436554827
+      },
+      "delta": {
+        "mean": -0.0124357070908796,
+        "sample_std": 0.006707318966791367
+      },
+      "uniform": {
+        "mean": 0.9413866867315143,
+        "sample_std": 0.008401716224101165
+      }
+    },
+    "dataset_task/cddm::2": {
+      "baseline": {
+        "mean": 0.8058542659470628,
+        "sample_std": 0.0037078753065865784
+      },
+      "delta": {
+        "mean": -0.029156976899632186,
+        "sample_std": 0.013952626306243101
+      },
+      "uniform": {
+        "mean": 0.7766972890474306,
+        "sample_std": 0.015651786815686713
+      }
+    },
+    "dataset_task/cddm::3": {
+      "baseline": {
+        "mean": 0.8212058599732817,
+        "sample_std": 0.009260482622008974
+      },
+      "delta": {
+        "mean": -0.012361093553224308,
+        "sample_std": 0.006256308458103199
+      },
+      "uniform": {
+        "mean": 0.8088447664200573,
+        "sample_std": 0.005857730417415294
+      }
+    },
+    "dataset_task/cddm::4": {
+      "baseline": {
+        "mean": 0.20051598334177245,
+        "sample_std": 0.012423571292597621
+      },
+      "delta": {
+        "mean": 0.012512768712886655,
+        "sample_std": 0.014045487549169462
+      },
+      "uniform": {
+        "mean": 0.21302875205465913,
+        "sample_std": 0.0016222803029675595
+      }
+    },
+    "dataset_task/cddm::5": {
+      "baseline": {
+        "mean": 0.8099409115468592,
+        "sample_std": 0.005176570341160885
+      },
+      "delta": {
+        "mean": -0.0036421713221309604,
+        "sample_std": 0.010118423734692477
+      },
+      "uniform": {
+        "mean": 0.8062987402247282,
+        "sample_std": 0.008586841516710849
+      }
+    },
+    "dataset_task/plantexpertvqa::0": {
+      "baseline": {
+        "mean": 0.31113151715846066,
+        "sample_std": 0.0029749769995439045
+      },
+      "delta": {
+        "mean": -0.0059147044098438,
+        "sample_std": 0.014005742337264168
+      },
+      "uniform": {
+        "mean": 0.30521681274861684,
+        "sample_std": 0.013090648445912458
+      }
+    },
+    "dataset_task/plantexpertvqa::1": {
+      "baseline": {
+        "mean": 0.4756944444444444,
+        "sample_std": 0.018291065543147137
+      },
+      "delta": {
+        "mean": -0.0625,
+        "sample_std": 0.08605578980134534
+      },
+      "uniform": {
+        "mean": 0.4131944444444444,
+        "sample_std": 0.07904550304050147
+      }
+    },
+    "dataset_task/plantexpertvqa::2": {
+      "baseline": {
+        "mean": 0.7175438596491228,
+        "sample_std": 0.05627724537665065
+      },
+      "delta": {
+        "mean": 0.014035087719298215,
+        "sample_std": 0.09709539720716988
+      },
+      "uniform": {
+        "mean": 0.731578947368421,
+        "sample_std": 0.04496844076482908
+      }
+    },
+    "dataset_task/plantexpertvqa::3": {
+      "baseline": {
+        "mean": 0.2838188309869069,
+        "sample_std": 0.012786216983246322
+      },
+      "delta": {
+        "mean": 0.020327820237790156,
+        "sample_std": 0.01935875260691654
+      },
+      "uniform": {
+        "mean": 0.3041466512246971,
+        "sample_std": 0.017804865980698154
+      }
+    },
+    "dataset_task/plantexpertvqa::4": {
+      "baseline": {
+        "mean": 0.4816172737291555,
+        "sample_std": 0.005435525161345395
+      },
+      "delta": {
+        "mean": -0.0004281895355854881,
+        "sample_std": 0.014705441029941202
+      },
+      "uniform": {
+        "mean": 0.48118908419357004,
+        "sample_std": 0.009363084765523848
+      }
+    },
+    "dataset_task/plantexpertvqa::5": {
+      "baseline": {
+        "mean": 0.3371727455367187,
+        "sample_std": 0.012619189141004392
+      },
+      "delta": {
+        "mean": 0.011635033471699844,
+        "sample_std": 0.009127612886265991
+      },
+      "uniform": {
+        "mean": 0.3488077790084186,
+        "sample_std": 0.003806017404289242
+      }
+    },
+    "macro_dataset_task": {
+      "baseline": {
+        "mean": 0.5699703916961409,
+        "sample_std": 0.007248424885642995
+      },
+      "delta": {
+        "mean": -0.006252392709195383,
+        "sample_std": 0.02083389406923083
+      },
+      "uniform": {
+        "mean": 0.5637179989869455,
+        "sample_std": 0.013831416589277721
+      }
+    },
+    "micro": {
+      "baseline": {
+        "mean": 0.566437051102551,
+        "sample_std": 0.007258956026913256
+      },
+      "delta": {
+        "mean": -0.006174704489537053,
+        "sample_std": 0.020926110509099437
+      },
+      "uniform": {
+        "mean": 0.560262346613014,
+        "sample_std": 0.013904792398206188
+      }
+    }
+  },
+  "train_exposures": 16384,
+  "workers": {
+    "20261052": {
+      "checkpoint_sha256": "9c0725419125f2f19482371b65dc6d6b87926d124fecc8e064bd635b0b16eba8",
+      "elapsed_seconds": 12200.654263142962,
+      "exit_code": 0,
+      "finished_at_approx": "2026-11-02T19:31:39.597698+08:00",
+      "gpu_index": 0,
+      "measurement_sealed_at_approx": "2026-11-02T19:31:30.512703+08:00",
+      "receipt_path": "/home/remote/lichen/code/AgriMoE/.worktrees/uniform-sft-gpu7-transfer-20261102/outputs/agrimoe_uniform_sft_gpu7_transfer_20261102_v1/seed20261052_adopted_receipt.json",
+      "seal_sha256": "927164da3163b94c9248557ba22b4208291fc457ffe2a23f5fc6b396e340af7e"
+    },
+    "20261054": {
+      "checkpoint_sha256": "8848bb34c23aac88fde2ad7b8c20917cbefba1433ac4583902b826b6b38044f7",
+      "elapsed_seconds": 12476.258060231805,
+      "exit_code": 0,
+      "finished_at_approx": "2026-11-02T19:57:58.577270+08:00",
+      "gpu_index": 7,
+      "measurement_sealed_at_approx": "2026-11-02T19:51:27.791803+08:00",
+      "receipt_path": "/home/remote/lichen/code/AgriMoE/.worktrees/uniform-sft-gpu7-transfer-20261102/outputs/agrimoe_uniform_sft_gpu7_transfer_20261102_v1/seed20261054/completion_receipt.json",
+      "seal_sha256": "ffd201eb8744e79aad8913d4acc0b9b597984ac39d510cc9ae77192dee0c3939"
+    }
+  }
+}

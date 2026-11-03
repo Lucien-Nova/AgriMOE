@@ -27,7 +27,7 @@ CPU auditor先校验两边seal/退出证据，再按原算法重算目标、优�
 只有新隔离工作区包含此改动。新入口和原入口CPU回归覆盖80项；其中转移测试14项，
 包括真实CPU子进程0/非零/信号退出、PID解析、只启动GPU7、保留继承worker、失败/缺seal拒绝、
 注册逐字节复制（避免JSON格式变化引入哈希漂移）。真实seed54资产CPU预检通过。
-Ruff/py_compile通过；完整CI和真实GPU性能结果未预填。
+Ruff/py_compile通过；启动前未预填真实GPU性能结果，完整CI未核验。
 
 源码SHA256：`5fd17b8483e2421e9a814509182148b90ac8cdcc400c241ba4dc0e750f66eb5c`。
 注册SHA256：`dc8dd481ca53fd8022b249611804bc692da064c131644bd73fdd2f2a5a56eb40`。
@@ -40,3 +40,44 @@ CUDA_VISIBLE_DEVICES='' OMP_NUM_THREADS=1 MKL_NUM_THREADS=1 /home/remote/anacond
 运行目录：`/home/remote/lichen/code/AgriMoE/.worktrees/uniform-sft-gpu7-transfer-20261102`。
 新输出：`outputs/agrimoe_uniform_sft_gpu7_transfer_20261102_v1`。
 旧seed52证据仍留在原v2输出，转移后的receipt/三seed汇总在新输出。
+
+## 完成结果：拒绝此续训配方
+
+两个worker均实际退出0，各完成256更新、8192 Train曝光和baseline/final各2283条生成。
+seed52耗时3小时23分21秒，seed54耗时3小时27分56秒，累计worker耗时6.85小时，
+含生成、训练与封存，不等于GPU内核活跃时长。CPU审计于北京时间2026-11-02 20:01完成，
+状态为`CPU_AUDIT_PASS`。原GPU0待运行seed54队列已取消，没有重复训练。
+
+下表为Development上的总体主指标，即12个dataset-task主分数的宏平均。
+generation任务用Token F1，short任务用task_correct；这些值不是全量Test成绩。
+
+| Seed | 续训前 | 均匀续训后 | 变化（百分点） |
+| --- | ---: | ---: | ---: |
+| 20261052 | 57.28% | 55.38% | -1.91 |
+| 20261053（PR #29复用） | 56.17% | 57.95% | +1.78 |
+| 20261054 | 57.53% | 55.79% | -1.75 |
+| 三seed均值 ± 样本标准差 | 57.00% ± 0.72 | 56.37% ± 1.38 | -0.63 |
+
+其他三seed均值如下；dataset指标按样本聚合，变化单位为百分点。
+
+| 指标 | 续训前 | 均匀续训后 | 变化 |
+| --- | ---: | ---: | ---: |
+| 总体micro主指标 | 56.64% | 56.03% | -0.62 |
+| CDDM Token F1 | 70.34% | 69.47% | -0.87 |
+| PlantExpertVQA主指标 | 43.32% | 42.94% | -0.37 |
+| Plant短答案正确率 | 59.60% | 57.16% | -2.44 |
+
+seed52和seed54均未通过四项预注册检查：总体提升、Plant提升至少2个百分点、
+Plant短答案不下降、CDDM每个任务退化不超过2个百分点。
+其中seed52的CDDM任务1/2分别下降2.02/4.45个百分点，seed54的任务2下降2.58个百分点。
+Plant任务1的三seed平均下降6.25个百分点，是短答案退化的重要来源；
+这只是定位表现变化，不证明具体训练机制或唯一根因。
+
+因此不晋级、不合并此效果方案，保留续训前模型以及全部负结果。
+seed53曾用于选择配方，三seed均值仅作描述；已消费Development和CPU证据审计
+不等于独立确认或完整GPU重放，不作显著性/SOTA声明。没有追加训练、Test或自动下一阶段。
+
+Git精选结果：`experiment_results/agrimoe_uniform_sft_gpu7_transfer_20261102_v1_result.json`。
+其中保留全部seed主指标、逐任务变化、样本标准差、预算、权重和证据哈希。
+本次归档重新核验joint seal、两个新worker及PR #29的58个seal条目，
+并独立重算汇总和检查结果；原始预测、references与权重仅留本地，不纳入提交。
