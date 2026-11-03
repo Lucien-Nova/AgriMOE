@@ -1,0 +1,58 @@
+{
+  "experiment_id": "agrimoe_content_replay_sft_20261103_v1",
+  "status": "RUNNING",
+  "started_at": "2026-11-03T18:57:43.158219+08:00",
+  "worker_started_at": "2026-11-03T18:59:31.393561+08:00",
+  "observed_at": "2026-11-03T19:06:54.003585+08:00",
+  "controller_pid": 1381405,
+  "worker_pid": 1391940,
+  "gpu_index": 0,
+  "gpu_uuid": "GPU-cda6fe81-63da-c256-362d-226bd355b6e1",
+  "resource": {
+    "allocator_cap_bytes": 21474836480,
+    "gpu_uuid": "GPU-cda6fe81-63da-c256-362d-226bd355b6e1",
+    "max_concurrent_jobs": 1,
+    "minimum_free_bytes": 25165824000,
+    "require_no_compute_apps": true,
+    "seconds_total": 43200
+  },
+  "registered_budget": {
+    "automatic_retries": 0,
+    "backward_calls": 8192,
+    "generation_lm_forwards_max": 657504,
+    "generation_requests": 6849,
+    "optimizer_updates": 256,
+    "stage2_forwards": 15041,
+    "training_lm_forwards": 8192
+  },
+  "observed_progress": {
+    "phase": "generation",
+    "updated_unix": 1793703996.0440366,
+    "arm": "baseline",
+    "completed": 75,
+    "total": 2283
+  },
+  "provenance": {
+    "config_sha256": "0c230faa88c93435419bbbef2910ddcb1d038a7ec429c0c8caa439049a908ecb",
+    "controller_commit": "a8f338a4cf906e4f960f3456b517d8aa7fd0448d",
+    "controller_plan_sha256": "4240bd490b540407a5d9b7010cbfaa9bdcdccba2bbda31c4936e8fd9e753c949",
+    "gpu_uuid": "GPU-cda6fe81-63da-c256-362d-226bd355b6e1",
+    "project_commit": "42b63e007d695d32849e5eefb00d127de36615e3",
+    "source_tree_sha256": "1f9c88d361fa09bb8de2240fb39b2cc83c7573b66de81beeb9fc8f7ae5f9de6e"
+  },
+  "trainable_parameter_counts": {
+    "control": 3686400,
+    "candidate": 3686400
+  },
+  "training_updates_observed": 0,
+  "baseline_replay_complete": false,
+  "control_replay_complete": false,
+  "audit_status": "PENDING",
+  "scores_available": false,
+  "automatic_next_stage": false,
+  "workdir": "/home/remote/lichen/code/AgriMoE/.worktrees/content-replay-sft-20261103",
+  "output_dir": "outputs/agrimoe_content_replay_sft_20261103_v1",
+  "controller_log": "/home/remote/lichen/code/AgriMoE/.worktrees/content-replay-sft-20261103/logs/agrimoe_content_replay_sft_20261103_v1_controller.log",
+  "pr": "https://github.com/Lucien-Nova/AgriMOE/pull/34",
+  "note": "Launch snapshot; real GPU baseline generation confirmed after exact original full-state initialization. Exact baseline replay precedes control updates; exact previous LoRA weights and output replay precedes candidate updates. Source/config/plan frozen."
+}
