@@ -89,3 +89,46 @@ CUDA_VISIBLE_DEVICES='' HF_HUB_OFFLINE=1 TRANSFORMERS_OFFLINE=1 OMP_NUM_THREADS=
 
 运行工作区：`/home/remote/lichen/code/AgriMoE/.worktrees/lora-retention-sft-20261103`。
 输出：`outputs/agrimoe_lora_retention_sft_20261103_v1`。
+
+## 完成结果（2026-11-03）：审计通过，未达到晋级门槛
+
+worker于北京时间约16:53退出0，耗时17898.84秒（4小时58分19秒），
+含模型加载、共同baseline、两臂训练/最终生成及封存，不等于GPU内核活跃时长。
+CPU审计约17:00完成，`CPU_AUDIT_PASS`；两个进程均已结束，未重试或追加任务。
+
+下表为固定seed20261052、同一2283条已消费Development上的结果。
+总体主指标为12个dataset-task主分数的宏平均，generation采用Token F1、short采用task_correct。
+来源指标和短答案指标按样本聚合；不是全量Test成绩。
+
+|指标|续训前baseline|完整更新control|仅LoRA candidate|candidate−baseline（百分点）|
+|---|---:|---:|---:|---:|
+|总体macro主指标|57.28%|55.34%|57.91%|+0.63|
+|总体micro主指标|56.93%|54.98%|57.56%|+0.63|
+|CDDM Token F1|70.15%|69.02%|70.46%|+0.31|
+|PlantExpertVQA主指标|44.07%|41.32%|45.01%|+0.94|
+|Plant short正确率|60.99%|54.97%|63.61%|+2.62|
+
+candidate相对control：总体macro +2.58、Plant +3.69、short +8.64个百分点。
+candidate相对baseline，CDDM单任务最大下降仅0.21个百分点，保护线通过；
+Plant task1/2分别由47.40%/74.74%提升至50.00%/77.37%。
+完整更新control相对baseline的CDDM task2下降3.86个百分点，short下降6.02个百分点。
+
+预注册candidate共10项检查（相对baseline/control各5项），9项通过。
+唯一未通过项为Plant primary相对baseline增益至少2个百分点：实际仅0.9392个百分点。
+相对control的5项均通过；不以超过已退化control替代相对原起点的门槛。
+**本轮不晋级、不合并效果方案、不自动扩seed或追训。** 原参考模型保持不变，
+同时保留LoRA candidate作为探索性产物及全部对照/负结果。
+
+本seed的匹配对照支持缩小更新范围有助于保持能力这一研究方向，
+并不证明bridge或residual单独造成退化、仅增加轮数就能解决问题，或已获得稳定泛化收益。
+两者共同冻结还改变视觉辅助项梯度范围，可训练参数数不同；不作单一模块因果或FLOPs匹配声明。
+尚无多seed验证、独立确认或统计显著性结论；不宣称SOTA。
+
+实际预算256 optimizer updates、8192曝光/backwards/teacher LM forwards、
+6849 generation requests、15041 Stage2 forwards、166564 generation LM forwards，均在上限内。
+本次归档重新核验13项联合seal、receipt/config/provenance/audit hash、
+相同Train流/每臂128步4096曝光，重算主指标汇总及预注册检查，一致。
+只追加结果与文档，无训练代码改动；141项既有相关CPU测试记录不等于完整CI已通过。
+
+Git结果：`experiment_results/agrimoe_lora_retention_sft_20261103_v1_result.json`。
+保留完整逐任务主分数/变化、预算、checkpoint和证据hash；逐样本原文、token、weights只留本地。

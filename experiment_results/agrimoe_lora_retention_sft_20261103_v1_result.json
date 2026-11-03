@@ -1,0 +1,248 @@
+{
+  "active_parameter_counts": {
+    "candidate": 3686400,
+    "control": 6002969
+  },
+  "automatic_next_stage": false,
+  "budget": {
+    "backward_calls": 8192,
+    "generation_lm_forwards": 166564,
+    "generation_requests": 6849,
+    "optimizer_updates": 256,
+    "stage2_forwards": 15041,
+    "training_lm_forwards": 8192
+  },
+  "checks": {
+    "baseline": {
+      "cddm_no_task_drop_over_02": true,
+      "overall_macro_not_lower": true,
+      "overall_micro_not_lower": true,
+      "plant_primary_gain_ge_02": false,
+      "plant_short_not_lower": true
+    },
+    "control": {
+      "cddm_no_task_drop_over_02": true,
+      "overall_macro_not_lower": true,
+      "overall_micro_not_lower": true,
+      "plant_primary_gain_ge_02": true,
+      "plant_short_not_lower": true
+    }
+  },
+  "claim_sota": false,
+  "config_sha256": "53d411203899355221e61190989f26f1a9e29ada73a67d359ec25b7834982f1e",
+  "cpu_audit_completed_at_approx": "2026-11-03T17:00:20.494791+08:00",
+  "decision": "not_promoted_registered_plant_gain_vs_baseline_below_02",
+  "deltas": {
+    "candidate_minus_baseline": {
+      "answer_mode/short": 0.02617801047120427,
+      "dataset/cddm": 0.0031405734420492104,
+      "dataset/plantexpertvqa": 0.009391784331190867,
+      "dataset_task/cddm::0": 0.0009610849200341054,
+      "dataset_task/cddm::1": 0.005348075348075465,
+      "dataset_task/cddm::2": 0.0013859468397893204,
+      "dataset_task/cddm::3": 0.013839204551866158,
+      "dataset_task/cddm::4": -0.00067231743053775,
+      "dataset_task/cddm::5": -0.0021043869822622296,
+      "dataset_task/plantexpertvqa::0": -0.006847447647436,
+      "dataset_task/plantexpertvqa::1": 0.026041666666666685,
+      "dataset_task/plantexpertvqa::2": 0.02631578947368418,
+      "dataset_task/plantexpertvqa::3": 0.0063025767162975255,
+      "dataset_task/plantexpertvqa::4": 0.0007065510107646666,
+      "dataset_task/plantexpertvqa::5": 0.004268064685643946,
+      "macro_dataset_task": 0.006295400679382279,
+      "micro": 0.006308620309651847
+    },
+    "candidate_minus_control": {
+      "answer_mode/short": 0.08638743455497389,
+      "dataset/cddm": 0.01436248222967118,
+      "dataset/plantexpertvqa": 0.03689780657238456,
+      "dataset_task/cddm::0": 0.011448495354393073,
+      "dataset_task/cddm::1": 0.013185913185913334,
+      "dataset_task/cddm::2": 0.04002191681303924,
+      "dataset_task/cddm::3": 0.02286417519235262,
+      "dataset_task/cddm::4": -0.005175309250580767,
+      "dataset_task/cddm::5": 0.0037374739012621117,
+      "dataset_task/plantexpertvqa::0": 0.007839244947041857,
+      "dataset_task/plantexpertvqa::1": 0.041666666666666685,
+      "dataset_task/plantexpertvqa::2": 0.13157894736842102,
+      "dataset_task/plantexpertvqa::3": 0.015731128625455393,
+      "dataset_task/plantexpertvqa::4": 0.010742519380764759,
+      "dataset_task/plantexpertvqa::5": 0.015668827734853286,
+      "macro_dataset_task": 0.025775833326631914,
+      "micro": 0.025783143755960802
+    },
+    "control_minus_baseline": {
+      "answer_mode/short": -0.060209424083769614,
+      "dataset/cddm": -0.01122190878762197,
+      "dataset/plantexpertvqa": -0.027506022241193695,
+      "dataset_task/cddm::0": -0.010487410434358968,
+      "dataset_task/cddm::1": -0.007837837837837869,
+      "dataset_task/cddm::2": -0.03863596997324992,
+      "dataset_task/cddm::3": -0.009024970640486463,
+      "dataset_task/cddm::4": 0.0045029918200430175,
+      "dataset_task/cddm::5": -0.005841860883524341,
+      "dataset_task/plantexpertvqa::0": -0.014686692594477857,
+      "dataset_task/plantexpertvqa::1": -0.015625,
+      "dataset_task/plantexpertvqa::2": -0.10526315789473684,
+      "dataset_task/plantexpertvqa::3": -0.009428551909157867,
+      "dataset_task/plantexpertvqa::4": -0.010035968370000092,
+      "dataset_task/plantexpertvqa::5": -0.01140076304920934,
+      "macro_dataset_task": -0.019480432647249635,
+      "micro": -0.019474523446308956
+    }
+  },
+  "elapsed_time_definition": "Worker wall time includes loading,baseline generation,two-arm training/final generation and sealing; not GPU kernel active time.",
+  "evidence_sha256": {
+    "audit_summary.json": "72abdecb5522da4dbd9c6ac9dba357045b6c9f72125c088d3b959d71f82b82f1",
+    "completion_receipt.json": "2a2e34ae611885fad33ddd06a73e2642291855c9a1dc6116e79ec3d37466b823",
+    "measurement_seal.json": "f7e9bb346609b6e293043ee7161141f68b7d2f2531d657854c1b7e6d3a1d7ad5",
+    "provenance.json": "66e864b607119c9b2ce9f5eb7499205040eecc456a73e324553adc367c70f62c",
+    "registration.json": "53d411203899355221e61190989f26f1a9e29ada73a67d359ec25b7834982f1e"
+  },
+  "exit_code": 0,
+  "experiment_id": "agrimoe_lora_retention_sft_20261103_v1",
+  "gpu_uuid": "GPU-cda6fe81-63da-c256-362d-226bd355b6e1",
+  "independent_confirmation": false,
+  "interpretation": "LoRA-only improves over baseline and full updates in this seed, but fails the registered Plant gain versus baseline. Preserve as exploratory mechanism evidence, not a promoted model.",
+  "limitations": [
+    "One seed, consumed Development; CPU receipts/banks audit, not independent full GPU replay. New common sampling/budget do not isolate their effects versus history.",
+    "No statistical significance claim. Other seeds not evaluated in this recipe.",
+    "Freeze-induced absence of visual auxiliary gradient is part of the update-scope intervention; not separately isolated.",
+    "Full CI remains unverified."
+  ],
+  "metric_definition": {
+    "dataset": "sample-weighted within each dataset",
+    "overall": "Unweighted mean of 12 dataset-task primary scores",
+    "primary": "generation=token_f1; short=task_correct",
+    "short": "PlantExpertVQA short task_correct, sample-weighted"
+  },
+  "metrics": {
+    "baseline": {
+      "answer_mode": {
+        "generation": 0.5611603444621512,
+        "short": 0.6099476439790575
+      },
+      "dataset": {
+        "cddm": 0.7014716782055994,
+        "plantexpertvqa": 0.44071625338206105
+      },
+      "dataset_task": {
+        "cddm::0": 0.628219827771359,
+        "cddm::1": 0.951941031941032,
+        "cddm::2": 0.805647866714743,
+        "cddm::3": 0.8318857313711245,
+        "cddm::4": 0.1908241742020854,
+        "cddm::5": 0.8131870840228091,
+        "plantexpertvqa::0": 0.3140692192964343,
+        "plantexpertvqa::1": 0.4739583333333333,
+        "plantexpertvqa::2": 0.7473684210526316,
+        "plantexpertvqa::3": 0.29738427143282237,
+        "plantexpertvqa::4": 0.47730328004337047,
+        "plantexpertvqa::5": 0.34222657849935784
+      },
+      "definition": "generation=token_f1; all structured/short modes=task_correct",
+      "macro_answer_mode": 0.5855539942206044,
+      "macro_dataset_task": 0.5728346516400918,
+      "micro": 0.5693236157786026
+    },
+    "candidate": {
+      "answer_mode": {
+        "generation": 0.5634762730086718,
+        "short": 0.6361256544502618
+      },
+      "dataset": {
+        "cddm": 0.7046122516476486,
+        "plantexpertvqa": 0.4501080377132519
+      },
+      "dataset_task": {
+        "cddm::0": 0.6291809126913931,
+        "cddm::1": 0.9572891072891074,
+        "cddm::2": 0.8070338135545323,
+        "cddm::3": 0.8457249359229907,
+        "cddm::4": 0.19015185677154764,
+        "cddm::5": 0.8110826970405469,
+        "plantexpertvqa::0": 0.3072217716489983,
+        "plantexpertvqa::1": 0.5,
+        "plantexpertvqa::2": 0.7736842105263158,
+        "plantexpertvqa::3": 0.3036868481491199,
+        "plantexpertvqa::4": 0.47800983105413514,
+        "plantexpertvqa::5": 0.3464946431850018
+      },
+      "definition": "generation=token_f1; all structured/short modes=task_correct",
+      "macro_answer_mode": 0.5998009637294668,
+      "macro_dataset_task": 0.5791300523194741,
+      "micro": 0.5756322360882544
+    },
+    "control": {
+      "answer_mode": {
+        "generation": 0.5498713718014867,
+        "short": 0.5497382198952879
+      },
+      "dataset": {
+        "cddm": 0.6902497694179774,
+        "plantexpertvqa": 0.41321023114086736
+      },
+      "dataset_task": {
+        "cddm::0": 0.617732417337,
+        "cddm::1": 0.9441031941031941,
+        "cddm::2": 0.7670118967414931,
+        "cddm::3": 0.8228607607306381,
+        "cddm::4": 0.1953271660221284,
+        "cddm::5": 0.8073452231392848,
+        "plantexpertvqa::0": 0.2993825267019564,
+        "plantexpertvqa::1": 0.4583333333333333,
+        "plantexpertvqa::2": 0.6421052631578947,
+        "plantexpertvqa::3": 0.2879557195236645,
+        "plantexpertvqa::4": 0.4672673116733704,
+        "plantexpertvqa::5": 0.3308258154501485
+      },
+      "definition": "generation=token_f1; all structured/short modes=task_correct",
+      "macro_answer_mode": 0.5498047958483874,
+      "macro_dataset_task": 0.5533542189928422,
+      "micro": 0.5498490923322936
+    }
+  },
+  "peak_reserved_bytes": 11102322688,
+  "pr": "https://github.com/Lucien-Nova/AgriMOE/pull/32",
+  "promote": false,
+  "provenance": {
+    "config_sha256": "53d411203899355221e61190989f26f1a9e29ada73a67d359ec25b7834982f1e",
+    "controller_commit": "5f76cc3beef8426346505f7da640ff3ff79a9f5f",
+    "controller_plan_sha256": "03c33051805e3ab6e7b53c65482ed0ecc7f2ae08f4c8ce91624fe195e9cfd417",
+    "gpu_uuid": "GPU-cda6fe81-63da-c256-362d-226bd355b6e1",
+    "project_commit": "f65b6530217ada48a8661eabfb6fd4c69563b819",
+    "source_tree_sha256": "c839d719bdbba5df4f6b0e335f8953237d8a44289af411ae9df847a4fe532ffe"
+  },
+  "registered_checks_pass": false,
+  "scope": {
+    "automatic_next_stage": false,
+    "development": 2283,
+    "independent_confirmation": false,
+    "native_access": false,
+    "test_access": false,
+    "train": 23999
+  },
+  "sealed_artifact_sha256": {
+    "baseline_predictions.json": "c5104c0631d630fb9cd6b577c91fbd8992a97df1f74c6fe9fd3b1ac710526907",
+    "baseline_seal.json": "61f047c7068c50218b830b353412f69a59e7246672b5081bac2b988fabe7d451",
+    "candidate.pt": "165db34fecf78557985dd52d42d2e092b9e5cb5278912e4e58df3363a71fc876",
+    "control.pt": "90198294e52283deb806859a5e956ffd0e68572237ab7d628ffd52e3e36633ba",
+    "generation_inputs.json": "346e0272825c606f0a1c3f5a21f0e17a1a8a5b954bd6b22a2fcfdb5ee0b6ded2",
+    "initial_bank.pt": "a4c2fae1e56e87fdcb163d3bc2897434e58f57a62fb8e629fd6403cfc0eb3b0c",
+    "private_predictions.json": "e0d4962106a83c9a5929e2490896c289ed3f947585e846e552032dfc68f48080",
+    "private_references.json": "21e319d64c39549eedbf7c769b590d04d91ed4806cfcd283fc4ecdae6208e47f",
+    "private_training.json": "723ab2de4072b9cba99e7d01f7599f14d4e5cc5830c22992ef648c087d8e40d1",
+    "provenance.json": "66e864b607119c9b2ce9f5eb7499205040eecc456a73e324553adc367c70f62c",
+    "registration.json": "53d411203899355221e61190989f26f1a9e29ada73a67d359ec25b7834982f1e",
+    "request_trace.json": "a0147919c1a230a10e160dace78afbcddb4916d1ff7ddbacf0e8a4c7d1a5cd09",
+    "runtime.json": "55e7004c2aac23a13d7b0b042a398de78a55f1cdcd789d42b6abd54bb2171c17"
+  },
+  "seed": 20261052,
+  "source_tree_sha256": "c839d719bdbba5df4f6b0e335f8953237d8a44289af411ae9df847a4fe532ffe",
+  "started_at": "2026-11-03T11:54:30.472642+08:00",
+  "status": "CPU_AUDIT_PASS",
+  "training_exposures": 8192,
+  "worker_completed_at_approx": "2026-11-03T16:53:32.114853+08:00",
+  "worker_elapsed_seconds": 17898.840800859965,
+  "worker_started_at": "2026-11-03T11:55:10.552610+08:00"
+}
