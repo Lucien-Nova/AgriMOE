@@ -1,0 +1,698 @@
+{
+  "checks": {
+    "all_three_seed_reference_identity": true,
+    "frozen_task_score_reproduction_count": 72,
+    "paired_prompt_hashes_verified": 13698,
+    "training_receipts_verified": 24576
+  },
+  "cohort_audit_sha256": "4695f8e4ebf04a03d76d3bb5c924ab3f82cb5bbaf3f4ad5a3a473424c139db92",
+  "config_sha256": "da775f9003435eb5e6afe4ca0baa683bcfaa9021fecddc08fd5d092f95a93253",
+  "decision": {
+    "claim_sota": false,
+    "do_not_shorten_original_labels": true,
+    "keep_pre_continuation_reference": true,
+    "next_gpu_run_started": false,
+    "next_hypothesis": "Matched short-plus-replay SFT: full updates versus LoRA-only with bridge/residual frozen.",
+    "uniform_recipe_rejected": true
+  },
+  "execution_commit": "af1eccb",
+  "experiment_id": "agrimoe_sft_regression_diagnosis_20261103_v1",
+  "limitations": [
+    "Consumed Development; descriptive diagnosis, no new official score or promotion.",
+    "Reference containment, prefix, repetition and generation cap are lexical flags, not semantic judgments or proof of truncation.",
+    "CE quarters compare different examples, not paired learning curves.",
+    "No generated token trace exists to identify exact EOS stop reasons.",
+    "No unique cause of forgetting, label bias, or semantic errors is established."
+  ],
+  "next_schedule_cpu": {
+    "by_seed": {
+      "20261052": {
+        "counts": {
+          "cddm::0": 346,
+          "cddm::1": 369,
+          "cddm::2": 294,
+          "cddm::3": 333,
+          "cddm::4": 357,
+          "cddm::5": 349,
+          "plantexpertvqa::0": 256,
+          "plantexpertvqa::1": 512,
+          "plantexpertvqa::2": 512,
+          "plantexpertvqa::3": 256,
+          "plantexpertvqa::4": 256,
+          "plantexpertvqa::5": 256
+        },
+        "ordered_train_identity_sha256": "9fd5b207b1244557018506a1107349892fa7883d19a8e22eecd590e9c6dfdc38"
+      },
+      "20261053": {
+        "counts": {
+          "cddm::0": 340,
+          "cddm::1": 340,
+          "cddm::2": 352,
+          "cddm::3": 353,
+          "cddm::4": 314,
+          "cddm::5": 349,
+          "plantexpertvqa::0": 256,
+          "plantexpertvqa::1": 512,
+          "plantexpertvqa::2": 512,
+          "plantexpertvqa::3": 256,
+          "plantexpertvqa::4": 256,
+          "plantexpertvqa::5": 256
+        },
+        "ordered_train_identity_sha256": "010830593362bf6a330e09c0b08668f58aa5f2438d92873384abbad0c98d250a"
+      },
+      "20261054": {
+        "counts": {
+          "cddm::0": 333,
+          "cddm::1": 330,
+          "cddm::2": 386,
+          "cddm::3": 345,
+          "cddm::4": 317,
+          "cddm::5": 337,
+          "plantexpertvqa::0": 256,
+          "plantexpertvqa::1": 512,
+          "plantexpertvqa::2": 512,
+          "plantexpertvqa::3": 256,
+          "plantexpertvqa::4": 256,
+          "plantexpertvqa::5": 256
+        },
+        "ordered_train_identity_sha256": "1e009c9c56e04c0f97996320611c656156274a608b1998da8797d0cfa94ac792"
+      }
+    },
+    "exposures_per_arm": 4096,
+    "model_forwards": 0,
+    "schedule_code_sha256": "293f0c7800ddfed5b4d81cefae6807077c69453846e78e61461e2aa82d0a685a",
+    "status": "CPU_SCHEDULE_PASS",
+    "summary_sha256": "f04aa350423d4756f3c90ea5f15b30864090d81f908eff68b8557da12416ba4b",
+    "train_cache_sha256": "675806c5ba923e91d1fb2f17034a6ffaf31d6f9e61a942c8ac8cc20be51dd9ef",
+    "updates_per_arm": 128
+  },
+  "pr": "https://github.com/Lucien-Nova/AgriMOE/pull/31",
+  "scope": {
+    "automatic_next_stage": false,
+    "development_rows": 2283,
+    "model_forwards": 0,
+    "optimizer_updates": 0,
+    "test_native_access": false,
+    "train_rows": 23999
+  },
+  "seeds": {
+    "20261052": {
+      "focus_tasks": {
+        "cddm::2": {
+          "answer_mode": "generation",
+          "at_generation_cap_count": {
+            "baseline": 0,
+            "uniform": 0
+          },
+          "development_count": 188,
+          "exact_transitions": {
+            "correct_to_correct": 41,
+            "correct_to_wrong": 28,
+            "wrong_to_correct": 9,
+            "wrong_to_wrong": 110
+          },
+          "largest_prediction_share": {
+            "baseline": 0.14893617021276595,
+            "uniform": 0.16489361702127658
+          },
+          "lost_exact_lexical_categories": {
+            "other_mismatch": 24,
+            "reference_prefix_only": 3,
+            "reference_span_with_extra_tokens": 1
+          },
+          "prediction_mean_words": {
+            "baseline": 8.819148936170214,
+            "uniform": 9.106382978723405
+          },
+          "primary": {
+            "baseline": 0.8056478667147431,
+            "uniform": 0.7611618436584677
+          },
+          "primary_delta": -0.04448602305627536,
+          "repeated_trigram_count": {
+            "baseline": 0,
+            "uniform": 0
+          },
+          "train_answer_token_count": {
+            "count": 2000,
+            "max": 15,
+            "mean": 11.5645,
+            "median": 12.0,
+            "min": 8
+          },
+          "train_answer_word_count": {
+            "count": 2000,
+            "max": 12,
+            "mean": 8.841,
+            "median": 9.0,
+            "min": 6
+          },
+          "train_exposure_count": 691,
+          "train_pool_count": 2000,
+          "train_pool_distinct_answers": 59,
+          "train_pool_largest_answer_share": 0.062,
+          "train_stream_largest_answer_share": 0.059334298118668596
+        },
+        "plantexpertvqa::1": {
+          "answer_mode": "short",
+          "at_generation_cap_count": {
+            "baseline": 0,
+            "uniform": 0
+          },
+          "development_count": 192,
+          "exact_transitions": {
+            "correct_to_correct": 53,
+            "correct_to_wrong": 38,
+            "wrong_to_correct": 10,
+            "wrong_to_wrong": 91
+          },
+          "largest_prediction_share": {
+            "baseline": 0.171875,
+            "uniform": 0.28125
+          },
+          "lost_exact_lexical_categories": {
+            "other_mismatch": 32,
+            "reference_span_with_extra_tokens": 6
+          },
+          "prediction_mean_words": {
+            "baseline": 1.8072916666666667,
+            "uniform": 1.84375
+          },
+          "primary": {
+            "baseline": 0.4739583333333333,
+            "uniform": 0.328125
+          },
+          "primary_delta": -0.14583333333333331,
+          "repeated_trigram_count": {
+            "baseline": 0,
+            "uniform": 0
+          },
+          "train_answer_token_count": {
+            "count": 2000,
+            "max": 40,
+            "mean": 2.707,
+            "median": 2.0,
+            "min": 1
+          },
+          "train_answer_word_count": {
+            "count": 2000,
+            "max": 30,
+            "mean": 1.736,
+            "median": 1.0,
+            "min": 1
+          },
+          "train_exposure_count": 690,
+          "train_pool_count": 2000,
+          "train_pool_distinct_answers": 138,
+          "train_pool_largest_answer_share": 0.137,
+          "train_stream_largest_answer_share": 0.15217391304347827
+        },
+        "plantexpertvqa::2": {
+          "answer_mode": "short",
+          "at_generation_cap_count": {
+            "baseline": 0,
+            "uniform": 0
+          },
+          "development_count": 190,
+          "exact_transitions": {
+            "correct_to_correct": 133,
+            "correct_to_wrong": 9,
+            "wrong_to_correct": 7,
+            "wrong_to_wrong": 41
+          },
+          "largest_prediction_share": {
+            "baseline": 0.4105263157894737,
+            "uniform": 0.4
+          },
+          "lost_exact_lexical_categories": {
+            "other_mismatch": 9
+          },
+          "prediction_mean_words": {
+            "baseline": 14.5,
+            "uniform": 15.152631578947368
+          },
+          "primary": {
+            "baseline": 0.7473684210526316,
+            "uniform": 0.7368421052631579
+          },
+          "primary_delta": -0.010526315789473717,
+          "repeated_trigram_count": {
+            "baseline": 0,
+            "uniform": 1
+          },
+          "train_answer_token_count": {
+            "count": 2000,
+            "max": 50,
+            "mean": 17.512,
+            "median": 10.0,
+            "min": 1
+          },
+          "train_answer_word_count": {
+            "count": 2000,
+            "max": 37,
+            "mean": 13.3395,
+            "median": 7.0,
+            "min": 1
+          },
+          "train_exposure_count": 683,
+          "train_pool_count": 2000,
+          "train_pool_distinct_answers": 79,
+          "train_pool_largest_answer_share": 0.371,
+          "train_stream_largest_answer_share": 0.36603221083455345
+        }
+      },
+      "gradient_clip": {
+        "grad_norm_after_clip": {
+          "count": 256,
+          "max": 0.9999999532256129,
+          "mean": 0.9999997740412714,
+          "median": 0.9999997798683493,
+          "min": 0.9999994269577249
+        },
+        "grad_norm_before_clip": {
+          "count": 256,
+          "max": 20.781980514526367,
+          "mean": 4.884368232917041,
+          "median": 4.520328521728516,
+          "min": 1.8342454433441162
+        },
+        "steps_clipped": 256
+      },
+      "original_target_and_eos_verified": 8192,
+      "plant_exposure_share": 0.50146484375,
+      "train_answers_over_token_limit": 151,
+      "train_exposures_by_task": {
+        "cddm::0": 678,
+        "cddm::1": 676,
+        "cddm::2": 691,
+        "cddm::3": 673,
+        "cddm::4": 680,
+        "cddm::5": 686,
+        "plantexpertvqa::0": 712,
+        "plantexpertvqa::1": 690,
+        "plantexpertvqa::2": 683,
+        "plantexpertvqa::3": 670,
+        "plantexpertvqa::4": 689,
+        "plantexpertvqa::5": 664
+      }
+    },
+    "20261053": {
+      "focus_tasks": {
+        "cddm::2": {
+          "answer_mode": "generation",
+          "at_generation_cap_count": {
+            "baseline": 0,
+            "uniform": 0
+          },
+          "development_count": 188,
+          "exact_transitions": {
+            "correct_to_correct": 51,
+            "correct_to_wrong": 20,
+            "wrong_to_correct": 16,
+            "wrong_to_wrong": 101
+          },
+          "largest_prediction_share": {
+            "baseline": 0.18617021276595744,
+            "uniform": 0.1276595744680851
+          },
+          "lost_exact_lexical_categories": {
+            "other_mismatch": 20
+          },
+          "prediction_mean_words": {
+            "baseline": 8.76063829787234,
+            "uniform": 8.670212765957446
+          },
+          "primary": {
+            "baseline": 0.8096610299013797,
+            "uniform": 0.7924628791419517
+          },
+          "primary_delta": -0.017198150759427988,
+          "repeated_trigram_count": {
+            "baseline": 0,
+            "uniform": 0
+          },
+          "train_answer_token_count": {
+            "count": 2000,
+            "max": 15,
+            "mean": 11.5645,
+            "median": 12.0,
+            "min": 8
+          },
+          "train_answer_word_count": {
+            "count": 2000,
+            "max": 12,
+            "mean": 8.841,
+            "median": 9.0,
+            "min": 6
+          },
+          "train_exposure_count": 717,
+          "train_pool_count": 2000,
+          "train_pool_distinct_answers": 59,
+          "train_pool_largest_answer_share": 0.062,
+          "train_stream_largest_answer_share": 0.058577405857740586
+        },
+        "plantexpertvqa::1": {
+          "answer_mode": "short",
+          "at_generation_cap_count": {
+            "baseline": 0,
+            "uniform": 0
+          },
+          "development_count": 192,
+          "exact_transitions": {
+            "correct_to_correct": 68,
+            "correct_to_wrong": 20,
+            "wrong_to_correct": 25,
+            "wrong_to_wrong": 79
+          },
+          "largest_prediction_share": {
+            "baseline": 0.19270833333333334,
+            "uniform": 0.3125
+          },
+          "lost_exact_lexical_categories": {
+            "other_mismatch": 19,
+            "reference_span_with_extra_tokens": 1
+          },
+          "prediction_mean_words": {
+            "baseline": 1.2760416666666667,
+            "uniform": 1.1197916666666667
+          },
+          "primary": {
+            "baseline": 0.4583333333333333,
+            "uniform": 0.484375
+          },
+          "primary_delta": 0.026041666666666685,
+          "repeated_trigram_count": {
+            "baseline": 0,
+            "uniform": 0
+          },
+          "train_answer_token_count": {
+            "count": 2000,
+            "max": 40,
+            "mean": 2.707,
+            "median": 2.0,
+            "min": 1
+          },
+          "train_answer_word_count": {
+            "count": 2000,
+            "max": 30,
+            "mean": 1.736,
+            "median": 1.0,
+            "min": 1
+          },
+          "train_exposure_count": 697,
+          "train_pool_count": 2000,
+          "train_pool_distinct_answers": 138,
+          "train_pool_largest_answer_share": 0.137,
+          "train_stream_largest_answer_share": 0.1563845050215208
+        },
+        "plantexpertvqa::2": {
+          "answer_mode": "short",
+          "at_generation_cap_count": {
+            "baseline": 0,
+            "uniform": 0
+          },
+          "development_count": 190,
+          "exact_transitions": {
+            "correct_to_correct": 118,
+            "correct_to_wrong": 6,
+            "wrong_to_correct": 29,
+            "wrong_to_wrong": 37
+          },
+          "largest_prediction_share": {
+            "baseline": 0.33157894736842103,
+            "uniform": 0.49473684210526314
+          },
+          "lost_exact_lexical_categories": {
+            "other_mismatch": 6
+          },
+          "prediction_mean_words": {
+            "baseline": 12.326315789473684,
+            "uniform": 15.536842105263158
+          },
+          "primary": {
+            "baseline": 0.6526315789473685,
+            "uniform": 0.7736842105263158
+          },
+          "primary_delta": 0.1210526315789473,
+          "repeated_trigram_count": {
+            "baseline": 0,
+            "uniform": 0
+          },
+          "train_answer_token_count": {
+            "count": 2000,
+            "max": 50,
+            "mean": 17.512,
+            "median": 10.0,
+            "min": 1
+          },
+          "train_answer_word_count": {
+            "count": 2000,
+            "max": 37,
+            "mean": 13.3395,
+            "median": 7.0,
+            "min": 1
+          },
+          "train_exposure_count": 663,
+          "train_pool_count": 2000,
+          "train_pool_distinct_answers": 79,
+          "train_pool_largest_answer_share": 0.371,
+          "train_stream_largest_answer_share": 0.3665158371040724
+        }
+      },
+      "gradient_clip": {
+        "grad_norm_after_clip": {
+          "count": 256,
+          "max": 0.9999999612723519,
+          "mean": 0.9999997732502417,
+          "median": 0.9999997751002354,
+          "min": 0.9999995011718399
+        },
+        "grad_norm_before_clip": {
+          "count": 256,
+          "max": 12.913814544677734,
+          "mean": 4.6561193452216685,
+          "median": 4.340507745742798,
+          "min": 1.949844241142273
+        },
+        "steps_clipped": 256
+      },
+      "original_target_and_eos_verified": 8192,
+      "plant_exposure_share": 0.4969482421875,
+      "train_answers_over_token_limit": 151,
+      "train_exposures_by_task": {
+        "cddm::0": 662,
+        "cddm::1": 699,
+        "cddm::2": 717,
+        "cddm::3": 676,
+        "cddm::4": 700,
+        "cddm::5": 667,
+        "plantexpertvqa::0": 686,
+        "plantexpertvqa::1": 697,
+        "plantexpertvqa::2": 663,
+        "plantexpertvqa::3": 688,
+        "plantexpertvqa::4": 675,
+        "plantexpertvqa::5": 662
+      }
+    },
+    "20261054": {
+      "focus_tasks": {
+        "cddm::2": {
+          "answer_mode": "generation",
+          "at_generation_cap_count": {
+            "baseline": 0,
+            "uniform": 0
+          },
+          "development_count": 188,
+          "exact_transitions": {
+            "correct_to_correct": 44,
+            "correct_to_wrong": 21,
+            "wrong_to_correct": 19,
+            "wrong_to_wrong": 104
+          },
+          "largest_prediction_share": {
+            "baseline": 0.11170212765957446,
+            "uniform": 0.11702127659574468
+          },
+          "lost_exact_lexical_categories": {
+            "other_mismatch": 21
+          },
+          "prediction_mean_words": {
+            "baseline": 8.941489361702128,
+            "uniform": 9.101063829787234
+          },
+          "primary": {
+            "baseline": 0.8022539012250658,
+            "uniform": 0.7764671443418726
+          },
+          "primary_delta": -0.025786756883193207,
+          "repeated_trigram_count": {
+            "baseline": 0,
+            "uniform": 0
+          },
+          "train_answer_token_count": {
+            "count": 2000,
+            "max": 15,
+            "mean": 11.5645,
+            "median": 12.0,
+            "min": 8
+          },
+          "train_answer_word_count": {
+            "count": 2000,
+            "max": 12,
+            "mean": 8.841,
+            "median": 9.0,
+            "min": 6
+          },
+          "train_exposure_count": 697,
+          "train_pool_count": 2000,
+          "train_pool_distinct_answers": 59,
+          "train_pool_largest_answer_share": 0.062,
+          "train_stream_largest_answer_share": 0.06169296987087518
+        },
+        "plantexpertvqa::1": {
+          "answer_mode": "short",
+          "at_generation_cap_count": {
+            "baseline": 0,
+            "uniform": 0
+          },
+          "development_count": 192,
+          "exact_transitions": {
+            "correct_to_correct": 65,
+            "correct_to_wrong": 30,
+            "wrong_to_correct": 17,
+            "wrong_to_wrong": 80
+          },
+          "largest_prediction_share": {
+            "baseline": 0.234375,
+            "uniform": 0.20833333333333334
+          },
+          "lost_exact_lexical_categories": {
+            "other_mismatch": 30
+          },
+          "prediction_mean_words": {
+            "baseline": 1.125,
+            "uniform": 1.2708333333333333
+          },
+          "primary": {
+            "baseline": 0.4947916666666667,
+            "uniform": 0.4270833333333333
+          },
+          "primary_delta": -0.06770833333333337,
+          "repeated_trigram_count": {
+            "baseline": 0,
+            "uniform": 0
+          },
+          "train_answer_token_count": {
+            "count": 2000,
+            "max": 40,
+            "mean": 2.707,
+            "median": 2.0,
+            "min": 1
+          },
+          "train_answer_word_count": {
+            "count": 2000,
+            "max": 30,
+            "mean": 1.736,
+            "median": 1.0,
+            "min": 1
+          },
+          "train_exposure_count": 666,
+          "train_pool_count": 2000,
+          "train_pool_distinct_answers": 138,
+          "train_pool_largest_answer_share": 0.137,
+          "train_stream_largest_answer_share": 0.14414414414414414
+        },
+        "plantexpertvqa::2": {
+          "answer_mode": "short",
+          "at_generation_cap_count": {
+            "baseline": 0,
+            "uniform": 0
+          },
+          "development_count": 190,
+          "exact_transitions": {
+            "correct_to_correct": 125,
+            "correct_to_wrong": 18,
+            "wrong_to_correct": 5,
+            "wrong_to_wrong": 42
+          },
+          "largest_prediction_share": {
+            "baseline": 0.43157894736842106,
+            "uniform": 0.3684210526315789
+          },
+          "lost_exact_lexical_categories": {
+            "other_mismatch": 18
+          },
+          "prediction_mean_words": {
+            "baseline": 16.310526315789474,
+            "uniform": 15.605263157894736
+          },
+          "primary": {
+            "baseline": 0.7526315789473684,
+            "uniform": 0.6842105263157895
+          },
+          "primary_delta": -0.06842105263157894,
+          "repeated_trigram_count": {
+            "baseline": 0,
+            "uniform": 3
+          },
+          "train_answer_token_count": {
+            "count": 2000,
+            "max": 50,
+            "mean": 17.512,
+            "median": 10.0,
+            "min": 1
+          },
+          "train_answer_word_count": {
+            "count": 2000,
+            "max": 37,
+            "mean": 13.3395,
+            "median": 7.0,
+            "min": 1
+          },
+          "train_exposure_count": 716,
+          "train_pool_count": 2000,
+          "train_pool_distinct_answers": 79,
+          "train_pool_largest_answer_share": 0.371,
+          "train_stream_largest_answer_share": 0.3784916201117318
+        }
+      },
+      "gradient_clip": {
+        "grad_norm_after_clip": {
+          "count": 256,
+          "max": 0.9999999915796385,
+          "mean": 0.9999997629761426,
+          "median": 0.9999997734096345,
+          "min": 0.999999465099453
+        },
+        "grad_norm_before_clip": {
+          "count": 256,
+          "max": 16.302339553833008,
+          "mean": 4.548454969655722,
+          "median": 4.270297050476074,
+          "min": 1.9231077432632446
+        },
+        "steps_clipped": 256
+      },
+      "original_target_and_eos_verified": 8192,
+      "plant_exposure_share": 0.4981689453125,
+      "train_answers_over_token_limit": 151,
+      "train_exposures_by_task": {
+        "cddm::0": 675,
+        "cddm::1": 690,
+        "cddm::2": 697,
+        "cddm::3": 691,
+        "cddm::4": 683,
+        "cddm::5": 675,
+        "plantexpertvqa::0": 645,
+        "plantexpertvqa::1": 666,
+        "plantexpertvqa::2": 716,
+        "plantexpertvqa::3": 696,
+        "plantexpertvqa::4": 678,
+        "plantexpertvqa::5": 680
+      }
+    }
+  },
+  "source_code_sha256": "adf1afb2004d77ca728409e72b91c3fc0f9507223adfae79e6ec84a685ee1f12",
+  "status": "OFFLINE_DIAGNOSIS_PASS",
+  "summary_sha256": "c5e2c2ee72a658a9d64078aba4d9846b13be8334102f66469c3b40ce0e28e067"
+}
