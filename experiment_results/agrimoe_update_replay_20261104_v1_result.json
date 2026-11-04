@@ -1,0 +1,178 @@
+{
+  "actual_budget": {
+    "backward_calls": 256,
+    "generation_requests": 0,
+    "optimizer_updates": 8,
+    "training_exposures": 256
+  },
+  "automatic_next_stage": false,
+  "comparisons": {
+    "original": {
+      "final_bank_optimizer_exact": false,
+      "trace_exact": false
+    },
+    "strict": {
+      "final_bank_optimizer_exact": true,
+      "trace_exact": true
+    }
+  },
+  "completed_at": "2026-11-04T18:02:06.179753+08:00",
+  "conclusion": "Default-backend gradient/update replay differs;strict deterministic policy restores exact repeated two-update gradients,post-clip states,weights and optimizer states on this fixed GPU/model/input.",
+  "config_sha256": "51b01eb7871af48609fef6163a88d0015121f7ac053997f29a39428a94e7e698",
+  "evidence_sha256": {
+    "audit_summary.json": "a794b90bb036fcf9aed27078dd957dcc0f1c912cac4198711d23026b7b603739",
+    "comparison.json": "83fd7a0473890bba4d0b986e5bf6ade6ecf8b532364a6d2677e0a57a0b1e62fa",
+    "completion_receipt.json": "f88a4a6b22615e86c0df18bcaf6b00b5f966d976c61ff48909dc76f8f2da6c55",
+    "measurement_seal.json": "b3031c5dcda36089d8e5e4159369b3378cfcaa45f384a9d698a0f28d1d39910d",
+    "provenance.json": "494875e02ad33eed50f7eb24340918e6326e8b884d0b73e5ed780654a95cc3f2",
+    "registration.json": "51b01eb7871af48609fef6163a88d0015121f7ac053997f29a39428a94e7e698"
+  },
+  "experiment_id": "agrimoe_update_replay_20261104_v1",
+  "gpu_uuid": "GPU-cda6fe81-63da-c256-362d-226bd355b6e1",
+  "limitations": [
+    "Not a128-update or multi-process/multi-hardware determinism guarantee.",
+    "Multiple deterministic backend settings change together;the single responsible kernel is not isolated.",
+    "Original diagnostic policy also uses prelaunch CUBLAS_WORKSPACE_CONFIG=:4096:8 and therefore is not an exact recreation of the previous unset environment.",
+    "Strict policy may change numeric training results compared with historical nondeterministic checkpoints;register a fresh deterministic control for full experiments.",
+    "No model-quality or SOTA claim,no automatic full training or retry."
+  ],
+  "original_first_divergence": {
+    "kind": "post_micro_backward",
+    "microbatch_one_based": 6,
+    "step": 1,
+    "trace_index": 5
+  },
+  "phases": {
+    "original_0": {
+      "checkpoint_sha256": "d8435731f92803a26b61c8d220e2119590ecfc410d79e0f823a6c9e1a8e3a2fa",
+      "execution_before": {
+        "cpu_threads": 1,
+        "cublas_workspace_config": ":4096:8",
+        "cuda_flash_sdp": true,
+        "cuda_initialized": true,
+        "cuda_math_sdp": true,
+        "cuda_matmul_allow_tf32": false,
+        "cuda_mem_efficient_sdp": true,
+        "cuda_version": "12.6",
+        "cudnn_allow_tf32": true,
+        "cudnn_benchmark": false,
+        "cudnn_deterministic": false,
+        "cudnn_version": 90501,
+        "deterministic_algorithms": false,
+        "deterministic_warn_only": false,
+        "float32_matmul_precision": "highest",
+        "rng_sha256": "2f4e8bf6d62c8a42e3bf77937319f70eecf5c1cd014a5902bfa82bc401e4acec",
+        "torch_version": "2.7.1+cu126"
+      },
+      "exposures": 64,
+      "preclip_gradient_norms": [
+        4.2970967292785645,
+        3.81368350982666
+      ],
+      "stage_seal_sha256": "bdcde0e39b354a683ddd453e2ecce0288c07226016a874bbafd8e072656c1c4d",
+      "trace_events": 68,
+      "trace_sha256": "0692e677806eac50e6a94db429fc36646729783d5e01ff5eb3ac2ae9f3ff38c4",
+      "updates": 2
+    },
+    "original_1": {
+      "checkpoint_sha256": "22ee3985b56cfebdcc5627fb5f6584fef0ee12451fae14a4f9fba83f356687ee",
+      "execution_before": {
+        "cpu_threads": 1,
+        "cublas_workspace_config": ":4096:8",
+        "cuda_flash_sdp": true,
+        "cuda_initialized": true,
+        "cuda_math_sdp": true,
+        "cuda_matmul_allow_tf32": false,
+        "cuda_mem_efficient_sdp": true,
+        "cuda_version": "12.6",
+        "cudnn_allow_tf32": true,
+        "cudnn_benchmark": false,
+        "cudnn_deterministic": false,
+        "cudnn_version": 90501,
+        "deterministic_algorithms": false,
+        "deterministic_warn_only": false,
+        "float32_matmul_precision": "highest",
+        "rng_sha256": "2f4e8bf6d62c8a42e3bf77937319f70eecf5c1cd014a5902bfa82bc401e4acec",
+        "torch_version": "2.7.1+cu126"
+      },
+      "exposures": 64,
+      "preclip_gradient_norms": [
+        4.297004699707031,
+        3.712916851043701
+      ],
+      "stage_seal_sha256": "372b0ab9a225459ed56c711fcd1e4917e0902df0b75e2fc5560bf1bc505b28ba",
+      "trace_events": 68,
+      "trace_sha256": "e6ccbe1695eddc1c3bd74ff9ab2eb179cb6a50c140fe0682b2c54795dc737cb3",
+      "updates": 2
+    },
+    "strict_0": {
+      "checkpoint_sha256": "31a43fe763f26dc1684420241b1a7c6f85634ca033afbc98e505ec39439a9f80",
+      "execution_before": {
+        "cpu_threads": 1,
+        "cublas_workspace_config": ":4096:8",
+        "cuda_flash_sdp": false,
+        "cuda_initialized": true,
+        "cuda_math_sdp": true,
+        "cuda_matmul_allow_tf32": false,
+        "cuda_mem_efficient_sdp": false,
+        "cuda_version": "12.6",
+        "cudnn_allow_tf32": false,
+        "cudnn_benchmark": false,
+        "cudnn_deterministic": true,
+        "cudnn_version": 90501,
+        "deterministic_algorithms": true,
+        "deterministic_warn_only": false,
+        "float32_matmul_precision": "highest",
+        "rng_sha256": "2f4e8bf6d62c8a42e3bf77937319f70eecf5c1cd014a5902bfa82bc401e4acec",
+        "torch_version": "2.7.1+cu126"
+      },
+      "exposures": 64,
+      "preclip_gradient_norms": [
+        4.320542335510254,
+        4.03492546081543
+      ],
+      "stage_seal_sha256": "e9effa0a4c5cc83392146e4a3e84c7b1abdb5d0eb8a8c0ea2ccb2520cc343739",
+      "trace_events": 68,
+      "trace_sha256": "10708950e2669cf0151cda4a28f532dcbb68fa9917a7b07889044b6c9687fa90",
+      "updates": 2
+    },
+    "strict_1": {
+      "checkpoint_sha256": "31a43fe763f26dc1684420241b1a7c6f85634ca033afbc98e505ec39439a9f80",
+      "execution_before": {
+        "cpu_threads": 1,
+        "cublas_workspace_config": ":4096:8",
+        "cuda_flash_sdp": false,
+        "cuda_initialized": true,
+        "cuda_math_sdp": true,
+        "cuda_matmul_allow_tf32": false,
+        "cuda_mem_efficient_sdp": false,
+        "cuda_version": "12.6",
+        "cudnn_allow_tf32": false,
+        "cudnn_benchmark": false,
+        "cudnn_deterministic": true,
+        "cudnn_version": 90501,
+        "deterministic_algorithms": true,
+        "deterministic_warn_only": false,
+        "float32_matmul_precision": "highest",
+        "rng_sha256": "2f4e8bf6d62c8a42e3bf77937319f70eecf5c1cd014a5902bfa82bc401e4acec",
+        "torch_version": "2.7.1+cu126"
+      },
+      "exposures": 64,
+      "preclip_gradient_norms": [
+        4.320542335510254,
+        4.03492546081543
+      ],
+      "stage_seal_sha256": "9f1cab0f662774da832f7404e499878cb2608b163cdb7c09444076521106a761",
+      "trace_events": 68,
+      "trace_sha256": "10708950e2669cf0151cda4a28f532dcbb68fa9917a7b07889044b6c9687fa90",
+      "updates": 2
+    }
+  },
+  "pr": "https://github.com/Lucien-Nova/AgriMOE/pull/37",
+  "source_commit": "c9fb6e7a20ffbd28da0a8b1a93e97419e4dc31cb",
+  "source_tree_sha256": "5daac49cc408471d3887d8e13812d9e21537f8e12a3232b8e32b1205beec3eeb",
+  "status": "CPU_AUDIT_PASS",
+  "strict_two_update_replay_pass": true,
+  "verification": "REAL_GPU_TWO_UPDATE_REPLAY",
+  "worker_elapsed_seconds": 417.5592976841144
+}
