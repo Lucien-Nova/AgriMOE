@@ -64,3 +64,51 @@ CUDA_VISIBLE_DEVICES='' HF_HUB_OFFLINE=1 TRANSFORMERS_OFFLINE=1 OMP_NUM_THREADS=
 
 本次24项v2 CPU测试通过，真实资产预检通过：23999 Train/2283 Development/两臂128批。
 控制计划SHA256：`22e39b1ec7e9363ca3766cb4721dd7f98a92d09f0bf8b4e0386a702b9e6b6b62`。
+
+## 运行结果：v2证据保存生效，control精确重放仍失败
+
+worker于北京时间2026-11-04约14:15:35退出1，耗时11445.11秒
+（3小时10分45秒，包含资产加载/基线/对照训练/对照生成，不是GPU内核活跃时长）。
+失败点为`Historical LoRA control replay differs; diagnostics persisted`。
+完成baseline2283生成、control128更新/4096曝光及control2283生成；candidate未开始。
+没有candidate checkpoint、joint measurement seal或实验audit_summary，正式指标为null。
+不把复现失败当作Plant采样配方无效，也不给未执行候选填零。
+
+v2的setup、baseline_generation、control_training、control_generation四个阶段均已持久化、
+封存且经只读CPU重新核验。对照输出身份和数量一致，但679/2283条字符串不同（约29.74%）。
+144个LoRA张量、3686359个元素不同，最大绝对差0.0002443538，全部finite且拓扑一致。
+原报告的相对L2分母包括完整saved bank，不与旧v1只针对非相同LoRA张量的相对L2直接比较。
+保存bank中的冻结参数与原起点精确一致。
+
+### 已核验目标一致，首次可观察差异在第1步梯度范数
+
+利用这次保存的实际receipts/reports，对照历史LoRA运行：
+
+- 两次训练的计划、实际4096条sample顺序、原答案token+EOS、visual SHA、semantic target/table SHA全部一致。
+- 优化器组/超参数完全一致，当前reports和optimizer states通过128步连续性/finite检查。
+- 完整起点指纹与baseline精确重放；可观察runtime controls训练前后均与历史一致。
+- 第一批32个micro样本的CE/total前向损失逐项完全相等。
+- 第1步裁剪前grad norm：当前4.296981334686279，历史4.296963691711426，
+  差0.000017642974853515625。
+- CE/total从位置32（第2次更新的首个micro样本）起出现差异，4064条不同；
+  所有auxiliary标量仍逐条完全一致，CE最大绝对差0.3376016617。
+- 当前训练前后RNG摘要一致；当前确定性算法关闭、CUBLAS workspace未设置，
+  Torch2.7.1+cu126/CUDA12.6，TF32 matmul关闭。
+
+这些证据把优先排查范围缩到首次backward/梯度归约或范数/裁剪/更新边界。
+相同标量loss不证明中间激活或原始梯度完全一致；本轮未保存每个micro的原始梯度指纹和
+第1步前后bank，因此还不能指定具体算子或唯一根因，也不能直接断言optimizer本身有bug。
+MoE稀疏累积和CUDA/BF16后向数值路径等需要有界诊断，不据源码存在某个算子就归因。
+
+### 证据等级与收尾
+
+本次额外CPU核查独立重建原目标、校验128步优化器、四阶段seal、完整baseline、
+checkpoint副本、重放差异报告与请求计数；标记为`PASS_NOT_EXPERIMENT_AUDIT`。
+它不是成功实验的`CPU_AUDIT_PASS`、独立GPU重放或性能评分，原精确门槛不变。
+实际观察8662 Stage2 forwards、4566 generation requests、4096 training LM forwards、
+110769 generation LM forwards，零candidate请求。
+
+失败摘要：`experiment_results/agrimoe_content_replay_sft_20261104_v2_gpu0_failure.json`。
+本轮关闭、无自动重试/扩seed/Test/晋级/合并。下一步应另注册“第1次更新”小诊断，
+比较每micro梯度摘要、clip前后梯度、optimizer前后bank，先定位差异再恢复完整候选实验。
+已有阶段文件和旧v1失败记录完整保留，未上传逐样本原文、token或权重。

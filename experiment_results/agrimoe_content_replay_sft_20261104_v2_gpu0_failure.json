@@ -1,0 +1,190 @@
+{
+  "automatic_next_stage": false,
+  "automatic_retry": false,
+  "candidate_checkpoint_exists": false,
+  "candidate_training_requests": 0,
+  "claim_sota": false,
+  "comparison_to_historical_lora_training": {
+    "first_32_forward_losses_exact": true,
+    "first_observed_divergence": "First update pre-clip gradient norm;second update first microbatch loss (position32). Raw gradient tensors and first-step banks were not saved,so no unique backward/reduction/clipping/kernel cause is established.",
+    "first_update_grad_norm_before_clip": {
+      "abs_delta": 1.7642974853515625e-05,
+      "current": 4.296981334686279,
+      "historical": 4.296963691711426
+    },
+    "loss_differences": {
+      "auxiliary": {
+        "different_rows": 0,
+        "first_position_zero_based": null,
+        "max_abs_delta": 0.0
+      },
+      "ce": {
+        "different_rows": 4064,
+        "first_position_zero_based": 32,
+        "max_abs_delta": 0.3376016616821289
+      },
+      "total": {
+        "different_rows": 4064,
+        "first_position_zero_based": 32,
+        "max_abs_delta": 0.3376016616821289
+      }
+    },
+    "optimizer_groups_exact": true,
+    "runtime_controls_before_and_after_exact": true,
+    "sample_order_and_target_fields_exact": true
+  },
+  "config_sha256": "67b24a3d9d587662bb0b5c4242aec8b2d6998d65d99d04e97d8738b3565be6ac",
+  "control_replay_diagnostics": {
+    "bank_finite": true,
+    "bank_topology_match": true,
+    "different_prediction_rows": 679,
+    "different_weight_elements": 3686359,
+    "different_weight_tensors": 144,
+    "expected_prediction_rows": 2283,
+    "l2_weight_delta": 0.042367410498925305,
+    "max_abs_weight_delta": 0.0002443537814542651,
+    "passed": false,
+    "prediction_identity_match": true,
+    "prediction_rows": 2283,
+    "predictions_exact": false,
+    "relative_l2_weight_delta": 8.08739107609088e-05,
+    "weights_exact": false
+  },
+  "elapsed_time_definition": "Actual worker wall time,including loading/baseline/control training/control generation/replay check;not GPU kernel active time.",
+  "evidence_sha256": {
+    "completion_receipt.json": "a6050b30285361248067944f625fd7d3a58eb3093d5ec372abeb6347ede4a13d",
+    "control.pt": "d266989d23ac362fb417fd36f3a9ab3aeacd2e42f94bc60429c414d6d458ef63",
+    "control_replay_diagnostics.json": "227ffaa3611ad30fa0c3524f39ab7e12a46748b3c8e57816fcc884f0363da6e4",
+    "failure.json": "e19b3b124b781ad621242c16c862f935eef704e6ac21cb2c0d6d7d385258a554",
+    "partial_request_trace.json": "df3b8a74d559dc99fea9968b6e229406b372c5fffd2e6cea863914b7512afaaf",
+    "provenance.json": "ee6b91720d9ba5862be3a9c3c048e58ee511c936b4a311fa5db462abef7df60b",
+    "registration.json": "67b24a3d9d587662bb0b5c4242aec8b2d6998d65d99d04e97d8738b3565be6ac",
+    "run.log": "7e35d7c145178bdc03f3b24a36f07e6454130bb0af135af007574d82d399fe11"
+  },
+  "execution_after_training": {
+    "cpu_threads": 1,
+    "cublas_workspace_config": null,
+    "cuda_flash_sdp": true,
+    "cuda_initialized": true,
+    "cuda_math_sdp": true,
+    "cuda_matmul_allow_tf32": false,
+    "cuda_mem_efficient_sdp": true,
+    "cuda_version": "12.6",
+    "cudnn_allow_tf32": true,
+    "cudnn_benchmark": false,
+    "cudnn_deterministic": false,
+    "cudnn_version": 90501,
+    "deterministic_algorithms": false,
+    "deterministic_warn_only": false,
+    "float32_matmul_precision": "highest",
+    "rng_sha256": "2f4e8bf6d62c8a42e3bf77937319f70eecf5c1cd014a5902bfa82bc401e4acec",
+    "torch_version": "2.7.1+cu126"
+  },
+  "execution_before_training": {
+    "cpu_threads": 1,
+    "cublas_workspace_config": null,
+    "cuda_flash_sdp": true,
+    "cuda_initialized": true,
+    "cuda_math_sdp": true,
+    "cuda_matmul_allow_tf32": false,
+    "cuda_mem_efficient_sdp": true,
+    "cuda_version": "12.6",
+    "cudnn_allow_tf32": true,
+    "cudnn_benchmark": false,
+    "cudnn_deterministic": false,
+    "cudnn_version": 90501,
+    "deterministic_algorithms": false,
+    "deterministic_warn_only": false,
+    "float32_matmul_precision": "highest",
+    "rng_sha256": "2f4e8bf6d62c8a42e3bf77937319f70eecf5c1cd014a5902bfa82bc401e4acec",
+    "torch_version": "2.7.1+cu126"
+  },
+  "exit_code": 1,
+  "experiment_audit_status": "NOT_RUN_FAILED_BEFORE_JOINT_SEAL",
+  "experiment_id": "agrimoe_content_replay_sft_20261104_v2",
+  "failure_phase": "after_control_training_and_generation_before_candidate",
+  "gpu_uuid": "GPU-cda6fe81-63da-c256-362d-226bd355b6e1",
+  "independent_confirmation": false,
+  "interpretation": "V2 stage persistence worked. The historical control still fails exact replay;the new Plant sampling candidate has not been tested. Evidence narrows divergence to the first backward/gradient-norm/update boundary,not a different registered stream or target.",
+  "joint_measurement_seal_exists": false,
+  "limitations": [
+    "Partial CPU consistency verification is not successful experiment audit or independent GPU replay.",
+    "Equal scalar forward losses do not prove equality of all intermediates or gradients.",
+    "Deterministic algorithms were disabled and no CUBLAS workspace config was set;this supports investigation but does not prove a specific nondeterministic operator.",
+    "No tolerance relaxation,no new official scores,no automatic retry or next stage."
+  ],
+  "metrics": null,
+  "next_step": "Register a bounded first-update replay diagnostic with per-microbatch gradient fingerprints and pre/post-clip/optimizer-step bank fingerprints before another full candidate run.",
+  "observed_budget": {
+    "generation_lm_forwards": 110769,
+    "generation_requests": 4566,
+    "optimizer_updates_verified_from_control_reports": 128,
+    "request_counts_by_phase": {
+      "gen/baseline": 2283,
+      "gen/control": 2283,
+      "train/control": 4096
+    },
+    "stage2_forwards": 8662,
+    "training_exposures": 4096,
+    "training_lm_forwards": 4096
+  },
+  "partial_stage_consistency_checks": {
+    "baseline_predictions_exact": true,
+    "frozen_saved_bank_exact": true,
+    "generation_inputs_paired_exact": true,
+    "initial_bank_exact": true,
+    "optimizer_updates_verified": 128,
+    "replay_diagnostics_recomputed_exact": true,
+    "stages_verified": [
+      "setup",
+      "baseline_generation",
+      "control_training",
+      "control_generation"
+    ],
+    "status": "PASS_NOT_EXPERIMENT_AUDIT",
+    "train_targets_eos_visual_semantic_verified": 4096,
+    "training_plan_exact": true
+  },
+  "pr": "https://github.com/Lucien-Nova/AgriMOE/pull/36",
+  "promote": false,
+  "provenance": {
+    "config_sha256": "67b24a3d9d587662bb0b5c4242aec8b2d6998d65d99d04e97d8738b3565be6ac",
+    "controller_commit": "6aaf05d1447955bc8d376fc282dd505c74619148",
+    "controller_plan_sha256": "22e39b1ec7e9363ca3766cb4721dd7f98a92d09f0bf8b4e0386a702b9e6b6b62",
+    "gpu_uuid": "GPU-cda6fe81-63da-c256-362d-226bd355b6e1",
+    "project_commit": "b40b281c93f2c169c21e5e927ca9ccb328d181af",
+    "source_tree_sha256": "800cc11688be4edd17d57697efe40026baba56e70b390d9a7fc9aa898eff5c22"
+  },
+  "registered_budget": {
+    "automatic_retries": 0,
+    "backward_calls": 8192,
+    "generation_lm_forwards_max": 657504,
+    "generation_requests": 6849,
+    "optimizer_updates": 256,
+    "stage2_forwards": 15041,
+    "training_lm_forwards": 8192
+  },
+  "registered_checks_pass": null,
+  "root_cause_confirmed": false,
+  "scope": {
+    "automatic_next_stage": false,
+    "development": 2283,
+    "independent_confirmation": false,
+    "native_access": false,
+    "test_access": false,
+    "train": 23999
+  },
+  "seed": 20261052,
+  "stage_seal_sha256": {
+    "baseline_generation": "38b860e76461091b2dcd49eaeee6aa949284ff1a5398e301aa1b860394b655a8",
+    "control_generation": "f1eee44ac97548a53eeb4e4385cbec4c5cc5ff54df76f493717d4227768bb4bd",
+    "control_training": "9c83a47665eadfac11c6be83b4f516e8515297a94aacdac9914d7bb2497eb1ad",
+    "setup": "052da16a6ca5d31c03cf034b627a7ac6ba19f4c32b2e5224ebc3ec476bc24944"
+  },
+  "started_at": "2026-11-04T11:04:12.874184+08:00",
+  "status": "FAILED_CONTROL_REPLAY",
+  "training_rng_digest_unchanged": true,
+  "worker_elapsed_seconds": 11445.11266995361,
+  "worker_failed_at_approx": "2026-11-04T14:15:35.207244+08:00",
+  "worker_started_at": "2026-11-04T11:04:50.112912+08:00"
+}
