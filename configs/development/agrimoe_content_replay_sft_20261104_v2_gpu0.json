@@ -1,0 +1,135 @@
+{
+  "approved_by_user": true,
+  "authorization_reference": "2026-11-04 user explicitly asks to start training with the repaired v2 worker. This is a new manual run,not an automatic retry of failed v1. Select idle GPU0 UUID GPU-cda6fe81-63da-c256-362d-226bd355b6e1,no compute apps/start-free24000MiB,20GiB cap,one serial worker,two128-update/4096-exposure LoRA arms,at most12hours total,zero automatic retries. Preserve exact baseline and historical-control replay gates,stage evidence,and no Test/Native or automatic next stage.",
+  "baseline_audit": {
+    "path": "/home/remote/lichen/code/AgriMoE/.worktrees/uniform-sft-gpu7-transfer-20261102/outputs/agrimoe_uniform_sft_gpu7_transfer_20261102_v1/audit_summary.json",
+    "sha256": "4695f8e4ebf04a03d76d3bb5c924ab3f82cb5bbaf3f4ad5a3a473424c139db92"
+  },
+  "baseline_measurement_seal": {
+    "path": "/home/remote/lichen/code/AgriMoE/.worktrees/uniform-sft-replication-20261102/outputs/agrimoe_uniform_sft_replication_20261102_v2/seed20261052/measurement_seal.json",
+    "sha256": "927164da3163b94c9248557ba22b4208291fc457ffe2a23f5fc6b396e340af7e"
+  },
+  "baseline_predictions": {
+    "path": "/home/remote/lichen/code/AgriMoE/.worktrees/uniform-sft-replication-20261102/outputs/agrimoe_uniform_sft_replication_20261102_v2/seed20261052/baseline_predictions.json",
+    "sha256": "c5104c0631d630fb9cd6b577c91fbd8992a97df1f74c6fe9fd3b1ac710526907"
+  },
+  "baseline_seal": {
+    "path": "/home/remote/lichen/code/AgriMoE/.worktrees/uniform-sft-replication-20261102/outputs/agrimoe_uniform_sft_replication_20261102_v2/seed20261052/baseline_seal.json",
+    "sha256": "61f047c7068c50218b830b353412f69a59e7246672b5081bac2b988fabe7d451"
+  },
+  "budget": {
+    "automatic_retries": 0,
+    "backward_calls": 8192,
+    "generation_lm_forwards_max": 657504,
+    "generation_requests": 6849,
+    "optimizer_updates": 256,
+    "stage2_forwards": 15041,
+    "training_lm_forwards": 8192
+  },
+  "checkpoint": {
+    "path": "outputs/agrimoe_direct_residual_formal_full_20261026_v2/agrimoe_direct_residual_formal_full_20261027_seed20261052_gpu5_v1/candidate.pt",
+    "sha256": "1c43d3dddaf6361e0c691ad176ec01e4c43fbf95beb06d3048fb5cf7309240ae"
+  },
+  "controller_plan": "../autoresearch/plans/agrimoe_content_replay_sft_20261104_v2.json",
+  "execution_enabled": true,
+  "experiment_id": "agrimoe_content_replay_sft_20261104_v2",
+  "generation": {
+    "batch_size": 1,
+    "do_sample": false,
+    "max_new_tokens": 96,
+    "min_new_tokens": 1
+  },
+  "ordered_train_identity_sha256": {
+    "candidate": "d1a57aebaab880881705eb017fe01dfa2d45bd6b0b08d260fc6259f910268ed5",
+    "control": "9fd5b207b1244557018506a1107349892fa7883d19a8e22eecd590e9c6dfdc38"
+  },
+  "output_dir": "outputs/agrimoe_content_replay_sft_20261104_v2",
+  "previous_retention_audit": {
+    "path": "/home/remote/lichen/code/AgriMoE/.worktrees/lora-retention-sft-20261103/outputs/agrimoe_lora_retention_sft_20261103_v1/audit_summary.json",
+    "sha256": "72abdecb5522da4dbd9c6ac9dba357045b6c9f72125c088d3b959d71f82b82f1"
+  },
+  "previous_retention_output_dir": "/home/remote/lichen/code/AgriMoE/.worktrees/lora-retention-sft-20261103/outputs/agrimoe_lora_retention_sft_20261103_v1",
+  "previous_retention_registration": {
+    "path": "/home/remote/lichen/code/AgriMoE/.worktrees/lora-retention-sft-20261103/configs/development/agrimoe_lora_retention_sft_20261103_v1.json",
+    "sha256": "53d411203899355221e61190989f26f1a9e29ada73a67d359ec25b7834982f1e"
+  },
+  "prior_diagnosis": {
+    "path": "/home/remote/lichen/code/AgriMoE/.worktrees/plant-content-diagnosis-20261103/experiment_results/agrimoe_plant_content_diagnosis_20261103_v1_result.json",
+    "sha256": "d1b8d074753e289513996782065eccd73a6050ba49cccedb13973649209517b7"
+  },
+  "reference_registration": {
+    "path": "/home/remote/lichen/code/AgriMoE/.worktrees/uniform-sft-gpu7-transfer-20261102/configs/development/agrimoe_uniform_sft_gpu7_transfer_20261102_v1.json",
+    "sha256": "dc8dd481ca53fd8022b249611804bc692da064c131644bd73fdd2f2a5a56eb40"
+  },
+  "resource": {
+    "allocator_cap_bytes": 21474836480,
+    "gpu_uuid": "GPU-cda6fe81-63da-c256-362d-226bd355b6e1",
+    "max_concurrent_jobs": 1,
+    "minimum_free_bytes": 25165824000,
+    "require_no_compute_apps": true,
+    "seconds_total": 43200
+  },
+  "sampling": {
+    "cddm_per_batch": 16,
+    "plant_task_quotas": {
+      "candidate": [
+        3,
+        2,
+        2,
+        3,
+        3,
+        3
+      ],
+      "control": [
+        2,
+        4,
+        4,
+        2,
+        2,
+        2
+      ]
+    }
+  },
+  "sampling_sha256": "83fa728336d7301a4bd2fcbb3fdbf9b51eea11405fea53bc69c93e6b4305cba6",
+  "schema": "agrimoe.content_replay_sft.v2",
+  "scope": {
+    "automatic_next_stage": false,
+    "development": 2283,
+    "independent_confirmation": false,
+    "native_access": false,
+    "test_access": false,
+    "train": 23999
+  },
+  "scorer": {
+    "path": "scripts/evaluate_uft_r2s_w24_development_answer_modes.py",
+    "sha256": "f8abedcd0ef674726284c246178549a80d565ec6f8050b66f44f6670705115ba"
+  },
+  "seed": 20261052,
+  "semantic_targets": {
+    "path": "outputs/agrimoe_direct_residual_formal_full_20261026_v2/agrimoe_direct_residual_formal_full_20261027_seed20261052_gpu5_v1/private_semantic_targets.pt",
+    "sha256": "d827ca05e7eacf66d087de0036719c6d761dd614420bcf742a7c12bc2eef007f"
+  },
+  "source_tree_sha256": "800cc11688be4edd17d57697efe40026baba56e70b390d9a7fc9aa898eff5c22",
+  "training": {
+    "accumulation": 32,
+    "checkpoint": "fixed_final",
+    "exposures_per_arm": 4096,
+    "max_answer_tokens": 256,
+    "micro_batch": 1,
+    "mode": "eval_with_grad_bf16",
+    "optimizer": "fresh_adamw_each_arm",
+    "residual_lr": 0.001,
+    "roles": {
+      "candidate": [
+        "lora"
+      ],
+      "control": [
+        "lora"
+      ]
+    },
+    "semantic_weight": 0.1,
+    "shared_lr": 1e-05,
+    "updates_per_arm": 128,
+    "weight_decay": 0.01
+  }
+}
