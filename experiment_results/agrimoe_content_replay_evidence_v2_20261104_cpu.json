@@ -1,0 +1,48 @@
+{
+  "change_id": "agrimoe_content_replay_evidence_v2_20261104",
+  "fixed": [
+    "Completed setup/training/generation evidence is fsynced and stage-sealed before integrity/replay checks.",
+    "Replay failure persists prediction mismatch counts and weight differences together.",
+    "Execution RNG/version/backend/determinism snapshots are observational and bounded.",
+    "Final audit verifies stage manifests and equality with final model/optimizer/receipt/prediction evidence."
+  ],
+  "gpu_replay_verified": false,
+  "implementation_sha256": {
+    "scripts/agrimoe_replay_evidence_v2.py": "61969324d20c8609cf360434d72839c45f74ac8387d0d7be1b2bf90750b498a6",
+    "scripts/train_agrimoe_content_replay_sft_v2.py": "eb2ab9636ff26618d2aaf2230e844fb86300a4d321c11119e976f92d2c783a6f",
+    "tests/test_content_replay_sft_v2.py": "b9fc1fb597e4a748df4249bc756cba0eebe7e2eb074b40d53d17b9386c3ad15d",
+    "tests/test_replay_evidence_v2.py": "9957f2e4b3dc2f88023bb45adcd5d07f822af3f655837aadcb32883b2471dca8"
+  },
+  "limitations": [
+    "GPU numeric reproducibility remains unverified;no exact gate relaxation or root-cause claim.",
+    "Evidence for a training function interrupted before it returns is not guaranteed;this repair persists completed phases,not per-step resume.",
+    "Old in-memory predictions and target receipts cannot be recovered retroactively.",
+    "CPU worker integration tests simulate model/forward boundaries;they do not replace GPU or full-model replay."
+  ],
+  "new_config_sha256": "f05d16c0e2bbe662e8ba68ae452ce03e8dae9e26215e9d855099e7c96dab37b0",
+  "new_experiment_id": "agrimoe_content_replay_sft_20261104_v2",
+  "new_training_started": false,
+  "protected_v1_sha256": {
+    "configs/development/agrimoe_content_replay_sft_20261103_v1.json": "0c230faa88c93435419bbbef2910ddcb1d038a7ec429c0c8caa439049a908ecb",
+    "experiment_results/agrimoe_content_replay_sft_20261103_v1_failure.json": "f938567a1826a6628dd93e7cb6a5cc2e83929c2a6d0c4451359acf8206b9e8c7",
+    "scripts/train_agrimoe_content_replay_sft_v1.py": "aba890f389bf95d7135386816265d417fc995c91cbf5e799aed1169e360b0d68"
+  },
+  "root_cause_of_v1_training_drift_resolved": false,
+  "scope": {
+    "gpu_training": false,
+    "historical_assets_modified": false,
+    "model_forwards": 0,
+    "test_native_access": false
+  },
+  "source_tree_sha256": "800cc11688be4edd17d57697efe40026baba56e70b390d9a7fc9aa898eff5c22",
+  "status": "CPU_ENGINEERING_CHECKS_PASS",
+  "validation": {
+    "diff_check": "PASS",
+    "full_ci": "not verified",
+    "new_cpu_tests_passed": 24,
+    "py_compile": "PASS",
+    "real_asset_preflight": "CPU_PREFLIGHT_PASS 23999Train/2283Development,128batches per arm,historical control evidence verified",
+    "related_cpu_tests_passed": 108,
+    "ruff": "PASS"
+  }
+}
