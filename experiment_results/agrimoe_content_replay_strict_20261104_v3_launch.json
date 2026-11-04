@@ -1,0 +1,67 @@
+{
+  "controller_pid": 2023608,
+  "started_at": "2026-11-04T18:37:05.437772+08:00",
+  "controller_log": "/home/remote/lichen/code/AgriMoE/.worktrees/content-replay-strict-v3-20261104/logs/agrimoe_content_replay_strict_20261104_v3_controller.log",
+  "workdir": "/home/remote/lichen/code/AgriMoE/.worktrees/content-replay-strict-v3-20261104",
+  "pr": "https://github.com/Lucien-Nova/AgriMOE/pull/38",
+  "experiment_id": "agrimoe_content_replay_strict_20261104_v3",
+  "status": "RUNNING",
+  "worker_pid": 2028635,
+  "observed_at": "2026-11-04T18:44:54.155711+08:00",
+  "observed_progress": {
+    "phase": "generation",
+    "updated_unix": 1793789074.3735678,
+    "arm": "baseline",
+    "completed": 125,
+    "total": 2283
+  },
+  "provenance": {
+    "config_sha256": "2b2e4e6df587711eacf8a2f23c1ec4f42f199bf73fa7fee3e69dccde798c2d4a",
+    "controller_commit": "76f14a9049cbc523de6c9dc35687243948cf60b0",
+    "controller_plan_sha256": "69b3462a92c3bf5cfb2340141c11a367c2b2d4842a98a46a9c447bc0caa68a41",
+    "gpu_uuid": "GPU-cda6fe81-63da-c256-362d-226bd355b6e1",
+    "project_commit": "469e53b635ef85b08d0f1e2a92b390cbbe07d68f",
+    "source_tree_sha256": "72d3f087d5d39f8eefb46d4c8416b09fa886ad0ebb89f402d5bfa88b6da54773"
+  },
+  "resource": {
+    "allocator_cap_bytes": 21474836480,
+    "gpu_uuid": "GPU-cda6fe81-63da-c256-362d-226bd355b6e1",
+    "max_concurrent_jobs": 1,
+    "minimum_free_bytes": 25165824000,
+    "require_no_compute_apps": true,
+    "seconds_total": 43200
+  },
+  "budget": {
+    "automatic_retries": 0,
+    "backward_calls": 8192,
+    "generation_lm_forwards_max": 657504,
+    "generation_requests": 6849,
+    "optimizer_updates": 256,
+    "stage2_forwards": 15041,
+    "training_lm_forwards": 8192
+  },
+  "setup_stage_verified": true,
+  "execution": {
+    "cpu_threads": 1,
+    "cublas_workspace_config": ":4096:8",
+    "cuda_flash_sdp": false,
+    "cuda_initialized": true,
+    "cuda_math_sdp": true,
+    "cuda_matmul_allow_tf32": false,
+    "cuda_mem_efficient_sdp": false,
+    "cuda_version": "12.6",
+    "cudnn_allow_tf32": false,
+    "cudnn_benchmark": false,
+    "cudnn_deterministic": true,
+    "cudnn_version": 90501,
+    "deterministic_algorithms": true,
+    "deterministic_warn_only": false,
+    "float32_matmul_precision": "highest",
+    "rng_sha256": "de4a6ad68d68b41f4cc89d2cb656f354aa9bf61d6dd0d83ccb3e766d25770682",
+    "torch_version": "2.7.1+cu126"
+  },
+  "training_updates_observed": 0,
+  "first_two_control_updates_verified": false,
+  "full_audit_status": "PENDING",
+  "automatic_next_stage": false
+}
