@@ -1,0 +1,127 @@
+{
+  "automatic_next_stage": false,
+  "automatic_retry": false,
+  "baseline_replayed_exactly": true,
+  "candidate_checkpoint_exists": false,
+  "candidate_generated_rows": 0,
+  "candidate_training_requests": 0,
+  "claim_sota": false,
+  "config_sha256": "0c230faa88c93435419bbbef2910ddcb1d038a7ec429c0c8caa439049a908ecb",
+  "control_bank_comparison_to_previous_lora": {
+    "bank_nonidentical_tensor_count": 144,
+    "bank_tensor_count": 644,
+    "changed_elements": 3686346,
+    "frozen_tensors_differ_from_initial": 0,
+    "l2_delta": 0.03791987806044982,
+    "max_abs_delta": 0.00035262841265648603,
+    "nonidentical_roles": {
+      "frozen": 0,
+      "lora": 144
+    },
+    "optimizer_steps": [
+      128.0
+    ],
+    "relative_l2_nonidentical_tensors": 0.0018384476636886195
+  },
+  "control_prediction_difference_count": null,
+  "control_prediction_difference_count_unavailable_reason": "Control outputs were in worker memory;no final private_predictions.json was persisted before the replay assertion failed.",
+  "diagnostic_hypotheses": [
+    "BF16/CUDA nondeterministic training kernels or optimizer execution.",
+    "Uncaptured non-tensor execution state or preceding-arm history differs between runs."
+  ],
+  "elapsed_time_definition": "Actual worker wall time,including baseline generation,control training/final generation and failed replay check;not GPU kernel active time.",
+  "error": "Historical LoRA control predictions differ",
+  "evidence_sha256": {
+    "baseline_predictions.json": "c5104c0631d630fb9cd6b577c91fbd8992a97df1f74c6fe9fd3b1ac710526907",
+    "baseline_seal.json": "61f047c7068c50218b830b353412f69a59e7246672b5081bac2b988fabe7d451",
+    "completion_receipt.json": "f16ac507fa1f8668914a53642bb2187515c2ebffda270ed4889c3404dc5e45c1",
+    "control.pt": "5bb01954e58c365d9bde2d903a9f16cff3cf4c3b28280672c6ce015dd81a0e3a",
+    "failure.json": "e19b3b124b781ad621242c16c862f935eef704e6ac21cb2c0d6d7d385258a554",
+    "initial_bank.pt": "a4c2fae1e56e87fdcb163d3bc2897434e58f57a62fb8e629fd6403cfc0eb3b0c",
+    "partial_request_trace.json": "d256fa33eee2dcca38ebf9463e1256c2593794d018ef1371ad6b177087cffb6e",
+    "progress.json": "c174e266d08d2eebdfb867a81675e4bd1576be12f76c522aaf94c5348b918914",
+    "provenance.json": "f70331b818eefa495988587b4ef7f2cfa35c8c5dc5bb891b46d7bb27b50c8716",
+    "registration.json": "0c230faa88c93435419bbbef2910ddcb1d038a7ec429c0c8caa439049a908ecb",
+    "run.log": "6934b0f3273e34150e6fa348a6fc3aad044f50df898294499aefed8ded41148e",
+    "supervisor_state.json": "eac361295b21fd7b3780992be8767c0bacd25b243ee09da624c656f52f7f8254"
+  },
+  "exit_code": 1,
+  "experiment_audit_status": "NOT_RUN_FAILED_BEFORE_SEAL",
+  "experiment_id": "agrimoe_content_replay_sft_20261103_v1",
+  "failure_phase": "post_control_training_generation_before_candidate",
+  "gpu_uuid": "GPU-cda6fe81-63da-c256-362d-226bd355b6e1",
+  "independent_confirmation": false,
+  "initial_bank_equals_original_parent_all_tensors": true,
+  "interpretation": "Reproduction/integrity failure,not a measured success or failure of the new Plant sampling recipe. Training bank differs as well as output;root cause remains unresolved.",
+  "limitations": [
+    "No joint measurement seal or completed CPU experiment audit. Offline bank/trace consistency checks do not substitute for them.",
+    "Actual per-sample training receipts and reports were not persisted before failure;cannot independently audit actual sample order or all causal targets from these failure outputs.",
+    "Current final control prediction strings were not durably saved,so mismatch count cannot be reconstructed without a separately registered model execution.",
+    "Root cause hypotheses are not proven;no performance scores are assigned,including zeros."
+  ],
+  "measurement_seal_exists": false,
+  "metrics": null,
+  "next_repair_requirements": [
+    "Persist per-stage predictions,training receipts,reports and runtime controls before replay checks in a new version;preserve this failed registration.",
+    "Compare kernel/determinism settings and training execution history;fixed seeds alone do not promise bitwise CUDA reproducibility.",
+    "Any new GPU diagnostic or retry needs its own registration;do not relax the existing exact replay gate after seeing this failure."
+  ],
+  "observed_request_budget": {
+    "active_request": null,
+    "generation_lm_forwards": 110777,
+    "generation_requests": 4566,
+    "request_counts_by_phase": {
+      "gen/baseline": 2283,
+      "gen/control": 2283,
+      "train/control": 4096
+    },
+    "stage2_forwards": 8662,
+    "training_lm_forwards": 4096
+  },
+  "optimizer_state_observation": {
+    "all_parameter_steps": 128,
+    "all_states_finite": true,
+    "parameter_count": 144
+  },
+  "pr": "https://github.com/Lucien-Nova/AgriMOE/pull/34",
+  "promote": false,
+  "provenance": {
+    "config_sha256": "0c230faa88c93435419bbbef2910ddcb1d038a7ec429c0c8caa439049a908ecb",
+    "controller_commit": "a8f338a4cf906e4f960f3456b517d8aa7fd0448d",
+    "controller_plan_sha256": "4240bd490b540407a5d9b7010cbfaa9bdcdccba2bbda31c4936e8fd9e753c949",
+    "gpu_uuid": "GPU-cda6fe81-63da-c256-362d-226bd355b6e1",
+    "project_commit": "42b63e007d695d32849e5eefb00d127de36615e3",
+    "source_tree_sha256": "1f9c88d361fa09bb8de2240fb39b2cc83c7573b66de81beeb9fc8f7ae5f9de6e"
+  },
+  "registered_budget": {
+    "automatic_retries": 0,
+    "backward_calls": 8192,
+    "generation_lm_forwards_max": 657504,
+    "generation_requests": 6849,
+    "optimizer_updates": 256,
+    "stage2_forwards": 15041,
+    "training_lm_forwards": 8192
+  },
+  "registered_checks_pass": null,
+  "scope": {
+    "automatic_next_stage": false,
+    "development": 2283,
+    "independent_confirmation": false,
+    "native_access": false,
+    "test_access": false,
+    "train": 23999
+  },
+  "seed": 20261052,
+  "shared_scientific_code_unchanged_vs_previous": {
+    "scripts/agrimoe_accumulated_step_v1.py": true,
+    "scripts/agrimoe_short_sft_plan_v1.py": true,
+    "scripts/agrimoe_training_targets_v1.py": true,
+    "scripts/run_agrimoe_track_b.py": true,
+    "scripts/train_agrimoe_direct_residual_formal_v1.py": true
+  },
+  "started_at": "2026-11-03T18:57:43.158219+08:00",
+  "status": "FAILED_CONTROL_REPLAY",
+  "worker_elapsed_seconds": 12635.464434148278,
+  "worker_failed_at_approx": "2026-11-03T22:30:06.808745+08:00",
+  "worker_started_at": "2026-11-03T18:59:31.393561+08:00"
+}

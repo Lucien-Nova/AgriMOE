@@ -91,3 +91,46 @@ CUDA_VISIBLE_DEVICES='' HF_HUB_OFFLINE=1 TRANSFORMERS_OFFLINE=1 OMP_NUM_THREADS=
 
 运行目录：`/home/remote/lichen/code/AgriMoE/.worktrees/content-replay-sft-20261103`。
 输出：`outputs/agrimoe_content_replay_sft_20261103_v1`。
+
+## 运行结果：control重放失败，candidate未执行
+
+本轮于北京时间2026-11-03约22:30停止，worker真实exit1，耗时12635.46秒
+（3小时30分35秒，包含基线/对照训练/对照生成，不等于GPU内核活跃时长）。
+失败点为`assert_control_replay`中的`Historical LoRA control predictions differ`。
+实际完成baseline2283条、control4096条训练曝光及final2283条；candidate为0次请求。
+没有candidate checkpoint、control_replay成功标志、joint measurement seal或audit_summary。
+不评分，不给缺失候选填零，不自动重试，不把该失败解释成采样配方无效。
+
+失败后的只读CPU核验发现：
+
+- baseline字符串完全重放，initial bank的全部644个张量与原checkpoint一致。
+- control bank与上一轮LoRA候选的144个LoRA张量均不完全相等，3686346个元素不同。
+  最大绝对差0.0003526284，LoRA张量相对L2差约0.00183845。
+- 保存bank中的冻结张量相对initial及上一轮均精确不变。
+- 144个optimizer state均为128步且finite；这支持对照更新已经完成，但不是完整训练审计。
+- 原训练函数、累积step、原答案目标、旧采样和seed函数源码hash均与上一轮相同。
+  请求trace只记录请求类型/位置，不包含样本ID，不能替代未落盘的逐样本目标receipts。
+
+因此差异已存在于训练bank，不能只解释为相同权重下的生成不确定性。
+固定seed未启用确定性CUDA训练这一事实，以及两次训练之前的执行历史不同，
+是待排查方向；目前不能证明哪一个是唯一根因，也不能称为硬件故障或学习能力退化。
+原有位级重放门槛不因本次失败而改成容差比较，失败注册和预算完整保留。
+
+### 证据持久化缺口
+
+本版在control检查失败前，预测、训练reports/receipts与runtime仍只在worker内存。
+故无法离线恢复control不同字符串的条数，也无法对当前实际样本目标/顺序完成独立CPU审计。
+`partial_request_trace.json`保留全部8662个完成请求和异常类型，不能补回这些内容。
+后续新版本应在每一阶段的检查前保存预测、receipts/reports和runtime controls，
+再做重放检查；不得改写本次冻结文件或用新GPU执行冒充恢复原内存证据。
+
+实际已观察请求预算：4566 generation requests、4096训练LM forwards、
+8662 Stage2 forwards、110777 generation LM forwards。
+两臂预算只消费了control部分；剩余预算不自动变成重试或候选新运行授权。
+本次只读失败核验不是`CPU_AUDIT_PASS`，完整CI也未核验。
+
+失败摘要：`experiment_results/agrimoe_content_replay_sft_20261103_v1_failure.json`。
+保留receipt/源码配置/provenance/部分trace/权重/log哈希、实际退出和缺失项，
+所有正式指标为null；不上传权重、逐样本预测或references。
+本轮关闭，不晋级/合并；新候选仍未被测试。下一步先修复阶段证据持久化并定位重放差异，
+然后以独立注册考虑新的有界GPU诊断或重跑。
