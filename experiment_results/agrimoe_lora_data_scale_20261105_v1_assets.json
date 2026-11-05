@@ -37,11 +37,30 @@
   "candidate_exposures": 91999,
   "cddm_replay_rows": 11999,
   "checker_sha256": "e29aba612cf9af96696af776981f5d0845f56ae8edea3ce12f8735d0664faef7",
-  "config_sha256": "a12f6a4239f295b8568c926a261e12d8bae3a566b9820896f3f2ad28df06ebf3",
+  "config_sha256": "013f800c07899721a4d386135975bd2857f658e3bdc9c14b0b6c474973c21002",
   "cuda_initialized": false,
   "encoder_checkpoint_provenance_matches": true,
   "evaluation_questions_answers_predictions_read": false,
   "execution_ready": false,
+  "execution_topology": {
+    "baseline_barrier": "Persist and seal both same-policy baselines; require identical original full-model fingerprints, Development order, prompt/visual evidence and baseline predictions across GPUs before allowing either arm to train. Mismatch stops both; no retries.",
+    "distributed_gradient_sync": false,
+    "evaluation": "Both workers seal final predictions; real successful exit receipts for both precede joint seal validation and CPU audit/scoring.",
+    "failure_policy": "Controller stops its peer process group if either worker fails; preserve all partial evidence and never score an incomplete pair.",
+    "mode": "independent_single_gpu_workers",
+    "workers": {
+      "candidate": [
+        "baseline_candidate",
+        "candidate_training",
+        "candidate_final"
+      ],
+      "control": [
+        "baseline_control",
+        "control_training",
+        "control_final"
+      ]
+    }
+  },
   "identity_registry_columns_read": [
     "role",
     "image_sha256"
@@ -165,14 +184,30 @@
     "status": "CPU_AUDIT_PASS"
   },
   "proposal_id": "agrimoe_lora_data_scale_20261105_v1",
+  "proposed_budget_not_authorization": {
+    "additional_seeds": 0,
+    "automatic_next_stage": false,
+    "automatic_retries": 0,
+    "backward_calls": 183998,
+    "controller_seconds": 129600,
+    "generation_lm_forwards_max": 876672,
+    "generation_requests": 9132,
+    "max_concurrent_jobs": 2,
+    "optimizer_updates": 5750,
+    "seconds_per_worker": 129600,
+    "stage2_forwards": 193130,
+    "total_gpu_seconds": 259200,
+    "training_exposures": 183998,
+    "training_lm_forwards": 183998
+  },
   "remaining_checks": [
     "Implement/test canonical sample-ID mapping, label-blind input and original-answer contract between fullscale chunks and current model.",
     "Verify all selected chunk hashes and actual tensor shape/dtype/finite values, text-embedding provenance and visual/token preprocessing compatibility; same encoder hashes alone are insufficient.",
     "Freeze matched source/task exposure schedule and CDDM membership per update.",
     "Verify exact and near-duplicate boundaries against current Development and registered identity-only non-Train denylist.",
     "Implement periodic checkpoint with optimizer/RNG/data position and phase receipts/seals; no automatic retries.",
-    "Implement worker, bounded controller and independent CPU target/frozen-parameter/budget audit; existing v3 runner is fixed to128 updates and cannot execute this proposal.",
-    "Commit runtime registration, code and asset hashes; freeze actual GPU/resource approval before model execution."
+    "Implement two independent single-GPU workers, a shared baseline barrier, peer-failure cancellation, bounded controller and joint CPU target/frozen-parameter/budget audit; the old128-update runner cannot execute this proposal.",
+    "Commit runtime registration, code and asset hashes; freeze two distinct actually idle GPU UUIDs and resource approval before model execution."
   ],
   "status": "CPU_ASSET_METADATA_PASS_NOT_TRAINING_PREFLIGHT",
   "updates_per_arm": 2875

@@ -51,6 +51,7 @@
   },
   "authorization_reference": null,
   "evaluation": {
+    "baseline_runs": 2,
     "claim_sota": false,
     "gates_against_both_baseline_and_control": {
       "maximum_cddm_task_drop": 0.02,
@@ -73,6 +74,25 @@
     "test_access": false
   },
   "execution_enabled": false,
+  "execution_topology": {
+    "baseline_barrier": "Persist and seal both same-policy baselines; require identical original full-model fingerprints, Development order, prompt/visual evidence and baseline predictions across GPUs before allowing either arm to train. Mismatch stops both; no retries.",
+    "distributed_gradient_sync": false,
+    "evaluation": "Both workers seal final predictions; real successful exit receipts for both precede joint seal validation and CPU audit/scoring.",
+    "failure_policy": "Controller stops its peer process group if either worker fails; preserve all partial evidence and never score an incomplete pair.",
+    "mode": "independent_single_gpu_workers",
+    "workers": {
+      "candidate": [
+        "baseline_candidate",
+        "candidate_training",
+        "candidate_final"
+      ],
+      "control": [
+        "baseline_control",
+        "control_training",
+        "control_final"
+      ]
+    }
+  },
   "experiment_id": "agrimoe_lora_data_scale_20261105_v1",
   "future_confirmation": "One seed is exploratory. Separately register matched three-seed confirmation before claiming stable improvement.",
   "generation": {
@@ -91,12 +111,14 @@
     "automatic_next_stage": false,
     "automatic_retries": 0,
     "backward_calls": 183998,
-    "generation_lm_forwards_max": 657504,
-    "generation_requests": 6849,
-    "max_concurrent_jobs": 1,
+    "controller_seconds": 129600,
+    "generation_lm_forwards_max": 876672,
+    "generation_requests": 9132,
+    "max_concurrent_jobs": 2,
     "optimizer_updates": 5750,
-    "seconds_total": 259200,
-    "stage2_forwards": 190847,
+    "seconds_per_worker": 129600,
+    "stage2_forwards": 193130,
+    "total_gpu_seconds": 259200,
     "training_exposures": 183998,
     "training_lm_forwards": 183998
   },
@@ -106,12 +128,15 @@
     "Freeze matched source/task exposure schedule and CDDM membership per update.",
     "Verify exact and near-duplicate boundaries against current Development and registered identity-only non-Train denylist.",
     "Implement periodic checkpoint with optimizer/RNG/data position and phase receipts/seals; no automatic retries.",
-    "Implement worker, bounded controller and independent CPU target/frozen-parameter/budget audit; existing v3 runner is fixed to128 updates and cannot execute this proposal.",
-    "Commit runtime registration, code and asset hashes; freeze actual GPU/resource approval before model execution."
+    "Implement two independent single-GPU workers, a shared baseline barrier, peer-failure cancellation, bounded controller and joint CPU target/frozen-parameter/budget audit; the old128-update runner cannot execute this proposal.",
+    "Commit runtime registration, code and asset hashes; freeze two distinct actually idle GPU UUIDs and resource approval before model execution."
   ],
   "resource": {
     "allocator_cap_bytes": 21474836480,
-    "gpu_uuid": null,
+    "gpu_uuids": {
+      "candidate": null,
+      "control": null
+    },
     "minimum_free_bytes": 25165824000,
     "require_no_compute_apps": true,
     "status": "not_selected_not_authorized"

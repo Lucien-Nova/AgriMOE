@@ -1,7 +1,8 @@
 # LoRA-only 扩大训练数据覆盖：CPU 准备草案
 
 用户于 2026-11-05 提议在更大数据量上直接做 LoRA 微调。本轮准备独立的数据覆盖实验，
-继承 PR #38 的严格数值策略，不自动启动新训练。注册为 proposal，execution 关闭、runner 为 null；
+继承 PR #38 的严格数值策略；用户随后提出多卡，本草案改为双卡分别跑两臂。
+不自动启动新训练。注册为 proposal，execution 关闭、runner 为 null；
 设备和运行预算尚未冻结。这不是已有 128 步 runner 可直接执行的配置。
 
 ## 依据与问题
@@ -48,20 +49,28 @@ baseline/control/candidate 的总体主指标分别为 57.06%/57.54%/57.69%，Pl
 沿用 eval-with-grad BF16 和 strict-v1，固定最终 checkpoint，不按 Dev 挑 epoch。
 LoRA-only 时视觉语义辅助项没有可训练视觉路径，保留它用于保持损失/证据合同。
 
-新同策略 baseline + 两个 final 各生成 2283 条，greedy/min1/max96/batch1，prompt/scorer 不变。
-联合 seal 和真实成功退出后 CPU 审计；候选相对新 baseline 及 control 均需 overall macro/micro
+每张卡各生成一个同策略 baseline 和一个 final，合计 4×2283=9132 条，
+greedy/min1/max96/batch1，prompt/scorer 不变。两臂各自初始化同一 parent，
+在任一臂训练前封存两个 baseline；控制器检查完整初始模型指纹、Development 顺序、
+prompt/视觉输入证据和 baseline 输出完全一致后才释放训练屏障。
+严格策略并不保证跨 GPU 一定逐位相同；不一致就停止两臂并保留证据，不放宽检查或自动重试。
+两臂 final 联合 seal 和各自真实成功退出后 CPU 审计；候选相对共同 baseline 及 control 均需 overall macro/micro
 不降、Plant 主指标至少 +.02、short 不降、任一 CDDM task 下降不超过 .02。
 单 seed 仅探索，不替换正式模型，不宣称稳定收益或 SOTA；多 seed 需另行注册。
 Test/Native、独立确认和后续自动训练均不在本轮范围内。
 
-拟定整轮上限：5750 updates、183998 Train 曝光/反传/teacher LM forwards、6849 generation
-requests、190847 Stage2 forwards、generation LM forwards ≤657504，单 worker 串行两臂、
-零自动重试。拟定 72 小时总 worker 上限和 20 GiB allocator；这是预算提案，不是已获资源授权。
-具体 GPU UUID 留空，禁止复用旧 GPU0 授权启动本轮。
+拟定整轮上限：5750 updates、183998 Train 曝光/反传/teacher LM forwards、9132 generation
+requests、193130 Stage2 forwards、generation LM forwards ≤876672，两个独立单卡 worker
+并行两臂，不使用 DDP，不增加全局 batch/更新次数。额外 2283 次基线生成计入本轮预算。
+一臂失败时控制器停止自己的另一 worker 进程组，保留两臂产物，不对未完成配对评分。
+每 worker 最多36小时（含基线屏障等待、加载、训练、生成、封存），控制器整轮最多36小时，
+总 GPU 预约不超过72小时；每卡 allocator20GiB、启动前无 compute apps 且空闲≥24000MiB。
+零自动重试。这是预算提案，不是已获资源授权。两个不同 GPU UUID 均留空。
 
 PR #38 的阶段时间为 control 4096 条训练约1905秒、candidate约2098秒；每次开发生成约
-2.6–3.0小时。线性估算新单臂训练约12–15小时，整轮含对照/生成约36–48小时。
-扩充样本长度、I/O、严格内核及输入适配可能改变速度，此估计不保证完成时刻。
+2.6–3.0小时。线性估算新单臂训练约12–15小时；两卡并行后每卡各做一次基线和最终评估，
+整轮约20–30小时。相较串行预估36–48小时可缩短等待，总计算量不会减半，
+并且增加了一次独立基线生成。样本长度、共享 I/O、GPU 竞争和输入适配可能改变速度。
 
 ## 已完成 CPU 检查及其边界
 
@@ -87,8 +96,9 @@ registry 列投影、encoder/chunk/count/完成状态漂移、禁止把准备配
 需验证每个选中 chunk 的实际哈希、tensor shape/dtype/有限性、视觉预处理、文本 embedding 来源、
 prompt、label-blind 输入和原答案/EOS packing，而非只凭 encoder checkpoint 哈希相同。
 再冻结双臂匹配流并开发 worker/controller、周期性 checkpoint（含 optimizer/RNG/数据位置）、
-receipt/seal 和独立 CPU 审计。恢复必须另经人工注册，不设置自动重试。
-源码和运行注册提交后，才能冻结具体 GPU、预算和启动命令。
+receipt/seal 和独立 CPU 审计；控制器须实现双基线屏障、另一臂失败时的终止，以及双 receipt
+与联合 seal 的拒绝路径。恢复必须另经人工注册，不设置自动重试。
+源码和运行注册提交后，才能冻结两张实际空闲 GPU、预算和启动命令。
 
 重跑 CPU 资产检查（output 必须为新文件）：
 
