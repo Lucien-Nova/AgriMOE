@@ -1,0 +1,64 @@
+{
+  "actual_visual_dev_overlap": 0,
+  "budget": {
+    "additional_seeds": 0,
+    "automatic_next_stage": false,
+    "automatic_retries": 0,
+    "backward_calls": 183998,
+    "controller_seconds": 129600,
+    "generation_lm_forwards_max": 876672,
+    "generation_requests": 9132,
+    "max_concurrent_jobs": 2,
+    "optimizer_updates": 5750,
+    "seconds_per_worker": 129600,
+    "stage2_forwards": 193130,
+    "total_gpu_seconds": 259200,
+    "training_exposures": 183998,
+    "training_lm_forwards": 183998
+  },
+  "chunks_checked": 752,
+  "cpu_tests": {
+    "full_ci_verified": false,
+    "passed": 99
+  },
+  "cuda_initialized": false,
+  "expanded_plant": 80000,
+  "experiment_id": "agrimoe_lora_data_scale_20261105_gpu01_v1",
+  "limitations": [
+    "Exact content/actual tensor boundary checked. No new perceptual near-duplicate audit; inherited official Train roles and historical identity exclusion only.",
+    "One fixed seed and consumed Development only; no SOTA/promotion."
+  ],
+  "model_calls": 0,
+  "old_records": 23999,
+  "original_question_restored": true,
+  "prepared_data": {
+    "path": "/home/remote/lichen/code/AgriMoE/.worktrees/lora-data-scale-20261105/outputs/agrimoe_lora_data_scale_20261105_gpu01_data_v1/ready_scope_v2.json",
+    "sha256": "e0d0b4673b845dab9b7e62e514ef6c9853d4576dad8e907d2f5081e49d563c72"
+  },
+  "prepared_evidence_sha256": {
+    "chunk_hashes.json": "e6de67dd9d0ab894ea5834f4f5b28a22f52b541e267ae1ab19415ec27e3f2515",
+    "generation_inputs.json": "58b29668d4144a508bd93708cb2dd3544e480de71aeee57c2fa79d626b44edbd",
+    "plans.json": "cd8be5f995c8e39ac5035c121cdd9c557f780411e22dc29e7ae78fd019a2b406",
+    "records.json": "04fc2638f23c669f4498ca9e1c4bf0b65470cb61eab289480ebb52603765ce29",
+    "references.json": "c6ef77ffe313cb12cff61e779b4cd369c6574bd9a05990de3b8ce28d9bdef159"
+  },
+  "prepared_records": 103999,
+  "resource": {
+    "allocator_cap_bytes": 21474836480,
+    "gpu_uuids": {
+      "candidate": "GPU-abd59f3c-32e3-aeca-8b87-94720edc5d25",
+      "control": "GPU-cda6fe81-63da-c256-362d-226bd355b6e1"
+    },
+    "minimum_free_bytes": 25165824000,
+    "require_no_compute_apps": true,
+    "status": "user_selected_gpu0_gpu1_clean_start"
+  },
+  "runtime_config_sha256": "e0ae50a9e1f7cabb7499f885b40c5b145f7b699b8143e0eaaef9ec7c20a2764d",
+  "semantic_targets": {
+    "path": "outputs/agrimoe_direct_residual_formal_full_20261026_v2/agrimoe_direct_residual_formal_full_20261027_seed20261052_gpu5_v1/private_semantic_targets.pt",
+    "sha256": "d827ca05e7eacf66d087de0036719c6d761dd614420bcf742a7c12bc2eef007f"
+  },
+  "source_tree_sha256": "1ab772e883549ea12b3a0d453bc41471431b5d0ae1847dda58246b29c0d85bae",
+  "status": "CPU_DATA_CONTRACT_PASS",
+  "text_conditioning_disabled": true
+}
