@@ -1,0 +1,179 @@
+{
+  "assets": {
+    "cache_marker": {
+      "path": "/home/remote/lichen/code/AgriMoE/AgriMoE/outputs/agrimoe_fullscale_cache_20260915_v1/cache_complete.json",
+      "sha256": "5dee956f0050fe3c8ac4e6bf12a4c60839aadb3183a7ecf8eda0b99bb6acdf44"
+    },
+    "cache_state": {
+      "path": "/home/remote/lichen/code/AgriMoE/AgriMoE/outputs/agrimoe_fullscale_cache_20260915_v1/build_state.json",
+      "sha256": "0ff8b6345e10dc59327274ca655b24bfb1dd4803b10beb02833f4c30b8fe80db"
+    },
+    "cddm_train": {
+      "path": "/home/remote/lichen/code/AgriMoE/AgriMoE/outputs/uft_data_audit_v2/uft_cddm_train.json",
+      "sha256": "9a3e1a73eb5e1727ea346d20a76c75333b7f1cb61a6983c12bbac4e88e63d0ed"
+    },
+    "identity_registry": {
+      "path": "/home/remote/lichen/code/AgriMoE/AgriMoE/outputs/formal_suite_v1/data_registry.parquet",
+      "sha256": "b166aebdf3b3e11336df8d6b6e58be77f2682e6079099b5074ce7f40576ed44b"
+    },
+    "index": {
+      "path": "/home/remote/lichen/code/AgriMoE/AgriMoE/outputs/agrimoe_fullscale_data_20260915_v1/index.json",
+      "sha256": "b9b42ab2676e5e6d4d4f75e40fe3a5256bf1f607db865cd11bf80fa9f8199882"
+    },
+    "manifest_preflight": {
+      "path": "/home/remote/lichen/code/AgriMoE/AgriMoE/outputs/agrimoe_fullscale_data_20260915_v1/cpu_preflight_pass.json",
+      "sha256": "1dc8fc9d3fd502f79fc05c0947ff44ac0802ed9736dcaaefab59837f5baf2e87"
+    },
+    "original_cache_audit": {
+      "path": "/home/remote/lichen/code/AgriMoE/AgriMoE/outputs/stage3_agrimoe_track_b_formal_v1/cache_audit.json",
+      "sha256": "39419224fac7721ef1a36a6d1418f238224cbdbac54aeb3b1f8b254962905f02"
+    },
+    "overlap_audit": {
+      "path": "/home/remote/lichen/code/AgriMoE/AgriMoE/outputs/agrimoe_fullscale_data_20260915_v1/identity_content_overlap_audit.json",
+      "sha256": "ddfb1cad42bf496d10e4b1220dfd1dc8c0167adcaff697678e716ba330d2e489"
+    }
+  },
+  "cache_chunk_count_metadata": 752,
+  "candidate_exposures": 91999,
+  "cddm_replay_rows": 11999,
+  "checker_sha256": "e29aba612cf9af96696af776981f5d0845f56ae8edea3ce12f8735d0664faef7",
+  "config_sha256": "a12f6a4239f295b8568c926a261e12d8bae3a566b9820896f3f2ad28df06ebf3",
+  "cuda_initialized": false,
+  "encoder_checkpoint_provenance_matches": true,
+  "evaluation_questions_answers_predictions_read": false,
+  "execution_ready": false,
+  "identity_registry_columns_read": [
+    "role",
+    "image_sha256"
+  ],
+  "last_accumulation_count": 31,
+  "limitations": [
+    "Visual chunk bytes and actual tensors not loaded or rehashed by this metadata check.",
+    "Parent may have seen expanded Train images; this is not new holdout data.",
+    "Historical identity denylist audit is inherited, not a new near-duplicate audit."
+  ],
+  "model_calls": 0,
+  "plant": {
+    "answer_mode_counts": {
+      "generation": 61000,
+      "short": 19000
+    },
+    "non_train_content_overlap": 0,
+    "record_count": 80000,
+    "task_counts": {
+      "0": 10000,
+      "1": 9220,
+      "2": 9780,
+      "3": 12000,
+      "4": 17000,
+      "5": 22000
+    },
+    "unique_image_count": 80000,
+    "unique_visual_group_count": 80000
+  },
+  "prior_strict_v3": {
+    "audit_path": "/home/remote/lichen/code/AgriMoE/.worktrees/content-replay-strict-v3-20261104/outputs/agrimoe_content_replay_strict_20261104_v3/audit_summary.json",
+    "audit_sha256": "a3141a3823ba309ed01be9a6377228e66bd0cbc0cef513425f8785389a0c3824",
+    "metrics": {
+      "baseline": {
+        "answer_mode": {
+          "generation": 0.5595088405009966,
+          "short": 0.6047120418848168
+        },
+        "dataset": {
+          "cddm": 0.6988259712231234,
+          "plantexpertvqa": 0.43884897337524426
+        },
+        "dataset_task": {
+          "cddm::0": 0.6246401884629442,
+          "cddm::1": 0.951941031941032,
+          "cddm::2": 0.7994723842037095,
+          "cddm::3": 0.8290197701718299,
+          "cddm::4": 0.18538731495943464,
+          "cddm::5": 0.8155931259926656,
+          "plantexpertvqa::0": 0.31358101954317685,
+          "plantexpertvqa::1": 0.4583333333333333,
+          "plantexpertvqa::2": 0.7526315789473684,
+          "plantexpertvqa::3": 0.2955222032029479,
+          "plantexpertvqa::4": 0.47845777156017083,
+          "plantexpertvqa::5": 0.34262849967072917
+        },
+        "definition": "generation=token_f1; all structured/short modes=task_correct",
+        "macro_answer_mode": 0.5821104411929067,
+        "macro_dataset_task": 0.5706006851657786,
+        "micro": 0.5670724072678031
+      },
+      "candidate": {
+        "answer_mode": {
+          "generation": 0.5640178581587652,
+          "short": 0.6204188481675392
+        },
+        "dataset": {
+          "cddm": 0.7045478435693172,
+          "plantexpertvqa": 0.4458747420058438
+        },
+        "dataset_task": {
+          "cddm::0": 0.6434894713705781,
+          "cddm::1": 0.9575593775593776,
+          "cddm::2": 0.8046229540519279,
+          "cddm::3": 0.8397208778162761,
+          "cddm::4": 0.19039185443544562,
+          "cddm::5": 0.8039075648470638,
+          "plantexpertvqa::0": 0.31138960192514487,
+          "plantexpertvqa::1": 0.484375,
+          "plantexpertvqa::2": 0.7578947368421053,
+          "plantexpertvqa::3": 0.31338321431023297,
+          "plantexpertvqa::4": 0.4748685990582939,
+          "plantexpertvqa::5": 0.34129333006883456
+        },
+        "definition": "generation=token_f1; all structured/short modes=task_correct",
+        "macro_answer_mode": 0.5922183531631522,
+        "macro_dataset_task": 0.5769080485237734,
+        "micro": 0.5734550803152924
+      },
+      "control": {
+        "answer_mode": {
+          "generation": 0.564793299475145,
+          "short": 0.6073298429319371
+        },
+        "dataset": {
+          "cddm": 0.7048291745179251,
+          "plantexpertvqa": 0.44255351062667836
+        },
+        "dataset_task": {
+          "cddm::0": 0.6315115275927949,
+          "cddm::1": 0.9543161343161344,
+          "cddm::2": 0.8141223525909009,
+          "cddm::3": 0.8445897519416249,
+          "cddm::4": 0.1931747750825817,
+          "cddm::5": 0.8037420285176398,
+          "plantexpertvqa::0": 0.312915087500464,
+          "plantexpertvqa::1": 0.4479166666666667,
+          "plantexpertvqa::2": 0.7684210526315789,
+          "plantexpertvqa::3": 0.30864542854735905,
+          "plantexpertvqa::4": 0.4851271606456656,
+          "plantexpertvqa::5": 0.34036251803485307
+        },
+        "definition": "generation=token_f1; all structured/short modes=task_correct",
+        "macro_answer_mode": 0.5860615712035411,
+        "macro_dataset_task": 0.5754037070056887,
+        "micro": 0.57191067117926
+      }
+    },
+    "promote": false,
+    "registered_checks_pass": false,
+    "status": "CPU_AUDIT_PASS"
+  },
+  "proposal_id": "agrimoe_lora_data_scale_20261105_v1",
+  "remaining_checks": [
+    "Implement/test canonical sample-ID mapping, label-blind input and original-answer contract between fullscale chunks and current model.",
+    "Verify all selected chunk hashes and actual tensor shape/dtype/finite values, text-embedding provenance and visual/token preprocessing compatibility; same encoder hashes alone are insufficient.",
+    "Freeze matched source/task exposure schedule and CDDM membership per update.",
+    "Verify exact and near-duplicate boundaries against current Development and registered identity-only non-Train denylist.",
+    "Implement periodic checkpoint with optimizer/RNG/data position and phase receipts/seals; no automatic retries.",
+    "Implement worker, bounded controller and independent CPU target/frozen-parameter/budget audit; existing v3 runner is fixed to128 updates and cannot execute this proposal.",
+    "Commit runtime registration, code and asset hashes; freeze actual GPU/resource approval before model execution."
+  ],
+  "status": "CPU_ASSET_METADATA_PASS_NOT_TRAINING_PREFLIGHT",
+  "updates_per_arm": 2875
+}

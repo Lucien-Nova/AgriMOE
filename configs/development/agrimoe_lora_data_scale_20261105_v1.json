@@ -1,0 +1,154 @@
+{
+  "approved_by_user": false,
+  "arms": {
+    "candidate": {
+      "cddm_exposures": 11999,
+      "cddm_pool": "same 11999 CDDM rows and update/position as control",
+      "plant_exposures": 80000,
+      "plant_pool": "frozen expanded 80000 Plant unique-image Train rows, exactly once"
+    },
+    "control": {
+      "cddm_exposures": 11999,
+      "cddm_pool": "original audited 11999 CDDM Train rows, exactly once",
+      "plant_exposures": 80000,
+      "plant_pool": "original audited 12000 Plant Train rows, deterministic per-task cycling"
+    },
+    "matching": "Candidate establishes deterministic source/task positions; control fills identical positions from matching task pools. Same optimizer updates and exposures; token/FLOP counts may differ."
+  },
+  "assets": {
+    "cache_marker": {
+      "path": "/home/remote/lichen/code/AgriMoE/AgriMoE/outputs/agrimoe_fullscale_cache_20260915_v1/cache_complete.json",
+      "sha256": "5dee956f0050fe3c8ac4e6bf12a4c60839aadb3183a7ecf8eda0b99bb6acdf44"
+    },
+    "cache_state": {
+      "path": "/home/remote/lichen/code/AgriMoE/AgriMoE/outputs/agrimoe_fullscale_cache_20260915_v1/build_state.json",
+      "sha256": "0ff8b6345e10dc59327274ca655b24bfb1dd4803b10beb02833f4c30b8fe80db"
+    },
+    "cddm_train": {
+      "path": "/home/remote/lichen/code/AgriMoE/AgriMoE/outputs/uft_data_audit_v2/uft_cddm_train.json",
+      "sha256": "9a3e1a73eb5e1727ea346d20a76c75333b7f1cb61a6983c12bbac4e88e63d0ed"
+    },
+    "identity_registry": {
+      "path": "/home/remote/lichen/code/AgriMoE/AgriMoE/outputs/formal_suite_v1/data_registry.parquet",
+      "sha256": "b166aebdf3b3e11336df8d6b6e58be77f2682e6079099b5074ce7f40576ed44b"
+    },
+    "index": {
+      "path": "/home/remote/lichen/code/AgriMoE/AgriMoE/outputs/agrimoe_fullscale_data_20260915_v1/index.json",
+      "sha256": "b9b42ab2676e5e6d4d4f75e40fe3a5256bf1f607db865cd11bf80fa9f8199882"
+    },
+    "manifest_preflight": {
+      "path": "/home/remote/lichen/code/AgriMoE/AgriMoE/outputs/agrimoe_fullscale_data_20260915_v1/cpu_preflight_pass.json",
+      "sha256": "1dc8fc9d3fd502f79fc05c0947ff44ac0802ed9736dcaaefab59837f5baf2e87"
+    },
+    "original_cache_audit": {
+      "path": "/home/remote/lichen/code/AgriMoE/AgriMoE/outputs/stage3_agrimoe_track_b_formal_v1/cache_audit.json",
+      "sha256": "39419224fac7721ef1a36a6d1418f238224cbdbac54aeb3b1f8b254962905f02"
+    },
+    "overlap_audit": {
+      "path": "/home/remote/lichen/code/AgriMoE/AgriMoE/outputs/agrimoe_fullscale_data_20260915_v1/identity_content_overlap_audit.json",
+      "sha256": "ddfb1cad42bf496d10e4b1220dfd1dc8c0167adcaff697678e716ba330d2e489"
+    }
+  },
+  "authorization_reference": null,
+  "evaluation": {
+    "claim_sota": false,
+    "gates_against_both_baseline_and_control": {
+      "maximum_cddm_task_drop": 0.02,
+      "overall_macro_not_lower": true,
+      "overall_micro_not_lower": true,
+      "plant_primary_minimum_gain": 0.02,
+      "plant_short_not_lower": true
+    },
+    "independent_confirmation": false,
+    "native_access": false,
+    "new_strict_baseline": true,
+    "promote": false,
+    "rows": 2283,
+    "same_prompt": true,
+    "scorer": {
+      "path": "scripts/evaluate_uft_r2s_w24_development_answer_modes.py",
+      "sha256": "f8abedcd0ef674726284c246178549a80d565ec6f8050b66f44f6670705115ba"
+    },
+    "split": "original consumed Development",
+    "test_access": false
+  },
+  "execution_enabled": false,
+  "experiment_id": "agrimoe_lora_data_scale_20261105_v1",
+  "future_confirmation": "One seed is exploratory. Separately register matched three-seed confirmation before claiming stable improvement.",
+  "generation": {
+    "batch_size": 1,
+    "do_sample": false,
+    "max_new_tokens": 96,
+    "min_new_tokens": 1
+  },
+  "hypothesis": "With LoRA-only updates and identical source/task exposure counts, increasing distinct Plant Train images improves Development content accuracy beyond repeating the original 12k Plant pool.",
+  "parent_checkpoint": {
+    "path": "outputs/agrimoe_direct_residual_formal_full_20261026_v2/agrimoe_direct_residual_formal_full_20261027_seed20261052_gpu5_v1/candidate.pt",
+    "sha256": "1c43d3dddaf6361e0c691ad176ec01e4c43fbf95beb06d3048fb5cf7309240ae"
+  },
+  "proposed_budget_not_authorization": {
+    "additional_seeds": 0,
+    "automatic_next_stage": false,
+    "automatic_retries": 0,
+    "backward_calls": 183998,
+    "generation_lm_forwards_max": 657504,
+    "generation_requests": 6849,
+    "max_concurrent_jobs": 1,
+    "optimizer_updates": 5750,
+    "seconds_total": 259200,
+    "stage2_forwards": 190847,
+    "training_exposures": 183998,
+    "training_lm_forwards": 183998
+  },
+  "remaining_checks": [
+    "Implement/test canonical sample-ID mapping, label-blind input and original-answer contract between fullscale chunks and current model.",
+    "Verify all selected chunk hashes and actual tensor shape/dtype/finite values, text-embedding provenance and visual/token preprocessing compatibility; same encoder hashes alone are insufficient.",
+    "Freeze matched source/task exposure schedule and CDDM membership per update.",
+    "Verify exact and near-duplicate boundaries against current Development and registered identity-only non-Train denylist.",
+    "Implement periodic checkpoint with optimizer/RNG/data position and phase receipts/seals; no automatic retries.",
+    "Implement worker, bounded controller and independent CPU target/frozen-parameter/budget audit; existing v3 runner is fixed to128 updates and cannot execute this proposal.",
+    "Commit runtime registration, code and asset hashes; freeze actual GPU/resource approval before model execution."
+  ],
+  "resource": {
+    "allocator_cap_bytes": 21474836480,
+    "gpu_uuid": null,
+    "minimum_free_bytes": 25165824000,
+    "require_no_compute_apps": true,
+    "status": "not_selected_not_authorized"
+  },
+  "runner": null,
+  "schema": "agrimoe.lora_data_scale.proposal.v1",
+  "seed": 20261052,
+  "status": "DRAFT_CPU_ASSETS_ONLY",
+  "training": {
+    "accumulation": 32,
+    "active_parameter_count": 3686400,
+    "answer_contract": "original full answers, max256 tokens plus EOS; unchanged packing and loss; no answer rewriting",
+    "betas": [
+      0.9,
+      0.999
+    ],
+    "candidate_passes": 1,
+    "checkpoint": "fixed_final",
+    "clip_norm": 1.0,
+    "eps": 1e-08,
+    "execution_policy": "strict-v1",
+    "exposures_per_arm": 91999,
+    "frozen_roles": [
+      "bridge",
+      "cached_visual_residual",
+      "all_non_lora_parameters"
+    ],
+    "last_accumulation": 31,
+    "lr": 1e-05,
+    "micro_batch": 1,
+    "optimizer": "fresh_adamw_each_arm",
+    "precision": "eval_with_grad_bf16",
+    "roles": [
+      "lora"
+    ],
+    "semantic_weight": 0.1,
+    "updates_per_arm": 2875,
+    "weight_decay": 0.01
+  }
+}
