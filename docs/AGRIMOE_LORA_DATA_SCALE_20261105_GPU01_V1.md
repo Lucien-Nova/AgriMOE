@@ -85,3 +85,5 @@ GPU0/control PID332586，GPU1/candidate PID332587。
 已核实两进程CUDA_VISIBLE_DEVICES分别绑定正确UUID，CUBLAS=:4096:8；
 初始加载日志均正常，先基线、屏障通过后训练。完整运行/效果/审计待完成，不预填通过。
 本启动记录之后不得编辑活动源码。
+两张卡实际setup快照均已核实strict策略（math SDPA、关闭flash/mem-efficient/TF32、
+strict deterministic与CUBLAS=:4096:8）；完整初始模型指纹相同。正在训练前baseline阶段。

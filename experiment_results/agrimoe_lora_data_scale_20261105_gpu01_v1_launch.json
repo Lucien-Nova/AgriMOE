@@ -1,4 +1,31 @@
 {
+  "actual_execution_snapshots": {
+    "candidate": {
+      "cublas_workspace_config": ":4096:8",
+      "cuda_flash_sdp": false,
+      "cuda_math_sdp": true,
+      "cuda_matmul_allow_tf32": false,
+      "cuda_mem_efficient_sdp": false,
+      "cudnn_allow_tf32": false,
+      "cudnn_benchmark": false,
+      "cudnn_deterministic": true,
+      "deterministic_algorithms": true,
+      "deterministic_warn_only": false
+    },
+    "control": {
+      "cublas_workspace_config": ":4096:8",
+      "cuda_flash_sdp": false,
+      "cuda_math_sdp": true,
+      "cuda_matmul_allow_tf32": false,
+      "cuda_mem_efficient_sdp": false,
+      "cudnn_allow_tf32": false,
+      "cudnn_benchmark": false,
+      "cudnn_deterministic": true,
+      "deterministic_algorithms": true,
+      "deterministic_warn_only": false
+    }
+  },
+  "actual_strict_policy_verified": true,
   "automatic_next_stage": false,
   "automatic_retries": 0,
   "budget": {
@@ -17,9 +44,10 @@
     "training_exposures": 183998,
     "training_lm_forwards": 183998
   },
+  "common_initial_full_sha256": "4e6c03eab79a49e8704af441269cbb4a66e5c1f0a9a7622f412d23d7669fe371",
   "controller_pid": 325392,
   "cpu_tests_passed": 99,
-  "current_stage": "model_loading_then_baseline",
+  "current_stage": "baseline_generation",
   "experiment_id": "agrimoe_lora_data_scale_20261105_gpu01_v1",
   "full_ci_verified": false,
   "full_run_audit_status": "PENDING",
