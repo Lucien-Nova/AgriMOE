@@ -1,0 +1,57 @@
+{
+  "automatic_next_stage": false,
+  "automatic_retries": 0,
+  "budget": {
+    "additional_seeds": 0,
+    "automatic_next_stage": false,
+    "automatic_retries": 0,
+    "backward_calls": 183998,
+    "controller_seconds": 129600,
+    "generation_lm_forwards_max": 876672,
+    "generation_requests": 9132,
+    "max_concurrent_jobs": 2,
+    "optimizer_updates": 5750,
+    "seconds_per_worker": 129600,
+    "stage2_forwards": 193130,
+    "total_gpu_seconds": 259200,
+    "training_exposures": 183998,
+    "training_lm_forwards": 183998
+  },
+  "controller_pid": 325392,
+  "cpu_tests_passed": 99,
+  "current_stage": "model_loading_then_baseline",
+  "experiment_id": "agrimoe_lora_data_scale_20261105_gpu01_v1",
+  "full_ci_verified": false,
+  "full_run_audit_status": "PENDING",
+  "live_processes_sha256": "94a57c50b15f18757b699e59e38d64e6d7d61dce65a92669fcca2799b41673d4",
+  "provenance": {
+    "config_sha256": "e0ae50a9e1f7cabb7499f885b40c5b145f7b699b8143e0eaaef9ec7c20a2764d",
+    "controller_commit": "3b676679d36d5e3acf84e8fabfea0a465c66ba21",
+    "controller_plan_sha256": "94dbf6e775e5ab2856ab862fe624faed343fd53444f73aa60cb8d2e427fea30f",
+    "project_commit": "f90597fe59513cb8b7d5cd79124b6eac170ea0b5",
+    "source_tree_sha256": "1ab772e883549ea12b3a0d453bc41471431b5d0ae1847dda58246b29c0d85bae"
+  },
+  "registered_checks_pass": null,
+  "resource": {
+    "allocator_cap_bytes": 21474836480,
+    "gpu_uuids": {
+      "candidate": "GPU-abd59f3c-32e3-aeca-8b87-94720edc5d25",
+      "control": "GPU-cda6fe81-63da-c256-362d-226bd355b6e1"
+    },
+    "minimum_free_bytes": 25165824000,
+    "require_no_compute_apps": true,
+    "status": "user_selected_gpu0_gpu1_clean_start"
+  },
+  "started_at": "2026-11-05T11:48:19.721268+08:00",
+  "status": "TWO_WORKERS_STARTED",
+  "workers": {
+    "candidate": {
+      "gpu_uuid": "GPU-abd59f3c-32e3-aeca-8b87-94720edc5d25",
+      "pid": 332587
+    },
+    "control": {
+      "gpu_uuid": "GPU-cda6fe81-63da-c256-362d-226bd355b6e1",
+      "pid": 332586
+    }
+  }
+}

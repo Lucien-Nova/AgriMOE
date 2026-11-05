@@ -74,3 +74,14 @@ Plant short不降、每个CDDM task下降≤.02。全通过也不自动晋级/�
 
 运行入口：`python -u -m scripts.run_agrimoe_lora_scale_v1 --mode run --config ... --config-sha256 ...`。
 具体提交、SHA和启动记录冻结后追加；运行时不得修改scripts/agrimoe/tests源码树。
+
+## 启动记录
+
+北京时间2026-11-05 11:48:19已启动两个worker。控制器PID325392；
+GPU0/control PID332586，GPU1/candidate PID332587。
+源码提交`f90597f`，tree SHA `1ab772e883549ea12b3a0d453bc41471431b5d0ae1847dda58246b29c0d85bae`；
+运行注册SHA `e0ae50a9e1f7cabb7499f885b40c5b145f7b699b8143e0eaaef9ec7c20a2764d`；
+控制计划SHA `94dbf6e775e5ab2856ab862fe624faed343fd53444f73aa60cb8d2e427fea30f`。
+已核实两进程CUDA_VISIBLE_DEVICES分别绑定正确UUID，CUBLAS=:4096:8；
+初始加载日志均正常，先基线、屏障通过后训练。完整运行/效果/审计待完成，不预填通过。
+本启动记录之后不得编辑活动源码。
