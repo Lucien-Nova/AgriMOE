@@ -90,3 +90,20 @@ CUDA_VISIBLE_DEVICES='' OMP_NUM_THREADS=1 MKL_NUM_THREADS=1 \
 源码tree SHA `ff280039b1765733be4aa5db1ad138e71c2a112b8ae184f6cc67159be02dd884`；
 运行配置SHA `1787b474035a35603a2f4ad6f406ea1a08a94a4c72df7e2ee74f8e6da00a2fe3`。
 预检记录见 `experiment_results/agrimoe_lora_dataset_balance_20261106_gpu01_v1_preflight.json`；此时尚未启动GPU。
+
+## 实际启动记录
+
+独立Draft PR #40：https://github.com/Lucien-Nova/AgriMOE/pull/40（依赖PR39）。
+北京时间2026-11-06 11:45:38两个worker实际启动，控制器PID3357135；
+GPU0/control PID3365169，GPU1/candidate PID3365237。源码提交4649455；
+控制提交ebb456c；计划SHA `0a5d1db16ff483e3ec5822add9a11857b0b8a8ea6ddcbf023e3508b58fa21dc8`。
+首次独立preflight曾因compute-app占用拒绝，当时未创建运行目录或启动模型；
+随后独立查询两卡均为空，实际控制器完整preflight通过后才spawn workers。
+已核实两个存活进程的CUDA_VISIBLE_DEVICES分别绑定注册UUID，CUBLAS=:4096:8。
+当前初始化并准备新的baseline，完整strict快照/跨卡baseline一致性及训练结果待完成。
+运行期间禁止修改scripts/agrimoe/tests源码树；后续仅追加文档和聚合结果。
+启动汇总见 `experiment_results/agrimoe_lora_dataset_balance_20261106_gpu01_v1_launch.json`。
+
+两卡setup现已核实：完整初始模型指纹相同，strict deterministic、CUBLAS=:4096:8、
+math SDPA、关闭flash/mem-efficient/TF32均符合注册。两组均已实际生成至少100条baseline；
+跨卡完整baseline一致性将在各自2283条封存后检查，梯度更新尚待该屏障释放。

@@ -1,0 +1,121 @@
+{
+  "actual_execution_snapshots": {
+    "candidate": {
+      "cublas_workspace_config": ":4096:8",
+      "cuda_flash_sdp": false,
+      "cuda_math_sdp": true,
+      "cuda_matmul_allow_tf32": false,
+      "cuda_mem_efficient_sdp": false,
+      "cudnn_allow_tf32": false,
+      "cudnn_benchmark": false,
+      "cudnn_deterministic": true,
+      "deterministic_algorithms": true,
+      "deterministic_warn_only": false
+    },
+    "control": {
+      "cublas_workspace_config": ":4096:8",
+      "cuda_flash_sdp": false,
+      "cuda_math_sdp": true,
+      "cuda_matmul_allow_tf32": false,
+      "cuda_mem_efficient_sdp": false,
+      "cudnn_allow_tf32": false,
+      "cudnn_benchmark": false,
+      "cudnn_deterministic": true,
+      "deterministic_algorithms": true,
+      "deterministic_warn_only": false
+    }
+  },
+  "actual_strict_policy_verified": true,
+  "automatic_next_stage": false,
+  "automatic_retries": 0,
+  "budget": {
+    "additional_seeds": 0,
+    "automatic_next_stage": false,
+    "automatic_retries": 0,
+    "backward_calls": 183998,
+    "controller_seconds": 129600,
+    "generation_lm_forwards_max": 876672,
+    "generation_requests": 9132,
+    "max_concurrent_jobs": 2,
+    "optimizer_updates": 5750,
+    "seconds_per_worker": 129600,
+    "stage2_forwards": 193130,
+    "total_gpu_seconds": 259200,
+    "training_exposures": 183998,
+    "training_lm_forwards": 183998
+  },
+  "common_initial_full_sha256": "4e6c03eab79a49e8704af441269cbb4a66e5c1f0a9a7622f412d23d7669fe371",
+  "controller_pid": 3357135,
+  "cpu_tests_passed": 220,
+  "current_stage": "fresh_baseline_generation",
+  "evaluation_gates": {
+    "maximum_any_task_drop_vs_baseline_and_control": 0.05,
+    "maximum_cddm_drop_vs_baseline": 0.02,
+    "maximum_dataset_drop_vs_control": 0.02,
+    "maximum_short_drop_vs_control": 0.02,
+    "minimum_plant_gain_vs_baseline": 0.02,
+    "overall_macro_and_micro_not_lower_than_control": true
+  },
+  "experiment_id": "agrimoe_lora_dataset_balance_20261106_gpu01_v1",
+  "full_ci_verified": false,
+  "full_run_audit_status": "PENDING",
+  "live_processes_sha256": "a5efbe464fb87aa8787c2e904abc2c36ec1e65c5518c7f21f75a49b729e490f4",
+  "pr_url": "https://github.com/Lucien-Nova/AgriMOE/pull/40",
+  "prelaunch_resource_checks": {
+    "actual_controller_preflight": "passed; clean-start gates completed before spawning workers",
+    "earlier_standalone_preflight": "rejected compute-app occupancy before any worker/model execution; no output run was created",
+    "subsequent_direct_queries": "GPU0/GPU1 both empty; each47682945024 free bytes"
+  },
+  "provenance": {
+    "config_sha256": "1787b474035a35603a2f4ad6f406ea1a08a94a4c72df7e2ee74f8e6da00a2fe3",
+    "controller_commit": "ebb456cafb48b46b21cd70616ffa208522ffd501",
+    "controller_plan_sha256": "0a5d1db16ff483e3ec5822add9a11857b0b8a8ea6ddcbf023e3508b58fa21dc8",
+    "project_commit": "46494557aa831587f45210f104c975878107f1d7",
+    "source_tree_sha256": "ff280039b1765733be4aa5db1ad138e71c2a112b8ae184f6cc67159be02dd884"
+  },
+  "registered_checks_pass": null,
+  "resource": {
+    "allocator_cap_bytes": 21474836480,
+    "gpu_uuids": {
+      "candidate": "GPU-abd59f3c-32e3-aeca-8b87-94720edc5d25",
+      "control": "GPU-cda6fe81-63da-c256-362d-226bd355b6e1"
+    },
+    "minimum_free_bytes": 25165824000,
+    "require_no_compute_apps": true,
+    "status": "new_balance_experiment_clean_gpu0_gpu1"
+  },
+  "sampling": {
+    "candidate": {
+      "cddm": 46000,
+      "plantexpertvqa": 45999
+    },
+    "candidate_full_batch": {
+      "cddm": 16,
+      "plantexpertvqa": 16
+    },
+    "candidate_last_batch": {
+      "cddm": 16,
+      "plantexpertvqa": 15
+    },
+    "candidate_order": "alternating sources; largest-remainder task quotas; cyclic task pools",
+    "control": {
+      "cddm": 11999,
+      "plantexpertvqa": 80000
+    },
+    "control_order": "exact previous scale control schedule",
+    "pool": "original audited 11999 CDDM and 12000 Plant rows only"
+  },
+  "started_at": "2026-11-06T11:45:38.846897+08:00",
+  "status": "TWO_WORKERS_STARTED",
+  "within_arm_ddp": false,
+  "workers": {
+    "candidate": {
+      "gpu_uuid": "GPU-abd59f3c-32e3-aeca-8b87-94720edc5d25",
+      "pid": 3365237
+    },
+    "control": {
+      "gpu_uuid": "GPU-cda6fe81-63da-c256-362d-226bd355b6e1",
+      "pid": 3365169
+    }
+  }
+}
