@@ -306,6 +306,10 @@ def prepare(c, out):
 
 
 def prepared(c):
+    if c["schema"] == "agrimoe.lora_balance_run.v1":
+        from scripts import agrimoe_lora_balance_v1 as balance
+
+        return balance.prepared(c)
     path = d.checked(ROOT, c["prepared_data"])
     ready, directory = d.read(path), path.parent
     d.require(ready["status"] == "CPU_DATA_CONTRACT_PASS", "Prepared Train contract required")

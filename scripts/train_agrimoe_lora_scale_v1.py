@@ -36,6 +36,10 @@ GPU_UUIDS = {
 
 
 def validate(c, ready=False):
+    if c["schema"] == "agrimoe.lora_balance_run.v1":
+        from scripts import agrimoe_lora_balance_v1 as balance
+
+        return balance.validate(c, ready)
     d.require(
         c["schema"] == "agrimoe.lora_scale_run.v1"
         and c["experiment_id"] == TRIAL

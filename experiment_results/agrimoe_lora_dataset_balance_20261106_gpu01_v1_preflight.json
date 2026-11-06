@@ -1,0 +1,89 @@
+{
+  "actual_run_audit": "PENDING",
+  "actual_visual_dev_overlap": 0,
+  "automatic_next_stage": false,
+  "automatic_retries": 0,
+  "config_sha256": "1787b474035a35603a2f4ad6f406ea1a08a94a4c72df7e2ee74f8e6da00a2fe3",
+  "control_matches_previous_schedule": true,
+  "cpu_tests_passed": 220,
+  "cuda_initialized": false,
+  "evaluation_gates": {
+    "maximum_any_task_drop_vs_baseline_and_control": 0.05,
+    "maximum_cddm_drop_vs_baseline": 0.02,
+    "maximum_dataset_drop_vs_control": 0.02,
+    "maximum_short_drop_vs_control": 0.02,
+    "minimum_plant_gain_vs_baseline": 0.02,
+    "overall_macro_and_micro_not_lower_than_control": true
+  },
+  "experiment_id": "agrimoe_lora_dataset_balance_20261106_gpu01_v1",
+  "full_ci_verified": false,
+  "limitations": [
+    "Single seed, consumed Development; not independent confirmation.",
+    "No new perceptual near-duplicate audit.",
+    "Equal exposures/updates, not equal token/FLOPs.",
+    "Independent single-GPU arms, not within-arm DDP."
+  ],
+  "model_calls": 0,
+  "old_records": 23999,
+  "prepared_data": {
+    "path": "/home/remote/lichen/code/AgriMoE/.worktrees/lora-dataset-balance-20261106/outputs/agrimoe_lora_dataset_balance_20261106_gpu01_data_v1/ready.json",
+    "sha256": "7356fb5c242a64c2569a1a1e4724d16562727db6b7bb734c9497f0e80230c775"
+  },
+  "sampling": {
+    "candidate": {
+      "cddm": 46000,
+      "plantexpertvqa": 45999
+    },
+    "candidate_full_batch": {
+      "cddm": 16,
+      "plantexpertvqa": 16
+    },
+    "candidate_last_batch": {
+      "cddm": 16,
+      "plantexpertvqa": 15
+    },
+    "candidate_order": "alternating sources; largest-remainder task quotas; cyclic task pools",
+    "control": {
+      "cddm": 11999,
+      "plantexpertvqa": 80000
+    },
+    "control_order": "exact previous scale control schedule",
+    "pool": "original audited 11999 CDDM and 12000 Plant rows only"
+  },
+  "source_task_exposures": {
+    "candidate": {
+      "cddm::0": 7668,
+      "cddm::1": 7667,
+      "cddm::2": 7667,
+      "cddm::3": 7667,
+      "cddm::4": 7664,
+      "cddm::5": 7667,
+      "plantexpertvqa::0": 5750,
+      "plantexpertvqa::1": 5301,
+      "plantexpertvqa::2": 5623,
+      "plantexpertvqa::3": 6900,
+      "plantexpertvqa::4": 9775,
+      "plantexpertvqa::5": 12650
+    },
+    "control": {
+      "cddm::0": 2000,
+      "cddm::1": 2000,
+      "cddm::2": 2000,
+      "cddm::3": 2000,
+      "cddm::4": 1999,
+      "cddm::5": 2000,
+      "plantexpertvqa::0": 10000,
+      "plantexpertvqa::1": 9220,
+      "plantexpertvqa::2": 9780,
+      "plantexpertvqa::3": 12000,
+      "plantexpertvqa::4": 17000,
+      "plantexpertvqa::5": 22000
+    }
+  },
+  "source_tree_sha256": "ff280039b1765733be4aa5db1ad138e71c2a112b8ae184f6cc67159be02dd884",
+  "status": "CPU_PREFLIGHT_PASS_GPU_NOT_STARTED",
+  "updates_per_arm": {
+    "candidate": 2875,
+    "control": 2875
+  }
+}

@@ -459,10 +459,15 @@ def audit(c, path):
         )
         for key, rows in raw.items()
     }
-    gates = strict.checks(metrics)
+    if c["schema"] == "agrimoe.lora_balance_run.v1":
+        from scripts import agrimoe_lora_balance_v1 as balance
+
+        gates = balance.checks(metrics)
+    else:
+        gates = strict.checks(metrics)
     summary = {
         "status": "CPU_AUDIT_PASS",
-        "experiment_id": worker.TRIAL,
+        "experiment_id": c["experiment_id"],
         "metrics": metrics,
         "checks": gates,
         "registered_checks_pass": all(all(x.values()) for x in gates.values()),
