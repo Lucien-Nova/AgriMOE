@@ -87,3 +87,42 @@ GPU0/control PID332586，GPU1/candidate PID332587。
 本启动记录之后不得编辑活动源码。
 两张卡实际setup快照均已核实strict策略（math SDPA、关闭flash/mem-efficient/TF32、
 strict deterministic与CUBLAS=:4096:8）；完整初始模型指纹相同。正在训练前baseline阶段。
+
+## 完成结果（2026-11-06）
+
+两组实际退出码均为0；每组完成2875次更新、91999条训练曝光和2283条最终Development生成。
+control用时70493.39秒，candidate用时70459.30秒，约19小时35分钟；
+两组receipt于北京时间07:23:14落盘，联合CPU审计于07:26:20完成，状态`CPU_AUDIT_PASS`。
+注册、联合/worker/training seals及final checkpoint哈希已复核；不重跑或覆盖原审计。
+
+下表为预注册primary（百分数）：generation用Token F1，short用task correctness；
+总体宏按dataset×task聚合，CDDM/Plant按各自样本聚合，不能将此表全部称作Token F1。
+
+|指标|共同训练前基线|control：旧12k Plant重复至80k|candidate：80k不同Plant图像|
+|---|---:|---:|---:|
+|总体宏primary|57.06|64.27|60.45|
+|总体micro primary|56.71|64.04|60.18|
+|CDDM primary / Token F1|69.88|68.68|68.47|
+|Plant primary|43.88|59.54|52.11|
+|Plant短答案准确率|60.47|68.85|57.85|
+
+control相对基线总体宏+7.21pp、Plant+15.65pp、短答案+8.38pp；
+candidate分别+3.39pp、+8.22pp、-2.62pp。candidate相对control总体宏-3.81pp、
+Plant-7.43pp、短答案-10.99pp，本轮不支持扩大不同Plant图像覆盖优于重复旧池。
+两组最后100次更新平均总loss为control 0.671832、candidate 0.620032；
+训练loss更低没有转化为更好的Development结果。
+按每次optimizer update内部micro loss均值，control最低0.290759（update1136），
+candidate最低0.283672（update2852）；最后一步分别0.759902/0.642681。
+这些是CE+.1语义项的总训练loss；不同batch难度会造成波动，单步最低值不代表稳定收敛下限。
+
+候选的10项注册检查仅3项通过：对基线的overall macro/micro不降及Plant至少+2pp。
+相对基线短答案退化，CDDM task0/task5分别-2.87/-3.15pp；
+相对control五项均失败。control对基线CDDM task2/task5也分别-2.25/-3.95pp，
+不能仅凭总体提升将control晋级。
+
+决定：`rejected`，`registered_checks_pass=false`，不晋级、不自动合并或追加训练。
+实际总预算5750次更新、183998次backward/training LM forward、9132次生成、
+193130次Stage2 forward、222039次generation LM forward，均在注册范围内。
+一个seed、已消费Dev，token/FLOPs不匹配；未新增感知近重复审计，无独立确认/SOTA结论。
+结果摘要及源产物哈希见
+`experiment_results/agrimoe_lora_data_scale_20261105_gpu01_v1_result.json`。
