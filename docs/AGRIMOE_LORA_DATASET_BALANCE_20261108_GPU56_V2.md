@@ -89,3 +89,21 @@ prepared数据冻结后已重建验证；尚未启动GPU，不预填训练/审�
 源码tree SHA `3e616bbeeee03ef858b6435a73a686628fdcc8f948d071ec07bd99de6b4b62b6`；
 运行配置SHA `1b135f1551f490d81348cd22372d0da98f287fc2528c9568d4a6c160ee8de152`。
 预检汇总见 `experiment_results/agrimoe_lora_dataset_balance_20261108_gpu56_v2_preflight.json`。
+
+## 实际启动记录
+
+独立Draft PR #41：https://github.com/Lucien-Nova/AgriMOE/pull/41（依赖PR40）。
+实际worker启动时间：2026-11-08T15:10:47.828242+08:00（北京时间）。
+控制器PID3323100，GPU5/control PID3327317，GPU6/candidate PID3327319。
+源码提交b2d9d45；控制提交61ab710；计划SHA
+`2ac51a02693bd530acefd98a2232e4dc364834e8ef703f18c6cd6d4e7fc28bdf`。
+实际控制器完整preflight通过后启动两组，启动时均无compute apps且满足显存空闲门槛。
+两进程CUDA_VISIBLE_DEVICES分别为注册GPU5/6 UUID，CUBLAS=:4096:8。
+当前初始化及准备fresh baseline；完整strict快照、跨卡baseline一致性和效果审计待完成。
+运行期间不改scripts/agrimoe/tests，后续只追加文档与聚合结果。
+启动汇总见 `experiment_results/agrimoe_lora_dataset_balance_20261108_gpu56_v2_launch.json`。
+
+两组模型权重现已加载，setup实际快照核实strict deterministic、CUBLAS=:4096:8、
+math SDPA及关闭flash/mem-efficient/TF32；两组完整初始模型指纹相同，
+均为 `4e6c03eab79a49e8704af441269cbb4a66e5c1f0a9a7622f412d23d7669fe371`。
+当前进入fresh baseline阶段；完整baseline一致性需2283条封存后验证，尚未释放梯度更新。

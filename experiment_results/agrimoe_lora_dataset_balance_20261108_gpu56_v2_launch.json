@@ -1,0 +1,117 @@
+{
+  "actual_clean_start_preflight_passed": true,
+  "actual_execution_snapshots": {
+    "candidate": {
+      "cublas_workspace_config": ":4096:8",
+      "cuda_flash_sdp": false,
+      "cuda_math_sdp": true,
+      "cuda_matmul_allow_tf32": false,
+      "cuda_mem_efficient_sdp": false,
+      "cudnn_allow_tf32": false,
+      "cudnn_benchmark": false,
+      "cudnn_deterministic": true,
+      "deterministic_algorithms": true,
+      "deterministic_warn_only": false
+    },
+    "control": {
+      "cublas_workspace_config": ":4096:8",
+      "cuda_flash_sdp": false,
+      "cuda_math_sdp": true,
+      "cuda_matmul_allow_tf32": false,
+      "cuda_mem_efficient_sdp": false,
+      "cudnn_allow_tf32": false,
+      "cudnn_benchmark": false,
+      "cudnn_deterministic": true,
+      "deterministic_algorithms": true,
+      "deterministic_warn_only": false
+    }
+  },
+  "actual_strict_policy_verified": true,
+  "automatic_next_stage": false,
+  "automatic_retries": 0,
+  "budget": {
+    "additional_seeds": 0,
+    "automatic_next_stage": false,
+    "automatic_retries": 0,
+    "backward_calls": 183998,
+    "controller_seconds": 129600,
+    "generation_lm_forwards_max": 876672,
+    "generation_requests": 9132,
+    "max_concurrent_jobs": 2,
+    "optimizer_updates": 5750,
+    "seconds_per_worker": 129600,
+    "stage2_forwards": 193130,
+    "total_gpu_seconds": 259200,
+    "training_exposures": 183998,
+    "training_lm_forwards": 183998
+  },
+  "common_initial_full_sha256": "4e6c03eab79a49e8704af441269cbb4a66e5c1f0a9a7622f412d23d7669fe371",
+  "controller_pid": 3323100,
+  "cpu_tests_passed": 239,
+  "current_stage": "fresh_baseline_initialization",
+  "evaluation_gates": {
+    "maximum_any_task_drop_vs_baseline_and_control": 0.05,
+    "maximum_cddm_drop_vs_baseline": 0.02,
+    "maximum_dataset_drop_vs_control": 0.02,
+    "maximum_short_drop_vs_control": 0.02,
+    "minimum_plant_gain_vs_baseline": 0.02,
+    "overall_macro_and_micro_not_lower_than_control": true
+  },
+  "experiment_id": "agrimoe_lora_dataset_balance_20261108_gpu56_v2",
+  "full_ci_verified": false,
+  "full_run_audit_status": "PENDING",
+  "live_processes_sha256": "f7ee265ec917ac091e326b9051633743ee2e05193a1654581a6ad300fa5061cd",
+  "pr_url": "https://github.com/Lucien-Nova/AgriMOE/pull/41",
+  "provenance": {
+    "config_sha256": "1b135f1551f490d81348cd22372d0da98f287fc2528c9568d4a6c160ee8de152",
+    "controller_commit": "61ab710a2b0d1b3a9b8530340d87a1fb323848a0",
+    "controller_plan_sha256": "2ac51a02693bd530acefd98a2232e4dc364834e8ef703f18c6cd6d4e7fc28bdf",
+    "project_commit": "b2d9d456168fab8e2ce0ebad980a0fa8e8097e97",
+    "source_tree_sha256": "3e616bbeeee03ef858b6435a73a686628fdcc8f948d071ec07bd99de6b4b62b6"
+  },
+  "registered_checks_pass": null,
+  "resource": {
+    "allocator_cap_bytes": 21474836480,
+    "gpu_uuids": {
+      "candidate": "GPU-fea86bbe-0cbb-b012-7030-805976d5eb9a",
+      "control": "GPU-6277c062-34f6-99c8-c94b-728ea2a63b82"
+    },
+    "minimum_free_bytes": 25165824000,
+    "require_no_compute_apps": true,
+    "status": "new_25_75_experiment_clean_gpu5_gpu6"
+  },
+  "sampling": {
+    "candidate": {
+      "cddm": 23000,
+      "plantexpertvqa": 68999
+    },
+    "candidate_full_batch": {
+      "cddm": 8,
+      "plantexpertvqa": 24
+    },
+    "candidate_last_batch": {
+      "cddm": 8,
+      "plantexpertvqa": 23
+    },
+    "candidate_order": "one CDDM then three Plant; largest-remainder task quotas; cyclic task pools",
+    "control": {
+      "cddm": 11999,
+      "plantexpertvqa": 80000
+    },
+    "control_order": "exact previous scale control schedule",
+    "pool": "original audited 11999 CDDM and 12000 Plant rows only"
+  },
+  "started_at": "2026-11-08T15:10:47.828242+08:00",
+  "status": "TWO_WORKERS_STARTED",
+  "within_arm_ddp": false,
+  "workers": {
+    "candidate": {
+      "gpu_uuid": "GPU-fea86bbe-0cbb-b012-7030-805976d5eb9a",
+      "pid": 3327319
+    },
+    "control": {
+      "gpu_uuid": "GPU-6277c062-34f6-99c8-c94b-728ea2a63b82",
+      "pid": 3327317
+    }
+  }
+}
