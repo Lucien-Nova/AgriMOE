@@ -164,23 +164,46 @@ def train(
     collator,
     device="cuda:0",
     bindings=None,
+    resume=None,
 ):
+    completed, position = 0, 0
+    if resume is not None:
+        from scripts.agrimoe_lora_resume_state_v1 import load_bank
 
+        completed, position = load_bank(model, names, parent, resume, batches, out, bindings)
     parameters = dict(model.named_parameters())
     optimizer = torch.optim.AdamW(
         [parameters[n] for n in names], lr=1e-5, weight_decay=0.01, betas=(0.9, 0.999), eps=1e-8
     )
     stepper = AccumulatedStepAudit(model, optimizer, names)
     table_hashes = {k: fingerprint({"table": v}) for k, v in semantic["tables"].items()}
-    position = 0
+    if resume is not None:
+        from scripts.agrimoe_lora_resume_state_v1 import restore_optimizer, restore_rng
+
+        counters = restore_optimizer(model, optimizer, stepper, names, resume)
+        restore_rng(resume, device)
+        evidence.durable_json(
+            out / "resume_state.json",
+            {
+                "completed_updates": completed,
+                "data_position": position,
+                "model_exact": evidence.exact_tree(
+                    {n: model.state_dict()[n] for n in parent}, resume["trainable_model"]
+                ),
+                "optimizer_exact": True,
+                "optimizer_parameter_steps": counters,
+                "rng_exact": True,
+                "execution": evidence.execution_snapshot(),
+            },
+        )
     reports = []
-    (out / "checkpoints").mkdir()
+    (out / "checkpoints").mkdir(exist_ok=resume is not None)
     # These append-only receipts survive an OOM or signal even before the phase seal.
     with (
-        (out / "target_receipts.jsonl").open("x") as receipt,
-        (out / "reports.jsonl").open("x") as report_file,
+        (out / "target_receipts.jsonl").open("a" if resume is not None else "x") as receipt,
+        (out / "reports.jsonl").open("a" if resume is not None else "x") as report_file,
     ):
-        for indices in batches:
+        for indices in batches[completed:]:
 
             def losses():
                 nonlocal position

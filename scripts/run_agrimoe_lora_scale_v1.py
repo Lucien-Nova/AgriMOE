@@ -306,7 +306,7 @@ def check_receipts(out, records, batches):
     return reports
 
 
-def audit(c, path):
+def audit(c, path, *, migration=None):
     from scripts.aggregate_agrimoe_direct_residual_formal_v1 import compact_metrics
     from scripts.audit_agrimoe_direct_residual_formal_v1 import check_reports
     from scripts.evaluate_uft_r2s_w24_development_answer_modes import grouped_metrics
@@ -314,6 +314,10 @@ def audit(c, path):
     d.require(os.environ.get("CUDA_VISIBLE_DEVICES", "") == "", "CPU audit only")
     root = worker.validate(c, True)
     gpus = worker.registered_gpus(c)
+    if migration is not None:
+        from scripts.run_agrimoe_lora_migration_v1 import verify_migration
+
+        gpus = verify_migration(root, c, path, migration)
     d.require(
         not (root / "failure.json").exists() and not (root / "audit_summary.json").exists(),
         "No failed scoring or audit overwrite",
@@ -487,6 +491,17 @@ def audit(c, path):
             "Token/FLOPs not matched."
         ),
     }
+    if migration is not None:
+        summary["migration"] = {
+            "registration_sha256": d.digest(migration),
+            "seal_sha256": d.digest(root / "migration_seal.json"),
+            "arms": {a: d.read(root / a / "migration_handoff.json") for a in data.ARMS},
+            "limitation": (
+                "Explicit planned interruption and cross-GPU restoration; discarded in-flight "
+                "work is retained and bounded separately from the effective training budget. "
+                "CPU bitwise recovery tests do not establish independent GPU trajectory replay."
+            ),
+        }
     evidence.durable_json(root / "audit_summary.json", summary)
     atomic_write_json(
         root / "supervisor_state.json",
