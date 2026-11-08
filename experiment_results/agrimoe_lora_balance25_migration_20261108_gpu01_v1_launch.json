@@ -1,0 +1,74 @@
+{
+  "additional_inflight_compute_upper_bound": {
+    "backwards": 64,
+    "exposures": 64,
+    "optimizer_updates": 2,
+    "stage2_forwards": 64,
+    "teacher_lm_forwards": 64
+  },
+  "automatic_retry": false,
+  "boundary_wait_started": {
+    "checkpoint_updates": {
+      "candidate": 1536,
+      "control": 1024
+    },
+    "unix": 1794154724.4618528
+  },
+  "checkpoint_updates": {
+    "candidate": 1536,
+    "control": 1024
+  },
+  "claim_sota": false,
+  "controller_pid": 2712344,
+  "effective_training_per_arm": {
+    "exposures": 91999,
+    "updates": 2875
+  },
+  "launch_project_commit": "e55b9cd6e6baac66f7fa400e5805678ccc7a3491",
+  "limitation": "Controller is waiting for the registered next checkpoints. Source workers still train on GPU5/6. GPU0/1 resume and final audit have not happened yet.",
+  "log": "/home/remote/lichen/code/AgriMoE/.worktrees/lora-checkpoint-migration-20261108/logs/agrimoe_lora_balance25_migration_20261108_gpu01_v1_controller.log",
+  "migration_id": "agrimoe_lora_balance25_migration_20261108_gpu01_v1",
+  "migration_output": "/home/remote/lichen/code/AgriMoE/.worktrees/lora-checkpoint-migration-20261108/outputs/agrimoe_lora_dataset_balance_20261108_gpu56_v2",
+  "migration_registration_sha256": "e1570274dbcf293d3aaca7e3ec1d58f4571941686ff088d0c81e031d0df590b5",
+  "migration_source_tree_sha256": "93e8ce0c82f98d3473c95bff68362b0c8d9e8e0318d361137665c57c15ea7d71",
+  "observed_shanghai": "2026-11-09T00:19:20.059480+08:00",
+  "original_deadlines_extended": false,
+  "pr": "https://github.com/Lucien-Nova/AgriMOE/pull/42",
+  "promote": false,
+  "source_progress": {
+    "candidate": {
+      "arm": "candidate",
+      "completed": 44864,
+      "phase": "training",
+      "step": 1402,
+      "total": 91999,
+      "total_steps": 2875,
+      "updated_unix": 1794154753.885834
+    },
+    "control": {
+      "arm": "control",
+      "completed": 25984,
+      "phase": "training",
+      "step": 812,
+      "total": 91999,
+      "total_steps": 2875,
+      "updated_unix": 1794154757.2501786
+    }
+  },
+  "source_project_commit": "0c3b201948b94a7e7407468c7911e72db33907b8",
+  "source_root": "/home/remote/lichen/code/AgriMoE/.worktrees/lora-dataset-balance25-20261108/outputs/agrimoe_lora_dataset_balance_20261108_gpu56_v2",
+  "status": "WAITING_FOR_CHECKPOINTS",
+  "target_gpu_uuids": {
+    "candidate": "GPU-abd59f3c-32e3-aeca-8b87-94720edc5d25",
+    "control": "GPU-cda6fe81-63da-c256-362d-226bd355b6e1"
+  },
+  "verification": {
+    "actual_cpu_preflight": "PASS",
+    "actual_gpu_resume": "PENDING",
+    "diff_check": "PASS",
+    "full_ci": "UNVERIFIED",
+    "py_compile": "PASS",
+    "related_cpu_tests_passed": 124,
+    "ruff": "PASS"
+  }
+}
