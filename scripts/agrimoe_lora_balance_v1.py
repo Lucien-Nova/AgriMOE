@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 import argparse
+import sys
 from collections import Counter, defaultdict
 from pathlib import Path
 
@@ -11,6 +12,7 @@ from scripts import compare_agrimoe_short_decode_v1 as d
 from scripts.agrimoe_replay_evidence_v2 import durable_json
 
 ROOT = Path(__file__).resolve().parents[1]
+SCHEMA = "agrimoe.lora_balance_run.v1"
 TRIAL = "agrimoe_lora_dataset_balance_20261106_gpu01_v1"
 SOURCE_CONFIG_SHA = "e0ae50a9e1f7cabb7499f885b40c5b145f7b699b8143e0eaaef9ec7c20a2764d"
 SAMPLING = {
@@ -39,12 +41,13 @@ def source_config(c):
     return source
 
 
-def validate(c, ready=False):
+def validate(c, ready=False, *, protocol=None):
     from scripts import train_agrimoe_lora_scale_v1 as worker
 
+    protocol = protocol or sys.modules[__name__]
     d.require(
-        c["schema"] == "agrimoe.lora_balance_run.v1"
-        and c["experiment_id"] == TRIAL
+        c["schema"] == protocol.SCHEMA
+        and c["experiment_id"] == protocol.TRIAL
         and c["seed"] == data.SEED,
         "Registered balance identity",
     )
@@ -54,8 +57,8 @@ def validate(c, ready=False):
         c["training"] == expected_training
         and c["generation"] == source["generation"]
         and c["budget"] == source["budget"]
-        and c["sampling"] == SAMPLING
-        and c["evaluation_gates"] == GATES,
+        and c["sampling"] == protocol.SAMPLING
+        and c["evaluation_gates"] == protocol.GATES,
         "Fixed balance science, sampling, gates and budget",
     )
     d.require(
@@ -80,14 +83,14 @@ def validate(c, ready=False):
     )
     resource = c["resource"]
     d.require(
-        resource["gpu_uuids"] == worker.GPU_UUIDS
+        resource["gpu_uuids"] == worker.registered_gpus(c)
         and resource["allocator_cap_bytes"] == 20 * 1024**3
         and resource["minimum_free_bytes"] == 24000 * 1024**2
         and resource["require_no_compute_apps"] is True,
-        "Clean GPUs0/1 and fixed resource caps",
+        "Registered clean GPUs and fixed resource caps",
     )
     d.require(
-        c["output_dir"] == "outputs/" + TRIAL
+        c["output_dir"] == "outputs/" + protocol.TRIAL
         and c["checkpoint_interval_updates"] == 256
         and c["scope"]
         == {
@@ -96,7 +99,7 @@ def validate(c, ready=False):
             "independent_confirmation": False,
             "native_access": False,
             "test_access": False,
-            "train": SAMPLING["pool"],
+            "train": protocol.SAMPLING["pool"],
         },
         "Fixed output, recovery and Train/consumed Development scope",
     )
@@ -141,7 +144,7 @@ def resample(records, order, count):
     return result
 
 
-def matched_plans(records, control):
+def control_sequences(records, control):
     d.require(
         len(records) == 23999
         and all(row.get("old_index") == i for i, row in enumerate(records))
@@ -162,6 +165,11 @@ def matched_plans(records, control):
         {s: len(v) for s, v in sequences.items()} == SAMPLING["control"],
         "Fixed control source exposures",
     )
+    return sequences
+
+
+def matched_plans(records, control):
+    sequences = control_sequences(records, control)
     streams = {
         s: resample(records, sequences[s], count) for s, count in SAMPLING["candidate"].items()
     }
@@ -181,15 +189,16 @@ def prior_data(c):
     return source, ready, directory, records[:23999], plans["control"]
 
 
-def prepare(c, out):
+def prepare(c, out, *, protocol=None):
     import torch
     from transformers import AutoTokenizer
 
     from scripts.agrimoe_plant_answer_pack_v1 import visual_sha
 
-    validate(c)
+    protocol = protocol or sys.modules[__name__]
+    protocol.validate(c)
     d.require(not out.exists(), "No prepared-data overwrite")
-    source, prior_ready, prior_dir, records, control = prior_data(c)
+    source, prior_ready, prior_dir, records, control = protocol.prior_data(c)
     _, record, original, train, dev, refs = data.base_inputs(c)
     assets = Path(c["asset_root"])
     parent = d.read(d.checked(assets, original["parent_registration"]))
@@ -216,7 +225,7 @@ def prepare(c, out):
     overlap = sum(row["expected"]["visual_sha256"] in dev_hashes for row in records)
     d.require(overlap == 0, "Actual Train/Dev tensor overlap")
     d.require(refs == d.read(prior_dir / "references.json"), "Original consumed Development")
-    plans = matched_plans(records, control)
+    plans = protocol.matched_plans(records, control)
     out.mkdir(parents=True)
     for name, value in (
         ("records.json", records),
@@ -228,7 +237,7 @@ def prepare(c, out):
         durable_json(out / name, value)
     ready = {
         "status": "CPU_DATA_CONTRACT_PASS",
-        "experiment_id": TRIAL,
+        "experiment_id": protocol.TRIAL,
         "model_calls": 0,
         "cuda_initialized": torch.cuda.is_initialized(),
         "old_records": len(records),
@@ -236,7 +245,7 @@ def prepare(c, out):
         "actual_visual_dev_overlap": overlap,
         "prior_prepared_data": source["prepared_data"],
         "prior_evidence": prior_ready["evidence"],
-        "sampling": SAMPLING,
+        "sampling": protocol.SAMPLING,
         "source_task_exposures": {
             arm: dict(
                 Counter(f"{records[i]['source']}::{records[i]['task']}" for b in batches for i in b)
@@ -263,13 +272,14 @@ def prepare(c, out):
     return ready
 
 
-def prepared(c):
+def prepared(c, *, protocol=None):
+    protocol = protocol or sys.modules[__name__]
     path = d.checked(ROOT, c["prepared_data"])
     ready, directory = d.read(path), path.parent
     d.require(
         ready["status"] == "CPU_DATA_CONTRACT_PASS"
-        and ready["experiment_id"] == TRIAL
-        and ready["sampling"] == SAMPLING,
+        and ready["experiment_id"] == protocol.TRIAL
+        and ready["sampling"] == protocol.SAMPLING,
         "Prepared balance contract",
     )
     names = {
@@ -283,10 +293,10 @@ def prepared(c):
     for name, digest in ready["evidence"].items():
         d.require(d.digest(directory / name) == digest, "Prepared balance evidence drift")
     records, plans = d.read(directory / "records.json"), d.read(directory / "plans.json")
-    source, _, prior_dir, original_records, control = prior_data(c)
+    source, _, prior_dir, original_records, control = protocol.prior_data(c)
     d.require(
         records == original_records
-        and plans == matched_plans(records, control)
+        and plans == protocol.matched_plans(records, control)
         and ready["prior_prepared_data"] == source["prepared_data"]
         and d.read(directory / "references.json") == d.read(prior_dir / "references.json")
         and d.read(directory / "generation_inputs.json")
@@ -325,14 +335,15 @@ def checks(metrics):
     }
 
 
-def main():
+def main(*, protocol=None):
+    protocol = protocol or sys.modules[__name__]
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--config", type=Path, required=True)
     parser.add_argument("--config-sha256", required=True)
     parser.add_argument("--prepare-dir", type=Path, required=True)
     args = parser.parse_args()
     d.require(d.digest(args.config) == args.config_sha256, "Frozen preparation config")
-    prepare(d.read(args.config), args.prepare_dir)
+    protocol.prepare(d.read(args.config), args.prepare_dir)
     print("CPU_DATA_CONTRACT_PASS; no model calls", flush=True)
 
 

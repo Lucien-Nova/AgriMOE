@@ -89,7 +89,7 @@ def preflight(c, path):
     for name, digest in d.read(directory / "chunk_hashes.json").items():
         d.require(d.digest(name) == digest, "Prepared visual chunk changed")
     data.base_inputs(c)
-    for arm, uuid in worker.GPU_UUIDS.items():
+    for arm, uuid in worker.registered_gpus(c).items():
         check_gpu_resource(
             {
                 "gpu_uuid": uuid,
@@ -128,6 +128,7 @@ def worker_command(path, config_sha, arm):
 def run(c, path):
     d.require(os.environ.get("CUDA_VISIBLE_DEVICES", "") == "", "CPU controller required")
     root = worker.validate(c, True)
+    gpus = worker.registered_gpus(c)
     d.require(not root.exists(), "Fresh output only; no automatic retries")
     provenance, directory = preflight(c, path)
     root.mkdir(parents=True)
@@ -155,7 +156,7 @@ def run(c, path):
                     }
                 }
                 env.update(
-                    CUDA_VISIBLE_DEVICES=worker.GPU_UUIDS[arm],
+                    CUDA_VISIBLE_DEVICES=gpus[arm],
                     CUBLAS_WORKSPACE_CONFIG=":4096:8",
                     HF_HUB_OFFLINE="1",
                     TRANSFORMERS_OFFLINE="1",
@@ -180,9 +181,7 @@ def run(c, path):
                 root / "live_processes.json",
                 {
                     "controller_pid": os.getpid(),
-                    "workers": {
-                        a: {"pid": p.pid, "gpu_uuid": worker.GPU_UUIDS[a]} for a, p in procs.items()
-                    },
+                    "workers": {a: {"pid": p.pid, "gpu_uuid": gpus[a]} for a, p in procs.items()},
                     "started_unix": time.time(),
                 },
             )
@@ -231,7 +230,7 @@ def run(c, path):
                         "provenance_sha256": d.digest(root / "provenance.json"),
                         "measurement_seal_sha256": d.digest(seal) if seal.exists() else None,
                         "error_type": error,
-                        "gpu_uuid": worker.GPU_UUIDS[arm],
+                        "gpu_uuid": gpus[arm],
                     },
                 )
             if error is not None:
@@ -314,6 +313,7 @@ def audit(c, path):
 
     d.require(os.environ.get("CUDA_VISIBLE_DEVICES", "") == "", "CPU audit only")
     root = worker.validate(c, True)
+    gpus = worker.registered_gpus(c)
     d.require(
         not (root / "failure.json").exists() and not (root / "audit_summary.json").exists(),
         "No failed scoring or audit overwrite",
@@ -349,7 +349,7 @@ def audit(c, path):
             and receipt["exit_code"] == 0
             and receipt["error_type"] is None
             and 0 <= receipt["elapsed_seconds"] <= c["budget"]["seconds_per_worker"]
-            and receipt["gpu_uuid"] == worker.GPU_UUIDS[arm]
+            and receipt["gpu_uuid"] == gpus[arm]
             and receipt["config_sha256"] == d.digest(path)
             and receipt["provenance_sha256"] == d.digest(root / "provenance.json")
             and receipt["measurement_seal_sha256"] == d.digest(out / "measurement_seal.json"),
@@ -424,7 +424,7 @@ def audit(c, path):
         runtime = d.read(out / "runtime.json")
         strict.require_strict_snapshot(runtime["execution"])
         d.require(
-            runtime["gpu_uuid"] == worker.GPU_UUIDS[arm]
+            runtime["gpu_uuid"] == gpus[arm]
             and 0 <= runtime["peak_reserved_bytes"] <= c["resource"]["allocator_cap_bytes"],
             "Actual device/memory cap",
         )
@@ -459,7 +459,11 @@ def audit(c, path):
         )
         for key, rows in raw.items()
     }
-    if c["schema"] == "agrimoe.lora_balance_run.v1":
+    if c["schema"] == "agrimoe.lora_balance_run.v2":
+        from scripts import agrimoe_lora_balance_v2 as balance
+
+        gates = balance.checks(metrics)
+    elif c["schema"] == "agrimoe.lora_balance_run.v1":
         from scripts import agrimoe_lora_balance_v1 as balance
 
         gates = balance.checks(metrics)

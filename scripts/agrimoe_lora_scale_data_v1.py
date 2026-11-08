@@ -306,6 +306,10 @@ def prepare(c, out):
 
 
 def prepared(c):
+    if c["schema"] == "agrimoe.lora_balance_run.v2":
+        from scripts import agrimoe_lora_balance_v2 as balance
+
+        return balance.prepared(c)
     if c["schema"] == "agrimoe.lora_balance_run.v1":
         from scripts import agrimoe_lora_balance_v1 as balance
 

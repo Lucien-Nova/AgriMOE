@@ -35,7 +35,19 @@ GPU_UUIDS = {
 }
 
 
+def registered_gpus(c):
+    if c["schema"] == "agrimoe.lora_balance_run.v2":
+        from scripts import agrimoe_lora_balance_v2 as balance
+
+        return balance.GPU_UUIDS
+    return GPU_UUIDS
+
+
 def validate(c, ready=False):
+    if c["schema"] == "agrimoe.lora_balance_run.v2":
+        from scripts import agrimoe_lora_balance_v2 as balance
+
+        return balance.validate(c, ready)
     if c["schema"] == "agrimoe.lora_balance_run.v1":
         from scripts import agrimoe_lora_balance_v1 as balance
 
@@ -333,6 +345,7 @@ def worker(c, path, arm):
     from scripts.diagnose_agrimoe_supervision import normalized_uuid
 
     root = validate(c, True)
+    gpus = registered_gpus(c)
     out = root / arm
     d.require(os.environ.get("AGRIMOE_SCALE_WORKER") == str(out), "Controller required")
     fd = int(os.environ.get("AGRIMOE_SCALE_LEASE", "-1"))
@@ -345,7 +358,7 @@ def worker(c, path, arm):
     )
     props = torch.cuda.get_device_properties(0)
     d.require(
-        torch.cuda.device_count() == 1 and normalized_uuid(props.uuid) == GPU_UUIDS[arm],
+        torch.cuda.device_count() == 1 and normalized_uuid(props.uuid) == gpus[arm],
         "Actual bound GPU UUID",
     )
     torch.cuda.set_per_process_memory_fraction(20 * 1024**3 / props.total_memory)
@@ -372,7 +385,7 @@ def worker(c, path, arm):
             {
                 "initial_full": initial_full,
                 "execution": evidence.execution_snapshot(),
-                "gpu_uuid": GPU_UUIDS[arm],
+                "gpu_uuid": gpus[arm],
                 "prepared_data_sha256": c["prepared_data"]["sha256"],
             },
         )
@@ -454,7 +467,7 @@ def worker(c, path, arm):
         evidence.durable_json(
             out / "runtime.json",
             {
-                "gpu_uuid": GPU_UUIDS[arm],
+                "gpu_uuid": gpus[arm],
                 "peak_reserved_bytes": torch.cuda.max_memory_reserved(),
                 "execution": evidence.execution_snapshot(),
             },
