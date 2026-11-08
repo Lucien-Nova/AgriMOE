@@ -1,0 +1,59 @@
+{
+  "approved_by_user": true,
+  "authorization_reference": "User explicitly requests both workers move to GPUs0-4 together after their next complete checkpoints. GPU0/control and GPU1/candidate selected after clean resource inspection. Resume the existing two arms only; preserve effective 2875 updates/91999 exposures per arm, original end-to-end36h deadlines/72GPUh cap,20GiB allocator. Account separately for at most one in-flight effective batch (32 exposures/one optimizer update per arm) discarded at interrupt; no automatic retry, new seed, data, baseline regeneration, Test, next stage, promotion or merge.",
+  "automatic_retries": 0,
+  "checkpoint_updates": {
+    "candidate": 1536,
+    "control": 1024
+  },
+  "controller_plan": "/home/remote/lichen/code/AgriMoE/autoresearch/plans/agrimoe_lora_balance25_migration_20261108_gpu01_v1.json",
+  "execution_enabled": true,
+  "failure_policy": "Before any interruption, abort and resume original supervisor. After a source worker is interrupted, preserve checkpoints/traces and stop owned peers on failure; no restart. Never signal unrelated GPU jobs.",
+  "gpu_uuids": {
+    "candidate": "GPU-abd59f3c-32e3-aeca-8b87-94720edc5d25",
+    "control": "GPU-cda6fe81-63da-c256-362d-226bd355b6e1"
+  },
+  "maximum_tail_exposures_per_arm": 32,
+  "maximum_tail_updates_per_arm": 1,
+  "maximum_wait_seconds": 10800,
+  "migration_id": "agrimoe_lora_balance25_migration_20261108_gpu01_v1",
+  "migration_source_commit": "0c3b201948b94a7e7407468c7911e72db33907b8",
+  "migration_source_tree_sha256": "93e8ce0c82f98d3473c95bff68362b0c8d9e8e0318d361137665c57c15ea7d71",
+  "original_config_sha256": "1b135f1551f490d81348cd22372d0da98f287fc2528c9568d4a6c160ee8de152",
+  "processes": {
+    "candidate": {
+      "command_sha256": "b8affbb454159e505700d4195e9c23b58a8e949fbbecd672ed92a39e99920ae3",
+      "pid": 3327319,
+      "start_ticks": 363593387
+    },
+    "control": {
+      "command_sha256": "2fcf4c4a1f676fa6da92441a5d14f3188b970dbed6586525ce29c0ffa96cfba6",
+      "pid": 3327317,
+      "start_ticks": 363593384
+    },
+    "controller": {
+      "command_sha256": "1cabb15496a8041b217ce5a08bcb4c83345efc6a880dc25487463b312ef31471",
+      "pid": 3323100,
+      "start_ticks": 363589425
+    }
+  },
+  "schema": "agrimoe.lora_checkpoint_migration.v1",
+  "scientific_contract": "Original immutable registration retained byte-for-byte. No additional effective training or baseline generation; same checkpoint selection, sampling, scorer, prompt, seven performance gates and consumed Development.",
+  "source_live_processes": {
+    "controller_pid": 3323100,
+    "started_unix": 1794121847.828242,
+    "workers": {
+      "candidate": {
+        "gpu_uuid": "GPU-fea86bbe-0cbb-b012-7030-805976d5eb9a",
+        "pid": 3327319
+      },
+      "control": {
+        "gpu_uuid": "GPU-6277c062-34f6-99c8-c94b-728ea2a63b82",
+        "pid": 3327317
+      }
+    }
+  },
+  "source_provenance_sha256": "32a2fb16be745edbef66b2dfc4683af5e9d60624d348e818e50d95d38bc4ba65",
+  "source_root": "/home/remote/lichen/code/AgriMoE/.worktrees/lora-dataset-balance25-20261108/outputs/agrimoe_lora_dataset_balance_20261108_gpu56_v2",
+  "source_tree_sha256": "3e616bbeeee03ef858b6435a73a686628fdcc8f948d071ec07bd99de6b4b62b6"
+}
