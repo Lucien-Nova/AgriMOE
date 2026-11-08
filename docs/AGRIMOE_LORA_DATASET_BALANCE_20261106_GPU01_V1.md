@@ -107,3 +107,51 @@ GPU0/control PID3365169，GPU1/candidate PID3365237。源码提交4649455；
 两卡setup现已核实：完整初始模型指纹相同，strict deterministic、CUBLAS=:4096:8、
 math SDPA、关闭flash/mem-efficient/TF32均符合注册。两组均已实际生成至少100条baseline；
 跨卡完整baseline一致性将在各自2283条封存后检查，梯度更新尚待该屏障释放。
+
+## 完成结果（2026-11-07；2026-11-08归档）
+
+两组均完成2875次更新、91999次训练曝光及2283条最终Development生成，实际退出码均为0。
+control用时81263.74秒（22小时34分24秒），candidate用时80975.33秒（22小时29分35秒），
+合计约45.07 GPU小时，未超36小时/worker、72 GPU小时总预约预算。
+两组receipt于北京时间11月7日10:20:03落盘，CPU审计于10:23:16完成，`CPU_AUDIT_PASS`。
+联合/worker/training seals、final checkpoint哈希和实际receipt已复核，不重跑或覆盖审计。
+
+下表为百分数。primary在generation使用Token F1、short使用task correctness；
+总体宏按dataset×task聚合，数据集primary及Token F1按各自样本聚合。
+
+|指标|共同训练前baseline|control 13:87|candidate 50:50|
+|---|---:|---:|---:|
+|总体宏primary|57.06|64.27|64.43|
+|总体micro primary|56.71|64.04|64.15|
+|CDDM primary / Token F1|69.88|68.68|73.06|
+|Plant primary|43.88|59.54|55.48|
+|Plant Token F1|46.78|61.44|57.46|
+|Plant短答案准确率|60.47|68.85|65.71|
+
+candidate相对control总体宏+0.17pp、micro+0.11pp、CDDM+4.39pp，
+但Plant primary-4.05pp、短答案-3.14pp。CDDM六个任务均提升，Plant六个任务均下降；
+Plant task0/task5分别-6.59/-5.33pp，超过新注册5pp任务保护阈值。
+相对原始baseline，candidate的12个任务均提升；这不抵消相对强control的Plant退化。
+
+新注册7项检查4项通过：总体macro/micro不低于control，以及两项baseline门槛。
+失败3项为对照数据集下降≤2pp、短答案下降≤2pp和任务下降≤5pp。
+决定`rejected`、`registered_checks_pass=false`，保留取舍结果，不晋级或自动合并。
+本轮说明1:1采样可恢复并改善CDDM，但未保留足够Plant收益；0.17pp总体差异
+只来自一个seed和已消费Dev，不能据此宣称稳定优于control。
+
+|总训练loss（每update内micro loss均值）|control 13:87|candidate 50:50|
+|---|---:|---:|
+|最初100步平均|1.086683|0.871058|
+|最后100步平均|0.671832|0.633786|
+|单步最低|0.290759（1136步）|0.368507（2848步）|
+|最后一步|0.759902|0.657561|
+
+两组数据集权重不同，不能只用训练loss比较生成质量或推断后续收敛下限。
+本轮control与PR39 control的完整指标、训练reports哈希、最终LoRA指纹、
+完整最终模型指纹及预测文件哈希全部一致，支持配比对照的实现正确性；不是新seed确认。
+
+实际全轮5750次更新、183998次backward/training LM forward、9132次生成、
+193130次Stage2 forward、223588次generation LM forward，均在注册范围内。
+结果及源产物哈希见
+`experiment_results/agrimoe_lora_dataset_balance_20261106_gpu01_v1_result.json`。
+只追加聚合结果与文档，不改模型代码、配置、冻结计划或历史结果；未启动后续训练。

@@ -1,0 +1,388 @@
+{
+  "actual_budget": {
+    "backward_calls": 183998,
+    "generation_lm_forwards": 223588,
+    "generation_requests": 9132,
+    "optimizer_updates": 5750,
+    "stage2_forwards": 193130,
+    "training_lm_forwards": 183998
+  },
+  "all_12_tasks_improved_vs_baseline": true,
+  "artifacts": {
+    "audit_summary.json": "61a7d12b77e5b81fc068ff3eb2fc2d90e214d6d457c8e6f67cd5d805cfc947d7",
+    "baseline_barrier.json": "0632094c3edeb794f0176923642b491350227640ead3c834424a387f4f4cab0b",
+    "candidate/completion_receipt.json": "72acaf34fe131cc2adcdd07de6ee669c101f019f030e1c2854011beb3c43f194",
+    "candidate/final.pt": "018711c66307164c86674c435f1f0b2fa34761c9d49e06f1b0fd05b595d47b64",
+    "candidate/measurement_seal.json": "fd229425700f266e022a333602def6b00306a50655635c7f61e5def85cf1d556",
+    "candidate/reports.jsonl": "f7884d0e99a175396fb0c8a02811c225415b38d1cfce1c8940e12a39e5967344",
+    "candidate/training_runtime.json": "11ac83f1b347c6ba2a1c62b6f32fc2ec2b055b78ab435b0f07086623203d0ffb",
+    "candidate/training_seal.json": "7a21281fc2cd8fafc971b2dc248a4feb72c4be995ce19cdbf0b815c1189a59f6",
+    "control/completion_receipt.json": "bec2ecefcc210390a955b02e95a6979f300155ee3ad310258ceee911e05d8d4f",
+    "control/final.pt": "db7ae6bd1da101ee4b86ef88f5347e5aaae12ea9ea12309234cdcc5b4ad7ed3e",
+    "control/measurement_seal.json": "0a064a2facb521f762cc70a1d46bcfba6135ddf8bcbd15634f504deb1eb7ff7e",
+    "control/reports.jsonl": "9026965c57cbd3332e8258f720cf0445d78f5bc546503c3f238595ba67e2255b",
+    "control/training_runtime.json": "771d6b493d5c956714988aa28d4d969ad9ae06f35681e58c6cfc63b29fba069f",
+    "control/training_seal.json": "a706d1da51f720c2da18d0328c49f6c1e528a1da170a1103827fd3272d1992be",
+    "measurement_seal.json": "ccec3dd7de19a1eb1e02bde44c3a2da7846437b3dfa9858be2059d41b5332d4f",
+    "provenance.json": "ff8501a814d18344989981a34d7b280fab6eccbae2f9e4ad9b599deed6887e23",
+    "registration.json": "1787b474035a35603a2f4ad6f406ea1a08a94a4c72df7e2ee74f8e6da00a2fe3"
+  },
+  "audited_at": "2026-11-07T10:23:16.092564+08:00",
+  "automatic_next_stage": false,
+  "candidate_vs_control_pp": {
+    "cddm_primary": 4.387486352513214,
+    "overall_macro_primary": 0.16759769217461473,
+    "overall_micro_primary": 0.11014865362225512,
+    "plant_primary": -4.052584491538691,
+    "plant_short_accuracy": -3.141361256544495
+  },
+  "checks": {
+    "baseline": {
+      "cddm_drop_at_most_02": true,
+      "plant_primary_gain_ge_02": true
+    },
+    "control": {
+      "datasets_drop_at_most_02": false,
+      "overall_macro_not_lower": true,
+      "overall_micro_not_lower": true,
+      "plant_short_drop_at_most_02": false
+    },
+    "task_safety": {
+      "no_task_drop_over_05_vs_baseline_and_control": false
+    }
+  },
+  "claim_sota": false,
+  "config_sha256": "1787b474035a35603a2f4ad6f406ea1a08a94a4c72df7e2ee74f8e6da00a2fe3",
+  "experiment_id": "agrimoe_lora_dataset_balance_20261106_gpu01_v1",
+  "independent_confirmation": false,
+  "interpretation": "Balanced50:50 improves CDDM but lowers all six Plant tasks versus13:87; overall macro gains only0.1676pp. All12tasks improve versus the original baseline. Four of seven new gates pass; dataset/short/task protections fail. No promotion or automatic next stage.",
+  "limitation": "One seed, consumed Dev; CPU target/bank audit, not independent GPU replay. Token/FLOPs not matched.",
+  "limitations": [
+    "Single seed20261052; consumed Development, not independent confirmation.",
+    "Matched updates/exposures, not matched tokens/FLOPs.",
+    "Source task proportions preserved to rounding; temporal positions and repetition counts change.",
+    "No new perceptual near-duplicate audit.",
+    "Small overall gain does not establish a stable advantage."
+  ],
+  "measurement_seal_sha256": "ccec3dd7de19a1eb1e02bde44c3a2da7846437b3dfa9858be2059d41b5332d4f",
+  "metrics": {
+    "baseline": {
+      "by_dataset": {
+        "cddm": {
+          "macro_task": {
+            "exact_match": 0.3889170005681936,
+            "parse_failure": 0.0,
+            "rouge_l": 0.6867949234253712,
+            "task_correct": 0.3889170005681936,
+            "token_f1": 0.7010089692886026
+          },
+          "micro": {
+            "exact_match": 0.38632326820603907,
+            "parse_failure": 0.0,
+            "rouge_l": 0.6844488200852039,
+            "task_correct": 0.38632326820603907,
+            "token_f1": 0.6988259712231234
+          },
+          "sample_count": 1126
+        },
+        "plantexpertvqa": {
+          "macro_task": {
+            "exact_match": 0.23654075857599324,
+            "parse_failure": 0.0,
+            "rouge_l": 0.4289794398281967,
+            "task_correct": 0.23654075857599324,
+            "token_f1": 0.4693862636932453
+          },
+          "micro": {
+            "exact_match": 0.23422644770959378,
+            "parse_failure": 0.0,
+            "rouge_l": 0.4272592833856103,
+            "task_correct": 0.23422644770959378,
+            "token_f1": 0.4677931250074657
+          },
+          "sample_count": 1157
+        }
+      },
+      "overall": {
+        "macro_task": {
+          "exact_match": 0.31272887957209344,
+          "parse_failure": 0.0,
+          "rouge_l": 0.5578871816267837,
+          "task_correct": 0.31272887957209344,
+          "token_f1": 0.5851976164909239
+        },
+        "micro": {
+          "exact_match": 0.30924222514235655,
+          "parse_failure": 0.0,
+          "rouge_l": 0.5541079116483095,
+          "task_correct": 0.30924222514235655,
+          "token_f1": 0.5817409939688457
+        },
+        "sample_count": 2283
+      },
+      "primary": {
+        "answer_mode": {
+          "generation": 0.5595088405009966,
+          "short": 0.6047120418848168
+        },
+        "dataset": {
+          "cddm": 0.6988259712231234,
+          "plantexpertvqa": 0.43884897337524426
+        },
+        "dataset_task": {
+          "cddm::0": 0.6246401884629442,
+          "cddm::1": 0.951941031941032,
+          "cddm::2": 0.7994723842037095,
+          "cddm::3": 0.8290197701718299,
+          "cddm::4": 0.18538731495943464,
+          "cddm::5": 0.8155931259926656,
+          "plantexpertvqa::0": 0.31358101954317685,
+          "plantexpertvqa::1": 0.4583333333333333,
+          "plantexpertvqa::2": 0.7526315789473684,
+          "plantexpertvqa::3": 0.2955222032029479,
+          "plantexpertvqa::4": 0.47845777156017083,
+          "plantexpertvqa::5": 0.34262849967072917
+        },
+        "definition": "generation=token_f1; all structured/short modes=task_correct",
+        "macro_answer_mode": 0.5821104411929067,
+        "macro_dataset_task": 0.5706006851657786,
+        "micro": 0.5670724072678031
+      }
+    },
+    "candidate": {
+      "by_dataset": {
+        "cddm": {
+          "macro_task": {
+            "exact_match": 0.4642212610009488,
+            "parse_failure": 0.0,
+            "rouge_l": 0.7151722063650761,
+            "task_correct": 0.4642212610009488,
+            "token_f1": 0.7326254929193157
+          },
+          "micro": {
+            "exact_match": 0.46181172291296624,
+            "parse_failure": 0.0,
+            "rouge_l": 0.7129655504255575,
+            "task_correct": 0.46181172291296624,
+            "token_f1": 0.7306265236690507
+          },
+          "sample_count": 1126
+        },
+        "plantexpertvqa": {
+          "macro_task": {
+            "exact_match": 0.2626428257691943,
+            "parse_failure": 0.0,
+            "rouge_l": 0.543877839003626,
+            "task_correct": 0.2626428257691943,
+            "token_f1": 0.5759741751890506
+          },
+          "micro": {
+            "exact_match": 0.2601555747623163,
+            "parse_failure": 0.0,
+            "rouge_l": 0.5423474976737378,
+            "task_correct": 0.2601555747623163,
+            "token_f1": 0.5745716154428915
+          },
+          "sample_count": 1157
+        }
+      },
+      "overall": {
+        "macro_task": {
+          "exact_match": 0.3634320433850715,
+          "parse_failure": 0.0,
+          "rouge_l": 0.6295250226843511,
+          "task_correct": 0.3634320433850715,
+          "token_f1": 0.6542998340541831
+        },
+        "micro": {
+          "exact_match": 0.35961454226894435,
+          "parse_failure": 0.0,
+          "rouge_l": 0.6264981448040704,
+          "task_correct": 0.35961454226894435,
+          "token_f1": 0.6515395640467702
+        },
+        "sample_count": 2283
+      },
+      "primary": {
+        "answer_mode": {
+          "generation": 0.6384211604974337,
+          "short": 0.6570680628272252
+        },
+        "dataset": {
+          "cddm": 0.7306265236690507,
+          "plantexpertvqa": 0.5548428353105189
+        },
+        "dataset_task": {
+          "cddm::0": 0.6746117735172884,
+          "cddm::1": 0.9675020475020476,
+          "cddm::2": 0.8246346864039208,
+          "cddm::3": 0.8639111623712941,
+          "cddm::4": 0.2320193909360838,
+          "cddm::5": 0.8330738967852596,
+          "plantexpertvqa::0": 0.3896775250032036,
+          "plantexpertvqa::1": 0.5052083333333334,
+          "plantexpertvqa::2": 0.8105263157894737,
+          "plantexpertvqa::3": 0.4206035171917585,
+          "plantexpertvqa::4": 0.6586721521442704,
+          "plantexpertvqa::5": 0.5515667255044776
+        },
+        "definition": "generation=token_f1; all structured/short modes=task_correct",
+        "macro_answer_mode": 0.6477446116623294,
+        "macro_dataset_task": 0.6443339605402011,
+        "micro": 0.6415412291308021
+      }
+    },
+    "control": {
+      "by_dataset": {
+        "cddm": {
+          "macro_task": {
+            "exact_match": 0.3780380242371603,
+            "parse_failure": 0.0,
+            "rouge_l": 0.6749510849440071,
+            "task_correct": 0.3780380242371603,
+            "token_f1": 0.6888065763215199
+          },
+          "micro": {
+            "exact_match": 0.3756660746003552,
+            "parse_failure": 0.0,
+            "rouge_l": 0.6727569604242954,
+            "task_correct": 0.3756660746003552,
+            "token_f1": 0.6867516601439185
+          },
+          "sample_count": 1126
+        },
+        "plantexpertvqa": {
+          "macro_task": {
+            "exact_match": 0.2748188949316041,
+            "parse_failure": 0.0,
+            "rouge_l": 0.5869328583632866,
+            "task_correct": 0.2748188949316041,
+            "token_f1": 0.6157249162087097
+          },
+          "micro": {
+            "exact_match": 0.2722558340535869,
+            "parse_failure": 0.0,
+            "rouge_l": 0.5855097070584151,
+            "task_correct": 0.2722558340535869,
+            "token_f1": 0.6144087253066419
+          },
+          "sample_count": 1157
+        }
+      },
+      "overall": {
+        "macro_task": {
+          "exact_match": 0.32642845958438227,
+          "parse_failure": 0.0,
+          "rouge_l": 0.6309419716536468,
+          "task_correct": 0.32642845958438227,
+          "token_f1": 0.6522657462651149
+        },
+        "micro": {
+          "exact_match": 0.3232588699080158,
+          "parse_failure": 0.0,
+          "rouge_l": 0.628540984890207,
+          "task_correct": 0.3232588699080158,
+          "token_f1": 0.6500890339473662
+        },
+        "sample_count": 2283
+      },
+      "primary": {
+        "answer_mode": {
+          "generation": 0.6307858665667676,
+          "short": 0.6884816753926701
+        },
+        "dataset": {
+          "cddm": 0.6867516601439185,
+          "plantexpertvqa": 0.5953686802259058
+        },
+        "dataset_task": {
+          "cddm::0": 0.6132435214169575,
+          "cddm::1": 0.9503849303849305,
+          "cddm::2": 0.7769407907155655,
+          "cddm::3": 0.8316882094721467,
+          "cddm::4": 0.18445675407245857,
+          "cddm::5": 0.7761252518670604,
+          "plantexpertvqa::0": 0.4555947695214225,
+          "plantexpertvqa::1": 0.5416666666666666,
+          "plantexpertvqa::2": 0.8368421052631579,
+          "plantexpertvqa::3": 0.45509443984366327,
+          "plantexpertvqa::4": 0.6849967652446939,
+          "plantexpertvqa::5": 0.6048615989527346
+        },
+        "definition": "generation=token_f1; all structured/short modes=task_correct",
+        "macro_answer_mode": 0.6596337709797189,
+        "macro_dataset_task": 0.6426579836184549,
+        "micro": 0.6404397425945796
+      }
+    }
+  },
+  "outcome": "rejected",
+  "previous_control_replication": {
+    "final_model_fingerprint_equal": true,
+    "final_predictions_sha256_equal": true,
+    "metrics_equal": true,
+    "reports_sha256_equal": true,
+    "trained_lora_fingerprint_equal": true
+  },
+  "promote": false,
+  "registered_checks_pass": false,
+  "status": "CPU_AUDIT_PASS",
+  "task_delta_vs_control_pp": {
+    "cddm::0": 6.136825210033092,
+    "cddm::1": 1.7117117117117053,
+    "cddm::2": 4.769389568835525,
+    "cddm::3": 3.222295289914734,
+    "cddm::4": 4.756263686362525,
+    "cddm::5": 5.694864491819917,
+    "plantexpertvqa::0": -6.591724451821896,
+    "plantexpertvqa::1": -3.645833333333326,
+    "plantexpertvqa::2": -2.6315789473684292,
+    "plantexpertvqa::3": -3.4490922651904787,
+    "plantexpertvqa::4": -2.6324613100423444,
+    "plantexpertvqa::5": -5.329487344825701
+  },
+  "workers": {
+    "candidate": {
+      "completed_updates": 2875,
+      "completion_receipt": {
+        "config_sha256": "1787b474035a35603a2f4ad6f406ea1a08a94a4c72df7e2ee74f8e6da00a2fe3",
+        "elapsed_seconds": 80975.3325893092,
+        "error_type": null,
+        "exit_code": 0,
+        "gpu_uuid": "GPU-abd59f3c-32e3-aeca-8b87-94720edc5d25",
+        "launcher_succeeded": true,
+        "measurement_seal_sha256": "fd229425700f266e022a333602def6b00306a50655635c7f61e5def85cf1d556",
+        "provenance_sha256": "ff8501a814d18344989981a34d7b280fab6eccbae2f9e4ad9b599deed6887e23"
+      },
+      "final_dev_rows": 2283,
+      "loss_last_update_mean": 0.6575613604528049,
+      "loss_mean_first_100_updates": 0.8710579315112329,
+      "loss_mean_last_100_updates": 0.6337860162971168,
+      "loss_min_update_mean": 0.36850666348288996,
+      "loss_min_update_step": 2848,
+      "peak_reserved_bytes": 11727273984,
+      "training_exposures": 91999
+    },
+    "control": {
+      "completed_updates": 2875,
+      "completion_receipt": {
+        "config_sha256": "1787b474035a35603a2f4ad6f406ea1a08a94a4c72df7e2ee74f8e6da00a2fe3",
+        "elapsed_seconds": 81263.74080561986,
+        "error_type": null,
+        "exit_code": 0,
+        "gpu_uuid": "GPU-cda6fe81-63da-c256-362d-226bd355b6e1",
+        "launcher_succeeded": true,
+        "measurement_seal_sha256": "0a064a2facb521f762cc70a1d46bcfba6135ddf8bcbd15634f504deb1eb7ff7e",
+        "provenance_sha256": "ff8501a814d18344989981a34d7b280fab6eccbae2f9e4ad9b599deed6887e23"
+      },
+      "final_dev_rows": 2283,
+      "loss_last_update_mean": 0.7599019783346223,
+      "loss_mean_first_100_updates": 1.0866834884607488,
+      "loss_mean_last_100_updates": 0.671831590247572,
+      "loss_min_update_mean": 0.2907589105743682,
+      "loss_min_update_step": 1136,
+      "peak_reserved_bytes": 11905531904,
+      "training_exposures": 91999
+    }
+  }
+}
