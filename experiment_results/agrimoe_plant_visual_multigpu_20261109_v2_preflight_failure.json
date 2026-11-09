@@ -1,0 +1,17 @@
+{
+  "actual_gpu_seconds": 0,
+  "config_sha256": "9da901474bc89a29d7c70df4ad2b2c2c0e69b72ce1eb1261ca25c7c0f5501ea4",
+  "controller_exit_code": null,
+  "controller_log_sha256": "0470c00cd6799fe761acb786bd258630628876620cd9d180f1dc71205be8fd22",
+  "controller_pid": 547317,
+  "exit_code_note": "Detached initial controller no longer exists; return code was not retained. Traceback records resource preflight rejection.",
+  "gpu_workers_started": 0,
+  "model_forwards": 0,
+  "observed_at": "2026-11-09T16:14:02.164369+08:00",
+  "optimizer_updates": 0,
+  "reason": "GPU1 acquired a compute application during CPU input verification; check_gpu_resource refused before any worker launch.",
+  "same_registration_retry": false,
+  "source_commit": "4eb3c21c9e5d6e8d703bb101de9120a75a6f364f",
+  "status": "CPU_RESOURCE_PREFLIGHT_REJECTED",
+  "valid_performance_metrics": false
+}

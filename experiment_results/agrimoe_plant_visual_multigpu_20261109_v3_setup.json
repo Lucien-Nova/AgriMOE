@@ -1,0 +1,46 @@
+{
+  "config_sha256": "f9d89d7d69779fb54beb7ac3be9d3d5396011bc33f64b5fd8663ae96140f2042",
+  "current_entry_tests": 32,
+  "experiment_id": "agrimoe_plant_visual_multigpu_20261109_v3",
+  "full_ci": "NOT_RUN",
+  "model_forwards": 0,
+  "preflight": {
+    "cuda_initialized": false,
+    "execution_enabled": true,
+    "rows": 1157,
+    "shards": {
+      "0": 386,
+      "1": 386,
+      "2": 192,
+      "3": 193
+    },
+    "source_sha256": "ccc4b2fc068d0fb23c5fa20083dd2f1736a37fb7aed0b8f28c2c0054d0181bdd",
+    "status": "CPU_PREFLIGHT_PASS",
+    "task_counts": {
+      "0": 194,
+      "1": 192,
+      "2": 190,
+      "3": 196,
+      "4": 192,
+      "5": 193
+    }
+  },
+  "prior_attempt_gpu_seconds": 0,
+  "prior_entry_tests": 32,
+  "registered_budget": {
+    "automatic_next_stage": false,
+    "automatic_retries": 0,
+    "backward_calls": 0,
+    "controller_seconds": 7200,
+    "generation_lm_forwards_max": 333216,
+    "generation_requests": 3471,
+    "optimizer_updates": 0,
+    "seconds_per_worker": 7200,
+    "stage2_forwards": 6942,
+    "teacher_lm_forwards": 3471,
+    "total_gpu_seconds": 28800
+  },
+  "related_cpu_tests": 105,
+  "ruff": "PASS",
+  "status": "CPU_SETUP_PASS_REGISTERED_FOR_LAUNCH"
+}
