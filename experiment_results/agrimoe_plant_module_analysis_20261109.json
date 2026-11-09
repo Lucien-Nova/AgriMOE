@@ -1,0 +1,279 @@
+{
+  "analysis_script_sha256": "2cae6e17c073f18123af2a75be8ca7643f28d827ecc4d4c70c32f045c06c21d8",
+  "limitations": [
+    "Posthoc associations on consumed Development; not module causality or independent confirmation.",
+    "Exact lexical answer frequencies are not botanical semantic classes; aliases and annotation granularity remain unresolved.",
+    "No Train generation score, visual-condition forward, representation probe or factual manual review was performed.",
+    "Module elements include inactive parameters; trainability does not establish nonzero gradients or usefulness."
+  ],
+  "measurement_seal_sha256": "25a22fb226252a4ef90e297b77e9123d00160a25a0c6771fbc905e0c235e7f8c",
+  "model_forwards": 0,
+  "optimizer_audit_sha256": "45560f0a03ae20bec26aebcaf1bb07a67ab8b53ac5a6b69ff07a8e11f3526ca9",
+  "optimizer_updates": 0,
+  "parameter_groups": {
+    "cached_visual_prefix_residual": {
+      "elements": 524288,
+      "role": "residual",
+      "tensors": 1
+    },
+    "lora": {
+      "elements": 3686400,
+      "role": "lora",
+      "tensors": 144
+    },
+    "moe": {
+      "elements": 3764976,
+      "role": "moe",
+      "tensors": 408
+    },
+    "stage2_model.query_model.concept_bank": {
+      "elements": 18816,
+      "role": "bridge",
+      "tensors": 4
+    },
+    "stage2_model.query_model.concept_head": {
+      "elements": 18576,
+      "role": "bridge",
+      "tensors": 2
+    },
+    "stage2_model.query_model.dynamic_generator": {
+      "elements": 51587,
+      "role": "bridge",
+      "tensors": 12
+    },
+    "stage2_model.query_model.output_projector": {
+      "elements": 33280,
+      "role": "bridge",
+      "tensors": 4
+    },
+    "stage2_model.query_model.query_former": {
+      "elements": 532992,
+      "role": "bridge",
+      "tensors": 43
+    },
+    "stage2_model.query_model.task_encoder": {
+      "elements": 296320,
+      "role": "bridge",
+      "tensors": 8
+    },
+    "stage2_model.query_model.task_head": {
+      "elements": 774,
+      "role": "bridge",
+      "tensors": 2
+    },
+    "stage2_model.query_model.text_projection": {
+      "elements": 262272,
+      "role": "bridge",
+      "tensors": 2
+    },
+    "stage2_model.query_model.visual_projector": {
+      "elements": 50816,
+      "role": "bridge",
+      "tensors": 10
+    },
+    "visual_to_language": {
+      "elements": 526848,
+      "role": "bridge",
+      "tensors": 4
+    }
+  },
+  "parent_bank_sha256": "1c43d3dddaf6361e0c691ad176ec01e4c43fbf95beb06d3048fb5cf7309240ae",
+  "records_sha256": "c02ba4e1970f0db1ecb840ad9b6cfb23ec93953606e7bdb460b8d735bd122a72",
+  "references_sha256": "c6ef77ffe313cb12cff61e779b4cd369c6574bd9a05990de3b8ce28d9bdef159",
+  "routing": {
+    "all_semantic_scales_zero": true,
+    "controller_type": "agrimoe.models.moe.qwen_revision2.QwenRevision2MoEController",
+    "layers": 12,
+    "note": "Token routing may remain active; zero explicit semantic scales do not mean the entire MoE is inactive.",
+    "visual_condition_enabled": false
+  },
+  "source_audit_sha256": "8a3d94fc1666943bc2019e2fb1843b725fda34e785eda3b5664d8a307ffce6c1",
+  "species": {
+    "arms": {
+      "baseline": {
+        "by_reference_word_count": {
+          "multiple_words": {
+            "count": 46,
+            "exact_correct": 8
+          },
+          "one_word": {
+            "count": 146,
+            "exact_correct": 80
+          }
+        },
+        "by_train_answer_frequency": {
+          "frequency_1_to_5": {
+            "count": 11,
+            "exact_correct": 0
+          },
+          "frequency_6_to_20": {
+            "count": 25,
+            "exact_correct": 0
+          },
+          "frequency_over_20": {
+            "count": 151,
+            "exact_correct": 88
+          },
+          "unseen": {
+            "count": 5,
+            "exact_correct": 0
+          }
+        },
+        "count": 192,
+        "distinct_answers": 27,
+        "exact_correct": 88,
+        "frequency_length_intersections": {
+          "seen_1_to_20_multiple_words": {
+            "count": 27,
+            "exact_correct": 0
+          },
+          "seen_1_to_20_one_word": {
+            "count": 9,
+            "exact_correct": 0
+          },
+          "seen_over_20_multiple_words": {
+            "count": 14,
+            "exact_correct": 8
+          },
+          "seen_over_20_one_word": {
+            "count": 137,
+            "exact_correct": 80
+          }
+        },
+        "top1_share": 0.18229166666666666,
+        "top5_share": 0.6145833333333334,
+        "wrong_prediction_more_frequent_in_train": 48,
+        "wrong_prediction_proper_token_prefix_of_reference": 1,
+        "wrong_prediction_seen_in_train": 87
+      },
+      "candidate": {
+        "by_reference_word_count": {
+          "multiple_words": {
+            "count": 46,
+            "exact_correct": 2
+          },
+          "one_word": {
+            "count": 146,
+            "exact_correct": 101
+          }
+        },
+        "by_train_answer_frequency": {
+          "frequency_1_to_5": {
+            "count": 11,
+            "exact_correct": 0
+          },
+          "frequency_6_to_20": {
+            "count": 25,
+            "exact_correct": 4
+          },
+          "frequency_over_20": {
+            "count": 151,
+            "exact_correct": 99
+          },
+          "unseen": {
+            "count": 5,
+            "exact_correct": 0
+          }
+        },
+        "count": 192,
+        "distinct_answers": 23,
+        "exact_correct": 103,
+        "frequency_length_intersections": {
+          "seen_1_to_20_multiple_words": {
+            "count": 27,
+            "exact_correct": 0
+          },
+          "seen_1_to_20_one_word": {
+            "count": 9,
+            "exact_correct": 4
+          },
+          "seen_over_20_multiple_words": {
+            "count": 14,
+            "exact_correct": 2
+          },
+          "seen_over_20_one_word": {
+            "count": 137,
+            "exact_correct": 97
+          }
+        },
+        "top1_share": 0.16145833333333334,
+        "top5_share": 0.5260416666666666,
+        "wrong_prediction_more_frequent_in_train": 64,
+        "wrong_prediction_proper_token_prefix_of_reference": 1,
+        "wrong_prediction_seen_in_train": 87
+      },
+      "control": {
+        "by_reference_word_count": {
+          "multiple_words": {
+            "count": 46,
+            "exact_correct": 0
+          },
+          "one_word": {
+            "count": 146,
+            "exact_correct": 104
+          }
+        },
+        "by_train_answer_frequency": {
+          "frequency_1_to_5": {
+            "count": 11,
+            "exact_correct": 0
+          },
+          "frequency_6_to_20": {
+            "count": 25,
+            "exact_correct": 3
+          },
+          "frequency_over_20": {
+            "count": 151,
+            "exact_correct": 101
+          },
+          "unseen": {
+            "count": 5,
+            "exact_correct": 0
+          }
+        },
+        "count": 192,
+        "distinct_answers": 24,
+        "exact_correct": 104,
+        "frequency_length_intersections": {
+          "seen_1_to_20_multiple_words": {
+            "count": 27,
+            "exact_correct": 0
+          },
+          "seen_1_to_20_one_word": {
+            "count": 9,
+            "exact_correct": 3
+          },
+          "seen_over_20_multiple_words": {
+            "count": 14,
+            "exact_correct": 0
+          },
+          "seen_over_20_one_word": {
+            "count": 137,
+            "exact_correct": 101
+          }
+        },
+        "top1_share": 0.28125,
+        "top5_share": 0.671875,
+        "wrong_prediction_more_frequent_in_train": 66,
+        "wrong_prediction_proper_token_prefix_of_reference": 0,
+        "wrong_prediction_seen_in_train": 83
+      }
+    },
+    "development_references": {
+      "count": 192,
+      "distinct_answers": 46,
+      "top1_share": 0.14583333333333334,
+      "top5_share": 0.4322916666666667
+    },
+    "train": {
+      "count": 2000,
+      "distinct_answers": 138,
+      "multiword_distinct_answers": 109,
+      "multiword_rows": 359,
+      "top1_share": 0.137,
+      "top5_share": 0.469
+    }
+  },
+  "status": "CPU_POSTHOC_MODULE_ANALYSIS_COMPLETE",
+  "test_native_access": false
+}
