@@ -107,3 +107,24 @@ prepared数据冻结后已重建验证；尚未启动GPU，不预填训练/审�
 math SDPA及关闭flash/mem-efficient/TF32；两组完整初始模型指纹相同，
 均为 `4e6c03eab79a49e8704af441269cbb4a66e5c1f0a9a7622f412d23d7669fe371`。
 当前进入fresh baseline阶段；完整baseline一致性需2283条封存后验证，尚未释放梯度更新。
+
+## 完成结果（2026-11-09）
+
+实际联合CPU审计于 2026-11-09T12:27:56.497497+08:00 完成，状态CPU_AUDIT_PASS，7/7预注册门槛通过。两组均完成2875次有效更新、91999次训练曝光与2283条最终Development生成，实际退出码均为0。
+
+| 指标 | 原始基线 | 对照13:87 | 候选25:75 |
+|---|---:|---:|---:|
+| 总体宏主指标 | 57.06% | 64.27% | 64.36% |
+| 总体微主指标 | 56.71% | 64.04% | 64.12% |
+| CDDM Token F1 | 69.88% | 68.68% | 70.15% |
+| Plant主指标 | 43.88% | 59.54% | 58.24% |
+| Plant Token F1 | 46.78% | 61.44% | 60.18% |
+| Plant短答案正确率 | 60.47% | 68.85% | 68.06% |
+
+候选相对对照：宏主指标+0.0978pp、微主指标+0.0746pp、CDDM+1.4787pp、Plant主指标−1.2920pp、Plant短答案正确率−0.7853pp。CDDM有所改善，Plant仍有小幅退化；总体提升很小，不作为稳定优势或SOTA证明。所有任务相对基线/对照的退化均在预注册5pp范围内。最后100步平均loss：control0.67183159，candidate0.67337819；候选最低单步均值0.48623338（update2695）。
+
+根据用户要求，GPU5/control与GPU6/candidate分别在update1024/1536有意中断，01:46在GPU0/1恢复；迁移实现与证据见PR42。原工作区的中断/失败receipt完整保留；完成结果来自迁移工作区的联合seal与audit，不将原中断运行记作成功退出。两个恢复bank/AdamW/RNG均精确匹配；两臂合计额外在途计算上界3次micro，丢弃已完成optimizer更新为0。保守receipt累计40.20GPU小时，包含迁移等待。
+
+重复control的完整metrics、reports哈希、最终预测哈希、LoRA指纹与完整最终模型指纹均与PR40精确一致；这是执行一致性证据，不是新seed确认。
+
+聚合结果：`experiment_results/agrimoe_lora_dataset_balance_20261108_gpu56_v2_result.json`。规范运行目录：`/home/remote/lichen/code/AgriMoE/.worktrees/lora-checkpoint-migration-20261108/outputs/agrimoe_lora_dataset_balance_20261108_gpu56_v2`。一个seed、已消费Development、未匹配token/FLOPs、未新增近重复审计；完整CI未核验。不读取新Test/Native，不自动追加训练、晋级正式模型或合并。结论为通过本轮开发筛选，保留供后续验证。
