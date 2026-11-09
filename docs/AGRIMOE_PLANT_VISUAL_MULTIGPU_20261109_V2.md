@@ -4,7 +4,7 @@
 
 注册：`configs/development/agrimoe_plant_visual_multigpu_20261109_v2.json`。
 入口：`scripts/agrimoe_plant_visual_probe_v1.py`。
-当前`execution_enabled=false`、`approved_by_user=false`。选用更多空卡已获授权，但本次新增的**10 GPU小时精确预约预算**尚待确认。控制仓库`program.md`第5节要求本轮明确批准精确预算和停止条件，当前仅做实现与CPU检查。
+用户于2026-11-09明确回复“可以，你直接挂上就行，不需要经过我的同意”，本次五卡、20GiB/卡、每worker/controller最多7200秒、总计10 GPU小时预算已批准。当前`execution_enabled=true`、`approved_by_user=true`；授权写入新注册和控制计划，在本轮约定范围内不重复确认。
 
 ## 固定数据、模型和并行分组
 
@@ -58,7 +58,7 @@ CPU预检命令（本worktree根）：
 CUDA_VISIBLE_DEVICES='' HF_HUB_OFFLINE=1 TRANSFORMERS_OFFLINE=1 OMP_NUM_THREADS=1 /home/remote/anaconda3/envs/GFM/bin/python -m scripts.agrimoe_plant_visual_probe_v1 --mode preflight --config configs/development/agrimoe_plant_visual_multigpu_20261109_v2.json
 ```
 
-预算确认后才提交启用注册、匹配控制计划及approved_run_plans，记录两个仓库commit和config/plan/source SHA，再使用同入口的`--mode run`。当前关闭状态会在资产/GPU访问前拒绝；旧v1注册不能传入当前v2入口，复现v1代码需checkout其commit `f4aa556`。
+启用注册、匹配控制计划及approved_run_plans提交后，运行时记录两个仓库commit和config/plan/source SHA，再使用同入口的`--mode run`。关闭状态拒绝分支继续由合成CPU测试覆盖；旧v1注册不能传入当前v2入口，复现v1代码需checkout其commit `f4aa556`。
 
 诊断不设模型晋级门槛，也不自动启动训练。正确图相对错/零图有优势支持利用视觉，但不能证明编码器充分；差异弱也不能唯一定位Query压缩或LM对齐，需另注册表示诊断。已消费Dev不是独立确认或SOTA证据。
 

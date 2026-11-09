@@ -1,6 +1,6 @@
 {
-  "approved_by_user": false,
-  "authorization_reference": null,
+  "approved_by_user": true,
+  "authorization_reference": "2026-11-09 user explicitly approves the proposed five-GPU Plant zero-update diagnostic (GPUs1/2/3/4/6,20GiB each,7200s per worker/controller,36000GPU-seconds total,1157Plant Development rows,correct/zero/wrong visual,zero updates/retries/automatic next stage) and requests direct launch without repeated permission within this agreed scope.",
   "balance_registration": {
     "path": "/home/remote/lichen/code/AgriMoE/.worktrees/lora-checkpoint-migration-20261108/configs/development/agrimoe_lora_dataset_balance_20261108_gpu56_v2.json",
     "sha256": "1b135f1551f490d81348cd22372d0da98f287fc2528c9568d4a6c160ee8de152"
@@ -25,7 +25,7 @@
   "completed_run": "/home/remote/lichen/code/AgriMoE/.worktrees/lora-checkpoint-migration-20261108/outputs/agrimoe_lora_dataset_balance_20261108_gpu56_v2",
   "controller_plan": "/home/remote/lichen/code/AgriMoE/autoresearch/plans/agrimoe_plant_visual_multigpu_20261109_v2.json",
   "controller_root": "/home/remote/lichen/code/AgriMoE/autoresearch",
-  "execution_enabled": false,
+  "execution_enabled": true,
   "experiment_id": "agrimoe_plant_visual_multigpu_20261109_v2",
   "generation": {
     "batch_size": 1,

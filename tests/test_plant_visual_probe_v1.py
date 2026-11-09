@@ -14,7 +14,9 @@ from scripts import agrimoe_plant_visual_probe_v1 as p
 
 @pytest.fixture
 def config():
-    return p.d.read(p.ROOT / "configs/development" / (p.TRIAL + ".json"))
+    config = p.d.read(p.ROOT / "configs/development" / (p.TRIAL + ".json"))
+    config.update(execution_enabled=False, approved_by_user=False, authorization_reference=None)
+    return config
 
 
 def test_closed_registration_stops_before_asset_or_gpu_access(config, monkeypatch, tmp_path):
