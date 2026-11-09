@@ -1,0 +1,2092 @@
+{
+  "analysis_id": "agrimoe_balance25_plant_gap_analysis_20261109",
+  "cddm_disease_diagnosis_only": {
+    "baseline": {
+      "at_generation_cap": 0,
+      "count": 183,
+      "empty": 0,
+      "exact_match": 0.47540983606557374,
+      "largest_prediction_share": 0.12021857923497267,
+      "lm_calls": {
+        "count": 183,
+        "max": 57,
+        "mean": 11.978142076502733,
+        "median": 10,
+        "p90": 19
+      },
+      "prediction_words": {
+        "count": 183,
+        "max": 42,
+        "mean": 7.7103825136612025,
+        "median": 7,
+        "p90": 12
+      },
+      "reference_contained_with_extra": 0,
+      "reference_tokens": {
+        "count": 183,
+        "max": 351,
+        "mean": 17.89071038251366,
+        "median": 11,
+        "p90": 20
+      },
+      "reference_words": {
+        "count": 183,
+        "max": 197,
+        "mean": 11.633879781420765,
+        "median": 8,
+        "p90": 14
+      },
+      "repeated_trigram": 0,
+      "token_f1": 0.8155931259926654,
+      "token_precision": 0.8666063612353517,
+      "token_recall": 0.7963088627217687,
+      "zero_overlap": 0
+    },
+    "candidate": {
+      "at_generation_cap": 0,
+      "count": 183,
+      "empty": 0,
+      "exact_match": 0.4972677595628415,
+      "largest_prediction_share": 0.12021857923497267,
+      "lm_calls": {
+        "count": 183,
+        "max": 58,
+        "mean": 12.737704918032787,
+        "median": 10,
+        "p90": 20
+      },
+      "prediction_words": {
+        "count": 183,
+        "max": 45,
+        "mean": 8.251366120218579,
+        "median": 7,
+        "p90": 13
+      },
+      "reference_contained_with_extra": 0,
+      "reference_tokens": {
+        "count": 183,
+        "max": 351,
+        "mean": 17.89071038251366,
+        "median": 11,
+        "p90": 20
+      },
+      "reference_words": {
+        "count": 183,
+        "max": 197,
+        "mean": 11.633879781420765,
+        "median": 8,
+        "p90": 14
+      },
+      "repeated_trigram": 0,
+      "token_f1": 0.8075618223938416,
+      "token_precision": 0.8461516741391748,
+      "token_recall": 0.8033753878052534,
+      "zero_overlap": 1
+    },
+    "control": {
+      "at_generation_cap": 0,
+      "count": 183,
+      "empty": 0,
+      "exact_match": 0.4371584699453552,
+      "largest_prediction_share": 0.12021857923497267,
+      "lm_calls": {
+        "count": 183,
+        "max": 71,
+        "mean": 12.967213114754099,
+        "median": 10,
+        "p90": 20
+      },
+      "prediction_words": {
+        "count": 183,
+        "max": 55,
+        "mean": 8.33879781420765,
+        "median": 7,
+        "p90": 13
+      },
+      "reference_contained_with_extra": 0,
+      "reference_tokens": {
+        "count": 183,
+        "max": 351,
+        "mean": 17.89071038251366,
+        "median": 11,
+        "p90": 20
+      },
+      "reference_words": {
+        "count": 183,
+        "max": 197,
+        "mean": 11.633879781420765,
+        "median": 8,
+        "p90": 14
+      },
+      "repeated_trigram": 1,
+      "token_f1": 0.7761252518670602,
+      "token_precision": 0.823717150239761,
+      "token_recall": 0.7690897033381836,
+      "zero_overlap": 1
+    }
+  },
+  "composition": {
+    "dev_counts": {
+      "0": 194,
+      "1": 192,
+      "2": 190,
+      "3": 196,
+      "4": 192,
+      "5": 193
+    },
+    "dev_short_share": 0.33016421780466726,
+    "diagnostic_dev_f1_weighted_by_external_six_task_counts": {
+      "baseline": 0.40728373738218404,
+      "candidate": 0.5614530792882089,
+      "control": 0.575221668832005
+    },
+    "external_test_counts": {
+      "0": 11876,
+      "1": 14233,
+      "2": 7176,
+      "3": 32452,
+      "4": 17188,
+      "5": 25940
+    },
+    "external_test_short_share": 0.19665640931428835,
+    "warning": "Descriptive reweighting of Development scores only, not a new Test score; no within-group native-category distribution adjustment, no model selection."
+  },
+  "conclusions": [
+    "CDDM disease-diagnosis-only: baseline81.5593%, control77.6125%, candidate80.7562% on183 Development examples; not a new1168-row Test result.",
+    "Plant exposures fall13.75125% from80000 to68999; all six Plant task F1 scores decrease versus control. The recipe trades Plant performance for CDDM; a unique gradient-interference mechanism is unproven.",
+    "Only2/1157 Plant generations hit96LM calls, both task4; task0/task5 have zero cap flags. Only3references exceed96 standalone tokens; prepared Plant train targets max116tokens. Universal truncation is not supported.",
+    "Comprehensive-description candidate lexical precision46.28%/recall43.07%, mean30.60normalized words versus33.16reference; disease identification precision47.28%/recall44.08%. These indicate incomplete/mismatched reference lexical content, not established factual error.",
+    "Plant species identification has103/192 exact answers;64of89nonexact rows have zero token overlap, only6contain the complete normalized reference with extra tokens. Formatting verbosity alone is insufficient.",
+    "Development short-answer share33.02% versus external Test19.67%; disease-identification share16.94% versus29.81%. Weighting Development F1 by six-group external proportions changes60.18%to56.15%; this is a sensitivity estimate, not Test performance.",
+    "Task4 repeated-trigram flag occurs60/192predictions and58/192references. This flag alone does not establish pathological repetition.",
+    "Against RSGPT, species strict correctness53.65%vs69.37%, comprehensive F143.64%vs51.61%, disease F144.14%vs50.33%; against LLaVA, reasoning F158.38%vs63.32%. Different cohorts and merged categories prevent a matched superiority claim."
+  ],
+  "created_shanghai": "2026-11-09T13:01:19.883680+08:00",
+  "cuda_initialized": false,
+  "external": {
+    "Agri-LLaVA (reproduction)": {
+      "cddm_disease_diagnosis_f1": 0.832701101954875,
+      "plant_merged_six_tasks": {
+        "0": {
+          "count": 11876,
+          "exact_match": 0.0,
+          "token_f1": 0.5130062028454464
+        },
+        "1": {
+          "count": 14233,
+          "exact_match": 0.2661654839691796,
+          "token_f1": 0.38951311276619816
+        },
+        "2": {
+          "count": 7176,
+          "exact_match": 0.07817725752508362,
+          "token_f1": 0.7417038744845379
+        },
+        "3": {
+          "count": 32452,
+          "exact_match": 4.108632236328526e-05,
+          "token_f1": 0.37103863630677664
+        },
+        "4": {
+          "count": 17188,
+          "exact_match": 0.022457528508261576,
+          "token_f1": 0.557536677076447
+        },
+        "5": {
+          "count": 25940,
+          "exact_match": 0.0021716782318170137,
+          "token_f1": 0.5800877541800311
+        }
+      },
+      "plant_micro_f1": 0.49263061017537646,
+      "plant_native_macro_f1": 0.5778330241262102,
+      "seeds": 3
+    },
+    "AgriChat-7B": {
+      "cddm_disease_diagnosis_f1": 0.8805154495416092,
+      "plant_merged_six_tasks": {
+        "0": {
+          "count": 11876,
+          "exact_match": 0.0,
+          "token_f1": 0.3463803448152867
+        },
+        "1": {
+          "count": 14233,
+          "exact_match": 0.671327197358252,
+          "token_f1": 0.7634331946921231
+        },
+        "2": {
+          "count": 7176,
+          "exact_match": 0.07399665551839466,
+          "token_f1": 0.8195836248341051
+        },
+        "3": {
+          "count": 32452,
+          "exact_match": 6.16294835449279e-05,
+          "token_f1": 0.3416930655889635
+        },
+        "4": {
+          "count": 17188,
+          "exact_match": 0.010181521992087503,
+          "token_f1": 0.448400013873675
+        },
+        "5": {
+          "count": 25940,
+          "exact_match": 0.0,
+          "token_f1": 0.3814961893028567
+        }
+      },
+      "plant_micro_f1": 0.4551749752478642,
+      "plant_native_macro_f1": 0.5154258176891181,
+      "seeds": 1
+    },
+    "GeoChat-7B": {
+      "cddm_disease_diagnosis_f1": 0.8598237542924921,
+      "plant_merged_six_tasks": {
+        "0": {
+          "count": 11876,
+          "exact_match": 8.42034355001684e-05,
+          "token_f1": 0.47929925598775236
+        },
+        "1": {
+          "count": 14233,
+          "exact_match": 0.47699009344481136,
+          "token_f1": 0.5726298200586691
+        },
+        "2": {
+          "count": 7176,
+          "exact_match": 0.07664437012263099,
+          "token_f1": 0.7607867974463985
+        },
+        "3": {
+          "count": 32452,
+          "exact_match": 0.0,
+          "token_f1": 0.38156666489608054
+        },
+        "4": {
+          "count": 17188,
+          "exact_match": 0.020770304863858505,
+          "token_f1": 0.524145008178031
+        },
+        "5": {
+          "count": 25940,
+          "exact_match": 0.0008866615265998458,
+          "token_f1": 0.4946309501988135
+        }
+      },
+      "plant_micro_f1": 0.49165605942598417,
+      "plant_native_macro_f1": 0.570458340276964,
+      "seeds": 1
+    },
+    "LLaVA-1.5-7B": {
+      "cddm_disease_diagnosis_f1": 0.8577614351141726,
+      "plant_merged_six_tasks": {
+        "0": {
+          "count": 11876,
+          "exact_match": 0.0001684068710003368,
+          "token_f1": 0.5456032935182132
+        },
+        "1": {
+          "count": 14233,
+          "exact_match": 0.37731562800065577,
+          "token_f1": 0.5126171388762308
+        },
+        "2": {
+          "count": 7176,
+          "exact_match": 0.07051282051282051,
+          "token_f1": 0.771604812075916
+        },
+        "3": {
+          "count": 32452,
+          "exact_match": 8.217264472657052e-05,
+          "token_f1": 0.4518045224419983
+        },
+        "4": {
+          "count": 17188,
+          "exact_match": 0.016814056318361647,
+          "token_f1": 0.6207934347570653
+        },
+        "5": {
+          "count": 25940,
+          "exact_match": 0.009766126959650475,
+          "token_f1": 0.6332327013813585
+        }
+      },
+      "plant_micro_f1": 0.5609784115705606,
+      "plant_native_macro_f1": 0.6189761449481254,
+      "seeds": 3
+    },
+    "Qwen2.5-VL-3B-Instruct": {
+      "cddm_disease_diagnosis_f1": 0.8057997239644581,
+      "plant_merged_six_tasks": {
+        "0": {
+          "count": 11876,
+          "exact_match": 0.0,
+          "token_f1": 0.37502169550394615
+        },
+        "1": {
+          "count": 14233,
+          "exact_match": 0.26087261996768074,
+          "token_f1": 0.35510155417699657
+        },
+        "2": {
+          "count": 7176,
+          "exact_match": 0.06270903010033445,
+          "token_f1": 0.7826656839445203
+        },
+        "3": {
+          "count": 32452,
+          "exact_match": 0.0,
+          "token_f1": 0.3133578596304774
+        },
+        "4": {
+          "count": 17188,
+          "exact_match": 0.007350089209526026,
+          "token_f1": 0.4404233900494525
+        },
+        "5": {
+          "count": 25940,
+          "exact_match": 0.0,
+          "token_f1": 0.42270601706053934
+        }
+      },
+      "plant_micro_f1": 0.4025941082610625,
+      "plant_native_macro_f1": 0.4543861413734062,
+      "seeds": 3
+    },
+    "RS-LLaVA (reproduction)": {
+      "cddm_disease_diagnosis_f1": 0.8268107746291752,
+      "plant_merged_six_tasks": {
+        "0": {
+          "count": 11876,
+          "exact_match": 0.0001684068710003368,
+          "token_f1": 0.5653675163118735
+        },
+        "1": {
+          "count": 14233,
+          "exact_match": 0.28014707604393546,
+          "token_f1": 0.393719861674064
+        },
+        "2": {
+          "count": 7176,
+          "exact_match": 0.06261612783351914,
+          "token_f1": 0.7753611714881913
+        },
+        "3": {
+          "count": 32452,
+          "exact_match": 0.004118903816919347,
+          "token_f1": 0.4901893805969101
+        },
+        "4": {
+          "count": 17188,
+          "exact_match": 0.020013963230160577,
+          "token_f1": 0.6230186667709683
+        },
+        "5": {
+          "count": 25940,
+          "exact_match": 0.009264970444615779,
+          "token_f1": 0.6523900523757393
+        }
+      },
+      "plant_micro_f1": 0.5641958367128372,
+      "plant_native_macro_f1": 0.6102822087593056,
+      "seeds": 3
+    },
+    "RSGPT": {
+      "cddm_disease_diagnosis_f1": 0.9292834350313074,
+      "plant_merged_six_tasks": {
+        "0": {
+          "count": 11876,
+          "exact_match": 0.0021892893230043785,
+          "token_f1": 0.5160509490912936
+        },
+        "1": {
+          "count": 14233,
+          "exact_match": 0.6936696409751985,
+          "token_f1": 0.7876887387753324
+        },
+        "2": {
+          "count": 7176,
+          "exact_match": 0.11510590858416946,
+          "token_f1": 0.70642893251521
+        },
+        "3": {
+          "count": 32452,
+          "exact_match": 0.003389621594971034,
+          "token_f1": 0.5032789900785017
+        },
+        "4": {
+          "count": 17188,
+          "exact_match": 0.010705143123109146,
+          "token_f1": 0.5385622235654935
+        },
+        "5": {
+          "count": 25940,
+          "exact_match": 0.0006553585196607556,
+          "token_f1": 0.57801213568493
+        }
+      },
+      "plant_micro_f1": 0.5786247278231293,
+      "plant_native_macro_f1": 0.6477508511796677,
+      "seeds": 1
+    },
+    "SkyEyeGPT": {
+      "cddm_disease_diagnosis_f1": 0.5514967227691909,
+      "plant_merged_six_tasks": {
+        "0": {
+          "count": 11876,
+          "exact_match": 0.0,
+          "token_f1": 0.21949565691452752
+        },
+        "1": {
+          "count": 14233,
+          "exact_match": 0.21745239935361485,
+          "token_f1": 0.30539421115696463
+        },
+        "2": {
+          "count": 7176,
+          "exact_match": 0.01560758082497213,
+          "token_f1": 0.17233744566831918
+        },
+        "3": {
+          "count": 32452,
+          "exact_match": 0.0,
+          "token_f1": 0.16868173166321648
+        },
+        "4": {
+          "count": 17188,
+          "exact_match": 0.0013963230160577147,
+          "token_f1": 0.30885828358238415
+        },
+        "5": {
+          "count": 25940,
+          "exact_match": 0.0,
+          "token_f1": 0.2761759438678154
+        }
+      },
+      "plant_micro_f1": 0.2400846870629653,
+      "plant_native_macro_f1": 0.23151660280352107,
+      "seeds": 1
+    },
+    "SkySenseGPT-7B": {
+      "cddm_disease_diagnosis_f1": 0.8585360562608862,
+      "plant_merged_six_tasks": {
+        "0": {
+          "count": 11876,
+          "exact_match": 8.42034355001684e-05,
+          "token_f1": 0.4678415230851565
+        },
+        "1": {
+          "count": 14233,
+          "exact_match": 0.47516335277172767,
+          "token_f1": 0.5867331231363566
+        },
+        "2": {
+          "count": 7176,
+          "exact_match": 0.07650501672240803,
+          "token_f1": 0.753697326794541
+        },
+        "3": {
+          "count": 32452,
+          "exact_match": 6.16294835449279e-05,
+          "token_f1": 0.37433118398756815
+        },
+        "4": {
+          "count": 17188,
+          "exact_match": 0.018035838957412148,
+          "token_f1": 0.5372077266139748
+        },
+        "5": {
+          "count": 25940,
+          "exact_match": 0.001079414032382421,
+          "token_f1": 0.5066889427352034
+        }
+      },
+      "plant_micro_f1": 0.4945613709566292,
+      "plant_native_macro_f1": 0.5761825628349176,
+      "seeds": 1
+    }
+  },
+  "external_summaries_only": true,
+  "limitations": [
+    "All analyses are post-hoc on consumed Train/Development and existing external summary aggregates; no new model execution or raw Test/Native rows.",
+    "Bag-of-token precision/recall, containment and repeated trigrams are lexical flags, not semantic/factual correctness or proof of a decoding loop.",
+    "A request at96LM calls may end with EOS on the last call; cap pressure is not proof of truncation.",
+    "External Plant has nine native categories; Development has six mapped groups. Merged-category proportions and reference distributions differ.",
+    "Reweighting is descriptive and must not be reported as new Test performance or used to retrospectively alter registered gates.",
+    "Sampling changes both source exposure and temporal order. Paired declines do not identify a unique gradient-interference mechanism.",
+    "No claim of overfitting, visual encoder failure, independent confirmation or SOTA is established."
+  ],
+  "llava_at_dev_six_group_weights": {
+    "task_contributions_ours_minus_external_pp": {
+      "0": -1.8313110650412816,
+      "1": 1.3924797737283756,
+      "2": 1.8382466632046641,
+      "3": -0.17681174948760178,
+      "4": 0.9390167171418153,
+      "5": -0.8248731022832103
+    },
+    "token_f1": 0.5884480390145066,
+    "warning": "External Test task scores reweighted by Development six-group frequencies, not paired predictions or a formal matched evaluation."
+  },
+  "methods": {
+    "cap_flag": "Actual generation request LM call count==96; not a decoded stop-reason guarantee",
+    "cddm_selection": "dataset=cddm and unified task_id=5 (disease_diagnosis -> diagnostic_reasoning); original six-task score/gates untouched",
+    "cpu_checks": "18 Plant F1 values and3 CDDM diagnostic F1 values reproduce frozen audit; Train/Dev counts, original source/summary/tokenizer hashes verified; CUDA never initialized",
+    "dev_reweighting": "Sum of Development six-task F1 times full external six-task sample frequencies; descriptive sensitivity only, not Test performance",
+    "external_grouping": "Published native Plant categories grouped by existing PLANT_TASK_MAP; sample-weighted within group per seed, then arithmetic seed mean",
+    "lexical_statistics": "Frozen normalize_vqa_answer and bag-of-token overlap; mean per-row precision/recall/F1; no semantic accuracy inference"
+  },
+  "model_forwards": 0,
+  "official_metrics_modified": false,
+  "optimizer_updates": 0,
+  "plant_overall": {
+    "baseline": {
+      "at_generation_cap": 5,
+      "count": 1157,
+      "empty": 0,
+      "exact_match": 0.23422644770959378,
+      "largest_prediction_share": 0.07778738115816768,
+      "lm_calls": {
+        "count": 1157,
+        "max": 96,
+        "mean": 29.135695764909247,
+        "median": 30,
+        "p90": 62
+      },
+      "prediction_words": {
+        "count": 1157,
+        "max": 74,
+        "mean": 20.362143474503025,
+        "median": 21,
+        "p90": 44
+      },
+      "reference_contained_with_extra": 14,
+      "reference_tokens": {
+        "count": 1157,
+        "max": 110,
+        "mean": 32.86603284356093,
+        "median": 36,
+        "p90": 64
+      },
+      "reference_words": {
+        "count": 1157,
+        "max": 76,
+        "mean": 23.572169403630078,
+        "median": 28,
+        "p90": 47
+      },
+      "repeated_trigram": 46,
+      "token_f1": 0.4677931250074658,
+      "token_precision": 0.5137894474519314,
+      "token_recall": 0.4629336923011001,
+      "zero_overlap": 105
+    },
+    "candidate": {
+      "at_generation_cap": 2,
+      "count": 1157,
+      "empty": 0,
+      "exact_match": 0.27052722558340536,
+      "largest_prediction_share": 0.07778738115816768,
+      "lm_calls": {
+        "count": 1157,
+        "max": 96,
+        "mean": 31.10025929127053,
+        "median": 37,
+        "p90": 60
+      },
+      "prediction_words": {
+        "count": 1157,
+        "max": 66,
+        "mean": 21.859118409680207,
+        "median": 27,
+        "p90": 42
+      },
+      "reference_contained_with_extra": 7,
+      "reference_tokens": {
+        "count": 1157,
+        "max": 110,
+        "mean": 32.86603284356093,
+        "median": 36,
+        "p90": 64
+      },
+      "reference_words": {
+        "count": 1157,
+        "max": 76,
+        "mean": 23.572169403630078,
+        "median": 28,
+        "p90": 47
+      },
+      "repeated_trigram": 79,
+      "token_f1": 0.6018155113871342,
+      "token_precision": 0.6281157879841287,
+      "token_recall": 0.5971008100080533,
+      "zero_overlap": 89
+    },
+    "control": {
+      "at_generation_cap": 2,
+      "count": 1157,
+      "empty": 0,
+      "exact_match": 0.2722558340535869,
+      "largest_prediction_share": 0.07519446845289542,
+      "lm_calls": {
+        "count": 1157,
+        "max": 96,
+        "mean": 31.37683664649957,
+        "median": 37,
+        "p90": 61
+      },
+      "prediction_words": {
+        "count": 1157,
+        "max": 67,
+        "mean": 22.004321521175452,
+        "median": 27,
+        "p90": 44
+      },
+      "reference_contained_with_extra": 3,
+      "reference_tokens": {
+        "count": 1157,
+        "max": 110,
+        "mean": 32.86603284356093,
+        "median": 36,
+        "p90": 64
+      },
+      "reference_words": {
+        "count": 1157,
+        "max": 76,
+        "mean": 23.572169403630078,
+        "median": 28,
+        "p90": 47
+      },
+      "repeated_trigram": 91,
+      "token_f1": 0.6144087253066419,
+      "token_precision": 0.6432222598289191,
+      "token_recall": 0.6070756168494672,
+      "zero_overlap": 83
+    }
+  },
+  "plant_tasks": {
+    "0": {
+      "answer_mode": "generation",
+      "candidate_seen_answer": {
+        "at_generation_cap": 0,
+        "count": 65,
+        "empty": 0,
+        "exact_match": 0.07692307692307693,
+        "largest_prediction_share": 0.09230769230769231,
+        "lm_calls": {
+          "count": 65,
+          "max": 86,
+          "mean": 19.29230769230769,
+          "median": 11,
+          "p90": 47
+        },
+        "prediction_words": {
+          "count": 65,
+          "max": 66,
+          "mean": 13.169230769230769,
+          "median": 6,
+          "p90": 35
+        },
+        "reference_contained_with_extra": 0,
+        "reference_tokens": {
+          "count": 65,
+          "max": 52,
+          "mean": 18.553846153846155,
+          "median": 18,
+          "p90": 31
+        },
+        "reference_words": {
+          "count": 65,
+          "max": 38,
+          "mean": 12.353846153846154,
+          "median": 9,
+          "p90": 24
+        },
+        "repeated_trigram": 0,
+        "token_f1": 0.33173622816113846,
+        "token_precision": 0.35413542357123423,
+        "token_recall": 0.3393765276558799,
+        "zero_overlap": 6
+      },
+      "candidate_unseen_answer": {
+        "at_generation_cap": 0,
+        "count": 129,
+        "empty": 0,
+        "exact_match": 0,
+        "largest_prediction_share": 0.03875968992248062,
+        "lm_calls": {
+          "count": 129,
+          "max": 81,
+          "mean": 52.87596899224806,
+          "median": 52,
+          "p90": 64
+        },
+        "prediction_words": {
+          "count": 129,
+          "max": 62,
+          "mean": 39.3875968992248,
+          "median": 39,
+          "p90": 48
+        },
+        "reference_contained_with_extra": 0,
+        "reference_tokens": {
+          "count": 129,
+          "max": 81,
+          "mean": 55.434108527131784,
+          "median": 54,
+          "p90": 70
+        },
+        "reference_words": {
+          "count": 129,
+          "max": 65,
+          "mean": 43.64341085271318,
+          "median": 43,
+          "p90": 55
+        },
+        "repeated_trigram": 5,
+        "token_f1": 0.4891156208490833,
+        "token_precision": 0.5175906046516395,
+        "token_recall": 0.47678859164659065,
+        "zero_overlap": 0
+      },
+      "count": 194,
+      "name": "综合描述",
+      "paired_candidate_minus_control": {
+        "improved": 64,
+        "unchanged": 35,
+        "worsened": 95
+      },
+      "reference_repeated_trigram_count": 6,
+      "scores": {
+        "baseline": {
+          "at_generation_cap": 2,
+          "count": 194,
+          "empty": 0,
+          "exact_match": 0.005154639175257732,
+          "largest_prediction_share": 0.07731958762886598,
+          "lm_calls": {
+            "count": 194,
+            "max": 96,
+            "mean": 35.71649484536083,
+            "median": 33.5,
+            "p90": 60
+          },
+          "prediction_words": {
+            "count": 194,
+            "max": 74,
+            "mean": 26.030927835051546,
+            "median": 25.0,
+            "p90": 46
+          },
+          "reference_contained_with_extra": 0,
+          "reference_tokens": {
+            "count": 194,
+            "max": 81,
+            "mean": 43.077319587628864,
+            "median": 49.0,
+            "p90": 66
+          },
+          "reference_words": {
+            "count": 194,
+            "max": 65,
+            "mean": 33.15979381443299,
+            "median": 38.0,
+            "p90": 52
+          },
+          "repeated_trigram": 3,
+          "token_f1": 0.31358101954317685,
+          "token_precision": 0.3800931241216955,
+          "token_recall": 0.2905790263339253,
+          "zero_overlap": 6
+        },
+        "candidate": {
+          "at_generation_cap": 0,
+          "count": 194,
+          "empty": 0,
+          "exact_match": 0.02577319587628866,
+          "largest_prediction_share": 0.030927835051546393,
+          "lm_calls": {
+            "count": 194,
+            "max": 86,
+            "mean": 41.623711340206185,
+            "median": 49.0,
+            "p90": 60
+          },
+          "prediction_words": {
+            "count": 194,
+            "max": 66,
+            "mean": 30.603092783505154,
+            "median": 37.0,
+            "p90": 45
+          },
+          "reference_contained_with_extra": 0,
+          "reference_tokens": {
+            "count": 194,
+            "max": 81,
+            "mean": 43.077319587628864,
+            "median": 49.0,
+            "p90": 66
+          },
+          "reference_words": {
+            "count": 194,
+            "max": 65,
+            "mean": 33.15979381443299,
+            "median": 38.0,
+            "p90": 52
+          },
+          "repeated_trigram": 5,
+          "token_f1": 0.4363854119587925,
+          "token_precision": 0.4628246934649058,
+          "token_recall": 0.4307484671136205,
+          "zero_overlap": 6
+        },
+        "control": {
+          "at_generation_cap": 0,
+          "count": 194,
+          "empty": 0,
+          "exact_match": 0.02577319587628866,
+          "largest_prediction_share": 0.041237113402061855,
+          "lm_calls": {
+            "count": 194,
+            "max": 82,
+            "mean": 41.97422680412371,
+            "median": 49.5,
+            "p90": 61
+          },
+          "prediction_words": {
+            "count": 194,
+            "max": 61,
+            "mean": 30.912371134020617,
+            "median": 37.0,
+            "p90": 46
+          },
+          "reference_contained_with_extra": 0,
+          "reference_tokens": {
+            "count": 194,
+            "max": 81,
+            "mean": 43.077319587628864,
+            "median": 49.0,
+            "p90": 66
+          },
+          "reference_words": {
+            "count": 194,
+            "max": 65,
+            "mean": 33.15979381443299,
+            "median": 38.0,
+            "p90": 52
+          },
+          "repeated_trigram": 8,
+          "token_f1": 0.4555947695214225,
+          "token_precision": 0.47869367329319457,
+          "token_recall": 0.4513635462691743,
+          "zero_overlap": 2
+        }
+      },
+      "train": {
+        "answer_tokens": {
+          "count": 2000,
+          "max": 91,
+          "mean": 40.1245,
+          "median": 46.0,
+          "p90": 65
+        },
+        "distinct_normalized_answers": 1310,
+        "exposures": {
+          "candidate": 8625,
+          "control": 10000
+        },
+        "unique_rows": 2000
+      }
+    },
+    "1": {
+      "answer_mode": "short",
+      "candidate_seen_answer": {
+        "at_generation_cap": 0,
+        "count": 187,
+        "empty": 0,
+        "exact_match": 0.5508021390374331,
+        "largest_prediction_share": 0.16042780748663102,
+        "lm_calls": {
+          "count": 187,
+          "max": 8,
+          "mean": 3.0481283422459895,
+          "median": 3,
+          "p90": 5
+        },
+        "prediction_words": {
+          "count": 187,
+          "max": 4,
+          "mean": 1.2245989304812834,
+          "median": 1,
+          "p90": 1
+        },
+        "reference_contained_with_extra": 6,
+        "reference_tokens": {
+          "count": 187,
+          "max": 8,
+          "mean": 2.481283422459893,
+          "median": 2,
+          "p90": 6
+        },
+        "reference_words": {
+          "count": 187,
+          "max": 5,
+          "mean": 1.4866310160427807,
+          "median": 1,
+          "p90": 3
+        },
+        "repeated_trigram": 0,
+        "token_f1": 0.611764705882353,
+        "token_precision": 0.6475044563279857,
+        "token_recall": 0.6158645276292335,
+        "zero_overlap": 61
+      },
+      "candidate_unseen_answer": {
+        "at_generation_cap": 0,
+        "count": 5,
+        "empty": 0,
+        "exact_match": 0,
+        "largest_prediction_share": 0.4,
+        "lm_calls": {
+          "count": 5,
+          "max": 3,
+          "mean": 2.8,
+          "median": 3,
+          "p90": 3
+        },
+        "prediction_words": {
+          "count": 5,
+          "max": 1,
+          "mean": 1,
+          "median": 1,
+          "p90": 1
+        },
+        "reference_contained_with_extra": 0,
+        "reference_tokens": {
+          "count": 5,
+          "max": 38,
+          "mean": 27.2,
+          "median": 27,
+          "p90": 38
+        },
+        "reference_words": {
+          "count": 5,
+          "max": 30,
+          "mean": 19.6,
+          "median": 17,
+          "p90": 30
+        },
+        "repeated_trigram": 0,
+        "token_f1": 0.026696329254727473,
+        "token_precision": 0.4,
+        "token_recall": 0.01380952380952381,
+        "zero_overlap": 3
+      },
+      "count": 192,
+      "name": "植物识别",
+      "paired_candidate_minus_control": {
+        "improved": 23,
+        "unchanged": 140,
+        "worsened": 29
+      },
+      "reference_repeated_trigram_count": 0,
+      "scores": {
+        "baseline": {
+          "at_generation_cap": 0,
+          "count": 192,
+          "empty": 0,
+          "exact_match": 0.4583333333333333,
+          "largest_prediction_share": 0.18229166666666666,
+          "lm_calls": {
+            "count": 192,
+            "max": 8,
+            "mean": 3.8489583333333335,
+            "median": 3.0,
+            "p90": 7
+          },
+          "prediction_words": {
+            "count": 192,
+            "max": 5,
+            "mean": 1.8385416666666667,
+            "median": 1.0,
+            "p90": 4
+          },
+          "reference_contained_with_extra": 14,
+          "reference_tokens": {
+            "count": 192,
+            "max": 38,
+            "mean": 3.125,
+            "median": 2.0,
+            "p90": 6
+          },
+          "reference_words": {
+            "count": 192,
+            "max": 30,
+            "mean": 1.9583333333333333,
+            "median": 1.0,
+            "p90": 4
+          },
+          "repeated_trigram": 0,
+          "token_f1": 0.5620233419076752,
+          "token_precision": 0.5756944444444444,
+          "token_recall": 0.5956247745310246,
+          "zero_overlap": 65
+        },
+        "candidate": {
+          "at_generation_cap": 0,
+          "count": 192,
+          "empty": 0,
+          "exact_match": 0.5364583333333334,
+          "largest_prediction_share": 0.16145833333333334,
+          "lm_calls": {
+            "count": 192,
+            "max": 8,
+            "mean": 3.0416666666666665,
+            "median": 3.0,
+            "p90": 4
+          },
+          "prediction_words": {
+            "count": 192,
+            "max": 4,
+            "mean": 1.21875,
+            "median": 1.0,
+            "p90": 1
+          },
+          "reference_contained_with_extra": 6,
+          "reference_tokens": {
+            "count": 192,
+            "max": 38,
+            "mean": 3.125,
+            "median": 2.0,
+            "p90": 6
+          },
+          "reference_words": {
+            "count": 192,
+            "max": 30,
+            "mean": 1.9583333333333333,
+            "median": 1.0,
+            "p90": 4
+          },
+          "repeated_trigram": 0,
+          "token_f1": 0.5965285502410085,
+          "token_precision": 0.6410590277777778,
+          "token_recall": 0.600186011904762,
+          "zero_overlap": 64
+        },
+        "control": {
+          "at_generation_cap": 0,
+          "count": 192,
+          "empty": 0,
+          "exact_match": 0.5416666666666666,
+          "largest_prediction_share": 0.28125,
+          "lm_calls": {
+            "count": 192,
+            "max": 8,
+            "mean": 3.1979166666666665,
+            "median": 3.0,
+            "p90": 4
+          },
+          "prediction_words": {
+            "count": 192,
+            "max": 4,
+            "mean": 1.2135416666666667,
+            "median": 1.0,
+            "p90": 1
+          },
+          "reference_contained_with_extra": 3,
+          "reference_tokens": {
+            "count": 192,
+            "max": 38,
+            "mean": 3.125,
+            "median": 2.0,
+            "p90": 6
+          },
+          "reference_words": {
+            "count": 192,
+            "max": 30,
+            "mean": 1.9583333333333333,
+            "median": 1.0,
+            "p90": 4
+          },
+          "repeated_trigram": 0,
+          "token_f1": 0.603483328680162,
+          "token_precision": 0.6636284722222222,
+          "token_recall": 0.5975344967532468,
+          "zero_overlap": 60
+        }
+      },
+      "train": {
+        "answer_tokens": {
+          "count": 2000,
+          "max": 40,
+          "mean": 2.707,
+          "median": 2.0,
+          "p90": 6
+        },
+        "distinct_normalized_answers": 138,
+        "exposures": {
+          "candidate": 7952,
+          "control": 9220
+        },
+        "unique_rows": 2000
+      }
+    },
+    "2": {
+      "answer_mode": "short",
+      "candidate_seen_answer": {
+        "at_generation_cap": 0,
+        "count": 187,
+        "empty": 0,
+        "exact_match": 0.839572192513369,
+        "largest_prediction_share": 0.47058823529411764,
+        "lm_calls": {
+          "count": 187,
+          "max": 48,
+          "mean": 20.53475935828877,
+          "median": 22,
+          "p90": 37
+        },
+        "prediction_words": {
+          "count": 187,
+          "max": 28,
+          "mean": 15.010695187165775,
+          "median": 14,
+          "p90": 28
+        },
+        "reference_contained_with_extra": 0,
+        "reference_tokens": {
+          "count": 187,
+          "max": 48,
+          "mean": 20.016042780748663,
+          "median": 33,
+          "p90": 36
+        },
+        "reference_words": {
+          "count": 187,
+          "max": 31,
+          "mean": 15.18716577540107,
+          "median": 20,
+          "p90": 28
+        },
+        "repeated_trigram": 0,
+        "token_f1": 0.8894100544455744,
+        "token_precision": 0.8963041533629769,
+        "token_recall": 0.8880870810873249,
+        "zero_overlap": 10
+      },
+      "candidate_unseen_answer": {
+        "at_generation_cap": 0,
+        "count": 3,
+        "empty": 0,
+        "exact_match": 0,
+        "largest_prediction_share": 0.6666666666666666,
+        "lm_calls": {
+          "count": 3,
+          "max": 48,
+          "mean": 40.666666666666664,
+          "median": 37,
+          "p90": 48
+        },
+        "prediction_words": {
+          "count": 3,
+          "max": 28,
+          "mean": 26.666666666666668,
+          "median": 28,
+          "p90": 28
+        },
+        "reference_contained_with_extra": 0,
+        "reference_tokens": {
+          "count": 3,
+          "max": 38,
+          "mean": 30,
+          "median": 29,
+          "p90": 38
+        },
+        "reference_words": {
+          "count": 3,
+          "max": 29,
+          "mean": 20.333333333333332,
+          "median": 16,
+          "p90": 29
+        },
+        "repeated_trigram": 0,
+        "token_f1": 0.5179160021265284,
+        "token_precision": 0.47619047619047616,
+        "token_recall": 0.5862068965517241,
+        "zero_overlap": 0
+      },
+      "count": 190,
+      "name": "健康/存在判断",
+      "paired_candidate_minus_control": {
+        "improved": 9,
+        "unchanged": 176,
+        "worsened": 5
+      },
+      "reference_repeated_trigram_count": 0,
+      "scores": {
+        "baseline": {
+          "at_generation_cap": 0,
+          "count": 190,
+          "empty": 0,
+          "exact_match": 0.7526315789473684,
+          "largest_prediction_share": 0.4263157894736842,
+          "lm_calls": {
+            "count": 190,
+            "max": 48,
+            "mean": 19.621052631578948,
+            "median": 21.0,
+            "p90": 37
+          },
+          "prediction_words": {
+            "count": 190,
+            "max": 35,
+            "mean": 14.294736842105262,
+            "median": 13.0,
+            "p90": 28
+          },
+          "reference_contained_with_extra": 0,
+          "reference_tokens": {
+            "count": 190,
+            "max": 48,
+            "mean": 20.173684210526314,
+            "median": 31.0,
+            "p90": 36
+          },
+          "reference_words": {
+            "count": 190,
+            "max": 31,
+            "mean": 15.26842105263158,
+            "median": 18.0,
+            "p90": 28
+          },
+          "repeated_trigram": 0,
+          "token_f1": 0.8241047462747718,
+          "token_precision": 0.8462516914667272,
+          "token_recall": 0.8195349841940351,
+          "zero_overlap": 13
+        },
+        "candidate": {
+          "at_generation_cap": 0,
+          "count": 190,
+          "empty": 0,
+          "exact_match": 0.8263157894736842,
+          "largest_prediction_share": 0.47368421052631576,
+          "lm_calls": {
+            "count": 190,
+            "max": 48,
+            "mean": 20.852631578947367,
+            "median": 22.0,
+            "p90": 37
+          },
+          "prediction_words": {
+            "count": 190,
+            "max": 28,
+            "mean": 15.194736842105263,
+            "median": 15.0,
+            "p90": 28
+          },
+          "reference_contained_with_extra": 0,
+          "reference_tokens": {
+            "count": 190,
+            "max": 48,
+            "mean": 20.173684210526314,
+            "median": 31.0,
+            "p90": 36
+          },
+          "reference_words": {
+            "count": 190,
+            "max": 31,
+            "mean": 15.26842105263158,
+            "median": 18.0,
+            "p90": 28
+          },
+          "repeated_trigram": 0,
+          "token_f1": 0.8835443588826422,
+          "token_precision": 0.8896707795128848,
+          "token_recall": 0.8833205518578154,
+          "zero_overlap": 10
+        },
+        "control": {
+          "at_generation_cap": 0,
+          "count": 190,
+          "empty": 0,
+          "exact_match": 0.8368421052631579,
+          "largest_prediction_share": 0.45789473684210524,
+          "lm_calls": {
+            "count": 190,
+            "max": 46,
+            "mean": 20.610526315789475,
+            "median": 22.5,
+            "p90": 37
+          },
+          "prediction_words": {
+            "count": 190,
+            "max": 31,
+            "mean": 15.073684210526316,
+            "median": 14.5,
+            "p90": 28
+          },
+          "reference_contained_with_extra": 0,
+          "reference_tokens": {
+            "count": 190,
+            "max": 48,
+            "mean": 20.173684210526314,
+            "median": 31.0,
+            "p90": 36
+          },
+          "reference_words": {
+            "count": 190,
+            "max": 31,
+            "mean": 15.26842105263158,
+            "median": 18.0,
+            "p90": 28
+          },
+          "repeated_trigram": 1,
+          "token_f1": 0.8903185950095821,
+          "token_precision": 0.8957617990385393,
+          "token_recall": 0.8919577699029283,
+          "zero_overlap": 9
+        }
+      },
+      "train": {
+        "answer_tokens": {
+          "count": 2000,
+          "max": 50,
+          "mean": 17.512,
+          "median": 10.0,
+          "p90": 36
+        },
+        "distinct_normalized_answers": 79,
+        "exposures": {
+          "candidate": 8435,
+          "control": 9780
+        },
+        "unique_rows": 2000
+      }
+    },
+    "3": {
+      "answer_mode": "generation",
+      "candidate_seen_answer": {
+        "at_generation_cap": 0,
+        "count": 93,
+        "empty": 0,
+        "exact_match": 0.021505376344086023,
+        "largest_prediction_share": 0.0967741935483871,
+        "lm_calls": {
+          "count": 93,
+          "max": 51,
+          "mean": 26.13978494623656,
+          "median": 25,
+          "p90": 39
+        },
+        "prediction_words": {
+          "count": 93,
+          "max": 36,
+          "mean": 17.268817204301076,
+          "median": 17,
+          "p90": 28
+        },
+        "reference_contained_with_extra": 1,
+        "reference_tokens": {
+          "count": 93,
+          "max": 55,
+          "mean": 29.64516129032258,
+          "median": 30,
+          "p90": 44
+        },
+        "reference_words": {
+          "count": 93,
+          "max": 33,
+          "mean": 19.397849462365592,
+          "median": 19,
+          "p90": 30
+        },
+        "repeated_trigram": 2,
+        "token_f1": 0.39497572693575383,
+        "token_precision": 0.426931172612774,
+        "token_recall": 0.40006344038661706,
+        "zero_overlap": 5
+      },
+      "candidate_unseen_answer": {
+        "at_generation_cap": 0,
+        "count": 103,
+        "empty": 0,
+        "exact_match": 0,
+        "largest_prediction_share": 0.0970873786407767,
+        "lm_calls": {
+          "count": 103,
+          "max": 61,
+          "mean": 37.980582524271846,
+          "median": 38,
+          "p90": 53
+        },
+        "prediction_words": {
+          "count": 103,
+          "max": 41,
+          "mean": 24.359223300970875,
+          "median": 24,
+          "p90": 34
+        },
+        "reference_contained_with_extra": 0,
+        "reference_tokens": {
+          "count": 103,
+          "max": 66,
+          "mean": 41.53398058252427,
+          "median": 42,
+          "p90": 56
+        },
+        "reference_words": {
+          "count": 103,
+          "max": 43,
+          "mean": 26.990291262135923,
+          "median": 27,
+          "p90": 37
+        },
+        "repeated_trigram": 3,
+        "token_f1": 0.48325467817509715,
+        "token_precision": 0.5141961200004679,
+        "token_recall": 0.4776038259827529,
+        "zero_overlap": 2
+      },
+      "count": 196,
+      "name": "疾病识别",
+      "paired_candidate_minus_control": {
+        "improved": 53,
+        "unchanged": 58,
+        "worsened": 85
+      },
+      "reference_repeated_trigram_count": 1,
+      "scores": {
+        "baseline": {
+          "at_generation_cap": 0,
+          "count": 196,
+          "empty": 0,
+          "exact_match": 0,
+          "largest_prediction_share": 0.08163265306122448,
+          "lm_calls": {
+            "count": 196,
+            "max": 74,
+            "mean": 28.229591836734695,
+            "median": 26.0,
+            "p90": 49
+          },
+          "prediction_words": {
+            "count": 196,
+            "max": 50,
+            "mean": 18.336734693877553,
+            "median": 15.5,
+            "p90": 36
+          },
+          "reference_contained_with_extra": 0,
+          "reference_tokens": {
+            "count": 196,
+            "max": 66,
+            "mean": 35.892857142857146,
+            "median": 37.0,
+            "p90": 53
+          },
+          "reference_words": {
+            "count": 196,
+            "max": 43,
+            "mean": 23.387755102040817,
+            "median": 24.5,
+            "p90": 34
+          },
+          "repeated_trigram": 3,
+          "token_f1": 0.2955222032029479,
+          "token_precision": 0.38794138290375024,
+          "token_recall": 0.2808658311758444,
+          "zero_overlap": 11
+        },
+        "candidate": {
+          "at_generation_cap": 0,
+          "count": 196,
+          "empty": 0,
+          "exact_match": 0.01020408163265306,
+          "largest_prediction_share": 0.09693877551020408,
+          "lm_calls": {
+            "count": 196,
+            "max": 61,
+            "mean": 32.36224489795919,
+            "median": 33.0,
+            "p90": 49
+          },
+          "prediction_words": {
+            "count": 196,
+            "max": 41,
+            "mean": 20.994897959183675,
+            "median": 20.0,
+            "p90": 34
+          },
+          "reference_contained_with_extra": 1,
+          "reference_tokens": {
+            "count": 196,
+            "max": 66,
+            "mean": 35.892857142857146,
+            "median": 37.0,
+            "p90": 53
+          },
+          "reference_words": {
+            "count": 196,
+            "max": 43,
+            "mean": 23.387755102040817,
+            "median": 24.5,
+            "p90": 34
+          },
+          "repeated_trigram": 5,
+          "token_f1": 0.44136721661765366,
+          "token_precision": 0.472789792923654,
+          "token_recall": 0.4408117042458109,
+          "zero_overlap": 7
+        },
+        "control": {
+          "at_generation_cap": 0,
+          "count": 196,
+          "empty": 0,
+          "exact_match": 0.00510204081632653,
+          "largest_prediction_share": 0.04591836734693878,
+          "lm_calls": {
+            "count": 196,
+            "max": 56,
+            "mean": 32.06122448979592,
+            "median": 33.0,
+            "p90": 48
+          },
+          "prediction_words": {
+            "count": 196,
+            "max": 35,
+            "mean": 20.841836734693878,
+            "median": 20.0,
+            "p90": 32
+          },
+          "reference_contained_with_extra": 0,
+          "reference_tokens": {
+            "count": 196,
+            "max": 66,
+            "mean": 35.892857142857146,
+            "median": 37.0,
+            "p90": 53
+          },
+          "reference_words": {
+            "count": 196,
+            "max": 43,
+            "mean": 23.387755102040817,
+            "median": 24.5,
+            "p90": 34
+          },
+          "repeated_trigram": 4,
+          "token_f1": 0.4550944398436633,
+          "token_precision": 0.4909219248391827,
+          "token_recall": 0.4433066973899771,
+          "zero_overlap": 6
+        }
+      },
+      "train": {
+        "answer_tokens": {
+          "count": 2000,
+          "max": 74,
+          "mean": 34.8155,
+          "median": 37.0,
+          "p90": 51
+        },
+        "distinct_normalized_answers": 1302,
+        "exposures": {
+          "candidate": 10350,
+          "control": 12000
+        },
+        "unique_rows": 2000
+      }
+    },
+    "4": {
+      "answer_mode": "generation",
+      "candidate_seen_answer": {
+        "at_generation_cap": 0,
+        "count": 56,
+        "empty": 0,
+        "exact_match": 0.8035714285714286,
+        "largest_prediction_share": 0.42857142857142855,
+        "lm_calls": {
+          "count": 56,
+          "max": 64,
+          "mean": 10.517857142857142,
+          "median": 2.0,
+          "p90": 37
+        },
+        "prediction_words": {
+          "count": 56,
+          "max": 45,
+          "mean": 7.285714285714286,
+          "median": 1.0,
+          "p90": 27
+        },
+        "reference_contained_with_extra": 0,
+        "reference_tokens": {
+          "count": 56,
+          "max": 59,
+          "mean": 9.392857142857142,
+          "median": 1.0,
+          "p90": 37
+        },
+        "reference_words": {
+          "count": 56,
+          "max": 45,
+          "mean": 7.017857142857143,
+          "median": 1.0,
+          "p90": 27
+        },
+        "repeated_trigram": 1,
+        "token_f1": 0.9200656704493437,
+        "token_precision": 0.9199810941746426,
+        "token_recall": 0.9221744535972647,
+        "zero_overlap": 2
+      },
+      "candidate_unseen_answer": {
+        "at_generation_cap": 2,
+        "count": 136,
+        "empty": 0,
+        "exact_match": 0,
+        "largest_prediction_share": 0.125,
+        "lm_calls": {
+          "count": 136,
+          "max": 96,
+          "mean": 59.14705882352941,
+          "median": 61.0,
+          "p90": 77
+        },
+        "prediction_words": {
+          "count": 136,
+          "max": 66,
+          "mean": 39.72794117647059,
+          "median": 39.0,
+          "p90": 51
+        },
+        "reference_contained_with_extra": 0,
+        "reference_tokens": {
+          "count": 136,
+          "max": 110,
+          "mean": 65.50735294117646,
+          "median": 66.0,
+          "p90": 81
+        },
+        "reference_words": {
+          "count": 136,
+          "max": 76,
+          "mean": 44.25,
+          "median": 45.0,
+          "p90": 55
+        },
+        "repeated_trigram": 59,
+        "token_f1": 0.577449156952383,
+        "token_precision": 0.6204831412429538,
+        "token_recall": 0.5510918818844502,
+        "zero_overlap": 0
+      },
+      "count": 192,
+      "name": "详细验证/视觉属性",
+      "paired_candidate_minus_control": {
+        "improved": 40,
+        "unchanged": 81,
+        "worsened": 71
+      },
+      "reference_repeated_trigram_count": 58,
+      "scores": {
+        "baseline": {
+          "at_generation_cap": 2,
+          "count": 192,
+          "empty": 0,
+          "exact_match": 0.203125,
+          "largest_prediction_share": 0.11458333333333333,
+          "lm_calls": {
+            "count": 192,
+            "max": 96,
+            "mean": 42.322916666666664,
+            "median": 46.0,
+            "p90": 75
+          },
+          "prediction_words": {
+            "count": 192,
+            "max": 74,
+            "mean": 29.213541666666668,
+            "median": 31.0,
+            "p90": 55
+          },
+          "reference_contained_with_extra": 0,
+          "reference_tokens": {
+            "count": 192,
+            "max": 110,
+            "mean": 49.140625,
+            "median": 62.5,
+            "p90": 78
+          },
+          "reference_words": {
+            "count": 192,
+            "max": 76,
+            "mean": 33.390625,
+            "median": 41.0,
+            "p90": 53
+          },
+          "repeated_trigram": 30,
+          "token_f1": 0.4784577715601709,
+          "token_precision": 0.5178935128242472,
+          "token_recall": 0.46450700856163357,
+          "zero_overlap": 4
+        },
+        "candidate": {
+          "at_generation_cap": 2,
+          "count": 192,
+          "empty": 0,
+          "exact_match": 0.234375,
+          "largest_prediction_share": 0.13541666666666666,
+          "lm_calls": {
+            "count": 192,
+            "max": 96,
+            "mean": 44.963541666666664,
+            "median": 54.0,
+            "p90": 73
+          },
+          "prediction_words": {
+            "count": 192,
+            "max": 66,
+            "mean": 30.265625,
+            "median": 36.0,
+            "p90": 49
+          },
+          "reference_contained_with_extra": 0,
+          "reference_tokens": {
+            "count": 192,
+            "max": 110,
+            "mean": 49.140625,
+            "median": 62.5,
+            "p90": 78
+          },
+          "reference_words": {
+            "count": 192,
+            "max": 76,
+            "mean": 33.390625,
+            "median": 41.0,
+            "p90": 53
+          },
+          "repeated_trigram": 60,
+          "token_f1": 0.6773789733889966,
+          "token_precision": 0.7078367108480297,
+          "token_recall": 0.6593242986340211,
+          "zero_overlap": 2
+        },
+        "control": {
+          "at_generation_cap": 2,
+          "count": 192,
+          "empty": 0,
+          "exact_match": 0.22916666666666666,
+          "largest_prediction_share": 0.11979166666666667,
+          "lm_calls": {
+            "count": 192,
+            "max": 96,
+            "mean": 46.583333333333336,
+            "median": 54.0,
+            "p90": 78
+          },
+          "prediction_words": {
+            "count": 192,
+            "max": 67,
+            "mean": 31.166666666666668,
+            "median": 36.0,
+            "p90": 49
+          },
+          "reference_contained_with_extra": 0,
+          "reference_tokens": {
+            "count": 192,
+            "max": 110,
+            "mean": 49.140625,
+            "median": 62.5,
+            "p90": 78
+          },
+          "reference_words": {
+            "count": 192,
+            "max": 76,
+            "mean": 33.390625,
+            "median": 41.0,
+            "p90": 53
+          },
+          "repeated_trigram": 69,
+          "token_f1": 0.684996765244694,
+          "token_precision": 0.7097632838198857,
+          "token_recall": 0.6709183349346683,
+          "zero_overlap": 3
+        }
+      },
+      "train": {
+        "answer_tokens": {
+          "count": 2000,
+          "max": 116,
+          "mean": 46.106,
+          "median": 56.0,
+          "p90": 80
+        },
+        "distinct_normalized_answers": 1366,
+        "exposures": {
+          "candidate": 14662,
+          "control": 17000
+        },
+        "unique_rows": 2000
+      }
+    },
+    "5": {
+      "answer_mode": "generation",
+      "candidate_seen_answer": {
+        "at_generation_cap": 0,
+        "count": 46,
+        "empty": 0,
+        "exact_match": 0.021739130434782608,
+        "largest_prediction_share": 0.08695652173913043,
+        "lm_calls": {
+          "count": 46,
+          "max": 51,
+          "mean": 24.08695652173913,
+          "median": 14.0,
+          "p90": 46
+        },
+        "prediction_words": {
+          "count": 46,
+          "max": 37,
+          "mean": 17.152173913043477,
+          "median": 9.5,
+          "p90": 35
+        },
+        "reference_contained_with_extra": 0,
+        "reference_tokens": {
+          "count": 46,
+          "max": 65,
+          "mean": 25.565217391304348,
+          "median": 18.5,
+          "p90": 52
+        },
+        "reference_words": {
+          "count": 46,
+          "max": 46,
+          "mean": 18.58695652173913,
+          "median": 12.0,
+          "p90": 40
+        },
+        "repeated_trigram": 1,
+        "token_f1": 0.45497837389281504,
+        "token_precision": 0.4860294458605419,
+        "token_recall": 0.44186422844879764,
+        "zero_overlap": 0
+      },
+      "candidate_unseen_answer": {
+        "at_generation_cap": 0,
+        "count": 147,
+        "empty": 0,
+        "exact_match": 0,
+        "largest_prediction_share": 0.04081632653061224,
+        "lm_calls": {
+          "count": 147,
+          "max": 77,
+          "mean": 49.51020408163265,
+          "median": 49,
+          "p90": 59
+        },
+        "prediction_words": {
+          "count": 147,
+          "max": 57,
+          "mean": 37.53741496598639,
+          "median": 37,
+          "p90": 45
+        },
+        "reference_contained_with_extra": 0,
+        "reference_tokens": {
+          "count": 147,
+          "max": 75,
+          "mean": 51.63265306122449,
+          "median": 51,
+          "p90": 63
+        },
+        "reference_words": {
+          "count": 147,
+          "max": 56,
+          "mean": 38.863945578231295,
+          "median": 38,
+          "p90": 48
+        },
+        "repeated_trigram": 8,
+        "token_f1": 0.624089281456571,
+        "token_precision": 0.6387237572736115,
+        "token_recall": 0.6183585138912951,
+        "zero_overlap": 0
+      },
+      "count": 193,
+      "name": "因果/反事实推理",
+      "paired_candidate_minus_control": {
+        "improved": 49,
+        "unchanged": 61,
+        "worsened": 83
+      },
+      "reference_repeated_trigram_count": 14,
+      "scores": {
+        "baseline": {
+          "at_generation_cap": 1,
+          "count": 193,
+          "empty": 0,
+          "exact_match": 0,
+          "largest_prediction_share": 0.015544041450777202,
+          "lm_calls": {
+            "count": 193,
+            "max": 96,
+            "mean": 44.84455958549223,
+            "median": 44,
+            "p90": 71
+          },
+          "prediction_words": {
+            "count": 193,
+            "max": 72,
+            "mean": 32.3160621761658,
+            "median": 32,
+            "p90": 53
+          },
+          "reference_contained_with_extra": 0,
+          "reference_tokens": {
+            "count": 193,
+            "max": 75,
+            "mean": 45.41968911917098,
+            "median": 49,
+            "p90": 62
+          },
+          "reference_words": {
+            "count": 193,
+            "max": 56,
+            "mean": 34.031088082901555,
+            "median": 37,
+            "p90": 46
+          },
+          "repeated_trigram": 10,
+          "token_f1": 0.3426284996707291,
+          "token_precision": 0.3830212663154083,
+          "token_recall": 0.33645232446875023,
+          "zero_overlap": 6
+        },
+        "candidate": {
+          "at_generation_cap": 0,
+          "count": 193,
+          "empty": 0,
+          "exact_match": 0.0051813471502590676,
+          "largest_prediction_share": 0.031088082901554404,
+          "lm_calls": {
+            "count": 193,
+            "max": 77,
+            "mean": 43.45077720207254,
+            "median": 47,
+            "p90": 56
+          },
+          "prediction_words": {
+            "count": 193,
+            "max": 57,
+            "mean": 32.67875647668394,
+            "median": 35,
+            "p90": 44
+          },
+          "reference_contained_with_extra": 0,
+          "reference_tokens": {
+            "count": 193,
+            "max": 75,
+            "mean": 45.41968911917098,
+            "median": 49,
+            "p90": 62
+          },
+          "reference_words": {
+            "count": 193,
+            "max": 56,
+            "mean": 34.031088082901555,
+            "median": 37,
+            "p90": 46
+          },
+          "repeated_trigram": 9,
+          "token_f1": 0.5837830547833442,
+          "token_precision": 0.6023302944497712,
+          "token_recall": 0.5762925183972284,
+          "zero_overlap": 0
+        },
+        "control": {
+          "at_generation_cap": 0,
+          "count": 193,
+          "empty": 0,
+          "exact_match": 0.010362694300518135,
+          "largest_prediction_share": 0.03626943005181347,
+          "lm_calls": {
+            "count": 193,
+            "max": 70,
+            "mean": 43.53367875647668,
+            "median": 47,
+            "p90": 56
+          },
+          "prediction_words": {
+            "count": 193,
+            "max": 53,
+            "mean": 32.62176165803109,
+            "median": 35,
+            "p90": 43
+          },
+          "reference_contained_with_extra": 0,
+          "reference_tokens": {
+            "count": 193,
+            "max": 75,
+            "mean": 45.41968911917098,
+            "median": 49,
+            "p90": 62
+          },
+          "reference_words": {
+            "count": 193,
+            "max": 56,
+            "mean": 34.031088082901555,
+            "median": 37,
+            "p90": 46
+          },
+          "repeated_trigram": 9,
+          "token_f1": 0.6048615989527346,
+          "token_precision": 0.6281602370844178,
+          "token_recall": 0.5954348604380423,
+          "zero_overlap": 3
+        }
+      },
+      "train": {
+        "answer_tokens": {
+          "count": 2000,
+          "max": 85,
+          "mean": 43.6485,
+          "median": 47.0,
+          "p90": 61
+        },
+        "distinct_normalized_answers": 1492,
+        "exposures": {
+          "candidate": 18975,
+          "control": 22000
+        },
+        "unique_rows": 2000
+      }
+    }
+  },
+  "prepared_records_sha256": "c02ba4e1970f0db1ecb840ad9b6cfb23ec93953606e7bdb460b8d735bd122a72",
+  "prepared_references_sha256": "c6ef77ffe313cb12cff61e779b4cd369c6574bd9a05990de3b8ce28d9bdef159",
+  "provenance": {
+    "analysis_script_sha256": "dc29a0f671fc3f69292b8288451657646abe3699876cd39eb83ae2341853e6da",
+    "external_snapshot_sha256": "dcf3b04ba61d53d02a105b60d6b1e8eb53a59c6c627142369abc32415e006008",
+    "prior_train_dev_contract_sha256": "d1b8d074753e289513996782065eccd73a6050ba49cccedb13973649209517b7",
+    "rsgpt_summary_sha256": "b3a2797a8d4ee7965ef7b4b3f2dcd1e802d2f862e11ff2de61c86fc13ec95929",
+    "scorer_sha256": "52e0c709a428ea4580abcccf0e0e04d512bc5044b09a71438f477cc00fa977a3"
+  },
+  "source_audit_sha256": "8a3d94fc1666943bc2019e2fb1843b725fda34e785eda3b5664d8a307ffce6c1",
+  "source_measurement_seal_sha256": "25a22fb226252a4ef90e297b77e9123d00160a25a0c6771fbc905e0c235e7f8c",
+  "status": "CPU_POSTHOC_PLANT_GAP_ANALYSIS_COMPLETE",
+  "test_native_rows_accessed": false,
+  "train_pool_summary": {
+    "all_six_plant_tasks_lower_f1_vs_control": true,
+    "distinct_exact_cached_visual_hashes": 11407,
+    "max_original_plant_answer_tokens_in_prepared_targets": 116,
+    "plant_exposure_reduction_fraction": 0.1375125,
+    "plant_exposures": {
+      "candidate": 68999,
+      "control": 80000
+    },
+    "plant_qa_rows": 12000
+  }
+}
