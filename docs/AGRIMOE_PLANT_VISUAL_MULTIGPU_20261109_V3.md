@@ -31,3 +31,10 @@ CUDA_VISIBLE_DEVICES='' HF_HUB_OFFLINE=1 TRANSFORMERS_OFFLINE=1 OMP_NUM_THREADS=
 ```
 
 源码、启用注册、控制计划均提交后运行；启动及worker首次CUDA初始化前检查绑定UUID、无compute apps、空闲至少24000MiB。信号、失败和超时只清理controller自身进程组。保留所有失败，不自动追加训练、改卡或重试。运行状态与实际进度另见launch/result汇总。
+
+## 实际启动
+
+北京时间2026-11-09 16:19:58启动controller，PID635296；watcher PID635290。
+worker PID639961/639962/639963/639964分别绑定GPU2/3/4/6，已完成模型加载并出现真实correct生成/NLL进度。
+本次GPU源码commit `7b01b83`、控制commit `f22bde3`；实际注册/源码/plan/watcher SHA、进度快照见
+`experiment_results/agrimoe_plant_visual_multigpu_20261109_v3_launch.json`。这是运行中记录，非完成成绩或审计通过。

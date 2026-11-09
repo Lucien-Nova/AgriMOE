@@ -1,0 +1,92 @@
+{
+  "budget": {
+    "automatic_next_stage": false,
+    "automatic_retries": 0,
+    "backward_calls": 0,
+    "controller_seconds": 7200,
+    "generation_lm_forwards_max": 333216,
+    "generation_requests": 3471,
+    "optimizer_updates": 0,
+    "seconds_per_worker": 7200,
+    "stage2_forwards": 6942,
+    "teacher_lm_forwards": 3471,
+    "total_gpu_seconds": 28800
+  },
+  "config_sha256": "f9d89d7d69779fb54beb7ac3be9d3d5396011bc33f64b5fd8663ae96140f2042",
+  "controller_commit": "f22bde36fa830a6bed1d806da64c71e0798d4ad9",
+  "controller_log": "/home/remote/lichen/code/AgriMoE/.worktrees/plant-visual-sixgpu-20261109/logs/agrimoe_plant_visual_multigpu_20261109_v3_controller.log",
+  "controller_pid": 635296,
+  "controller_plan_sha256_at_launch": "fa0165aea4a124e707da5cbc1f9eed2f78024dea841b6bec00e6f8d3545eaa8d",
+  "experiment_id": "agrimoe_plant_visual_multigpu_20261109_v3",
+  "observed_at": "2026-11-09T16:25:20.470597+08:00",
+  "optimizer_updates": 0,
+  "output_dir": "/home/remote/lichen/code/AgriMoE/.worktrees/plant-visual-sixgpu-20261109/outputs/agrimoe_plant_visual_multigpu_20261109_v3",
+  "prior_v2_resource_rejection_gpu_seconds": 0,
+  "prior_v2_resource_rejection_model_forwards": 0,
+  "receipt_note": "Persistent watcher will write actual controller return code to local setup/controller_receipt.json.",
+  "related_cpu_tests": 105,
+  "runtime_audit_status": "PENDING",
+  "source_commit": "7b01b830eed50aab2c691c3e924d1e4451523bb3",
+  "source_sha256": "ccc4b2fc068d0fb23c5fa20083dd2f1736a37fb7aed0b8f28c2c0054d0181bdd",
+  "started_at": "2026-11-09T16:19:58.194190+08:00",
+  "status": "RUNNING_CORRECT_IMAGE_REPLAY",
+  "valid_final_performance_metrics": false,
+  "watcher_pid": 635290,
+  "watcher_sha256": "8a083c76bfe1cddaa95aeb5e8c99e5926ca0b5cb6540494c28bb48bbd3642123",
+  "workers": [
+    {
+      "completed_generation_requests_in_persisted_trace": 150,
+      "completed_teacher_requests_in_persisted_trace": 150,
+      "gpu_index": 2,
+      "gpu_uuid": "GPU-dbb4587e-0877-e8d9-dd1c-a1745db5d1f0",
+      "progress": {
+        "completed": 150,
+        "condition": "correct",
+        "total": 386
+      },
+      "tasks": [
+        0,
+        1
+      ],
+      "worker": 0
+    },
+    {
+      "completed_generation_requests_in_persisted_trace": 25,
+      "completed_teacher_requests_in_persisted_trace": 25,
+      "gpu_index": 3,
+      "gpu_uuid": "GPU-7908f748-7881-e0b3-8f8a-2072cefa1d75",
+      "progress": {
+        "completed": 25,
+        "condition": "correct",
+        "total": 386
+      },
+      "tasks": [
+        2,
+        3
+      ],
+      "worker": 1
+    },
+    {
+      "completed_generation_requests_in_persisted_trace": 0,
+      "completed_teacher_requests_in_persisted_trace": 0,
+      "gpu_index": 4,
+      "gpu_uuid": "GPU-a680361b-b871-e0f3-0e03-2e317749d1b6",
+      "progress": null,
+      "tasks": [
+        4
+      ],
+      "worker": 2
+    },
+    {
+      "completed_generation_requests_in_persisted_trace": 0,
+      "completed_teacher_requests_in_persisted_trace": 0,
+      "gpu_index": 6,
+      "gpu_uuid": "GPU-fea86bbe-0cbb-b012-7030-805976d5eb9a",
+      "progress": null,
+      "tasks": [
+        5
+      ],
+      "worker": 3
+    }
+  ]
+}
