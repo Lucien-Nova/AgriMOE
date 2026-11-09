@@ -1,0 +1,285 @@
+{
+  "experiment_id": "agrimoe_plant_visual_multigpu_20261109_v3",
+  "generation_lm_forwards": 98195,
+  "generation_requests": 3471,
+  "limitations": "Consumed Development; CPU evidence audit, not GPU replay or independent confirmation; no automatic training.",
+  "measurement_seal_sha256": "bcd992d288ea3a7411a84512117777dc633b57738b9a5a3992ea7c3e844d732c",
+  "metrics": {
+    "correct": {
+      "sample_mean_answer_nll": 0.7285959703325733,
+      "sample_mean_answer_nll_by_task": {
+        "0": 0.8692094542316555,
+        "1": 0.68135893247063,
+        "2": 0.15614942543102905,
+        "3": 1.1862943127599297,
+        "4": 0.6656097081684796,
+        "5": 0.7956417016491989
+      },
+      "scores": {
+        "bbox": null,
+        "macro_task": {
+          "exact_match": 0.2748188949316041,
+          "parse_failure": 0.0,
+          "rouge_l": 0.5869328583632866,
+          "task_correct": 0.2748188949316041,
+          "token_f1": 0.6157249162087097
+        },
+        "micro": {
+          "exact_match": 0.2722558340535869,
+          "parse_failure": 0.0,
+          "rouge_l": 0.5855097070584151,
+          "task_correct": 0.2722558340535869,
+          "token_f1": 0.6144087253066419
+        },
+        "per_task": {
+          "plantexpertvqa::0": {
+            "exact_match": 0.02577319587628866,
+            "parse_failure": 0.0,
+            "rouge_l": 0.40512340534352875,
+            "sample_count": 194,
+            "task_correct": 0.02577319587628866,
+            "token_f1": 0.4555947695214225
+          },
+          "plantexpertvqa::1": {
+            "exact_match": 0.5416666666666666,
+            "parse_failure": 0.0,
+            "rouge_l": 0.603483328680162,
+            "sample_count": 192,
+            "task_correct": 0.5416666666666666,
+            "token_f1": 0.603483328680162
+          },
+          "plantexpertvqa::2": {
+            "exact_match": 0.8368421052631579,
+            "parse_failure": 0.0,
+            "rouge_l": 0.8887916161628509,
+            "sample_count": 190,
+            "task_correct": 0.8368421052631579,
+            "token_f1": 0.8903185950095821
+          },
+          "plantexpertvqa::3": {
+            "exact_match": 0.00510204081632653,
+            "parse_failure": 0.0,
+            "rouge_l": 0.42482894616989786,
+            "sample_count": 196,
+            "task_correct": 0.00510204081632653,
+            "token_f1": 0.45509443984366327
+          },
+          "plantexpertvqa::4": {
+            "exact_match": 0.22916666666666666,
+            "parse_failure": 0.0,
+            "rouge_l": 0.6432709847841012,
+            "sample_count": 192,
+            "task_correct": 0.22916666666666666,
+            "token_f1": 0.6849967652446939
+          },
+          "plantexpertvqa::5": {
+            "exact_match": 0.010362694300518135,
+            "parse_failure": 0.0,
+            "rouge_l": 0.5560988690391786,
+            "sample_count": 193,
+            "task_correct": 0.010362694300518135,
+            "token_f1": 0.6048615989527346
+          }
+        },
+        "sample_count": 1157
+      }
+    },
+    "wrong_visual": {
+      "sample_mean_answer_nll": 1.2725795263269766,
+      "sample_mean_answer_nll_by_task": {
+        "0": 1.461967523949048,
+        "1": 2.1640659154192385,
+        "2": 0.4754852140662383,
+        "3": 1.4833676752691367,
+        "4": 0.941166875190144,
+        "5": 1.0956780388179221
+      },
+      "scores": {
+        "bbox": null,
+        "macro_task": {
+          "exact_match": 0.13977521929824563,
+          "parse_failure": 0.0,
+          "rouge_l": 0.4005357371135703,
+          "task_correct": 0.13977521929824563,
+          "token_f1": 0.4302007322965515
+        },
+        "micro": {
+          "exact_match": 0.13828867761452032,
+          "parse_failure": 0.0,
+          "rouge_l": 0.4000276899304696,
+          "task_correct": 0.13828867761452032,
+          "token_f1": 0.4298134993309298
+        },
+        "per_task": {
+          "plantexpertvqa::0": {
+            "exact_match": 0.0,
+            "parse_failure": 0.0,
+            "rouge_l": 0.2752921613919766,
+            "sample_count": 194,
+            "task_correct": 0.0,
+            "token_f1": 0.32937190245146086
+          },
+          "plantexpertvqa::1": {
+            "exact_match": 0.19270833333333334,
+            "parse_failure": 0.0,
+            "rouge_l": 0.22373511904761903,
+            "sample_count": 192,
+            "task_correct": 0.19270833333333334,
+            "token_f1": 0.22373511904761903
+          },
+          "plantexpertvqa::2": {
+            "exact_match": 0.5105263157894737,
+            "parse_failure": 0.0,
+            "rouge_l": 0.5630908608183485,
+            "sample_count": 190,
+            "task_correct": 0.5105263157894737,
+            "token_f1": 0.5648393749139737
+          },
+          "plantexpertvqa::3": {
+            "exact_match": 0.0,
+            "parse_failure": 0.0,
+            "rouge_l": 0.3789652310629859,
+            "sample_count": 196,
+            "task_correct": 0.0,
+            "token_f1": 0.4133290057717543
+          },
+          "plantexpertvqa::4": {
+            "exact_match": 0.13541666666666666,
+            "parse_failure": 0.0,
+            "rouge_l": 0.48752648103950963,
+            "sample_count": 192,
+            "task_correct": 0.13541666666666666,
+            "token_f1": 0.5293349494979777
+          },
+          "plantexpertvqa::5": {
+            "exact_match": 0.0,
+            "parse_failure": 0.0,
+            "rouge_l": 0.47460456932098244,
+            "sample_count": 193,
+            "task_correct": 0.0,
+            "token_f1": 0.5205940420965232
+          }
+        },
+        "sample_count": 1157
+      }
+    },
+    "zero_visual": {
+      "sample_mean_answer_nll": 1.2928011955232734,
+      "sample_mean_answer_nll_by_task": {
+        "0": 1.5618800229018497,
+        "1": 1.7139773636275397,
+        "2": 0.5981747674308472,
+        "3": 1.700945875474385,
+        "4": 0.9062308586435392,
+        "5": 1.2572418792568958
+      },
+      "scores": {
+        "bbox": null,
+        "macro_task": {
+          "exact_match": 0.12377558479532164,
+          "parse_failure": 0.0,
+          "rouge_l": 0.2823985029316522,
+          "task_correct": 0.12377558479532164,
+          "token_f1": 0.3199328831015498
+        },
+        "micro": {
+          "exact_match": 0.12273120138288678,
+          "parse_failure": 0.0,
+          "rouge_l": 0.2818991050506753,
+          "task_correct": 0.12273120138288678,
+          "token_f1": 0.3195218783613431
+        },
+        "per_task": {
+          "plantexpertvqa::0": {
+            "exact_match": 0.0,
+            "parse_failure": 0.0,
+            "rouge_l": 0.22114912454939478,
+            "sample_count": 194,
+            "task_correct": 0.0,
+            "token_f1": 0.2701659197419061
+          },
+          "plantexpertvqa::1": {
+            "exact_match": 0.234375,
+            "parse_failure": 0.0,
+            "rouge_l": 0.26147030651340997,
+            "sample_count": 192,
+            "task_correct": 0.234375,
+            "token_f1": 0.26147030651340997
+          },
+          "plantexpertvqa::2": {
+            "exact_match": 0.29473684210526313,
+            "parse_failure": 0.0,
+            "rouge_l": 0.3080630920840356,
+            "sample_count": 190,
+            "task_correct": 0.29473684210526313,
+            "token_f1": 0.3080630920840356
+          },
+          "plantexpertvqa::3": {
+            "exact_match": 0.0,
+            "parse_failure": 0.0,
+            "rouge_l": 0.17650562900209707,
+            "sample_count": 196,
+            "task_correct": 0.0,
+            "token_f1": 0.20638820719138726
+          },
+          "plantexpertvqa::4": {
+            "exact_match": 0.21354166666666666,
+            "parse_failure": 0.0,
+            "rouge_l": 0.4252082800120472,
+            "sample_count": 192,
+            "task_correct": 0.21354166666666666,
+            "token_f1": 0.499136326071232
+          },
+          "plantexpertvqa::5": {
+            "exact_match": 0.0,
+            "parse_failure": 0.0,
+            "rouge_l": 0.30199458542892826,
+            "sample_count": 193,
+            "task_correct": 0.0,
+            "token_f1": 0.37437344700732783
+          }
+        },
+        "sample_count": 1157
+      }
+    }
+  },
+  "optimizer_updates": 0,
+  "stage2_forwards": 6942,
+  "status": "CPU_AUDIT_PASS",
+  "teacher_lm_forwards": 3471,
+  "controller_receipt": {
+    "config_sha256": "f9d89d7d69779fb54beb7ac3be9d3d5396011bc33f64b5fd8663ae96140f2042",
+    "controller_log_sha256": "03d17077c97f4f7378e9297047fc2a6be562db2e6d628a33853f3bf94c0b9fcc",
+    "controller_pid": 635296,
+    "elapsed_seconds": 5156.876746501774,
+    "exit_code": 0,
+    "finished_at": "2026-11-09T17:45:55.044174+08:00"
+  },
+  "worker_receipts": {
+    "0": {
+      "elapsed_seconds": 5076.229965848383,
+      "exit_code": 0,
+      "gpu_uuid": "GPU-dbb4587e-0877-e8d9-dd1c-a1745db5d1f0"
+    },
+    "1": {
+      "elapsed_seconds": 4307.663806720171,
+      "exit_code": 0,
+      "gpu_uuid": "GPU-7908f748-7881-e0b3-8f8a-2072cefa1d75"
+    },
+    "2": {
+      "elapsed_seconds": 4689.963731958065,
+      "exit_code": 0,
+      "gpu_uuid": "GPU-a680361b-b871-e0f3-0e03-2e317749d1b6"
+    },
+    "3": {
+      "elapsed_seconds": 4822.514537623618,
+      "exit_code": 0,
+      "gpu_uuid": "GPU-fea86bbe-0cbb-b012-7030-805976d5eb9a"
+    }
+  },
+  "source_report": {
+    "path": "outputs/agrimoe_plant_visual_multigpu_20261109_v3/audit_summary.json",
+    "sha256": "1c768ff1ac0a0eb12c7059a2b43fbc4f1e890b5c190329583d894e36b94e0061"
+  },
+  "decision": "Visual input is used; prioritize paired LoRA-only Train-name sampling control. No model promotion or independent confirmation."
+}

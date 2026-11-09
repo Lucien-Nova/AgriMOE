@@ -38,3 +38,7 @@ CUDA_VISIBLE_DEVICES='' HF_HUB_OFFLINE=1 TRANSFORMERS_OFFLINE=1 OMP_NUM_THREADS=
 worker PID639961/639962/639963/639964分别绑定GPU2/3/4/6，已完成模型加载并出现真实correct生成/NLL进度。
 本次GPU源码commit `7b01b83`、控制commit `f22bde3`；实际注册/源码/plan/watcher SHA、进度快照见
 `experiment_results/agrimoe_plant_visual_multigpu_20261109_v3_launch.json`。这是运行中记录，非完成成绩或审计通过。
+
+## 完成结果
+
+2026-11-09 17:45:55（北京时间）完成，controller exit0，四worker receipt及联合seal核验通过，CPU_AUDIT_PASS。耗时5156.88秒。正确/错图/零视觉的Plant micro Token F1分别61.44%/42.98%/31.95%，平均答案NLL分别0.7286/1.2726/1.2928。共3471次生成、3471次teacher forwards、6942次Stage2、98195次generation LM forwards，0更新。逐任务汇总及哈希见experiment_results对应result.json。视觉信息有用，但不能据此认定视觉编码器充分或唯一定位误差。下一步单独注册LoRA-only Train名称频次采样对照，不晋级模型。
