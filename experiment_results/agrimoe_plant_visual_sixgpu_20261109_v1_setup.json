@@ -1,0 +1,45 @@
+{
+  "actual_gpu_seconds": 0,
+  "config_sha256": "66a5cba3113ece0f503ede2d3aa35d94604a2a2ad5b57f06a7bbe30e33389b39",
+  "experiment_id": "agrimoe_plant_visual_sixgpu_20261109_v1",
+  "full_ci": "NOT_RUN",
+  "limitations": [
+    "Execution disabled; exact new GPU budget awaits confirmation.",
+    "No model result, no independent confirmation, no automatic training stage."
+  ],
+  "model_forwards": 0,
+  "new_cpu_tests": 30,
+  "optimizer_updates": 0,
+  "parent_bank_sha256": "db7ae6bd1da101ee4b86ef88f5347e5aaae12ea9ea12309234cdcc5b4ad7ed3e",
+  "preflight": {
+    "cuda_initialized": false,
+    "execution_enabled": false,
+    "rows": 1157,
+    "shards": {
+      "0": 194,
+      "1": 192,
+      "2": 190,
+      "3": 196,
+      "4": 192,
+      "5": 193
+    },
+    "source_sha256": "4f76e63c60bf333479e493c34a5dd01b6120f05e7b79c59c82370972880b7762",
+    "status": "CPU_PREFLIGHT_PASS"
+  },
+  "proposed_budget_not_authorization": {
+    "automatic_next_stage": false,
+    "automatic_retries": 0,
+    "backward_calls": 0,
+    "controller_seconds": 7200,
+    "generation_lm_forwards_max": 333216,
+    "generation_requests": 3471,
+    "optimizer_updates": 0,
+    "seconds_per_worker": 7200,
+    "stage2_forwards": 6942,
+    "teacher_lm_forwards": 3471,
+    "total_gpu_seconds": 43200
+  },
+  "related_cpu_tests": 71,
+  "ruff": "PASS",
+  "status": "CPU_SETUP_ONLY_NOT_LAUNCHED"
+}
