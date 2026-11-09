@@ -49,3 +49,9 @@ CUDA_VISIBLE_DEVICES='' /home/remote/anaconda3/envs/GFM/bin/python -m scripts.ru
 ```
 
 实际后台迁移使用同一组参数，`--mode run`。该命令只启动一次；不要复制执行造成重复操作。新运行目录是迁移工作区内的 `outputs/agrimoe_lora_dataset_balance_20261108_gpu56_v2`；同名目录分别属于两个不同工作区，原注册不改名。
+
+## 实际完成
+
+2026-11-09T01:46:53+08:00两组在GPU0/1实际恢复，bank/AdamW/RNG精确相等校验通过；最终均退出0。2026-11-09T12:27:56+08:00联合CPU_AUDIT_PASS，25:75的7/7科学门槛均通过。候选/对照最后100步平均loss分别为0.67337819/0.67183159。源中断证据保留；control在途1次micro、candidate在途最多2次micro，均无额外已完成optimizer更新。
+
+重复control的完整指标、reports/最终预测哈希、LoRA/完整最终模型指纹与PR40精确一致。相同seed重放不能当作新seed独立确认；候选仍无独立GPU轨迹重放证据。完整结果见 `experiment_results/agrimoe_lora_dataset_balance_20261108_gpu56_v2_result.json`，CPU审计源SHA256 `8a3d94fc1666943bc2019e2fb1843b725fda34e785eda3b5664d8a307ffce6c1`。不自动合并、晋级或启动后续实验。
