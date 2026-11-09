@@ -1,0 +1,54 @@
+{
+  "actual_gpu_seconds": 0,
+  "config_sha256": "74b5bb6f3befeb4a4f339ae555f656b80d609497a4b349ed18a91ab402ca6abe",
+  "experiment_id": "agrimoe_plant_visual_multigpu_20261109_v2",
+  "full_ci": "NOT_RUN",
+  "limitations": [
+    "Execution disabled; exact 10GPUh budget awaits confirmation.",
+    "No model result or automatic next-stage training."
+  ],
+  "model_forwards": 0,
+  "new_cpu_tests": 32,
+  "optimizer_updates": 0,
+  "parent_bank_sha256": "db7ae6bd1da101ee4b86ef88f5347e5aaae12ea9ea12309234cdcc5b4ad7ed3e",
+  "preflight": {
+    "cuda_initialized": false,
+    "execution_enabled": false,
+    "rows": 1157,
+    "shards": {
+      "0": 386,
+      "1": 190,
+      "2": 196,
+      "3": 192,
+      "4": 193
+    },
+    "source_sha256": "31d48e5ed7e892ef1217de5178065fff9da751e95a0c8eec9f6be2f53565bfce",
+    "status": "CPU_PREFLIGHT_PASS",
+    "task_counts": {
+      "0": 194,
+      "1": 192,
+      "2": 190,
+      "3": 196,
+      "4": 192,
+      "5": 193
+    }
+  },
+  "proposed_budget_not_authorization": {
+    "automatic_next_stage": false,
+    "automatic_retries": 0,
+    "backward_calls": 0,
+    "controller_seconds": 7200,
+    "generation_lm_forwards_max": 333216,
+    "generation_requests": 3471,
+    "optimizer_updates": 0,
+    "seconds_per_worker": 7200,
+    "stage2_forwards": 6942,
+    "teacher_lm_forwards": 3471,
+    "total_gpu_seconds": 36000
+  },
+  "reason_for_new_draft": "GPU0 acquired another compute process; combine tasks0/1 on GPU1 and use five clean GPUs.",
+  "related_cpu_tests": 73,
+  "ruff": "PASS",
+  "status": "CPU_SETUP_ONLY_NOT_LAUNCHED",
+  "supersedes_closed_draft": "agrimoe_plant_visual_sixgpu_20261109_v1"
+}

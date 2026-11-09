@@ -296,3 +296,24 @@ def test_partial_spawn_failure_stops_started_children_and_retains_failure(
         assert not (output / "audit_summary.json").exists()
     finally:
         p.stop_owned(children)
+
+
+def test_five_worker_partition_covers_all_six_tasks_once_in_original_order():
+    rows = metadata()
+    shards = [p.selected_metadata(rows, shard) for shard in range(len(p.GPU_UUIDS))]
+    assert len(shards) == 5
+    assert [len(x) for x in shards] == [6, 3, 3, 3, 3]
+    assert sorted(row["position"] for shard in shards for row in shard) == list(range(18))
+    assert all(
+        [row["position"] for row in shard] == sorted(row["position"] for row in shard)
+        for shard in shards
+    )
+    assert len(set(p.GPU_UUIDS.values())) == 5
+    assert p.BUDGET["total_gpu_seconds"] == len(p.GPU_UUIDS) * p.BUDGET["seconds_per_worker"]
+    assert "GPU-cda6fe81-63da-c256-362d-226bd355b6e1" not in p.GPU_UUIDS.values()
+
+
+def test_task_partition_cannot_silently_drop_or_duplicate_a_task(config):
+    config["task_groups"]["0"] = [0]
+    with pytest.raises(ValueError, match="partition"):
+        p.validate(config)

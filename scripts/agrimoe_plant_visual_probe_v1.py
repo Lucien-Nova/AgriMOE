@@ -1,4 +1,4 @@
-"""Six independent Plant task shards, frozen-model visual sensitivity measurement.
+"""Five worker shards covering six Plant tasks; frozen visual sensitivity measurement.
 
 The checked-in registration is closed. No next-stage training is implemented here.
 """
@@ -22,13 +22,12 @@ from scripts import compare_agrimoe_short_decode_v1 as d
 from scripts.agrimoe_replay_evidence_v2 import durable_json
 
 ROOT = Path(__file__).resolve().parents[1]
-TRIAL = "agrimoe_plant_visual_sixgpu_20261109_v1"
+TRIAL = "agrimoe_plant_visual_multigpu_20261109_v2"
 CONDITIONS = ("correct", "zero_visual", "wrong_visual")
 GPU_UUIDS = dict(
     zip(
-        map(str, range(6)),
+        map(str, range(5)),
         (
-            "GPU-cda6fe81-63da-c256-362d-226bd355b6e1",
             "GPU-abd59f3c-32e3-aeca-8b87-94720edc5d25",
             "GPU-dbb4587e-0877-e8d9-dd1c-a1745db5d1f0",
             "GPU-7908f748-7881-e0b3-8f8a-2072cefa1d75",
@@ -46,12 +45,12 @@ BUDGET = {
     "stage2_forwards": 6942,
     "seconds_per_worker": 7200,
     "controller_seconds": 7200,
-    "total_gpu_seconds": 43200,
+    "total_gpu_seconds": 36000,
     "automatic_retries": 0,
     "automatic_next_stage": False,
 }
 SCOPE = {
-    "development": "all 1157 original Plant rows; six task shards",
+    "development": "all 1157 original Plant rows; six tasks in five worker shards",
     "test_access": False,
     "native_access": False,
     "train_updates": False,
@@ -62,6 +61,7 @@ RESOURCE = {
     "minimum_free_bytes": 24000 * 1024**2,
     "require_no_compute_apps": True,
 }
+TASK_GROUPS = {"0": [0, 1], "1": [2], "2": [3], "3": [4], "4": [5]}
 GENERATION = {"min_new_tokens": 1, "max_new_tokens": 96, "do_sample": False, "batch_size": 1}
 SHARD_MEMBERS = {x + ".json" for x in CONDITIONS} | {
     "request_trace.json",
@@ -69,7 +69,9 @@ SHARD_MEMBERS = {x + ".json" for x in CONDITIONS} | {
     "baseline_seal.json",
 }
 RUN_MEMBERS = {"registration.json", "provenance.json", "baseline_barrier.json"} | {
-    str(t) + "/" + name for t in range(6) for name in ("measurement_seal.json", "receipt.json")
+    str(t) + "/" + name
+    for t in range(len(GPU_UUIDS))
+    for name in ("measurement_seal.json", "receipt.json")
 }
 
 
@@ -85,7 +87,7 @@ def exact(value, expected, label):
 
 
 def validate(c, ready=False):
-    exact(c["schema"], "agrimoe.plant_visual_probe.v1", "Schema")
+    exact(c["schema"], "agrimoe.plant_visual_probe.v2", "Schema")
     exact(c["experiment_id"], TRIAL, "Identity")
     for key, expected in (
         ("budget", BUDGET),
@@ -94,6 +96,7 @@ def validate(c, ready=False):
         ("generation", GENERATION),
     ):
         exact(c[key], expected, key)
+    exact(c["task_groups"], TASK_GROUPS, "Fixed task partition")
     exact(c["output_dir"], "outputs/" + TRIAL, "Fresh output")
     exact(c["execution_enabled"], c["approved_by_user"], "Approval flags")
     d.require(type(c["execution_enabled"]) is bool, "Boolean authorization required")
@@ -128,6 +131,10 @@ def verify_seal(folder, name, expected=None):
         d.require(not path.is_absolute() and ".." not in path.parts, "Seal path escape")
         d.require(d.digest(folder / relative) == sha, "Evidence drift")
     return seal
+
+
+def selected_metadata(metadata, shard):
+    return [m for m in metadata if m["task"] in TASK_GROUPS[str(shard)]]
 
 
 def donor_plan(metadata):
@@ -285,7 +292,7 @@ def worker(c, path, task):
     torch.set_num_threads(1)
     with strict_determinism():
         source, record, balance, dev, refs, expected, metadata, donors = inputs(c)
-        selected = [m for m in metadata if m["task"] == task]
+        selected = selected_metadata(metadata, task)
         model, collator, crop, blind = d.load_model(source, record, Path(balance["asset_root"]))
         bank = torch.load(d.checked(ROOT, c["parent_bank"]), map_location="cpu", weights_only=True)[
             "trainable_model"
@@ -482,7 +489,7 @@ def audit(c, out):
     d.require(provenance["source_sha256"] == source_sha(), "Audit source drift")
     collected = {x: [] for x in CONDITIONS}
     fingerprints, lm_count, teacher_count = set(), 0, 0
-    for task in range(6):
+    for task in range(len(GPU_UUIDS)):
         folder = out / str(task)
         verify_seal(folder, "measurement_seal.json", SHARD_MEMBERS)
         receipt = d.read(folder / "receipt.json")
@@ -490,7 +497,7 @@ def audit(c, out):
             receipt["exit_code"] == 0 and 0 <= receipt["elapsed_seconds"] <= 7200,
             "Successful receipt",
         )
-        selected = [m for m in metadata if m["task"] == task]
+        selected = selected_metadata(metadata, task)
         positions = [m["position"] for m in selected]
         runtime = d.read(folder / "runtime.json")
         d.require(
@@ -635,7 +642,7 @@ def launch(c, path):
     try:
         with (out / "launcher.lock").open("x") as lock:
             fcntl.flock(lock, fcntl.LOCK_EX | fcntl.LOCK_NB)
-            for task in range(6):
+            for task in range(len(GPU_UUIDS)):
                 folder = out / str(task)
                 folder.mkdir()
                 log = (folder / "worker.log").open("x")
@@ -678,7 +685,7 @@ def launch(c, path):
                 )
             finished = set()
             barrier = False
-            while len(finished) < 6:
+            while len(finished) < len(GPU_UUIDS):
                 d.require(time.monotonic() - started < 7200, "Controller wall budget exhausted")
                 for task, proc in enumerate(processes):
                     code = proc.poll()
@@ -698,12 +705,12 @@ def launch(c, path):
                             "Successful worker missing measurement seal",
                         )
                 if not barrier and all(
-                    (out / str(t) / "baseline_seal.json").exists() for t in range(6)
+                    (out / str(t) / "baseline_seal.json").exists() for t in range(len(GPU_UUIDS))
                 ):
-                    for task in range(6):
+                    for task in range(len(GPU_UUIDS)):
                         verify_seal(out / str(task), "baseline_seal.json")
                     durable_json(
-                        out / "baseline_barrier.json", {"all_six_correct_replays_passed": True}
+                        out / "baseline_barrier.json", {"all_shard_correct_replays_passed": True}
                     )
                     barrier = True
                 time.sleep(0.2)
@@ -726,7 +733,9 @@ def launch(c, path):
         for sig, handler in old_handlers.items():
             signal.signal(sig, handler)
     names = ["registration.json", "provenance.json", "baseline_barrier.json"] + [
-        str(t) + "/" + n for t in range(6) for n in ("measurement_seal.json", "receipt.json")
+        str(t) + "/" + n
+        for t in range(len(GPU_UUIDS))
+        for n in ("measurement_seal.json", "receipt.json")
     ]
     durable_json(out / "measurement_seal.json", {name: d.digest(out / name) for name in names})
     try:
@@ -743,7 +752,7 @@ def main():
     parser = argparse.ArgumentParser(__doc__)
     parser.add_argument("--mode", choices=("preflight", "run", "worker", "audit"), required=True)
     parser.add_argument("--config", type=Path, required=True)
-    parser.add_argument("--task", type=int, choices=range(6))
+    parser.add_argument("--task", type=int, choices=range(len(GPU_UUIDS)))
     args = parser.parse_args()
     c = d.read(args.config)
     if args.mode == "preflight":
@@ -756,7 +765,12 @@ def main():
                 {
                     "status": "CPU_PREFLIGHT_PASS",
                     "rows": len(metadata),
-                    "shards": {str(t): sum(m["task"] == t for m in metadata) for t in range(6)},
+                    "task_counts": {
+                        str(t): sum(m["task"] == t for m in metadata) for t in range(6)
+                    },
+                    "shards": {
+                        str(t): len(selected_metadata(metadata, t)) for t in range(len(GPU_UUIDS))
+                    },
                     "source_sha256": source_sha(),
                     "execution_enabled": c["execution_enabled"],
                     "cuda_initialized": False,

@@ -1,5 +1,7 @@
 # Plant六卡零更新视觉诊断：关闭状态注册
 
+**已由五卡v2草案替代，未运行。** GPU0在最终复查中出现新任务；v1配置和setup证据保留，匹配入口源码见commit `f4aa556`，当前入口仅接受新v2注册。新说明见`AGRIMOE_PLANT_VISUAL_MULTIGPU_20261109_V2.md`。
+
 用户允许多用空卡。本轮将同一个视觉诊断按六个Plant任务并行分片，先明确当前checkpoint是否有效利用图像；后续三组LoRA训练顺序重复实验是条件性建议，不会由本入口自动启动。新分支依赖Draft PR #42，历史源码、注册、checkpoint和成绩均保持原样。
 
 注册：`configs/development/agrimoe_plant_visual_sixgpu_20261109_v1.json`。
