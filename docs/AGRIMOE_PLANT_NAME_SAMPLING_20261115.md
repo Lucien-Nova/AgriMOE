@@ -35,3 +35,7 @@
 ```bash
 CUDA_VISIBLE_DEVICES='' OMP_NUM_THREADS=1 HF_HUB_OFFLINE=1 TRANSFORMERS_OFFLINE=1 /home/remote/anaconda3/envs/GFM/bin/python -u -m scripts.run_agrimoe_lora_scale_v1 --mode run --config configs/development/agrimoe_plant_name_sampling_20261115_gpu5_serial_v1.json --config-sha256 48fc07019a9bcc7e84b63e0aa520cbff9ad27147ff9011127ad0f7944ff17581
 ```
+
+## 实际启动
+
+2026-11-15 01:17:25（北京时间）启动，watcher PID2425237，controller PID2425238；control worker PID2434302绑定GPU5，candidate串行排队。源码commit9d1e3ca、控制commit776ef79，PR44：https://github.com/Lucien-Nova/AgriMOE/pull/44。完整parent指纹校验通过，已观测到真实baseline generation进度；当前尚未完成基线或开始参数更新，不是实验完成成绩。启动哈希及进度快照见experiment_results对应launch.json。

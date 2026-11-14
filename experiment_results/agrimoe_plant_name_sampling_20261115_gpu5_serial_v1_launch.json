@@ -1,0 +1,45 @@
+{
+  "experiment_id": "agrimoe_plant_name_sampling_20261115_gpu5_serial_v1",
+  "status": "RUNNING_CONTROL_BASELINE",
+  "started_at": "2026-11-15T01:17:25.971917+08:00",
+  "pr": "https://github.com/Lucien-Nova/AgriMOE/pull/44",
+  "watcher_pid": 2425237,
+  "controller_pid": 2425238,
+  "workers_at_launch": {
+    "control": {
+      "gpu_uuid": "GPU-6277c062-34f6-99c8-c94b-728ea2a63b82",
+      "pid": 2434302
+    }
+  },
+  "provenance": {
+    "config_sha256": "48fc07019a9bcc7e84b63e0aa520cbff9ad27147ff9011127ad0f7944ff17581",
+    "controller_commit": "776ef798a7764b7fac058fd7cf04d0188b9d0a54",
+    "controller_plan_sha256": "21884ae3a91beabc8e55885691b72d0cc7e8c0cbef2bc916e0da2ccbc58aafea",
+    "project_commit": "9d1e3ca7030a842fc79ad960de23314f306e1b08",
+    "source_tree_sha256": "834d12af5e572113d416b2c64f98d36fee5f7b129c057f993cb6f20a2879fd31"
+  },
+  "config_sha256": "48fc07019a9bcc7e84b63e0aa520cbff9ad27147ff9011127ad0f7944ff17581",
+  "watcher_sha256": "6b8098c5cf362cbfbd4d880156b8b9c5675f1719fb6b6ac3612bd3dc18db10ad",
+  "execution": {
+    "mode": "serial_arms",
+    "order": [
+      "control",
+      "candidate"
+    ]
+  },
+  "worker_state": "control baseline generation observed; parent full-state match passed; candidate queued; zero optimizer updates so far",
+  "completed_updates_observed": 0,
+  "valid_experiment_scores": false,
+  "automatic_next_stage": false,
+  "raw_data_committed": false,
+  "observed_at": "2026-11-15T01:24:01.497224+08:00",
+  "progress_snapshot": {
+    "phase": "generation",
+    "updated_unix": 1794677020.851036,
+    "arm": "control",
+    "condition": "baseline",
+    "completed": 50,
+    "total": 2283
+  },
+  "initial_full": "7b8fa2c3a909674b9a016631cef41955bcdffa4c1a1867e5e2658232a6aab491"
+}
