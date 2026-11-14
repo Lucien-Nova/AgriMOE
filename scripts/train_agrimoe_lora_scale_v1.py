@@ -36,6 +36,10 @@ GPU_UUIDS = {
 
 
 def registered_gpus(c):
+    if c["schema"] == "agrimoe.plant_name_sampling.v1":
+        from scripts import agrimoe_plant_name_sampling_v1 as names
+
+        return names.GPU_UUIDS
     if c["schema"] == "agrimoe.lora_balance_run.v2":
         from scripts import agrimoe_lora_balance_v2 as balance
 
@@ -44,6 +48,10 @@ def registered_gpus(c):
 
 
 def validate(c, ready=False):
+    if c["schema"] == "agrimoe.plant_name_sampling.v1":
+        from scripts import agrimoe_plant_name_sampling_v1 as names
+
+        return names.validate(c, ready)
     if c["schema"] == "agrimoe.lora_balance_run.v2":
         from scripts import agrimoe_lora_balance_v2 as balance
 
@@ -396,6 +404,10 @@ def worker(c, path, arm):
         parent = torch.load(
             d.checked(assets, c["checkpoint"]), map_location="cpu", weights_only=False
         )["trainable_model"]
+        if c["schema"] == "agrimoe.plant_name_sampling.v1":
+            from scripts import agrimoe_plant_name_sampling_v1 as protocol
+
+            parent = protocol.restore_parent(c, model)
         pc = d.read(d.checked(assets, original["parent_registration"]))
         roles = d.read(d.checked(assets, pc["bindings"]["optimizer_audit"]))["trainable_names"]
         semantic = torch.load(
@@ -424,12 +436,17 @@ def worker(c, path, arm):
                     "baseline_runtime.json",
                 ],
             )
-            training.progress(out, "waiting_for_peer_baseline", arm=arm)
+            training.progress(out, "waiting_for_baseline_validation", arm=arm)
             deadline = time.monotonic() + c["budget"]["seconds_per_worker"]
-            while not (root / "baseline_barrier.json").exists():
+            release = (
+                out / "baseline_release.json"
+                if c.get("execution", {}).get("mode") == "serial_arms"
+                else root / "baseline_barrier.json"
+            )
+            while not release.exists():
                 d.require(time.monotonic() < deadline, "Baseline barrier timeout")
                 time.sleep(2)
-            barrier = d.read(root / "baseline_barrier.json")
+            barrier = d.read(release)
             d.require(
                 barrier["baseline_seals"][arm] == d.digest(out / "baseline_seal.json")
                 and barrier["config_sha256"] == d.digest(path),
@@ -459,6 +476,11 @@ def worker(c, path, arm):
                     "source_tree_sha256": c["source_tree_sha256"],
                     "prepared_data": c["prepared_data"],
                     "checkpoint": c["checkpoint"],
+                    **(
+                        {"continuation_parent": c["continuation_parent"]}
+                        if c["schema"] == "agrimoe.plant_name_sampling.v1"
+                        else {}
+                    ),
                 },
             )
             bank = {n: model.state_dict()[n].detach().cpu() for n in parent}

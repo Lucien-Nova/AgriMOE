@@ -52,6 +52,11 @@ def baseline_barrier(root, c, config_sha, expected_inputs):
             values[arm]["baseline_inputs.json"] == expected_inputs,
             "Original Development inference inputs",
         )
+    if c.get("schema") == "agrimoe.plant_name_sampling.v1":
+        from scripts import agrimoe_plant_name_sampling_v1 as names
+
+        for value in values.values():
+            names.verify_parent_baseline(c, value)
     first, second = (values[a] for a in data.ARMS)
     d.require(
         first["setup.json"]["initial_full"] == second["setup.json"]["initial_full"]
@@ -137,10 +142,23 @@ def run(c, path):
     procs, logs, started, finished = {}, {}, {}, {}
     error = None
     total_start = time.monotonic()
+    serial = c.get("execution", {}).get("mode") == "serial_arms"
+    pending = list(data.ARMS) if serial else []
     with strict.termination_guard(), (root / "launcher.lock").open("x") as lease:
         fcntl.flock(lease, fcntl.LOCK_EX | fcntl.LOCK_NB)
         try:
-            for arm in data.ARMS:
+
+            def start_arm(arm):
+                if serial:
+                    from scripts.tune_agrimoe_regularizer_lifecycle_v1 import check_gpu_resource
+
+                    check_gpu_resource(
+                        {
+                            "gpu_uuid": gpus[arm],
+                            "min_free_bytes": c["resource"]["minimum_free_bytes"],
+                            "require_no_compute_apps": True,
+                        }
+                    )
                 out = root / arm
                 out.mkdir()
                 env = {
@@ -177,6 +195,9 @@ def run(c, path):
                     stderr=subprocess.STDOUT,
                     start_new_session=True,
                 )
+
+            for arm in [pending.pop(0)] if serial else data.ARMS:
+                start_arm(arm)
             evidence.durable_json(
                 root / "live_processes.json",
                 {
@@ -199,6 +220,35 @@ def run(c, path):
                         arm in finished or now - started[arm] <= c["budget"]["seconds_per_worker"],
                         "Worker timeout",
                     )
+                if serial:
+                    from scripts import agrimoe_plant_name_sampling_v1 as names
+
+                    for arm in procs:
+                        release = root / arm / "baseline_release.json"
+                        if (root / arm / "baseline_seal.json").is_file() and not release.exists():
+                            value = names.serial_baseline_release(
+                                root,
+                                c,
+                                d.digest(path),
+                                arm,
+                                d.read(directory / "generation_inputs.json"),
+                            )
+                            evidence.durable_json(release, value)
+                    if pending and len(finished) == len(procs):
+                        d.require(
+                            all((root / a / "measurement_seal.json").is_file() for a in finished),
+                            "Completed first arm seal required",
+                        )
+                        start_arm(pending.pop(0))
+                        atomic_write_json(
+                            root / "live_processes.json",
+                            {
+                                "controller_pid": os.getpid(),
+                                "workers": {
+                                    a: {"pid": p.pid, "gpu_uuid": gpus[a]} for a, p in procs.items()
+                                },
+                            },
+                        )
                 if not (root / "baseline_barrier.json").exists() and all(
                     (root / a / "baseline_seal.json").is_file() for a in data.ARMS
                 ):
@@ -256,6 +306,7 @@ def run(c, path):
             "candidate/measurement_seal.json",
             "control/completion_receipt.json",
             "candidate/completion_receipt.json",
+            *([a + "/baseline_release.json" for a in data.ARMS] if serial else []),
         ],
     )
     try:
@@ -281,7 +332,7 @@ def check_receipts(out, records, batches):
     for report in reports:
         losses.extend(report["micro_losses"])
     order = [i for b in batches for i in b]
-    d.require(len(order) == len(losses) == data.EXPOSURES, "Full exposure budget")
+    d.require(len(order) == len(losses) and bool(order), "Full exposure budget")
     with (out / "target_receipts.jsonl").open() as stream:
         for position, line in enumerate(stream, 1):
             d.require(position <= len(order), "Extra Train receipt")
@@ -331,10 +382,25 @@ def audit(c, path, *, migration=None):
     )
     ready, directory, records, plans = data.prepared(c)
     baseline_barrier(root, c, d.digest(path), d.read(directory / "generation_inputs.json"))
+    if c.get("execution", {}).get("mode") == "serial_arms":
+        from scripts import agrimoe_plant_name_sampling_v1 as names
+
+        for arm in data.ARMS:
+            d.require(
+                d.read(root / arm / "baseline_release.json")
+                == names.serial_baseline_release(
+                    root, c, d.digest(path), arm, d.read(directory / "generation_inputs.json")
+                ),
+                "Sealed serial baseline release differs",
+            )
     refs = d.read(directory / "references.json")
     parent = torch.load(
         d.checked(Path(c["asset_root"]), c["checkpoint"]), map_location="cpu", weights_only=False
     )["trainable_model"]
+    if c["schema"] == "agrimoe.plant_name_sampling.v1":
+        from scripts import agrimoe_plant_name_sampling_v1 as names
+
+        parent = names.parent_bank(c)
     _, _, original, _, _, original_refs = data.base_inputs(c)
     d.require(
         refs == original_refs and d.digest(path) == d.digest(root / "registration.json"),
@@ -397,17 +463,18 @@ def audit(c, path, *, migration=None):
             list(map(len, plans[arm])),
             strict.optimizer_groups(names),
         )
-        for step in [*range(256, data.UPDATES, 256), data.UPDATES]:
+        updates, exposures = len(plans[arm]), sum(map(len, plans[arm]))
+        for step in [*range(256, updates, 256), updates]:
             name = f"checkpoints/update{step:06d}.pt"
             sidecar = d.read(out / (name + ".sha256.json"))
             d.require(
                 sidecar["sha256"] == d.digest(out / name)
                 and sidecar["completed_updates"] == step
-                and sidecar["data_position"] == min(step * 32, data.EXPOSURES),
+                and sidecar["data_position"] == min(step * 32, exposures),
                 "Periodic recovery checkpoint/seal differs",
             )
         last = torch.load(
-            out / f"checkpoints/update{data.UPDATES:06d}.pt", map_location="cpu", weights_only=False
+            out / f"checkpoints/update{updates:06d}.pt", map_location="cpu", weights_only=False
         )
         d.require(
             evidence.exact_tree(last["trainable_model"], saved["trainable_model"])
@@ -447,7 +514,7 @@ def audit(c, path, *, migration=None):
             key = "baseline" if label == "baseline" else arm
             d.require(key not in raw or raw[key] == rows, "Equal across-GPU baseline predictions")
             raw[key] = rows
-    totals["optimizer_updates"] = 2 * data.UPDATES
+    totals["optimizer_updates"] = sum(len(p) for p in plans.values())
     for k, v in totals.items():
         bound = (
             c["budget"]["generation_lm_forwards_max"]
@@ -463,7 +530,11 @@ def audit(c, path, *, migration=None):
         )
         for key, rows in raw.items()
     }
-    if c["schema"] == "agrimoe.lora_balance_run.v2":
+    if c["schema"] == "agrimoe.plant_name_sampling.v1":
+        from scripts import agrimoe_plant_name_sampling_v1 as names
+
+        gates = names.checks(metrics)
+    elif c["schema"] == "agrimoe.lora_balance_run.v2":
         from scripts import agrimoe_lora_balance_v2 as balance
 
         gates = balance.checks(metrics)
@@ -502,6 +573,12 @@ def audit(c, path, *, migration=None):
                 "CPU bitwise recovery tests do not establish independent GPU trajectory replay."
             ),
         }
+    if c["schema"] == "agrimoe.plant_name_sampling.v1":
+        from scripts import agrimoe_plant_name_sampling_v1 as names
+
+        summary["name_slices"] = names.name_slices(c, records, refs, raw)
+        summary["continuation_parent"] = c["continuation_parent"]
+        summary["training_order_seed"] = names.ORDER_SEED
     evidence.durable_json(root / "audit_summary.json", summary)
     atomic_write_json(
         root / "supervisor_state.json",
