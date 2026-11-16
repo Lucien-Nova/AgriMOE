@@ -1,0 +1,242 @@
+{
+  "schema": "agrimoe.plant_name_sampling_development_result.v1",
+  "status": "CPU_AUDIT_PASS",
+  "experiment_id": "agrimoe_plant_name_sampling_20261115_gpu5_serial_v1",
+  "registered_checks_pass": false,
+  "promote": false,
+  "claim_sota": false,
+  "independent_confirmation": false,
+  "actual_budget": {
+    "backward_calls": 32768,
+    "generation_lm_forwards": 225299,
+    "generation_requests": 9132,
+    "optimizer_updates": 1024,
+    "stage2_forwards": 41900,
+    "training_lm_forwards": 32768
+  },
+  "measurement_seal_sha256": "cc88f517c4ffb5f1482658bb7051667233d69f65e0c292b11dc8e2417ca90f45",
+  "continuation_parent": {
+    "path": "/home/remote/lichen/code/AgriMoE/.worktrees/lora-checkpoint-migration-20261108/outputs/agrimoe_lora_dataset_balance_20261108_gpu56_v2/control/final.pt",
+    "sha256": "db7ae6bd1da101ee4b86ef88f5347e5aaae12ea9ea12309234cdcc5b4ad7ed3e"
+  },
+  "training_order_seed": 20261109,
+  "checks": {
+    "effect": {
+      "macro_not_lower": true,
+      "micro_not_lower": true,
+      "plant_not_lower": false,
+      "species_gain_ge_02": false
+    },
+    "protection": {
+      "all_tasks_drop_at_most_02": false
+    }
+  },
+  "metrics": {
+    "baseline": {
+      "primary": {
+        "macro_dataset_task": 0.6426579836184549,
+        "micro": 0.6404397425945796,
+        "dataset": {
+          "cddm": 0.6867516601439185,
+          "plantexpertvqa": 0.5953686802259058
+        },
+        "dataset_task": {
+          "cddm::0": 0.6132435214169575,
+          "cddm::1": 0.9503849303849305,
+          "cddm::2": 0.7769407907155655,
+          "cddm::3": 0.8316882094721467,
+          "cddm::4": 0.18445675407245857,
+          "cddm::5": 0.7761252518670604,
+          "plantexpertvqa::0": 0.4555947695214225,
+          "plantexpertvqa::1": 0.5416666666666666,
+          "plantexpertvqa::2": 0.8368421052631579,
+          "plantexpertvqa::3": 0.45509443984366327,
+          "plantexpertvqa::4": 0.6849967652446939,
+          "plantexpertvqa::5": 0.6048615989527346
+        }
+      }
+    },
+    "candidate": {
+      "primary": {
+        "macro_dataset_task": 0.6440174144440242,
+        "micro": 0.6417774485519876,
+        "dataset": {
+          "cddm": 0.6953432660979787,
+          "plantexpertvqa": 0.5896468430577904
+        },
+        "dataset_task": {
+          "cddm::0": 0.6179697063337881,
+          "cddm::1": 0.9534807534807536,
+          "cddm::2": 0.8113443432761166,
+          "cddm::3": 0.8356245458965496,
+          "cddm::4": 0.18187023830643093,
+          "cddm::5": 0.7842035154866204,
+          "plantexpertvqa::0": 0.48833999191216976,
+          "plantexpertvqa::1": 0.4427083333333333,
+          "plantexpertvqa::2": 0.8315789473684211,
+          "plantexpertvqa::3": 0.47871286614236597,
+          "plantexpertvqa::4": 0.7027990128070286,
+          "plantexpertvqa::5": 0.5995767189847112
+        }
+      }
+    },
+    "control": {
+      "primary": {
+        "macro_dataset_task": 0.6435672955678873,
+        "micro": 0.64145869158861,
+        "dataset": {
+          "cddm": 0.6867000600766013,
+          "plantexpertvqa": 0.5974294945985682
+        },
+        "dataset_task": {
+          "cddm::0": 0.6177139527376229,
+          "cddm::1": 0.949033579033579,
+          "cddm::2": 0.7838911606219424,
+          "cddm::3": 0.8229367111156103,
+          "cddm::4": 0.1900799955771213,
+          "cddm::5": 0.7685678404083411,
+          "plantexpertvqa::0": 0.4863847163922713,
+          "plantexpertvqa::1": 0.5104166666666666,
+          "plantexpertvqa::2": 0.8157894736842105,
+          "plantexpertvqa::3": 0.4741082390359496,
+          "plantexpertvqa::4": 0.7077704080805809,
+          "plantexpertvqa::5": 0.5961148034607516
+        }
+      }
+    }
+  },
+  "name_slices": {
+    "baseline": {
+      "all": {
+        "count": 192,
+        "exact_match": 0.5416666666666666,
+        "token_f1": 0.603483328680162
+      },
+      "macro_name_string_exact_match": 0.2133167166734942,
+      "multiword": {
+        "count": 46,
+        "exact_match": 0.0,
+        "token_f1": 0.23193041536067602
+      },
+      "seen_1_20": {
+        "count": 36,
+        "exact_match": 0.08333333333333333,
+        "token_f1": 0.24982363315696648
+      },
+      "seen_over_20": {
+        "count": 151,
+        "exact_match": 0.6688741721854304,
+        "token_f1": 0.7033112582781457
+      },
+      "singleword": {
+        "count": 146,
+        "exact_match": 0.7123287671232876,
+        "token_f1": 0.7205479452054794
+      },
+      "unseen": {
+        "count": 5,
+        "exact_match": 0.0,
+        "token_f1": 0.1350296625880608
+      }
+    },
+    "candidate": {
+      "all": {
+        "count": 192,
+        "exact_match": 0.4427083333333333,
+        "token_f1": 0.5300596603346187
+      },
+      "macro_name_string_exact_match": 0.28919257426290673,
+      "multiword": {
+        "count": 46,
+        "exact_match": 0.17391304347826086,
+        "token_f1": 0.3993794518314516
+      },
+      "seen_1_20": {
+        "count": 36,
+        "exact_match": 0.25,
+        "token_f1": 0.4322310405643739
+      },
+      "seen_over_20": {
+        "count": 151,
+        "exact_match": 0.5033112582781457,
+        "token_f1": 0.5671397035635446
+      },
+      "singleword": {
+        "count": 146,
+        "exact_match": 0.5273972602739726,
+        "token_f1": 0.5712328767123288
+      },
+      "unseen": {
+        "count": 5,
+        "exact_match": 0.0,
+        "token_f1": 0.11460841716681536
+      }
+    },
+    "control": {
+      "all": {
+        "count": 192,
+        "exact_match": 0.5104166666666666,
+        "token_f1": 0.6012511858230192
+      },
+      "macro_name_string_exact_match": 0.2550861187689832,
+      "multiword": {
+        "count": 46,
+        "exact_match": 0.17391304347826086,
+        "token_f1": 0.4160919060439058
+      },
+      "seen_1_20": {
+        "count": 36,
+        "exact_match": 0.1111111111111111,
+        "token_f1": 0.4064373897707231
+      },
+      "seen_over_20": {
+        "count": 151,
+        "exact_match": 0.6225165562913907,
+        "token_f1": 0.6642384105960266
+      },
+      "singleword": {
+        "count": 146,
+        "exact_match": 0.6164383561643836,
+        "token_f1": 0.6595890410958904
+      },
+      "unseen": {
+        "count": 5,
+        "exact_match": 0.0,
+        "token_f1": 0.10169632925472746
+      }
+    }
+  },
+  "receipts": {
+    "control": {
+      "config_sha256": "48fc07019a9bcc7e84b63e0aa520cbff9ad27147ff9011127ad0f7944ff17581",
+      "elapsed_seconds": 27414.7933187359,
+      "error_type": null,
+      "exit_code": 0,
+      "gpu_uuid": "GPU-6277c062-34f6-99c8-c94b-728ea2a63b82",
+      "launcher_succeeded": true,
+      "measurement_seal_sha256": "ac30e15f783103991e1a42a05efd7c91775e7bfc2e162f8ff5515af73f892765",
+      "provenance_sha256": "715e5717ac6b01eccf5a0299ff3cd16c44faa9182423ac73ef87bb4f5c59998f"
+    },
+    "candidate": {
+      "config_sha256": "48fc07019a9bcc7e84b63e0aa520cbff9ad27147ff9011127ad0f7944ff17581",
+      "elapsed_seconds": 25496.38222150784,
+      "error_type": null,
+      "exit_code": 0,
+      "gpu_uuid": "GPU-6277c062-34f6-99c8-c94b-728ea2a63b82",
+      "launcher_succeeded": true,
+      "measurement_seal_sha256": "78d69014547e222cfe4e576757d5fe04a32c9226a5e8cdef71985da01aea60b4",
+      "provenance_sha256": "715e5717ac6b01eccf5a0299ff3cd16c44faa9182423ac73ef87bb4f5c59998f"
+    }
+  },
+  "controller_receipt": {
+    "exit_code": 0,
+    "controller_pid": 2425238,
+    "started_at": "2026-11-15T01:17:25.971917+08:00",
+    "finished_at": "2026-11-15T16:02:46.625141+08:00",
+    "elapsed_seconds": 53120.65768954018,
+    "config_sha256": "48fc07019a9bcc7e84b63e0aa520cbff9ad27147ff9011127ad0f7944ff17581",
+    "controller_log_sha256": "afb77a965053cafcd9d0b773fed344e8d9456f1a80c3b05916d7c086388c98dc"
+  },
+  "limitation": "One seed, consumed Dev; CPU target/bank audit, not independent GPU replay. Token/FLOPs not matched.",
+  "decision": "REJECT_CANDIDATE_FOR_REGISTERED_GATES; retain evidence; do not promote or automatically continue."
+}

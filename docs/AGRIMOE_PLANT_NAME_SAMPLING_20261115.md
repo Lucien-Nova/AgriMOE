@@ -39,3 +39,9 @@ CUDA_VISIBLE_DEVICES='' OMP_NUM_THREADS=1 HF_HUB_OFFLINE=1 TRANSFORMERS_OFFLINE=
 ## 实际启动
 
 2026-11-15 01:17:25（北京时间）启动，watcher PID2425237，controller PID2425238；control worker PID2434302绑定GPU5，candidate串行排队。源码commit9d1e3ca、控制commit776ef79，PR44：https://github.com/Lucien-Nova/AgriMOE/pull/44。完整parent指纹校验通过，已观测到真实baseline generation进度；当前尚未完成基线或开始参数更新，不是实验完成成绩。启动哈希及进度快照见experiment_results对应launch.json。
+
+## 完成结果
+
+2026-11-16 14:02（北京时间）完成。两臂和controller退出码均为0，联合seal和CPU_AUDIT_PASS通过，但注册门槛未通过，因此保留为负结果，不晋级、不自动追加训练。候选Plant总Token F1为58.9647%，control为59.7429%（-0.78pp）；植物识别任务F1为44.2708%，control为51.0417%（-6.77pp）；CDDM总F1为69.5343%，control为68.6700%（+0.87pp）；overall macro_dataset_task为64.4017%，control为64.3567%，micro为64.1777%，control为64.1459%。
+
+名称切片显示candidate相较control：多词名称EM均17.39%，低频已见名称EM25.00%对11.11%，但高频名称EM50.33%对62.25%、单词名称EM52.74%对61.64%，植物整体因此下降。简单频次加权改善了部分低频字符串，代价是破坏了已学高频名称和任务保护；该配方拒绝。完整聚合指标、门槛、预算和receipt哈希见`experiment_results/agrimoe_plant_name_sampling_20261115_gpu5_serial_v1_result.json`；原始预测与权重未提交。
