@@ -46,3 +46,9 @@ GPU5/control UUID `GPU-6277c062-34f6-99c8-c94b-728ea2a63b82`；GPU6/candidate UU
 ```bash
 CUDA_VISIBLE_DEVICES='' OMP_NUM_THREADS=1 HF_HUB_OFFLINE=1 TRANSFORMERS_OFFLINE=1 /home/remote/anaconda3/envs/GFM/bin/python -u -m scripts.run_agrimoe_lora_scale_v1 --mode run --config configs/development/agrimoe_plant_species_loss_20261116_gpu56_v1.json --config-sha256 3521abad981de6573f5ce64a6c754091b18c9d7f2a80453942408fec013f8ffb
 ```
+
+## 实际启动
+
+北京时间2026-11-16 15:13:35启动，watcher PID1118984，controller PID1118986。control worker PID1126475绑定GPU5，candidate worker PID1126478绑定GPU6；两臂完整父模型指纹一致且匹配历史记录，首批真实baseline generation各25/2283已持久化。基线尚未全部seal，0 optimizer更新；这不是完成成绩或效果证明。实际GPU源码commit `a00b39f`、控制commit `c45f10f`，独立PR45：https://github.com/Lucien-Nova/AgriMOE/pull/45 。完整启动/注册/代码/计划/watcher哈希及进度快照见experiment_results对应launch.json。
+
+另在CPU核验全部23999个实际Train对象的source/task类型与冻结records一致，再按完整16384曝光schedule计算实际训练权重，两臂均值为1（浮点误差内），CUDA未初始化、0模型调用。其聚合验证结果及报告SHA记录于launch.json。

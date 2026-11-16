@@ -1,0 +1,73 @@
+{
+  "experiment_id": "agrimoe_plant_species_loss_20261116_gpu56_v1",
+  "status": "RUNNING_BOTH_BASELINES",
+  "started_at": "2026-11-16T15:13:35.841530+08:00",
+  "observed_at": "2026-11-16T15:18:27.320020+08:00",
+  "pr": "https://github.com/Lucien-Nova/AgriMOE/pull/45",
+  "watcher_pid": 1118984,
+  "controller_pid": 1118986,
+  "workers_at_launch": {
+    "candidate": {
+      "gpu_uuid": "GPU-fea86bbe-0cbb-b012-7030-805976d5eb9a",
+      "pid": 1126478
+    },
+    "control": {
+      "gpu_uuid": "GPU-6277c062-34f6-99c8-c94b-728ea2a63b82",
+      "pid": 1126475
+    }
+  },
+  "provenance": {
+    "config_sha256": "3521abad981de6573f5ce64a6c754091b18c9d7f2a80453942408fec013f8ffb",
+    "controller_commit": "c45f10fd15aa32ebc66c3189ad0a7029d1a49c3c",
+    "controller_plan_sha256": "ea559dc601e90184037680fc33d59ce5dad240c3e5287486b87a72848e8adc30",
+    "project_commit": "a00b39f72d7abec33ec70fc87eac2420ddc0312a",
+    "source_tree_sha256": "9f92696523dd2046fbce4955a7d43911aa3e390ab685016a04b8749f61919227"
+  },
+  "config_sha256": "3521abad981de6573f5ce64a6c754091b18c9d7f2a80453942408fec013f8ffb",
+  "watcher_sha256": "df504cc0df300ffcf31fcc41a539c21b6496d76e7116141e67bc2abdf8cf31cb",
+  "progress_snapshot": {
+    "control": {
+      "phase": "generation",
+      "updated_unix": 1794813506.4275706,
+      "arm": "control",
+      "condition": "baseline",
+      "completed": 25,
+      "total": 2283
+    },
+    "candidate": {
+      "phase": "generation",
+      "updated_unix": 1794813506.0712101,
+      "arm": "candidate",
+      "condition": "baseline",
+      "completed": 25,
+      "total": 2283
+    }
+  },
+  "initial_full": {
+    "control": "7b8fa2c3a909674b9a016631cef41955bcdffa4c1a1867e5e2658232a6aab491",
+    "candidate": "7b8fa2c3a909674b9a016631cef41955bcdffa4c1a1867e5e2658232a6aab491"
+  },
+  "completed_optimizer_updates_observed": 0,
+  "execution": {
+    "mode": "parallel_arms",
+    "devices": {
+      "control": "GPU5",
+      "candidate": "GPU6"
+    }
+  },
+  "valid_experiment_scores": false,
+  "automatic_next_stage": false,
+  "scope": "Live launch/progress evidence only; baselines not yet sealed or released for training.",
+  "actual_train_weights_cpu_check": {
+    "cuda_initialized": false,
+    "mean_ce_weights": {
+      "candidate": 1.0000000000002505,
+      "control": 1.0
+    },
+    "model_calls": 0,
+    "records": 23999,
+    "scope": "Actual Train object source/task types and full prepared schedule; no model initialization/forward",
+    "status": "CPU_ACTUAL_TRAIN_WEIGHTS_PASS",
+    "report_sha256": "b3d22f1b06d95f206d033538f956a49063f733944dd2277085dbfaa71a7636fd"
+  }
+}
