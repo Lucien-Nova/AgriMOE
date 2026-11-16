@@ -45,3 +45,7 @@ CUDA_VISIBLE_DEVICES='' OMP_NUM_THREADS=1 HF_HUB_OFFLINE=1 TRANSFORMERS_OFFLINE=
 2026-11-16 14:02（北京时间）完成。两臂和controller退出码均为0，联合seal和CPU_AUDIT_PASS通过，但注册门槛未通过，因此保留为负结果，不晋级、不自动追加训练。候选Plant总Token F1为58.9647%，control为59.7429%（-0.78pp）；植物识别任务F1为44.2708%，control为51.0417%（-6.77pp）；CDDM总F1为69.5343%，control为68.6700%（+0.87pp）；overall macro_dataset_task为64.4017%，control为64.3567%，micro为64.1777%，control为64.1459%。
 
 名称切片显示candidate相较control：多词名称EM均17.39%，低频已见名称EM25.00%对11.11%，但高频名称EM50.33%对62.25%、单词名称EM52.74%对61.64%，植物整体因此下降。简单频次加权改善了部分低频字符串，代价是破坏了已学高频名称和任务保护；该配方拒绝。完整聚合指标、门槛、预算和receipt哈希见`experiment_results/agrimoe_plant_name_sampling_20261115_gpu5_serial_v1_result.json`；原始预测与权重未提交。
+
+## 2026-11-16 报告勘误
+
+controller真实receipt记载完成时间为2026-11-15 16:02:46（北京时间），上一节将核对日写成完成日是笔误。上一节59.74%/58.96%、51.04%/44.27%等来自冻结primary指标：generation使用Token F1，short使用task_correct/EM；不能将这些混合primary一概称为Token F1。原分数、门槛与拒绝结论均保持。纯Token F1另见原audit_summary的by_dataset/overall聚合。本轮后续报告同时明确标示primary与纯Token F1，避免混淆。
