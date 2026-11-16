@@ -306,6 +306,10 @@ def prepare(c, out):
 
 
 def prepared(c):
+    if c["schema"] == "agrimoe.plant_species_loss.v1":
+        from scripts import agrimoe_plant_species_loss_v1 as species
+
+        return species.prepared(c)
     if c["schema"] == "agrimoe.plant_name_sampling.v1":
         from scripts import agrimoe_plant_name_sampling_v1 as names
 

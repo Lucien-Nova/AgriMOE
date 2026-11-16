@@ -6,6 +6,7 @@ import argparse
 import hashlib
 import math
 import random
+import sys
 from collections import Counter, defaultdict
 from pathlib import Path
 
@@ -66,24 +67,27 @@ PARENT_SHA = "db7ae6bd1da101ee4b86ef88f5347e5aaae12ea9ea12309234cdcc5b4ad7ed3e"
 VISUAL_AUDIT_SHA = "1c768ff1ac0a0eb12c7059a2b43fbc4f1e890b5c190329583d894e36b94e0061"
 
 
-def validate(c, ready=False):
+def validate(c, ready=False, *, protocol=None):
     from scripts.agrimoe_plant_visual_probe_v2 import exact
 
-    exact(c["schema"], SCHEMA, "Schema")
-    exact(c["experiment_id"], TRIAL, "Identity")
+    protocol = protocol or sys.modules[__name__]
+    exact(c["schema"], protocol.SCHEMA, "Schema")
+    exact(c["experiment_id"], protocol.TRIAL, "Identity")
     exact(c["seed"], data.SEED, "Original model seed")
     source = prior.source_config(c)
     training = {k: v for k, v in source["training"].items() if k != "candidate_passes"}
     training.update(updates_per_arm=UPDATES, exposures_per_arm=EXPOSURES, last_accumulation=32)
     for key, value in {
-        "execution": {"mode": "serial_arms", "order": ["control", "candidate"]},
+        "execution": getattr(
+            protocol, "EXECUTION", {"mode": "serial_arms", "order": ["control", "candidate"]}
+        ),
         "training": training,
-        "sampling": SAMPLING,
-        "budget": BUDGET,
-        "evaluation_gates": GATES,
+        "sampling": protocol.SAMPLING,
+        "budget": protocol.BUDGET,
+        "evaluation_gates": protocol.GATES,
         "generation": source["generation"],
         "resource": {
-            "gpu_uuids": GPU_UUIDS,
+            "gpu_uuids": protocol.GPU_UUIDS,
             "allocator_cap_bytes": 20 * 1024**3,
             "minimum_free_bytes": 24000 * 1024**2,
             "require_no_compute_apps": True,
@@ -97,7 +101,7 @@ def validate(c, ready=False):
             "train": prior.SAMPLING["pool"],
         },
         "checkpoint_interval_updates": 256,
-        "output_dir": "outputs/" + TRIAL,
+        "output_dir": "outputs/" + protocol.TRIAL,
     }.items():
         exact(c[key], value, key)
     for key in ("asset_root", "checkpoint", "semantic_targets", "scorer", "reference_registration"):
@@ -110,6 +114,8 @@ def validate(c, ready=False):
         and audit["experiment_id"] == "agrimoe_plant_visual_multigpu_20261109_v3",
         "Completed visual evidence required",
     )
+    if hasattr(protocol, "LOSS_WEIGHTING"):
+        exact(c["loss_weighting"], protocol.LOSS_WEIGHTING, "Fixed CE weighting")
     if ready:
         d.require(
             c["execution_enabled"] is True
@@ -273,13 +279,14 @@ def matched_plans(records, name_keys):
     return {a: [order[i : i + 32] for i in range(0, EXPOSURES, 32)] for a, order in orders.items()}
 
 
-def prepare(c, out):
-    validate(c)
+def prepare(c, out, *, protocol=None):
+    protocol = protocol or sys.modules[__name__]
+    protocol.validate(c)
     d.require(not out.exists(), "No prepared-data overwrite")
     _, _, directory, records, _ = prior.prior_data(c)
     _, _, _, train, _, _ = data.base_inputs(c)
     keys = train_name_keys(train, records)
-    plans = matched_plans(records, keys)
+    plans = protocol.matched_plans(records, keys)
     parent_directory(c)
     out.mkdir(parents=True)
     values = {"records.json": records, "plans.json": plans, "train_name_keys.json": keys}
@@ -290,11 +297,11 @@ def prepare(c, out):
         durable_json(out / name, value)
     result = {
         "status": "CPU_DATA_CONTRACT_PASS",
-        "experiment_id": TRIAL,
+        "experiment_id": protocol.TRIAL,
         "model_calls": 0,
         "cuda_initialized": torch.cuda.is_initialized(),
         "records": len(records),
-        "sampling": SAMPLING,
+        "sampling": protocol.SAMPLING,
         "source_task_exposures": {
             a: dict(Counter(f"{records[i]['source']}::{records[i]['task']}" for b in p for i in b))
             for a, p in plans.items()
@@ -307,7 +314,8 @@ def prepare(c, out):
     return result
 
 
-def prepared(c):
+def prepared(c, *, protocol=None):
+    protocol = protocol or sys.modules[__name__]
     directory = d.checked(ROOT, c["prepared_data"]).parent
     ready = d.read(directory / "ready.json")
     expected_names = {
@@ -320,8 +328,8 @@ def prepared(c):
     }
     d.require(
         ready["status"] == "CPU_DATA_CONTRACT_PASS"
-        and ready["experiment_id"] == TRIAL
-        and ready["sampling"] == SAMPLING
+        and ready["experiment_id"] == protocol.TRIAL
+        and ready["sampling"] == protocol.SAMPLING
         and set(ready["evidence"]) == expected_names,
         "Complete prepared name sampling contract",
     )
@@ -330,7 +338,7 @@ def prepared(c):
     _, _, previous, records, _ = prior.prior_data(c)
     _, _, _, train, _, _ = data.base_inputs(c)
     keys = train_name_keys(train, records)
-    plans = matched_plans(records, keys)
+    plans = protocol.matched_plans(records, keys)
     expected = {
         "records.json": records,
         "plans.json": plans,

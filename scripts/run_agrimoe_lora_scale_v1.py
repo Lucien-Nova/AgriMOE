@@ -52,7 +52,7 @@ def baseline_barrier(root, c, config_sha, expected_inputs):
             values[arm]["baseline_inputs.json"] == expected_inputs,
             "Original Development inference inputs",
         )
-    if c.get("schema") == "agrimoe.plant_name_sampling.v1":
+    if c.get("schema") in {"agrimoe.plant_name_sampling.v1", "agrimoe.plant_species_loss.v1"}:
         from scripts import agrimoe_plant_name_sampling_v1 as names
 
         for value in values.values():
@@ -325,7 +325,7 @@ def run(c, path):
         raise
 
 
-def check_receipts(out, records, batches):
+def check_receipts(out, records, batches, *, loss_weighting=None, arm=None):
     losses, position = [], 0
     with (out / "reports.jsonl").open() as stream:
         reports = [json.loads(line) for line in stream]
@@ -342,13 +342,26 @@ def check_receipts(out, records, batches):
                 row["position"] == position - 1 and all(row[k] == v for k, v in expected.items()),
                 "Actual original Train target/visual/semantic receipt",
             )
+            weight = 1.0
+            if loss_weighting is not None:
+                from scripts.agrimoe_plant_species_loss_v1 import ce_weight
+
+                record = records[order[position - 1]]
+                weight = ce_weight(arm, record["source"], record["task"], loss_weighting)
+                d.require(
+                    type(row.get("ce_weight")) in (int, float) and row["ce_weight"] == weight,
+                    "Actual CE task weight differs",
+                )
             d.require(
                 all(
                     type(row[k]) in (int, float) and math.isfinite(row[k]) and row[k] >= 0
                     for k in ("ce", "auxiliary", "total")
                 )
                 and math.isclose(
-                    row["total"], row["ce"] + 0.1 * row["auxiliary"], abs_tol=3e-6, rel_tol=3e-6
+                    row["total"],
+                    weight * row["ce"] + 0.1 * row["auxiliary"],
+                    abs_tol=3e-6,
+                    rel_tol=3e-6,
                 )
                 and row["total"] == losses[position - 1],
                 "Original loss reconstruction",
@@ -397,7 +410,7 @@ def audit(c, path, *, migration=None):
     parent = torch.load(
         d.checked(Path(c["asset_root"]), c["checkpoint"]), map_location="cpu", weights_only=False
     )["trainable_model"]
-    if c["schema"] == "agrimoe.plant_name_sampling.v1":
+    if c["schema"] in {"agrimoe.plant_name_sampling.v1", "agrimoe.plant_species_loss.v1"}:
         from scripts import agrimoe_plant_name_sampling_v1 as names
 
         parent = names.parent_bank(c)
@@ -455,7 +468,12 @@ def audit(c, path, *, migration=None):
         saved = torch.load(out / "final.pt", map_location="cpu", weights_only=False)
         names = strict.active_names(roles, arm)
         strict.check_checkpoint(saved, parent, names, roles, meta)
-        reports = check_receipts(out, records, plans[arm])
+        receipt_args = (
+            {"loss_weighting": c["loss_weighting"], "arm": arm}
+            if c["schema"] == "agrimoe.plant_species_loss.v1"
+            else {}
+        )
+        reports = check_receipts(out, records, plans[arm], **receipt_args)
         check_reports(
             reports,
             names,
@@ -530,7 +548,11 @@ def audit(c, path, *, migration=None):
         )
         for key, rows in raw.items()
     }
-    if c["schema"] == "agrimoe.plant_name_sampling.v1":
+    if c["schema"] == "agrimoe.plant_species_loss.v1":
+        from scripts import agrimoe_plant_species_loss_v1 as species
+
+        gates = species.checks(metrics)
+    elif c["schema"] == "agrimoe.plant_name_sampling.v1":
         from scripts import agrimoe_plant_name_sampling_v1 as names
 
         gates = names.checks(metrics)
@@ -562,6 +584,8 @@ def audit(c, path, *, migration=None):
             "Token/FLOPs not matched."
         ),
     }
+    if c["schema"] == "agrimoe.plant_species_loss.v1":
+        summary["loss_weighting"] = c["loss_weighting"]
     if migration is not None:
         summary["migration"] = {
             "registration_sha256": d.digest(migration),
@@ -573,7 +597,7 @@ def audit(c, path, *, migration=None):
                 "CPU bitwise recovery tests do not establish independent GPU trajectory replay."
             ),
         }
-    if c["schema"] == "agrimoe.plant_name_sampling.v1":
+    if c["schema"] in {"agrimoe.plant_name_sampling.v1", "agrimoe.plant_species_loss.v1"}:
         from scripts import agrimoe_plant_name_sampling_v1 as names
 
         summary["name_slices"] = names.name_slices(c, records, refs, raw)

@@ -36,6 +36,10 @@ GPU_UUIDS = {
 
 
 def registered_gpus(c):
+    if c["schema"] == "agrimoe.plant_species_loss.v1":
+        from scripts import agrimoe_plant_species_loss_v1 as species
+
+        return species.GPU_UUIDS
     if c["schema"] == "agrimoe.plant_name_sampling.v1":
         from scripts import agrimoe_plant_name_sampling_v1 as names
 
@@ -48,6 +52,10 @@ def registered_gpus(c):
 
 
 def validate(c, ready=False):
+    if c["schema"] == "agrimoe.plant_species_loss.v1":
+        from scripts import agrimoe_plant_species_loss_v1 as species
+
+        return species.validate(c, ready)
     if c["schema"] == "agrimoe.plant_name_sampling.v1":
         from scripts import agrimoe_plant_name_sampling_v1 as names
 
@@ -173,6 +181,7 @@ def train(
     device="cuda:0",
     bindings=None,
     resume=None,
+    loss_weighting=None,
 ):
     completed, position = 0, 0
     if resume is not None:
@@ -237,7 +246,19 @@ def train(
                         else nullcontext()
                     )
                     with torch.enable_grad(), context:
-                        loss, details = training._ce_loss(model, batch, (sample.answer,), auxiliary)
+                        weight_args = {}
+                        if loss_weighting is not None:
+                            from scripts.agrimoe_plant_species_loss_v1 import ce_weight
+
+                            weight_args["ce_weight"] = ce_weight(
+                                arm,
+                                sample.stage2.sample_id.split("::", 1)[0],
+                                sample.stage2.semantics.task_id,
+                                loss_weighting,
+                            )
+                        loss, details = training._ce_loss(
+                            model, batch, (sample.answer,), auxiliary, **weight_args
+                        )
                     observed.end()
                     append_json(
                         receipt,
@@ -249,6 +270,11 @@ def train(
                             "semantic_target": target_index,
                             "table_sha256": table_sha,
                             **{k: details[k] for k in ("ce", "auxiliary", "total")},
+                            **(
+                                {"ce_weight": details["ce_weight"]}
+                                if loss_weighting is not None
+                                else {}
+                            ),
                         },
                     )
                     position += 1
@@ -387,6 +413,16 @@ def worker(c, path, arm):
         and d.digest(path) == d.digest(root / "registration.json"),
         "Lease/config/source identity",
     )
+    if c["schema"] == "agrimoe.plant_species_loss.v1":
+        from scripts.tune_agrimoe_regularizer_lifecycle_v1 import check_gpu_resource
+
+        check_gpu_resource(
+            {
+                "gpu_uuid": gpus[arm],
+                "min_free_bytes": c["resource"]["minimum_free_bytes"],
+                "require_no_compute_apps": True,
+            }
+        )
     props = torch.cuda.get_device_properties(0)
     d.require(
         torch.cuda.device_count() == 1 and normalized_uuid(props.uuid) == gpus[arm],
@@ -404,7 +440,7 @@ def worker(c, path, arm):
         parent = torch.load(
             d.checked(assets, c["checkpoint"]), map_location="cpu", weights_only=False
         )["trainable_model"]
-        if c["schema"] == "agrimoe.plant_name_sampling.v1":
+        if c["schema"] in {"agrimoe.plant_name_sampling.v1", "agrimoe.plant_species_loss.v1"}:
             from scripts import agrimoe_plant_name_sampling_v1 as protocol
 
             parent = protocol.restore_parent(c, model)
@@ -471,14 +507,25 @@ def worker(c, path, arm):
                 out,
                 parent,
                 collator,
+                loss_weighting=(
+                    c["loss_weighting"] if c["schema"] == "agrimoe.plant_species_loss.v1" else None
+                ),
                 bindings={
                     "config_sha256": d.digest(path),
                     "source_tree_sha256": c["source_tree_sha256"],
                     "prepared_data": c["prepared_data"],
                     "checkpoint": c["checkpoint"],
                     **(
-                        {"continuation_parent": c["continuation_parent"]}
-                        if c["schema"] == "agrimoe.plant_name_sampling.v1"
+                        {
+                            "continuation_parent": c["continuation_parent"],
+                            **(
+                                {"loss_weighting": c["loss_weighting"]}
+                                if c["schema"] == "agrimoe.plant_species_loss.v1"
+                                else {}
+                            ),
+                        }
+                        if c["schema"]
+                        in {"agrimoe.plant_name_sampling.v1", "agrimoe.plant_species_loss.v1"}
                         else {}
                     ),
                 },

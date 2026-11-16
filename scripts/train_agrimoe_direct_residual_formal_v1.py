@@ -63,7 +63,7 @@ def _load_cache(config):
     return cache
 
 
-def _ce_loss(model, batch, expected_answers, semantic=None):
+def _ce_loss(model, batch, expected_answers, semantic=None, *, ce_weight=None):
     from agrimoe.models.language.qwen_bridge import per_sample_causal_language_loss
     from scripts.agrimoe_training_targets_v1 import assert_causal_targets, assert_original_answers
 
@@ -90,12 +90,22 @@ def _ce_loss(model, batch, expected_answers, semantic=None):
     from scripts.agrimoe_visual_semantic_targets_v1 import alignment_loss
 
     auxiliary = alignment_loss(visual, mask, semantic[0], semantic[1]) if semantic else ce * 0
-    loss = ce + 0.1 * auxiliary
+    if ce_weight is None:
+        loss = ce + 0.1 * auxiliary
+    else:
+        import math
+
+        contract.require(
+            type(ce_weight) in (int, float) and math.isfinite(ce_weight) and ce_weight > 0,
+            "Finite positive CE weight",
+        )
+        loss = ce * ce_weight + 0.1 * auxiliary
     return loss, {
         "ce": float(ce.detach()),
         "auxiliary": float(auxiliary.detach()),
         "total": float(loss.detach()),
         "answer_token_ids": actual,
+        **({"ce_weight": ce_weight} if ce_weight is not None else {}),
     }
 
 
