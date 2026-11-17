@@ -33,3 +33,7 @@ CUDA_VISIBLE_DEVICES='' OMP_NUM_THREADS=1 HF_HUB_OFFLINE=1 TRANSFORMERS_OFFLINE=
 v2于北京时间2026-11-18 01:37:17启动，watcher PID3073550/controller PID3073552，GPU源码commit573dc4d/控制commit965f0ad。PR47：https://github.com/Lucien-Nova/AgriMOE/pull/47 。原baseline2283条继承并重新CPU审计通过，原receipt保持不变。实际efficiency worker PID3075282在GPU1，已观察307/392条真实生成及计时，profiler warmup已完成，没有failure记录；不是只存在PID或CPU检查。本次快照非最终效率分数；后续Test/probe待效率job封存审计通过自动释放。source/config/plan/watcher/proof哈希及快照见experiment_results对应launch.json。
 
 效率中的三次输出一致性由最终全量聚合再次检查；前置job门检查完整计时、真实请求、冻结状态/输入及封存。latency口径为cached-features输入下的model.generate，包含Stage2/prefix/LM，排除数据物化/CPUcollator/原图编码；不能冒称原图到答案的完整应用耗时。
+
+## 效率门已通过，Test已接续
+
+北京时间2026-11-18 02:22核验efficiency392/392完成、真实exit0及JOB_EVIDENCE_AUDIT_PASS，通过9372次generation LM forwards。队列自动启动test_00/01/02，分别GPU1/3/4，PID3330455/3330493/3330521，目前加载模型/数据中，尚无完整Test分数。共2/64完成（含继承baseline）、3active/59pending，无failure记录。效率原receipt/seal/audit及当前状态快照见experiment_results对应efficiency_pass.json；该CPU证据审计不是完整队列或独立GPU重放完成。

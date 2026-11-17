@@ -1,0 +1,49 @@
+{
+  "experiment_id": "agrimoe_paper_final_20261118_v2",
+  "observed_at": "2026-11-18T02:23:23.123412+08:00",
+  "status": "EFFICIENCY_AUDIT_PASSED_TEST_SHARDS_STARTED",
+  "progress_snapshot": {
+    "controller_pid": 3073552,
+    "status": "RUNNING",
+    "active": {
+      "test_00": {
+        "pid": 3330455,
+        "gpu_uuid": "GPU-abd59f3c-32e3-aeca-8b87-94720edc5d25"
+      },
+      "test_01": {
+        "pid": 3330493,
+        "gpu_uuid": "GPU-7908f748-7881-e0b3-8f8a-2072cefa1d75"
+      },
+      "test_02": {
+        "pid": 3330521,
+        "gpu_uuid": "GPU-a680361b-b871-e0f3-0e03-2e317749d1b6"
+      }
+    },
+    "completed_jobs": 2,
+    "total_jobs": 64,
+    "pending_jobs": 59,
+    "baseline_passed": true,
+    "updated_unix": 1794939799.1045144
+  },
+  "efficiency_audit": {
+    "generation_lm_forwards": 9372,
+    "job": "efficiency",
+    "measurement_seal_sha256": "29cf57c65fb163beb8c7c8d8fec792a1ab936a5c240d5f075b8f2b6c801af592",
+    "requests": 392,
+    "status": "JOB_EVIDENCE_AUDIT_PASS"
+  },
+  "efficiency_receipt": {
+    "config_sha256": "0f19ca48839dda35cf159088a9b4bd1803e9813da2c56ec71161c92c40e95e66",
+    "elapsed_seconds": 2122.8555784858763,
+    "exit_code": 0,
+    "gpu_uuid": "GPU-abd59f3c-32e3-aeca-8b87-94720edc5d25",
+    "measurement_seal_sha256": "29cf57c65fb163beb8c7c8d8fec792a1ab936a5c240d5f075b8f2b6c801af592",
+    "pid": 3075282
+  },
+  "efficiency_audit_sha256": "df082c6f2bc764d5f9d05799b7e1a08443ac5a5eb74cacee44e6d98e5ea04c51",
+  "baseline_origin": "inherited_v1_completed_exact_replay",
+  "completed_jobs_include_inherited_baseline": true,
+  "valid_full_test_scores": false,
+  "remaining_scope": "All registered Test/probe shards plus final full-cohort CPU audit",
+  "pr": "https://github.com/Lucien-Nova/AgriMOE/pull/47"
+}
