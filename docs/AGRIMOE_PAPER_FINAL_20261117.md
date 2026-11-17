@@ -75,3 +75,7 @@ CUDA_VISIBLE_DEVICES='' OMP_NUM_THREADS=1 HF_HUB_OFFLINE=1 TRANSFORMERS_OFFLINE=
 145项相关CPU测试通过，Ruff、语法、diff及真实CPU准备/最终CPU_PREFLIGHT_PASS通过；完整188743retained+2283Dev元数据/输入哈希/64job账本已固定，0准备阶段模型调用，CUDA未初始化。运行代码commit2cd9f3a，控制计划commit40f53f9，选择记录先于Test读取提交86142ec。PR46：https://github.com/Lucien-Nova/AgriMOE/pull/46 。
 
 北京时间2026-11-17 21:18:06启动watcher PID1203000/controller PID1203006。初次核验status=WAITING_FOR_CLEAN_GPU，64pending、0completed、0GPU worker；控制器不占GPU显存，卡满足空闲门槛后自动启动历史Dev重放，验证通过后才接续全部注册测量。启动不是完成成绩，尚无本轮Test指标。实际配置/源码/plan/watcher/prepared SHA及进度快照见experiment_results对应launch.json；完整CI和最终审计待执行。
+
+## v1真实失败（2026-11-18核验）
+
+Dev正确图像2283条精确重放完成并通过封存审计。随后efficiency在第一次warmup生成后因`All LM calls timed`退出1：PEFT.generate委托base LM，外层forward计时钩子未覆盖实际路径。test_00/01在加载阶段按失败策略被取消，尚无Test生成结果；其GPU加载用时仍计费。controller于2026-11-18 00:56:35退出1。旧progress停在RUNNING已单独归档，运行状态纠正为FAILED；所有原失败/seal/receipt保留。完整预算和哈希见experiment_results对应failure.json。需要新注册恢复，不能在本目录重试或改写原封存。

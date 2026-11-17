@@ -1,0 +1,77 @@
+{
+  "experiment_id": "agrimoe_paper_final_20261117_v1",
+  "status": "FAILED_AFTER_VALID_BASELINE",
+  "controller_receipt": {
+    "exit_code": 1,
+    "controller_pid": 1203006,
+    "started_at": "2026-11-17T21:18:06.897758+08:00",
+    "finished_at": "2026-11-18T00:56:35.700281+08:00",
+    "elapsed_seconds": 13108.802538853139,
+    "config_sha256": "318ce9bbabbbde797402b4f3d295aa3f2c8248c73d9abb6c87ac986d3f2453f1",
+    "controller_log_sha256": "9067b5689a557016993f65a64a5f71932daabe501550f267f838c5b6e985141c"
+  },
+  "root_failure": {
+    "automatic_retry": false,
+    "error": "ValueError: Job failed; no retry",
+    "valid_final_performance_metrics": false
+  },
+  "baseline_audit": {
+    "generation_lm_forwards": 57935,
+    "job": "dev_correct",
+    "measurement_seal_sha256": "97319c568a5fcde1504bda6e663b407deeda3cbc3fababf7da50337e2367fecb",
+    "requests": 2283,
+    "status": "JOB_EVIDENCE_AUDIT_PASS"
+  },
+  "worker_receipts": {
+    "dev_correct/receipt.json": {
+      "config_sha256": "318ce9bbabbbde797402b4f3d295aa3f2c8248c73d9abb6c87ac986d3f2453f1",
+      "elapsed_seconds": 10845.033940020949,
+      "exit_code": 0,
+      "gpu_uuid": "GPU-7908f748-7881-e0b3-8f8a-2072cefa1d75",
+      "measurement_seal_sha256": "97319c568a5fcde1504bda6e663b407deeda3cbc3fababf7da50337e2367fecb",
+      "pid": 1465232
+    },
+    "efficiency/receipt.json": {
+      "config_sha256": "318ce9bbabbbde797402b4f3d295aa3f2c8248c73d9abb6c87ac986d3f2453f1",
+      "elapsed_seconds": 139.88607410993427,
+      "exit_code": 1,
+      "gpu_uuid": "GPU-7908f748-7881-e0b3-8f8a-2072cefa1d75",
+      "measurement_seal_sha256": null,
+      "pid": 2755564
+    },
+    "test_00/interrupted_receipt.json": {
+      "automatic_retry": false,
+      "elapsed_seconds": 139.87202298641205,
+      "exit_code": -15,
+      "gpu_uuid": "GPU-a680361b-b871-e0f3-0e03-2e317749d1b6",
+      "reason": "ValueError: Job failed; no retry"
+    },
+    "test_01/interrupted_receipt.json": {
+      "automatic_retry": false,
+      "elapsed_seconds": 80.6654562773183,
+      "exit_code": -15,
+      "gpu_uuid": "GPU-fea86bbe-0cbb-b012-7030-805976d5eb9a",
+      "reason": "ValueError: Job failed; no retry"
+    }
+  },
+  "worker_wall_seconds": 11205.457493394613,
+  "discarded_worker_wall_seconds": 360.4235533736646,
+  "completed_measurement_requests": 2283,
+  "failed_efficiency_generation_requests_upper_bound": 1,
+  "failed_efficiency_lm_forwards_upper_bound": 96,
+  "test_generation_requests_observed": 0,
+  "parameter_updates": 0,
+  "valid_final_performance_metrics": false,
+  "cause": "Timing hooks attached only to the PEFT wrapper; generate delegates to its base LM, so events did not cover the real forward trace.",
+  "stale_progress_corrected": true,
+  "evidence_sha256": {
+    "registration.json": "318ce9bbabbbde797402b4f3d295aa3f2c8248c73d9abb6c87ac986d3f2453f1",
+    "provenance.json": "a87ffd784ea39741610b38eefef8e9877092f884f63064dbed4befec60b16479",
+    "failure.json": "d507d5d72b9fd38d852536d683fba3ffa982147a3e684cf69310fa50021df0f1",
+    "dev_correct/measurement_seal.json": "97319c568a5fcde1504bda6e663b407deeda3cbc3fababf7da50337e2367fecb",
+    "dev_correct/receipt.json": "000b8b6c392ccdc1e6f5aba58edbdab80187a115de9b5429d88bb4f25ea4a1cd",
+    "efficiency/receipt.json": "86c1d14a4e0e3ae66e972c7b0ac5b69ae98488d656fd793aa3ea1b916f244109",
+    "test_00/interrupted_receipt.json": "abc47202f15b090a49944497a7673f566ac5a124e3a70318c73fd002d561b4eb",
+    "test_01/interrupted_receipt.json": "d69276ef6296b09a7c717b953f211b95286062c0bf9b77af221fa4470e1886ae"
+  }
+}
