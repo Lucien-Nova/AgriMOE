@@ -1,0 +1,310 @@
+{
+  "experiment_id": "agrimoe_plant_species_loss_20261116_gpu56_v1",
+  "status": "CPU_AUDIT_PASS",
+  "registered_checks_pass": false,
+  "checks": {
+    "effect": {
+      "macro_not_lower": false,
+      "micro_not_lower": false,
+      "plant_not_lower": true,
+      "species_gain_ge_02": false
+    },
+    "protection": {
+      "all_tasks_drop_at_most_02": false
+    },
+    "retention": {
+      "plant_primary_ge_parent": true,
+      "plant_pure_token_f1_ge_control": true,
+      "species_primary_ge_parent": false
+    }
+  },
+  "actual_budget": {
+    "backward_calls": 32768,
+    "generation_lm_forwards": 226177,
+    "generation_requests": 9132,
+    "optimizer_updates": 1024,
+    "stage2_forwards": 41900,
+    "training_lm_forwards": 32768
+  },
+  "config_sha256": "3521abad981de6573f5ce64a6c754091b18c9d7f2a80453942408fec013f8ffb",
+  "measurement_seal_sha256": "5168a5f5df1f4be9d753b00b67473f72954ffa6b53afabaa5f1ca7b42f54237c",
+  "continuation_parent": {
+    "path": "/home/remote/lichen/code/AgriMoE/.worktrees/lora-checkpoint-migration-20261108/outputs/agrimoe_lora_dataset_balance_20261108_gpu56_v2/control/final.pt",
+    "sha256": "db7ae6bd1da101ee4b86ef88f5347e5aaae12ea9ea12309234cdcc5b4ad7ed3e"
+  },
+  "loss_weighting": {
+    "candidate_mean_raw_weight": 1.072479248046875,
+    "candidate_other_raw_weight": 1.0,
+    "candidate_species_raw_weight": 1.5,
+    "control_raw_weight": 1.0,
+    "exposures": 16384,
+    "normalization": "fixed mean raw weight over complete candidate schedule",
+    "scope": "training CE only; auxiliary unchanged; evaluation unweighted",
+    "species_exposures": 2375
+  },
+  "training_order_seed": 20261109,
+  "name_slices": {
+    "baseline": {
+      "all": {
+        "count": 192,
+        "exact_match": 0.5416666666666666,
+        "token_f1": 0.603483328680162
+      },
+      "macro_name_string_exact_match": 0.2133167166734942,
+      "multiword": {
+        "count": 46,
+        "exact_match": 0.0,
+        "token_f1": 0.23193041536067602
+      },
+      "seen_1_20": {
+        "count": 36,
+        "exact_match": 0.08333333333333333,
+        "token_f1": 0.24982363315696648
+      },
+      "seen_over_20": {
+        "count": 151,
+        "exact_match": 0.6688741721854304,
+        "token_f1": 0.7033112582781457
+      },
+      "singleword": {
+        "count": 146,
+        "exact_match": 0.7123287671232876,
+        "token_f1": 0.7205479452054794
+      },
+      "unseen": {
+        "count": 5,
+        "exact_match": 0.0,
+        "token_f1": 0.1350296625880608
+      }
+    },
+    "candidate": {
+      "all": {
+        "count": 192,
+        "exact_match": 0.5104166666666666,
+        "token_f1": 0.6061370985214317
+      },
+      "macro_name_string_exact_match": 0.24135910622483508,
+      "multiword": {
+        "count": 46,
+        "exact_match": 0.17391304347826086,
+        "token_f1": 0.4495287590459763
+      },
+      "seen_1_20": {
+        "count": 36,
+        "exact_match": 0.08333333333333333,
+        "token_f1": 0.421384479717813
+      },
+      "seen_over_20": {
+        "count": 151,
+        "exact_match": 0.6291390728476821,
+        "token_f1": 0.6642384105960266
+      },
+      "singleword": {
+        "count": 146,
+        "exact_match": 0.6164383561643836,
+        "token_f1": 0.6554794520547945
+      },
+      "unseen": {
+        "count": 5,
+        "exact_match": 0.0,
+        "token_f1": 0.18169632925472748
+      }
+    },
+    "control": {
+      "all": {
+        "count": 192,
+        "exact_match": 0.5104166666666666,
+        "token_f1": 0.6012511858230192
+      },
+      "macro_name_string_exact_match": 0.2550861187689832,
+      "multiword": {
+        "count": 46,
+        "exact_match": 0.17391304347826086,
+        "token_f1": 0.4160919060439058
+      },
+      "seen_1_20": {
+        "count": 36,
+        "exact_match": 0.1111111111111111,
+        "token_f1": 0.4064373897707231
+      },
+      "seen_over_20": {
+        "count": 151,
+        "exact_match": 0.6225165562913907,
+        "token_f1": 0.6642384105960266
+      },
+      "singleword": {
+        "count": 146,
+        "exact_match": 0.6164383561643836,
+        "token_f1": 0.6595890410958904
+      },
+      "unseen": {
+        "count": 5,
+        "exact_match": 0.0,
+        "token_f1": 0.10169632925472746
+      }
+    }
+  },
+  "promote": false,
+  "claim_sota": false,
+  "independent_confirmation": false,
+  "automatic_next_stage": false,
+  "limitation": "One seed, consumed Dev; CPU target/bank audit, not independent GPU replay. Token/FLOPs not matched.",
+  "schema": "agrimoe.plant_species_loss_development_result.v1",
+  "metrics": {
+    "baseline": {
+      "primary": {
+        "answer_mode": {
+          "generation": 0.6307858665667676,
+          "short": 0.6884816753926701
+        },
+        "dataset": {
+          "cddm": 0.6867516601439185,
+          "plantexpertvqa": 0.5953686802259058
+        },
+        "dataset_task": {
+          "cddm::0": 0.6132435214169575,
+          "cddm::1": 0.9503849303849305,
+          "cddm::2": 0.7769407907155655,
+          "cddm::3": 0.8316882094721467,
+          "cddm::4": 0.18445675407245857,
+          "cddm::5": 0.7761252518670604,
+          "plantexpertvqa::0": 0.4555947695214225,
+          "plantexpertvqa::1": 0.5416666666666666,
+          "plantexpertvqa::2": 0.8368421052631579,
+          "plantexpertvqa::3": 0.45509443984366327,
+          "plantexpertvqa::4": 0.6849967652446939,
+          "plantexpertvqa::5": 0.6048615989527346
+        },
+        "definition": "generation=token_f1; all structured/short modes=task_correct",
+        "macro_answer_mode": 0.6596337709797189,
+        "macro_dataset_task": 0.6426579836184549,
+        "micro": 0.6404397425945796
+      },
+      "pure_token_f1": {
+        "overall_micro": 0.6500890339473662,
+        "overall_task_macro": 0.6522657462651149,
+        "by_dataset_micro": {
+          "cddm": 0.6867516601439185,
+          "plantexpertvqa": 0.6144087253066419
+        },
+        "species": 0.603483328680162
+      }
+    },
+    "candidate": {
+      "primary": {
+        "answer_mode": {
+          "generation": 0.6348193036288377,
+          "short": 0.6727748691099477
+        },
+        "dataset": {
+          "cddm": 0.6849076797807245,
+          "plantexpertvqa": 0.5986045365300989
+        },
+        "dataset_task": {
+          "cddm::0": 0.6161458228598343,
+          "cddm::1": 0.9535708435708437,
+          "cddm::2": 0.7779741925144071,
+          "cddm::3": 0.8194688148936516,
+          "cddm::4": 0.1891549278857122,
+          "cddm::5": 0.7652098289637561,
+          "plantexpertvqa::0": 0.4859546723764611,
+          "plantexpertvqa::1": 0.5104166666666666,
+          "plantexpertvqa::2": 0.8368421052631579,
+          "plantexpertvqa::3": 0.4663035876823727,
+          "plantexpertvqa::4": 0.7033248085295795,
+          "plantexpertvqa::5": 0.595214382906045
+        },
+        "definition": "generation=token_f1; all structured/short modes=task_correct",
+        "macro_answer_mode": 0.6537970863693927,
+        "macro_dataset_task": 0.6432983878427073,
+        "micro": 0.6411701691626897
+      },
+      "pure_token_f1": {
+        "overall_micro": 0.6539240733861165,
+        "overall_task_macro": 0.6559851082279591,
+        "by_dataset_micro": {
+          "cddm": 0.6849076797807245,
+          "plantexpertvqa": 0.6237706241204909
+        },
+        "species": 0.6061370985214317
+      }
+    },
+    "control": {
+      "primary": {
+        "answer_mode": {
+          "generation": 0.6372699594407135,
+          "short": 0.662303664921466
+        },
+        "dataset": {
+          "cddm": 0.6867000600766013,
+          "plantexpertvqa": 0.5974294945985682
+        },
+        "dataset_task": {
+          "cddm::0": 0.6177139527376229,
+          "cddm::1": 0.949033579033579,
+          "cddm::2": 0.7838911606219424,
+          "cddm::3": 0.8229367111156103,
+          "cddm::4": 0.1900799955771213,
+          "cddm::5": 0.7685678404083411,
+          "plantexpertvqa::0": 0.4863847163922713,
+          "plantexpertvqa::1": 0.5104166666666666,
+          "plantexpertvqa::2": 0.8157894736842105,
+          "plantexpertvqa::3": 0.4741082390359496,
+          "plantexpertvqa::4": 0.7077704080805809,
+          "plantexpertvqa::5": 0.5961148034607516
+        },
+        "definition": "generation=token_f1; all structured/short modes=task_correct",
+        "macro_answer_mode": 0.6497868121810897,
+        "macro_dataset_task": 0.6435672955678873,
+        "micro": 0.64145869158861
+      },
+      "pure_token_f1": {
+        "overall_micro": 0.6542153018866637,
+        "overall_task_macro": 0.6562610114767223,
+        "by_dataset_micro": {
+          "cddm": 0.6867000600766013,
+          "plantexpertvqa": 0.6226009218331893
+        },
+        "species": 0.6012511858230192
+      }
+    }
+  },
+  "source_report": {
+    "path": "/home/remote/lichen/code/AgriMoE/.worktrees/plant-species-loss-20261116/outputs/agrimoe_plant_species_loss_20261116_gpu56_v1/audit_summary.json",
+    "sha256": "ad18ec617e8abaff20362bb44a5293dff1a2ea571efcc0a7a30ab961bceb2ac8"
+  },
+  "controller_receipt": {
+    "exit_code": 0,
+    "controller_pid": 1118986,
+    "started_at": "2026-11-16T15:13:35.841530+08:00",
+    "finished_at": "2026-11-16T23:09:11.800052+08:00",
+    "elapsed_seconds": 28535.958562810905,
+    "config_sha256": "3521abad981de6573f5ce64a6c754091b18c9d7f2a80453942408fec013f8ffb",
+    "controller_log_sha256": "afb77a965053cafcd9d0b773fed344e8d9456f1a80c3b05916d7c086388c98dc"
+  },
+  "controller_receipt_sha256": "133c4413938d2b8e0e6d9abce464634c118450769bfea7ec7282339297125f21",
+  "worker_receipts": {
+    "control": {
+      "config_sha256": "3521abad981de6573f5ce64a6c754091b18c9d7f2a80453942408fec013f8ffb",
+      "elapsed_seconds": 27689.861732178368,
+      "error_type": null,
+      "exit_code": 0,
+      "gpu_uuid": "GPU-6277c062-34f6-99c8-c94b-728ea2a63b82",
+      "launcher_succeeded": true,
+      "measurement_seal_sha256": "90a4412728e445e31ac7551f9efa63842848778b5b45683dad5276aa39af4722",
+      "provenance_sha256": "78afa7ee5cf4c72b6b810cfba10c435f715044739b3dfcfaff040b750e99b036"
+    },
+    "candidate": {
+      "config_sha256": "3521abad981de6573f5ce64a6c754091b18c9d7f2a80453942408fec013f8ffb",
+      "elapsed_seconds": 28354.49606106803,
+      "error_type": null,
+      "exit_code": 0,
+      "gpu_uuid": "GPU-fea86bbe-0cbb-b012-7030-805976d5eb9a",
+      "launcher_succeeded": true,
+      "measurement_seal_sha256": "8486f904dbdf32e6fefca5c6e18a3cd4f004e96e5e81afb481d522d02b5b45a7",
+      "provenance_sha256": "78afa7ee5cf4c72b6b810cfba10c435f715044739b3dfcfaff040b750e99b036"
+    }
+  },
+  "decision": "REJECT_CANDIDATE_FOR_REGISTERED_GATES; completed run and CPU evidence audit, no promotion or automatic follow-up.",
+  "interpretation": "Species strict EM is unchanged from control and below parent. Plant pure TokenF1 slightly improves, but species effect/parent retention,overall primary and task-protection gates fail. This does not identify a unique representation or training cause."
+}

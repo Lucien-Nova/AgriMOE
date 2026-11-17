@@ -52,3 +52,19 @@ CUDA_VISIBLE_DEVICES='' OMP_NUM_THREADS=1 HF_HUB_OFFLINE=1 TRANSFORMERS_OFFLINE=
 北京时间2026-11-16 15:13:35启动，watcher PID1118984，controller PID1118986。control worker PID1126475绑定GPU5，candidate worker PID1126478绑定GPU6；两臂完整父模型指纹一致且匹配历史记录，首批真实baseline generation各25/2283已持久化。基线尚未全部seal，0 optimizer更新；这不是完成成绩或效果证明。实际GPU源码commit `a00b39f`、控制commit `c45f10f`，独立PR45：https://github.com/Lucien-Nova/AgriMOE/pull/45 。完整启动/注册/代码/计划/watcher哈希及进度快照见experiment_results对应launch.json。
 
 另在CPU核验全部23999个实际Train对象的source/task类型与冻结records一致，再按完整16384曝光schedule计算实际训练权重，两臂均值为1（浮点误差内），CUDA未初始化、0模型调用。其聚合验证结果及报告SHA记录于launch.json。
+
+## 完成与拒绝结论
+
+实际controller receipt记录完成时间为 `2026-11-16T23:09:11.800052+08:00`（北京时间）；controller耗时约7小时56分钟。两臂及controller均exit0，联合seal和两臂全部measurement seal重新核验，CPU_AUDIT_PASS；registered_checks_pass=false。训练各512更新，联合1024更新/32768训练forward及backward，9132生成请求、41900 Stage2 forwards、226177 generation LM forwards。不是运行中断或审计失败，而是预注册效果和保持门槛未通过。
+
+|指标|父模型|对照CE1|候选CE1.5归一化|
+|---|---:|---:|---:|
+|植物识别严格EM（192条）|54.17%|51.04%|51.04%|
+|Plant primary|59.54%|59.74%|59.86%|
+|Plant纯micro Token F1|61.44%|62.26%|62.38%|
+|整体primary task宏|64.27%|64.36%|64.33%|
+|CDDM疾病诊断Token F1（183条）|77.61%|76.86%|76.52%|
+
+primary继续沿用原定义（generation TokenF1/short task_correct），不能与纯TokenF1混称。候选相对control：Plant primary+0.12pp、纯TokenF1+0.12pp，但植物识别严格EM完全相同且比父模型低3.125pp，未达到+2pp效应或父模型保持门槛；整体primary宏和micro均略降。task protection失败源于植物识别相对父模型超过2pp下降。多词EM两臂均8/46=17.39%，候选低频已见EM3/36，对照4/36，不能以局部TokenF1变化宣称长尾或多词识别恢复。
+
+拒绝此固定配方，保留所有原始产物与聚合证据，不晋级、不自动追加训练或扫权重/LR/seed。与前一轮相结合，已检验的频次采样和任务CE强调均未通过保护门槛；证据不足以将问题唯一定位到视觉编码器、桥接或语言模块。完整分数、门槛、receipt和原audit_report SHA见experiment_results对应result.json。原始QA、预测与权重不提交。
