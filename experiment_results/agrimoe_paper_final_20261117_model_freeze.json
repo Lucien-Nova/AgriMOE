@@ -1,0 +1,55 @@
+{
+  "schema": "agrimoe.paper_model_selection.v1",
+  "experiment_id": "agrimoe_paper_final_20261117_v1",
+  "status": "FROZEN_BEFORE_TEST_CACHE_ACCESS",
+  "selection_rule": "Among completed CPU_AUDIT_PASS recipes on the same2283Development cohort that passed all original registered effect/protection gates,freeze highest overall macro primary. No Test/cache labels or predictions consulted for this selection. Rejected higher-score recipes excluded.",
+  "checkpoint": {
+    "path": "/home/remote/lichen/code/AgriMoE/.worktrees/lora-checkpoint-migration-20261108/outputs/agrimoe_lora_dataset_balance_20261108_gpu56_v2/candidate/final.pt",
+    "sha256": "89b9ed76e4d87aaf0652762f3f7c41fc81236c8629a13abeaabc950b940a6f2e"
+  },
+  "completed_run": "/home/remote/lichen/code/AgriMoE/.worktrees/lora-checkpoint-migration-20261108/outputs/agrimoe_lora_dataset_balance_20261108_gpu56_v2",
+  "source_audit": {
+    "path": "/home/remote/lichen/code/AgriMoE/.worktrees/lora-checkpoint-migration-20261108/outputs/agrimoe_lora_dataset_balance_20261108_gpu56_v2/audit_summary.json",
+    "sha256": "8a3d94fc1666943bc2019e2fb1843b725fda34e785eda3b5664d8a307ffce6c1"
+  },
+  "source_registration": {
+    "path": "/home/remote/lichen/code/AgriMoE/.worktrees/lora-checkpoint-migration-20261108/configs/development/agrimoe_lora_dataset_balance_20261108_gpu56_v2.json",
+    "sha256": "1b135f1551f490d81348cd22372d0da98f287fc2528c9568d4a6c160ee8de152"
+  },
+  "development_primary": {
+    "answer_mode": {
+      "generation": 0.6332595933489514,
+      "short": 0.680628272251309
+    },
+    "dataset": {
+      "cddm": 0.7015389432641367,
+      "plantexpertvqa": 0.5824491243223324
+    },
+    "dataset_task": {
+      "cddm::0": 0.6253235580705414,
+      "cddm::1": 0.9601146601146602,
+      "cddm::2": 0.7913454832646585,
+      "cddm::3": 0.8252810445283316,
+      "cddm::4": 0.21231556123709916,
+      "cddm::5": 0.8075618223938417,
+      "plantexpertvqa::0": 0.4363854119587925,
+      "plantexpertvqa::1": 0.5364583333333334,
+      "plantexpertvqa::2": 0.8263157894736842,
+      "plantexpertvqa::3": 0.4413672166176536,
+      "plantexpertvqa::4": 0.6773789733889964,
+      "plantexpertvqa::5": 0.5837830547833441
+    },
+    "definition": "generation=token_f1; all structured/short modes=task_correct",
+    "macro_answer_mode": 0.6569439328001302,
+    "macro_dataset_task": 0.643635909097078,
+    "micro": 0.6411854958196918
+  },
+  "development_cohort": 2283,
+  "model_seed": 20261052,
+  "source_ratio": "25:75 CDDM:Plant",
+  "checkpoint_choice": "fixed final source run",
+  "model_identity": "One accumulated-domain-training best-available checkpoint; not equal-budget TrackB or three independent seeds.",
+  "authorization_reference": "2026-11-17 user asks to complete all needed paper experiments using current best weights. Standing instruction permits idle cards/direct launch. This is fixed-weight measurement only,zero parameter updates.",
+  "test_policy": "All188743historical retained records/five datasets; previously consumed subsets/retained population explicitly disclosed; no independent-confirmation claim; no Test feedback to training/model/prompt/scorer selection.",
+  "formal_promotion": false
+}
