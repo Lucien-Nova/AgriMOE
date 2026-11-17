@@ -90,15 +90,20 @@ def identity(record):
     return tuple(str(record[k]) for k in ("dataset", "split", "question_id"))
 
 
-def validate(c, ready=False):
+def validate(c, ready=False, *, protocol=None):
+    if protocol is None and c.get("experiment_id") == "agrimoe_paper_final_20261118_v2":
+        from scripts import agrimoe_paper_campaign_v2 as recovery
+
+        return recovery.validate(c, ready)
+    protocol = protocol or sys.modules[__name__]
     from scripts.agrimoe_plant_visual_probe_v2 import exact
 
     for k, v in {
         "schema": "agrimoe.paper_campaign.v1",
-        "experiment_id": TRIAL,
-        "output_dir": "outputs/" + TRIAL,
+        "experiment_id": protocol.TRIAL,
+        "output_dir": "outputs/" + protocol.TRIAL,
         "generation": GENERATION,
-        "budget": BUDGET,
+        "budget": protocol.BUDGET,
         "resource": RESOURCE,
         "scope": SCOPE,
         "conditions": list(CONDITIONS),
@@ -424,28 +429,43 @@ def plain_controls(model):
 
 
 @contextmanager
-def lm_timing(model, enabled):
+def lm_timing(model, enabled, *, event_factory=None):
     events = []
     if not enabled:
         yield events
         return
     import torch
 
+    event_factory = event_factory or torch.cuda.Event
+    depth = 0
+
     def begin(module, args):
-        a, b = torch.cuda.Event(enable_timing=True), torch.cuda.Event(enable_timing=True)
-        a.record()
-        events.append((a, b))
+        nonlocal depth
+        if depth == 0:
+            first, last = event_factory(enable_timing=True), event_factory(enable_timing=True)
+            first.record()
+            events.append((first, last))
+        depth += 1
 
     def end(module, args, output):
-        events[-1][1].record()
+        nonlocal depth
+        if depth:
+            depth -= 1
+            if depth == 0:
+                events[-1][1].record()
 
-    first = model.language_model.register_forward_pre_hook(begin)
-    second = model.language_model.register_forward_hook(end)
+    outer = model.language_model
+    base = outer.get_base_model() if hasattr(outer, "get_base_model") else outer
+    modules = [outer] if base is outer else [outer, base]
+    handles = []
     try:
+        for module in modules:
+            handles.append(module.register_forward_pre_hook(begin))
+            handles.append(module.register_forward_hook(end, always_call=True))
         yield events
     finally:
-        first.remove()
-        second.remove()
+        for handle in handles:
+            handle.remove()
 
 
 def worker(c, path, job_id, uuid):
@@ -804,7 +824,7 @@ def preflight(c, path):
         p["approved_by_user"] is True
         and p["execution_enabled"] is True
         and p["runtime_registration_sha256"] == d.digest(path)
-        and p["budget"] == BUDGET
+        and p["budget"] == c["budget"]
         and p["resource"] == RESOURCE
         and p["source_tree_sha256"] == c["source_tree_sha256"],
         "Committed controller plan",
@@ -876,6 +896,8 @@ def run(c, path):
     root.mkdir(parents=True)
     (root / "registration.json").write_bytes(path.read_bytes())
     durable_json(root / "provenance.json", provenance)
+    budget = c["budget"]
+    inherited_members = []
     pending = list(jobs)
     active = {}
     finished = {}
@@ -884,15 +906,21 @@ def run(c, path):
     with strict.termination_guard(), (root / "launcher.lock").open("x") as lease:
         fcntl.flock(lease, fcntl.LOCK_EX | fcntl.LOCK_NB)
         try:
+            if c.get("baseline_inheritance"):
+                from scripts.agrimoe_paper_campaign_v2 import inherit_baseline
+
+                finished["dev_correct"] = inherit_baseline(c, path, root, jobs[0])
+                pending.pop(0)
+                inherited_members.append("dev_correct/inheritance.json")
             while pending or active:
                 now = time.monotonic()
-                d.require(now - started <= BUDGET["campaign_seconds"], "Campaign deadline")
+                d.require(now - started <= budget["campaign_seconds"], "Campaign deadline")
                 spent = sum(r["elapsed_seconds"] for r in finished.values())
                 spent += sum(now - item["started"] for item in active.values())
-                d.require(spent <= BUDGET["total_gpu_seconds"], "Total worker GPU-wall budget")
+                d.require(spent <= budget["total_gpu_seconds"], "Total worker GPU-wall budget")
                 for job_id, item in list(active.items()):
                     proc = item["proc"]
-                    d.require(now - item["started"] <= BUDGET["seconds_per_job"], "Worker timeout")
+                    d.require(now - item["started"] <= budget["seconds_per_job"], "Worker timeout")
                     if proc.poll() is not None:
                         item["log"].close()
                         seal = root / job_id / "measurement_seal.json"
@@ -915,12 +943,19 @@ def run(c, path):
                 allowed = (root / "baseline_barrier.json").exists()
                 occupied = {x["gpu"] for x in active.values()}
                 for gpu in GPU_UUIDS:
-                    if not pending or len(active) >= BUDGET["max_concurrent_jobs"]:
+                    if not pending or len(active) >= budget["max_concurrent_jobs"]:
                         break
                     if gpu in occupied or (
                         not allowed and (active or pending[0]["id"] != "dev_correct")
                     ):
                         continue
+                    if (
+                        allowed
+                        and c.get("efficiency_gate")
+                        and not (root / "efficiency/audit.json").exists()
+                    ):
+                        if active or pending[0]["id"] != "efficiency":
+                            continue
                     try:
                         check_gpu_resource(
                             {
@@ -1018,6 +1053,20 @@ def run(c, path):
                         "valid_final_performance_metrics": False,
                     },
                 )
+        if error:
+            atomic_write_json(
+                root / "progress.json",
+                {
+                    "controller_pid": os.getpid(),
+                    "status": "FAILED",
+                    "active": {},
+                    "completed_jobs": sum((root / j["id"] / "audit.json").exists() for j in jobs),
+                    "total_jobs": len(jobs),
+                    "error": error,
+                    "automatic_retry": False,
+                    "updated_unix": time.time(),
+                },
+            )
         d.require(
             error is None and len(finished) == len(jobs), "Campaign incomplete; retained evidence"
         )
@@ -1025,6 +1074,7 @@ def run(c, path):
         root,
         "measurement_seal.json",
         ["registration.json", "provenance.json", "baseline_barrier.json"]
+        + inherited_members
         + [
             j["id"] + "/" + n
             for j in jobs

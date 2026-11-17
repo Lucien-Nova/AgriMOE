@@ -94,9 +94,14 @@ def aggregate(c, path):
     for job in jobs:
         out = root / job["id"]
         receipt = d.read(out / "receipt.json")
+        inherited = job["id"] == "dev_correct" and c.get("baseline_inheritance") is not None
+        if inherited:
+            from scripts.agrimoe_paper_campaign_v2 import verify_inheritance
+
+            verify_inheritance(c, path, out, receipt)
         d.require(
             receipt["exit_code"] == 0
-            and receipt["config_sha256"] == d.digest(path)
+            and (inherited or receipt["config_sha256"] == d.digest(path))
             and receipt["gpu_uuid"] in p.GPU_UUIDS
             and 0 <= receipt["elapsed_seconds"] <= p.BUDGET["seconds_per_job"],
             "Real bounded receipt",
@@ -281,7 +286,7 @@ def aggregate(c, path):
     }
     result = {
         "status": "CPU_EVIDENCE_AUDIT_PASS",
-        "experiment_id": p.TRIAL,
+        "experiment_id": c["experiment_id"],
         "config_sha256": d.digest(path),
         "measurement_seal_sha256": d.digest(root / "measurement_seal.json"),
         "model_freeze": c["model_freeze"],
@@ -320,6 +325,13 @@ def aggregate(c, path):
             "Human evaluation,Stage1 probes,retraining and multi-seed training remain open.",
         ],
     }
+    if c.get("baseline_inheritance"):
+        result["baseline_inheritance"] = d.read(root / "dev_correct/inheritance.json")
+        result["actual_budget"]["new_generation_requests"] = requests - 2283
+        result["actual_budget"]["inherited_generation_requests"] = 2283
+        result["actual_budget"]["prior_discarded_requests_max"] = 1
+        result["actual_budget"]["prior_discarded_lm_forwards_max"] = 96
+        result["actual_budget"]["prior_discarded_worker_seconds_upper_bound"] = 361
     durable_json(root / "audit_summary.json", result)
     # Publish scalar evidence without raw answers or predictions.
     lines = [
