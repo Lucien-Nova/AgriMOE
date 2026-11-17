@@ -1,0 +1,70 @@
+{
+  "experiment_id": "agrimoe_paper_final_20261118_v2",
+  "status": "RUNNING_RECOVERY_EFFICIENCY",
+  "started_at": "2026-11-18T01:37:17.384373+08:00",
+  "observed_at": "2026-11-18T02:03:55.368837+08:00",
+  "watcher_pid": 3073550,
+  "controller_pid": 3073552,
+  "pr": "https://github.com/Lucien-Nova/AgriMOE/pull/47",
+  "provenance": {
+    "config_sha256": "0f19ca48839dda35cf159088a9b4bd1803e9813da2c56ec71161c92c40e95e66",
+    "controller_commit": "965f0ad6eb92cf4237bf757293a10d7889c3645c",
+    "controller_plan_sha256": "41887f05bf24331efd6dde4b62bd76c2594a0b6ae459836665127acfa36c0002",
+    "project_commit": "573dc4d613caf72f49a012347edbe1e9444a12f0",
+    "source_tree_sha256": "7d97f434e1253d5b2c08b130f9232db8bb1f24631e81f470f25b21698b3b085b"
+  },
+  "watcher_sha256": "a8e085edf16b70a2e208e51a1a08691b923eadd8fc0d8686a6a7a5c9c15bbbdf",
+  "baseline_inheritance": {
+    "current_registration_sha256": "0f19ca48839dda35cf159088a9b4bd1803e9813da2c56ec71161c92c40e95e66",
+    "current_source_tree_sha256": "7d97f434e1253d5b2c08b130f9232db8bb1f24631e81f470f25b21698b3b085b",
+    "elapsed_seconds_scope": "original v1 worker,charged once in cumulative budget",
+    "kind": "INHERITED_COMPLETED_MEASUREMENT",
+    "new_model_requests": 0,
+    "original_receipt_preserved": true,
+    "source": {
+      "baseline_receipt_sha256": "000b8b6c392ccdc1e6f5aba58edbdab80187a115de9b5429d88bb4f25ea4a1cd",
+      "baseline_seal_sha256": "97319c568a5fcde1504bda6e663b407deeda3cbc3fababf7da50337e2367fecb",
+      "discarded_generation_requests_upper_bound": 1,
+      "discarded_lm_forwards_upper_bound": 96,
+      "discarded_worker_seconds_upper_bound": 361,
+      "failure_report": {
+        "path": "/home/remote/lichen/code/AgriMoE/.worktrees/paper-final-20261117/experiment_results/agrimoe_paper_final_20261117_v1_failure.json",
+        "sha256": "d380a6dfd7bc5df131b298f0e084ab6418fadc684399b1158be7d8502b703616"
+      },
+      "registration_sha256": "318ce9bbabbbde797402b4f3d295aa3f2c8248c73d9abb6c87ac986d3f2453f1",
+      "run": "/home/remote/lichen/code/AgriMoE/.worktrees/paper-final-20261117/outputs/agrimoe_paper_final_20261117_v1",
+      "source_audit_sha256": "82ad65778ee425576fe30bdaf6107b3e61bdb8b44bd6888a27d4a98624b663a9",
+      "source_tree_sha256": "e53e083a01237235ce0fcd2d0a6fd9a8c30742ddfb957cce06dc2a84a2a39a7a"
+    }
+  },
+  "source_baseline_audit": {
+    "generation_lm_forwards": 57935,
+    "job": "dev_correct",
+    "measurement_seal_sha256": "97319c568a5fcde1504bda6e663b407deeda3cbc3fababf7da50337e2367fecb",
+    "requests": 2283,
+    "status": "JOB_EVIDENCE_AUDIT_PASS"
+  },
+  "progress_snapshot": {
+    "controller_pid": 3073552,
+    "status": "RUNNING",
+    "active": {
+      "efficiency": {
+        "pid": 3075282,
+        "gpu_uuid": "GPU-abd59f3c-32e3-aeca-8b87-94720edc5d25"
+      }
+    },
+    "completed_jobs": 1,
+    "total_jobs": 64,
+    "pending_jobs": 62,
+    "baseline_passed": true,
+    "updated_unix": 1794938633.6679068
+  },
+  "efficiency_timed_generations_observed": 307,
+  "efficiency_total": 392,
+  "flops_warmup_completed": true,
+  "valid_final_scores": false,
+  "automatic_retry": false,
+  "automatic_next_stage_training": false,
+  "prior_failure_retained": true,
+  "scope": "One original completed baseline inherited with unchanged receipt;new real GPU efficiency measurements running;remaining Test/probe jobs gated until efficiency audit."
+}
