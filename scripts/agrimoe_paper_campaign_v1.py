@@ -99,13 +99,18 @@ def validate(c, ready=False, *, protocol=None):
         from scripts import agrimoe_paper_campaign_v3 as recovery
 
         return recovery.validate(c, ready)
+    if protocol is None and c.get("experiment_id") == "agrimoe_paper_final_20261121_v4":
+        from scripts import agrimoe_paper_campaign_v3 as recovery
+
+        return recovery.validate(c, ready)
     protocol = protocol or sys.modules[__name__]
     from scripts.agrimoe_plant_visual_probe_v2 import exact
 
+    trial = c["experiment_id"] if hasattr(protocol, "TRIALS") else protocol.TRIAL
     for k, v in {
         "schema": "agrimoe.paper_campaign.v1",
-        "experiment_id": protocol.TRIAL,
-        "output_dir": "outputs/" + protocol.TRIAL,
+        "experiment_id": trial,
+        "output_dir": "outputs/" + trial,
         "generation": GENERATION,
         "budget": protocol.BUDGET,
         "resource": RESOURCE,

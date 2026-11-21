@@ -14,6 +14,7 @@ from pathlib import Path
 from scripts import agrimoe_paper_campaign_v1 as shared
 
 TRIAL = "agrimoe_paper_final_20261121_v3"
+TRIALS = {TRIAL, "agrimoe_paper_final_20261121_v4"}
 SOURCE_TRIAL = "agrimoe_paper_final_20261118_v2"
 SOURCE_ROOT = shared.ROOT / "outputs" / SOURCE_TRIAL
 BUDGET = {**shared.BUDGET, "total_gpu_seconds": 712194}
@@ -31,6 +32,7 @@ def _source_job_ids(c):
 def validate(c, ready=False):
     from scripts.agrimoe_plant_visual_probe_v2 import exact
 
+    shared.d.require(c["experiment_id"] in TRIALS, "Unsupported recovery registration")
     root = shared.validate(c, ready, protocol=sys.modules[__name__])
     spec = _source_spec(c)
     shared.d.require(spec["failed_job"] not in spec["jobs"], "Failed job cannot be inherited")
@@ -90,7 +92,7 @@ def verify_inherited_job(c, path, out, job_id):
         and proof["original_receipt_preserved"] is True,
         "Explicit inherited job binding",
     )
-    for name in INHERITANCE_FILES:
+    for name in hashes:
         d.require(d.digest(out / name) == hashes[name], "Inherited measurement drift")
 
 

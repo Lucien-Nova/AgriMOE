@@ -1,0 +1,532 @@
+{
+  "schema": "agrimoe.paper_campaign.v1",
+  "experiment_id": "agrimoe_paper_final_20261121_v4",
+  "output_dir": "outputs/agrimoe_paper_final_20261121_v4",
+  "generation": {
+    "min_new_tokens": 1,
+    "max_new_tokens": 96,
+    "batch_size": 1,
+    "do_sample": false
+  },
+  "budget": {
+    "generation_requests": 223380,
+    "generation_lm_forwards_max": 21444480,
+    "optimizer_updates": 0,
+    "backward_calls": 0,
+    "automatic_retries": 0,
+    "max_concurrent_jobs": 3,
+    "seconds_per_job": 172800,
+    "campaign_seconds": 1209600,
+    "total_gpu_seconds": 712194
+  },
+  "resource": {
+    "gpu_pool": [
+      "GPU-cda6fe81-63da-c256-362d-226bd355b6e1",
+      "GPU-abd59f3c-32e3-aeca-8b87-94720edc5d25",
+      "GPU-dbb4587e-0877-e8d9-dd1c-a1745db5d1f0",
+      "GPU-7908f748-7881-e0b3-8f8a-2072cefa1d75",
+      "GPU-a680361b-b871-e0f3-0e03-2e317749d1b6",
+      "GPU-6277c062-34f6-99c8-c94b-728ea2a63b82",
+      "GPU-fea86bbe-0cbb-b012-7030-805976d5eb9a",
+      "GPU-1de8deba-8f38-86a3-1300-f9fbf0d5527b"
+    ],
+    "allocator_cap_bytes": 21474836480,
+    "minimum_free_bytes": 25165824000,
+    "require_no_compute_apps": true
+  },
+  "scope": {
+    "retained_test": {
+      "CDDM": 1168,
+      "PlantExpertVQA": 108865,
+      "EarthVQA": 55893,
+      "AgMMU": 768,
+      "AgroMind": 22049
+    },
+    "development": 2283,
+    "parameter_updates": 0,
+    "external_model_generations": 0,
+    "independent_confirmation": false,
+    "native_private_access": false,
+    "automatic_next_stage_training": false
+  },
+  "conditions": [
+    "correct",
+    "zero_visual",
+    "wrong_visual",
+    "no_prefix",
+    "no_residual",
+    "dense_only",
+    "mask0",
+    "mask1",
+    "mask2",
+    "mask3",
+    "random_router",
+    "fixed_pair",
+    "swap01",
+    "feature_noise",
+    "feature_mask"
+  ],
+  "model_freeze": {
+    "path": "/home/remote/lichen/code/AgriMoE/.worktrees/paper-final-20261117/experiment_results/agrimoe_paper_final_20261117_model_freeze.json",
+    "sha256": "beb285de59df51151ea97411dc136519585ae1cf1138dd1255d1b05eb00a3264"
+  },
+  "test_cache": {
+    "path": "/home/remote/lichen/code/AgriMoE/AgriMoE/outputs/agrimoe_track_b_formal_test_v1/retained_test_cache.pt",
+    "sha256": "d4be117328a4d19a70fa6ed8255a421b6fed394fe08c76edb3a0e03ca7fa0fe0"
+  },
+  "test_cache_audit": {
+    "path": "/home/remote/lichen/code/AgriMoE/AgriMoE/outputs/agrimoe_track_b_formal_test_v1/cache_audit.json",
+    "sha256": "2df8e038aa3db07fdc2d03f03467e5221d44a402f555cdf44aa6c579c8023adb"
+  },
+  "metrics_resources": {
+    "bert": {
+      "path": "/home/remote/lichen/code/AgriMoE/models/baselines/runtime_dependencies/google-bert--bert-base-uncased",
+      "revision": "86b5e0934494bd15c9632b12f734a8a67f723594",
+      "files": {
+        "REVISION.txt": "3b7c0426e4c4dec3bed212a679614a8f78cdb93eaa5b0b1f699a19b89b7bba2f",
+        "config.json": "7160e1553ad2ca51d8c1cb066be533db31826e12d173824c1bb0cb1a4f187d20",
+        "pytorch_model.bin": "097417381d6c7230bd9e3557456d726de6e83245ec8b24f529f60198a67b203a",
+        "tokenizer.json": "ce64fce797c24f68df90b40a3f74f579b336a493db14bd583fd520ea0d8c9a98",
+        "tokenizer_config.json": "a025160ef0431f1a392f6f050c1310f4c5d9fb6f275932dbccba73c4d214bf10",
+        "vocab.txt": "07eced375cec144d27c900241f3e339478dec958f92fddbc551f295c992038a3"
+      }
+    },
+    "nltk": {
+      "path": "/home/remote/lichen/code/AgriMoE/models/baselines/runtime_dependencies/nltk_data",
+      "files": {
+        "wordnet.zip": "cbda5ea6eef7f36a97a43d4a75f85e07fccbb4f23657d27b4ccbc93e2646ab59",
+        "omw-1.4.zip": "3b941e664852f3297b6040236626065796a2aaf7d7f9eec8779a3beaa1096c2d"
+      }
+    }
+  },
+  "external_runs": [
+    {
+      "name": "Qwen2.5-VL-3B-Instruct",
+      "track": "B",
+      "seed": 20260911,
+      "summary": {
+        "path": "/home/remote/lichen/code/AgriMoE/AgriMoE/outputs/external_track_b_formal_test_r3/qwen/seed_20260911/formal_test_summary.json",
+        "sha256": "9787299055a8cf3dbd777e9ea906f8a6abc51423121cac63561a86a7f082ab9a"
+      },
+      "predictions": {
+        "path": "/home/remote/lichen/code/AgriMoE/AgriMoE/outputs/external_track_b_formal_test_r3/qwen/seed_20260911/predictions.jsonl",
+        "sha256": "08ea49b1f537e76f0b52c0c003a027b8563a7649a288b8a7f5ad663351c03fe9"
+      }
+    },
+    {
+      "name": "Qwen2.5-VL-3B-Instruct",
+      "track": "B",
+      "seed": 20260912,
+      "summary": {
+        "path": "/home/remote/lichen/code/AgriMoE/AgriMoE/outputs/external_track_b_gpu3_remaining_20260908_v1/qwen/seed_20260912/formal_test_summary.json",
+        "sha256": "0f8ab561b447d0153000c04becd87db05b9e1d7af81661a201e40d483e9c9dc9"
+      },
+      "predictions": {
+        "path": "/home/remote/lichen/code/AgriMoE/AgriMoE/outputs/external_track_b_gpu3_remaining_20260908_v1/qwen/seed_20260912/predictions.jsonl",
+        "sha256": "32ce60131339defe3f04476ddd80d7771f8d4019b0b5ad50ccc5e8d4aea3bafd"
+      }
+    },
+    {
+      "name": "Qwen2.5-VL-3B-Instruct",
+      "track": "B",
+      "seed": 20260913,
+      "summary": {
+        "path": "/home/remote/lichen/code/AgriMoE/AgriMoE/outputs/external_track_b_shared_test_20260908_v1/qwen/seed_20260913/formal_test_summary.json",
+        "sha256": "11989fe54d66cd85680049bc794dae06edf82dc15bc7460094125924e7e6ee7d"
+      },
+      "predictions": {
+        "path": "/home/remote/lichen/code/AgriMoE/AgriMoE/outputs/external_track_b_shared_test_20260908_v1/qwen/seed_20260913/predictions.jsonl",
+        "sha256": "1f6e8e1e9cfc61bc4856953c1596c8fd5de46c2f11ddeb68c9a2f1240d815bae"
+      }
+    },
+    {
+      "name": "LLaVA-1.5-7B",
+      "track": "B",
+      "seed": 20260911,
+      "summary": {
+        "path": "/home/remote/lichen/code/AgriMoE/AgriMoE/outputs/external_track_b_formal_test_r2/llava/seed_20260911/formal_test_summary.json",
+        "sha256": "e67ef7fa644115e017e3c0a80f00e8d3912c443dbccfd6a1106e276fe72d9da3"
+      },
+      "predictions": {
+        "path": "/home/remote/lichen/code/AgriMoE/AgriMoE/outputs/external_track_b_formal_test_r2/llava/seed_20260911/predictions.jsonl",
+        "sha256": "3d511a48b9616f3d1412f7ad1420797f8e7cf08eb3973f7a422a042f472dc59a"
+      }
+    },
+    {
+      "name": "LLaVA-1.5-7B",
+      "track": "B",
+      "seed": 20260912,
+      "summary": {
+        "path": "/home/remote/lichen/code/AgriMoE/AgriMoE/outputs/external_llava_seed12_resume_gpu4_20260914_v5/formal_test_summary.json",
+        "sha256": "138f68f22f9d4d6c2e6781a30406f08a1a4dc0f83c4e20ea020584331d46f1ad"
+      },
+      "predictions": {
+        "path": "/home/remote/lichen/code/AgriMoE/AgriMoE/outputs/external_llava_seed12_resume_gpu4_20260914_v5/predictions.jsonl",
+        "sha256": "2fc94a3719cc9ff0023f9c4e5f401702c33d1b074dd96d838b8b7fb74d0a378d"
+      }
+    },
+    {
+      "name": "LLaVA-1.5-7B",
+      "track": "B",
+      "seed": 20260913,
+      "summary": {
+        "path": "/home/remote/lichen/code/AgriMoE/AgriMoE/outputs/external_llava_seed13_resume_gpu4_20260910_v2/formal_test_summary.json",
+        "sha256": "ea0c9c1d577216019a53c2c0e22525089a7c9d598af421c8878b20c97b565e8f"
+      },
+      "predictions": {
+        "path": "/home/remote/lichen/code/AgriMoE/AgriMoE/outputs/external_llava_seed13_resume_gpu4_20260910_v2/predictions.jsonl",
+        "sha256": "2cf9e9c56734772463858fcdcc7c1561d2e947298cfd57bc77c510bf3387b289"
+      }
+    },
+    {
+      "name": "RS-LLaVA (reproduction)",
+      "track": "C",
+      "seed": 20260911,
+      "summary": {
+        "path": "/home/remote/lichen/code/AgriMoE/AgriMoE/outputs/external_track_c_rs_llava_formal_test_v1/seed_20260911/formal_test_summary.json",
+        "sha256": "c331364f4d685fbb7a2cf01816689cfc414786b4dae5657bc654dad2de91ac0e"
+      },
+      "predictions": {
+        "path": "/home/remote/lichen/code/AgriMoE/AgriMoE/outputs/external_track_c_rs_llava_formal_test_v1/seed_20260911/predictions.jsonl",
+        "sha256": "81057a7a22990c514209054e0b3638f620a36f04468ff3cfb490051591f69287"
+      }
+    },
+    {
+      "name": "RS-LLaVA (reproduction)",
+      "track": "C",
+      "seed": 20260912,
+      "summary": {
+        "path": "/home/remote/lichen/code/AgriMoE/AgriMoE/outputs/external_track_c_rs_llava_formal_test_v1/seed_20260912/formal_test_summary.json",
+        "sha256": "61a2ec49ecc292c5c1b34dcf862b3206795c5f60f7647484e1f9159010a44039"
+      },
+      "predictions": {
+        "path": "/home/remote/lichen/code/AgriMoE/AgriMoE/outputs/external_track_c_rs_llava_formal_test_v1/seed_20260912/predictions.jsonl",
+        "sha256": "ab5f984b384f9480734c98ff3b8d17f8f47131b39bfe77df60ecfa4cf2296d7e"
+      }
+    },
+    {
+      "name": "RS-LLaVA (reproduction)",
+      "track": "C",
+      "seed": 20260913,
+      "summary": {
+        "path": "/home/remote/lichen/code/AgriMoE/AgriMoE/outputs/external_track_c_rs_llava_formal_test_v1/seed_20260913/formal_test_summary.json",
+        "sha256": "745ba68b37a5070cc81feb805290e7e4bd9994fd8a008a26bae0a1cb4b58bdcd"
+      },
+      "predictions": {
+        "path": "/home/remote/lichen/code/AgriMoE/AgriMoE/outputs/external_track_c_rs_llava_formal_test_v1/seed_20260913/predictions.jsonl",
+        "sha256": "75d7d5cdbb6d595ef9ed112fffa85aa5522708bf63f17d83d02fc27bc1cb8652"
+      }
+    },
+    {
+      "name": "Agri-LLaVA (reproduction)",
+      "track": "C",
+      "seed": 20260911,
+      "summary": {
+        "path": "/home/remote/lichen/code/AgriMoE/AgriMoE/outputs/external_track_c_agrillava_formal_test_v1/seed_20260911/formal_test_summary.json",
+        "sha256": "e5065d0f2a98166cde08ffb6240836bd18c11c231c66a4116b5ab7cbeb31865f"
+      },
+      "predictions": {
+        "path": "/home/remote/lichen/code/AgriMoE/AgriMoE/outputs/external_track_c_agrillava_formal_test_v1/seed_20260911/predictions.jsonl",
+        "sha256": "382a3be6d576baa3ce3294e7b2822f79b94619d305338f41035c606053189798"
+      }
+    },
+    {
+      "name": "Agri-LLaVA (reproduction)",
+      "track": "C",
+      "seed": 20260912,
+      "summary": {
+        "path": "/home/remote/lichen/code/AgriMoE/AgriMoE/outputs/external_track_c_agrillava_formal_test_v1/seed_20260912/formal_test_summary.json",
+        "sha256": "23524622997f6ebdfe4815c176f159e854962eb14f4ee36067b7a36955abcdb4"
+      },
+      "predictions": {
+        "path": "/home/remote/lichen/code/AgriMoE/AgriMoE/outputs/external_track_c_agrillava_formal_test_v1/seed_20260912/predictions.jsonl",
+        "sha256": "451cfd51a5ce15ded49c0d7169070b51fc035f1592833cfba47934c9cea411e7"
+      }
+    },
+    {
+      "name": "Agri-LLaVA (reproduction)",
+      "track": "C",
+      "seed": 20260913,
+      "summary": {
+        "path": "/home/remote/lichen/code/AgriMoE/AgriMoE/outputs/external_track_c_agrillava_formal_test_v1/seed_20260913/formal_test_summary.json",
+        "sha256": "45fd036c7e1507db11f80d69922ac9c1d1bd8b593cf67cac6b9bfd0caef4fe11"
+      },
+      "predictions": {
+        "path": "/home/remote/lichen/code/AgriMoE/AgriMoE/outputs/external_track_c_agrillava_formal_test_v1/seed_20260913/predictions.jsonl",
+        "sha256": "9201aac23ff166f10f89c8eb9c0e948b5280297e88a7fcee78f42a862f9b9adf"
+      }
+    },
+    {
+      "name": "GeoChat-7B",
+      "track": "B-ext",
+      "seed": 20260891,
+      "summary": {
+        "path": "/home/remote/lichen/code/AgriMoE/AgriMoE/outputs/external_single_run_formal_test_v1/geochat_7b/formal_test_summary.json",
+        "sha256": "9a0f8bc12f504f8a8d43c73d9aaf9aa8d64e4483ff500ac05912dd0f384f7d1b"
+      },
+      "predictions": {
+        "path": "/home/remote/lichen/code/AgriMoE/AgriMoE/outputs/external_single_run_formal_test_v1/geochat_7b/predictions.jsonl",
+        "sha256": "e690573771c73113c2c6da4f6444bad239e5462e762dfd0bbeed9e1e59f925ea"
+      }
+    },
+    {
+      "name": "SkySenseGPT-7B",
+      "track": "B-ext",
+      "seed": 20260891,
+      "summary": {
+        "path": "/home/remote/lichen/code/AgriMoE/AgriMoE/outputs/external_single_run_formal_test_v1/skysensegpt_7b/formal_test_summary.json",
+        "sha256": "1aa96db9ddffb187dcc0ea0d1ec6e5e8ea67f6f8925a5733381729d8c3710595"
+      },
+      "predictions": {
+        "path": "/home/remote/lichen/code/AgriMoE/AgriMoE/outputs/external_single_run_formal_test_v1/skysensegpt_7b/predictions.jsonl",
+        "sha256": "dac50a389294d1f863e2d2780a72a0fa933f28f0e31236e81e47c6027690ae25"
+      }
+    },
+    {
+      "name": "AgriChat-7B",
+      "track": "C",
+      "seed": 20260891,
+      "summary": {
+        "path": "/home/remote/lichen/code/AgriMoE/AgriMoE/outputs/external_single_run_formal_test_v1/agrichat_7b/formal_test_summary.json",
+        "sha256": "98492a60a707daa71c94b5c38babb5c4345819beaa29315d6e70a4fe9097ab18"
+      },
+      "predictions": {
+        "path": "/home/remote/lichen/code/AgriMoE/AgriMoE/outputs/external_single_run_formal_test_v1/agrichat_7b/predictions.jsonl",
+        "sha256": "5519f8940cc2a52a967ef3f89c4c75ed8582f2b9ac3ef9f61b0b8ae8730ff343"
+      }
+    },
+    {
+      "name": "SkyEyeGPT",
+      "track": "C",
+      "seed": 20260891,
+      "summary": {
+        "path": "/home/remote/lichen/code/AgriMoE/AgriMoE/outputs/external_single_run_formal_test_v1/skyeyegpt/formal_test_summary.json",
+        "sha256": "98d637e7be9941666d37baf42663ac34af8e0dfa3a5a60e94bb90d650b62a5f9"
+      },
+      "predictions": {
+        "path": "/home/remote/lichen/code/AgriMoE/AgriMoE/outputs/external_single_run_formal_test_v1/skyeyegpt/predictions.jsonl",
+        "sha256": "9cfb9731ceae0bef48ab8c10055f5ab7894c883e47ad877a0f691e80cae8eee6"
+      }
+    },
+    {
+      "name": "RSGPT reproduction",
+      "track": "C/reproduction",
+      "seed": 20260891,
+      "summary": {
+        "path": "/home/remote/lichen/code/AgriMoE/AgriMoE/outputs/external_single_run_formal_test_v1/rsgpt_reproduction_track_b/formal_test_summary.json",
+        "sha256": "b3a2797a8d4ee7965ef7b4b3f2dcd1e802d2f862e11ff2de61c86fc13ec95929"
+      },
+      "predictions": {
+        "path": "/home/remote/lichen/code/AgriMoE/AgriMoE/outputs/external_single_run_formal_test_v1/rsgpt_reproduction_track_b/predictions.jsonl",
+        "sha256": "564a8e3ef612c24ed8964c962dd3a9c6a0c9c4db7f6079293587a30fec90dd77"
+      }
+    }
+  ],
+  "scorer": {
+    "path": "/home/remote/lichen/code/AgriMoE/.worktrees/paper-final-20261117/agrimoe/evaluation/formal_vlm.py",
+    "sha256": "52e0c709a428ea4580abcccf0e0e04d512bc5044b09a71438f477cc00fa977a3"
+  },
+  "execution_enabled": true,
+  "approved_by_user": true,
+  "authorization_reference": "2026-11-21 user authorizes continuing after the v3 recovery setup failure. New independent v4 recovery registration; preserve v2 valid sealed jobs and v3 failure evidence, complete remaining jobs with zero automatic retries, unchanged checkpoint/data/prompt/scorer, no training or Test-driven selection.",
+  "prepared": {
+    "path": "/home/remote/lichen/code/AgriMoE/.worktrees/paper-final-20261117/outputs/agrimoe_paper_final_20261117_prepared_v1/ready.json",
+    "sha256": "cbbb3e9f7dcbcd5d4912e4d0e3ef1cb0369147c4f5e8c6b072a04048aacd0f94"
+  },
+  "source_tree_sha256": "010f405429db258bdf0bee576c1ee637e749bb9df7e6640e731a69d705b4488e",
+  "controller_plan": "/home/remote/lichen/code/AgriMoE/autoresearch/plans/agrimoe_paper_final_20261121_v4.json",
+  "model_selection_commit": "86142ec",
+  "reporting": {
+    "bootstrap_repeats": 10000,
+    "seed": 20261117,
+    "cluster": "same cached visual hash within task",
+    "holm_families": [
+      "Dev14conditioncontrasts",
+      "external17run-by5datasetcontrasts"
+    ],
+    "external_results": "unchanged;read matching complete predictions solely for descriptive paired retained statistics",
+    "independent_confirmation": false
+  },
+  "efficiency_gate": true,
+  "resume_inheritance": {
+    "source_run": "/home/remote/lichen/code/AgriMoE/.worktrees/paper-queue-timing-20261118/outputs/agrimoe_paper_final_20261118_v2",
+    "source_experiment_id": "agrimoe_paper_final_20261118_v2",
+    "source_registration_sha256": "0f19ca48839dda35cf159088a9b4bd1803e9813da2c56ec71161c92c40e95e66",
+    "source_failure_sha256": "d507d5d72b9fd38d852536d683fba3ffa982147a3e684cf69310fa50021df0f1",
+    "source_budget_total_gpu_seconds": 1439639,
+    "failed_job": "test_24",
+    "failed_job_receipt_sha256": "c9110f2ec36c6a18dacd60baec1cbb75c275528c51009538d9a46c401e10402a",
+    "jobs": {
+      "dev_correct": {
+        "receipt.json": "000b8b6c392ccdc1e6f5aba58edbdab80187a115de9b5429d88bb4f25ea4a1cd",
+        "measurement_seal.json": "97319c568a5fcde1504bda6e663b407deeda3cbc3fababf7da50337e2367fecb",
+        "audit.json": "82ad65778ee425576fe30bdaf6107b3e61bdb8b44bd6888a27d4a98624b663a9"
+      },
+      "dev_dense_only": {
+        "receipt.json": "8c59270fa309f195cf6df9ae55458fe2ed8dd7c30cc50d2232375c165fe1a70b",
+        "measurement_seal.json": "109aa1b56a088fdd3ca94a2adbd2c6281c2729c017b2887297ec040f9b9291c3",
+        "audit.json": "11def81a181a20e9082f32934404c0521ed60d5f3e4b4a914820efc48e79c1bc"
+      },
+      "dev_mask0": {
+        "receipt.json": "fe91f9f3954068550a5844a67023bd25f2abe644cf1a19d2e9a76e23c2334826",
+        "measurement_seal.json": "1e73776e2f0247af9c0527ee342aff75a7903c154dc6d7b5a03305eb30698416",
+        "audit.json": "b7387ec1ccf2883042d6991caf6bd1ce966a3860cce94c97a37b3408d64d6c1d"
+      },
+      "dev_mask1": {
+        "receipt.json": "e00c0ede829c37fd97892eaccab23dc3f2d0e3fc0d706344783958fd96fe0573",
+        "measurement_seal.json": "189ab32c9f25e6d83784276ed5836f1a52598fc1c7525748028513fbea79892c",
+        "audit.json": "16202ea38c6f5bdf7456f9e524299fff54d3d7c7523e77e3fd619a571190b14f"
+      },
+      "dev_no_prefix": {
+        "receipt.json": "83f47c1e6aed0a8f11096fbe08627a717fd69584ebe4e0938d30edab84fc98ac",
+        "measurement_seal.json": "7250d234fb62a398af230177aa17e78d701da01b266fe69e6bc1030564c1411b",
+        "audit.json": "318512b6f51813398255ceb96ec0075844b51c09e85126362dc834dcffb1d46b"
+      },
+      "dev_no_residual": {
+        "receipt.json": "1e1fe5e1e4b8452689733c48cdcd41e40f39cb7bc87fd37719ccf8aa574712ef",
+        "measurement_seal.json": "fb9315eb9a08dfead2541ec979c92df92cea48cac8bd560ac7da543a639150d1",
+        "audit.json": "b6b9d77ca46f9fdc820452c3450429fa84605eb236f4e2842cdf8c2b496f9b6c"
+      },
+      "dev_wrong_visual": {
+        "receipt.json": "e4ee8c595fcfea032914a3cc1d90163bedb45a3dfd29e220c0e62ac0edc104dd",
+        "measurement_seal.json": "dcc3b6c99c76da4958c8f1c319439b8eac3e1913762d184f9ba8b6b5eb8f3f87",
+        "audit.json": "299ff83a31b660e9246b0698066726f600962335ea8b46f1087366ce1bf1c415"
+      },
+      "dev_zero_visual": {
+        "receipt.json": "083668dc743ab0fe39c4267299dde50f553ff779106bdbb1cf364ef2f53573a2",
+        "measurement_seal.json": "2ce4b568a36cbf26ba16cf82e02dbffeb68b8e91a042e09aa4834e1f2f0d714b",
+        "audit.json": "a67c0439134e5dacb7fe109628d730204e3478363919999ae985a9ea6150d26b"
+      },
+      "efficiency": {
+        "receipt.json": "ca92a671b7b2f08060e2a6ab1358f4178a3bdf8c7dd74059f60839fc382b7e26",
+        "measurement_seal.json": "29cf57c65fb163beb8c7c8d8fec792a1ab936a5c240d5f075b8f2b6c801af592",
+        "audit.json": "df082c6f2bc764d5f9d05799b7e1a08443ac5a5eb74cacee44e6d98e5ea04c51"
+      },
+      "test_00": {
+        "receipt.json": "aa2ee9668e9da0ffe53926e4ed2cfb09d47ab7f49b396f48e3ec6ec66b3044ea",
+        "measurement_seal.json": "daa581d2209eeef934825c3aee27af5502b66a5b4ddb4ae0b6fc20ddb6fb1d79",
+        "audit.json": "b1b5db265391970bde2c7e029dead6c45fd9e235a4b6f6b2598540a9d06e0690"
+      },
+      "test_01": {
+        "receipt.json": "98ca64ee8b615c836b95677a22e382dc15ce8fef4fa2465df4459f4e7c45cfb0",
+        "measurement_seal.json": "5ecd2faa81897fc06eb43f3c5e0c3a4f5286289c6297635296e1b3abf8ca847f",
+        "audit.json": "5ec57aa11197e6dfbace1b191b9d87d5d30895a53779d78a56a1ca6012b41c43"
+      },
+      "test_02": {
+        "receipt.json": "35024339dc824fb682a2941c1f7696eceb0322ec07ce910c0f5104beffcfebf3",
+        "measurement_seal.json": "8cfe7433d50a5276086708c8db693545ce7f2c52658f152a7152da466860a564",
+        "audit.json": "087c9e0f83b6672a22eb03d6fe3634c3f374307f0281eb05a9a36f2561766ba5"
+      },
+      "test_03": {
+        "receipt.json": "81ff4b65a5631a92b8f4c63f094eded1644a75fc25000798f24d6f6916faea9a",
+        "measurement_seal.json": "3ce6c10724b703960e16885e3ee210c21c14199762efffe7125ffa5525b9a602",
+        "audit.json": "f742de5b98bfccedc8ee89907470748e0d46ab354e4d758b80ca547473d9717f"
+      },
+      "test_04": {
+        "receipt.json": "5b44c42dae2c42ee02218f772e57ed2779e3adcc550ce2a19c1008a1eb00f960",
+        "measurement_seal.json": "05b5c3d6f805f160458626f0ae79b554b04438fa369e1e2f4d1dc6c370e6d4dd",
+        "audit.json": "2629ad9af4b6e00e65bd5de94a6055af3f61d3c2fc723be8635682d3667ccf2e"
+      },
+      "test_05": {
+        "receipt.json": "74790d93045534a72dd1952abfc09c8eed833c46ab09b586433cbca38b58ad06",
+        "measurement_seal.json": "9831d7479469c85e5cb2e72b77ca952c937960958419ba908d57fb6e688b761c",
+        "audit.json": "9d3992b85554f6be0f014689401d3814a97e0a60c767663c0ef9b7d1b5a47b70"
+      },
+      "test_06": {
+        "receipt.json": "a2e2e9e846f2647d104d640dc6475172f43339badfd6f00b08a58098f822efa4",
+        "measurement_seal.json": "197c1978583dc9d30ee1803a585fba08a028d369a7c26b4d5e0ef0941deaad13",
+        "audit.json": "a2a11273abd861d8b1d1175c61fae282645d0e630b3b4a807546054df8c78b11"
+      },
+      "test_07": {
+        "receipt.json": "958e8d7c254a486afd1042652cf1cdb0bcd109eeea48dbce436058518ad27655",
+        "measurement_seal.json": "1e4b77d88f179e3ad53d5ee6ea6515298c037e25fd226a3f8a911a509ef3a02a",
+        "audit.json": "cd870377d57909a4d1c132d98591b14ed1574642a53e06cd999cad5a5fce1ea8"
+      },
+      "test_08": {
+        "receipt.json": "6217c3d1ba9fd0670970b366fd6b6197249feac1c90bbc18c4879709efc87c42",
+        "measurement_seal.json": "896e0f4d82c3764421be6b83cc3bc36ba216a6229b95da2b1802b91118bc32ad",
+        "audit.json": "bfbd05228c80937c76de30c88789a970709feec74d328142e663ef9f15a598a5"
+      },
+      "test_09": {
+        "receipt.json": "4cf5769c0be7414dcffce20d62cdaebe6d302cde136378d4eda0d5dd282e1c56",
+        "measurement_seal.json": "05bdd42116df07b72a9ef069d8060aca4dd611389522781e7875930ddff4a5fd",
+        "audit.json": "739eeae348f98446333bfeecdbf47e932eb704487265e85ea9c924d1c14f93ba"
+      },
+      "test_10": {
+        "receipt.json": "9e48bc0a055ee981607d5923c84a0c8ac41b65a1d0543ed7079031efd8d2ff7b",
+        "measurement_seal.json": "9eed0d7e514a40531049b15922786c1119237575a027cb7a16c469754dbb8ffe",
+        "audit.json": "afad9bda151aba0952c892200af65bd54c81a932c990f79de8cc6c4f8e82c16f"
+      },
+      "test_11": {
+        "receipt.json": "ef5108c6b7db46c381edae62d3b8bc27f7d37cc1b81ca1ee4baee5a07c688c83",
+        "measurement_seal.json": "9eae9a62bd64e76d246d7221574ed60b93b847dcd18f3ca99a091dac6523c879",
+        "audit.json": "04f805ec32d5648b01e0a832d5187306fc0ff6564fa3738da5afe508c7719d85"
+      },
+      "test_12": {
+        "receipt.json": "ab0546e3c79e21f933ca9acefd5fba59379e3d1b6e8da0c686cece9bd2b72ee2",
+        "measurement_seal.json": "7b8b2fd3b55d5033ff11c92209b97e94d9bd9fd5ee84701d5468da085acd3c7f",
+        "audit.json": "895801635357c60488c06eef90d25b8643a0c19f7f89c0f68076ffa80470e8cc"
+      },
+      "test_13": {
+        "receipt.json": "f042a0f38bca8826483f1efe690ab1f653a34401a582cbb1c5c37707597c9009",
+        "measurement_seal.json": "39eca350e1dd77262cbc466d48b49b0f199d3bdc75648ba8f95456c7ed871448",
+        "audit.json": "ea8e6a5be42dd940fe025d300e99b930fa6c36950346312663d196ee3623db53"
+      },
+      "test_14": {
+        "receipt.json": "df4e1f4bba16f69ca7e883a5d8be5cfb799f1a1c50a140e911c21ae747bf9d7e",
+        "measurement_seal.json": "857fadd887f84b33e136a4070ba872857482c704010c9720c6409f08b63d5e97",
+        "audit.json": "25dffabe5cf7dd0ddae0a520bccf342f1a02dff3727a107e29aa604d4a907b11"
+      },
+      "test_15": {
+        "receipt.json": "500df58b79692cd9882308c68a44ee696b02adadfdb5a77b42d2956a48caf70a",
+        "measurement_seal.json": "2e808ccbe2287e875a2568521458679d48971b9e5799d025e86837320b711afb",
+        "audit.json": "d8b21e773c9346f787f839f5cae92e3ff3a5e7b36e43816ce1c3de2f79da801b"
+      },
+      "test_16": {
+        "receipt.json": "4ff94215c52b37a355fc5204423a76def672b25fcdce14916851cb49d6351159",
+        "measurement_seal.json": "8001289abba10ed50586cc16bfca3a4c05199101c5982369ecfc5d50d1410b55",
+        "audit.json": "1322b68e1c6f8f74320820ed6642e57322cd07174c8daeda8eb843a3baeeee0f"
+      },
+      "test_17": {
+        "receipt.json": "3697f86df304e5992b32fefca34d81206b10c26b55a66e19e1aba7195b4b3687",
+        "measurement_seal.json": "8da04ecc759e3166c1cf37d6c920a72e8d1fc3a797d9bf0f09f352c430df1202",
+        "audit.json": "0942566a5858a47f5245444484fc2b035e48354ff560bf75db07e0919d6eb47a"
+      },
+      "test_18": {
+        "receipt.json": "990231c73bae7c44f8a77881a8d377b777c10997cde87e14bf80efde5ad26c89",
+        "measurement_seal.json": "e545e81eb89e81e5a80700a5f02fccce3b48e4b036a6ac05a23189085d4a37f0",
+        "audit.json": "01f1c6516f4bde5286623770905326531cda6f442774f1aec9c05a678756dec9"
+      },
+      "test_19": {
+        "receipt.json": "9c92da3df19b06ae6853532fa4935c28d6a2cd6e099d898a6204e01a41e0e4c0",
+        "measurement_seal.json": "cec9c9f9cfc4314280b202b61d2a4ca1c57e5d5336f76b2a3ca0435049867e6c",
+        "audit.json": "7469a2ba5e190ea3ccb022ea75f704b69124856b9c98dd59369488fa4e5d92c1"
+      },
+      "test_20": {
+        "receipt.json": "43b913068238a90e70c9cff212bfb81e39e9787ad0cdf595ad3c6a2f147f009f",
+        "measurement_seal.json": "18009aea66edd14f76e336883ce93ef63fbf43e67ff3db1616e4e9eb7e52e663",
+        "audit.json": "dbbc7bdd53c89df0530ab5f3aba0a01fd2109c688caefe24dc2f6bcd4692e79e"
+      },
+      "test_21": {
+        "receipt.json": "be97baad1b60500b998e4c81e370a575002ed7eef5ecb9a4f53b71f97723ed9d",
+        "measurement_seal.json": "534966a098d977c8f36bbcabbf2b0298fc3a99fe4bd696d8985aafb7dcce0ee4",
+        "audit.json": "2104c1c607265d5182ffded9bb08f734fc7ef5fd49f9106a2a8b3fd43dc983ef"
+      },
+      "test_22": {
+        "receipt.json": "38f01dd81df641d79529f87f59d67a75394992f85b9bb5cba3dc2ce41231e266",
+        "measurement_seal.json": "1075da4d7466f605c1e349b3de4c469d8539c4a557e6f1fc173bd0291530deb8",
+        "audit.json": "d09432a40ecfa2e5460d798d70e8aa7fdf82c55084d3a054cfa0652685a7eede"
+      },
+      "test_23": {
+        "receipt.json": "392f36b5548cfef948ab6f6fbd1ddd0e76d7bdaf32cbd43a1e4aa20f89e07666",
+        "measurement_seal.json": "21a31b706a7a7f8cc0af1e0acf9d6e087bacc56e9511593a0f68356663c58bcd",
+        "audit.json": "253b8296899109d744a7543a7281c68c62dc8191a583815045b916a577c24e20"
+      }
+    },
+    "superseded_recovery": {
+      "experiment_id": "agrimoe_paper_final_20261121_v3",
+      "output_dir": "/home/remote/lichen/code/AgriMoE/.worktrees/paper-queue-timing-20261118/outputs/agrimoe_paper_final_20261121_v3",
+      "failure_sha256": null
+    }
+  }
+}
