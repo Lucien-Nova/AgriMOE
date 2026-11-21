@@ -95,13 +95,18 @@ def aggregate(c, path):
         out = root / job["id"]
         receipt = d.read(out / "receipt.json")
         inherited = job["id"] == "dev_correct" and c.get("baseline_inheritance") is not None
+        resumed = job["id"] in c.get("resume_inheritance", {}).get("jobs", {})
         if inherited:
             from scripts.agrimoe_paper_campaign_v2 import verify_inheritance
 
             verify_inheritance(c, path, out, receipt)
+        if resumed:
+            from scripts.agrimoe_paper_campaign_v3 import verify_inherited_job
+
+            verify_inherited_job(c, path, out, job["id"])
         d.require(
             receipt["exit_code"] == 0
-            and (inherited or receipt["config_sha256"] == d.digest(path))
+            and (inherited or resumed or receipt["config_sha256"] == d.digest(path))
             and receipt["gpu_uuid"] in p.GPU_UUIDS
             and 0 <= receipt["elapsed_seconds"] <= p.BUDGET["seconds_per_job"],
             "Real bounded receipt",

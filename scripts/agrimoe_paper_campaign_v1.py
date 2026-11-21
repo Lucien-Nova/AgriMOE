@@ -95,6 +95,10 @@ def validate(c, ready=False, *, protocol=None):
         from scripts import agrimoe_paper_campaign_v2 as recovery
 
         return recovery.validate(c, ready)
+    if protocol is None and c.get("experiment_id") == "agrimoe_paper_final_20261121_v3":
+        from scripts import agrimoe_paper_campaign_v3 as recovery
+
+        return recovery.validate(c, ready)
     protocol = protocol or sys.modules[__name__]
     from scripts.agrimoe_plant_visual_probe_v2 import exact
 
