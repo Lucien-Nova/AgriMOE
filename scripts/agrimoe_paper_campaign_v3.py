@@ -14,7 +14,7 @@ from pathlib import Path
 from scripts import agrimoe_paper_campaign_v1 as shared
 
 TRIAL = "agrimoe_paper_final_20261121_v3"
-TRIALS = {TRIAL, "agrimoe_paper_final_20261121_v4"}
+TRIALS = {TRIAL, "agrimoe_paper_final_20261121_v4", "agrimoe_paper_final_20261121_v5"}
 SOURCE_TRIAL = "agrimoe_paper_final_20261118_v2"
 SOURCE_ROOT = shared.ROOT / "outputs" / SOURCE_TRIAL
 BUDGET = {**shared.BUDGET, "total_gpu_seconds": 712194}
@@ -143,9 +143,32 @@ def run(c, path):
     shared.durable_json(root / "provenance.json", provenance)
     inherited_ids = set(_source_job_ids(c))
     finished = {}
-    for job in jobs:
-        if job["id"] in inherited_ids:
-            finished[job["id"]] = inherit_job(c, path, root, job)
+    try:
+        for job in jobs:
+            if job["id"] in inherited_ids:
+                finished[job["id"]] = inherit_job(c, path, root, job)
+    except BaseException as exc:
+        error = type(exc).__name__ + ": " + str(exc)
+        shared.durable_json(
+            root / "failure.json",
+            {"error": error, "automatic_retry": False, "valid_final_performance_metrics": False},
+        )
+        atomic_write_json(
+            root / "progress.json",
+            {
+                "controller_pid": os.getpid(),
+                "status": "FAILED",
+                "active": {},
+                "completed_jobs": len(finished),
+                "total_jobs": len(jobs),
+                "pending_jobs": len(jobs) - len(finished),
+                "inherited_jobs": len(inherited_ids),
+                "error": error,
+                "automatic_retry": False,
+                "updated_unix": time.time(),
+            },
+        )
+        raise
     pending = [job for job in jobs if job["id"] not in inherited_ids]
     active = {}
     started = time.monotonic()
@@ -158,7 +181,11 @@ def run(c, path):
             while pending or active:
                 now = time.monotonic()
                 d.require(now - started <= c["budget"]["campaign_seconds"], "Campaign deadline")
-                spent = sum(r["elapsed_seconds"] for r in finished.values())
+                spent = sum(
+                    r["elapsed_seconds"]
+                    for job_id, r in finished.items()
+                    if job_id not in inherited_ids
+                )
                 spent += sum(now - item["started"] for item in active.values())
                 d.require(spent <= c["budget"]["total_gpu_seconds"], "Remaining GPU-wall budget")
                 for job_id, item in list(active.items()):
