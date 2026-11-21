@@ -349,7 +349,7 @@
   },
   "efficiency_gate": true,
   "resume_inheritance": {
-    "source_run": "outputs/agrimoe_paper_final_20261118_v2",
+    "source_run": "/home/remote/lichen/code/AgriMoE/.worktrees/paper-queue-timing-20261118/outputs/agrimoe_paper_final_20261118_v2",
     "source_experiment_id": "agrimoe_paper_final_20261118_v2",
     "source_registration_sha256": "0f19ca48839dda35cf159088a9b4bd1803e9813da2c56ec71161c92c40e95e66",
     "source_failure_sha256": "d507d5d72b9fd38d852536d683fba3ffa982147a3e684cf69310fa50021df0f1",
