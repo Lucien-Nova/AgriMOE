@@ -1,0 +1,93 @@
+{
+  "experiment_id": "agrimoe_paper_final_20261126_v7",
+  "status": "RUNNING",
+  "checked_at": "2026-11-26T13:09:42.332089+08:00",
+  "launch": {
+    "started_at": "2026-11-26T13:06:15.608330+08:00",
+    "watcher_pid": 2970742,
+    "controller_pid": 2970743,
+    "config_sha256": "2e27edc19b5dc4e7d5bf631f3a7f7ec32be0ece2d78b60a2c1884dec4ef84b2f",
+    "watcher_sha256": "542f057d416d5677737f2c615be9d8bd6bfce3df79847b8b4595b6b474c75e1e",
+    "project_commit": "6c31b871abb00f27f43b9d7395f319a81ccdfcc7",
+    "controller_commit": "e66e9dbdd8407f74a1927513d79a2c16ce416b92",
+    "command": [
+      "/home/remote/anaconda3/envs/GFM/bin/python",
+      "-u",
+      "-m",
+      "scripts.agrimoe_paper_campaign_v7",
+      "--config",
+      "/home/remote/lichen/code/AgriMoE/.worktrees/paper-five-gpu-20261126/configs/development/agrimoe_paper_final_20261126_v7.json",
+      "--config-sha256",
+      "2e27edc19b5dc4e7d5bf631f3a7f7ec32be0ece2d78b60a2c1884dec4ef84b2f"
+    ]
+  },
+  "progress": {
+    "controller_pid": 2970743,
+    "status": "RUNNING",
+    "active": {
+      "dev_random_router": {
+        "pid": 2985145,
+        "gpu_uuid": "GPU-7908f748-7881-e0b3-8f8a-2072cefa1d75"
+      },
+      "test_30": {
+        "pid": 2985151,
+        "gpu_uuid": "GPU-a680361b-b871-e0f3-0e03-2e317749d1b6"
+      },
+      "test_31": {
+        "pid": 2985284,
+        "gpu_uuid": "GPU-6277c062-34f6-99c8-c94b-728ea2a63b82"
+      }
+    },
+    "adopted_active": {
+      "test_26": {
+        "pid": 2281637,
+        "gpu_uuid": "GPU-cda6fe81-63da-c256-362d-226bd355b6e1",
+        "start_ticks": 517730497,
+        "started_unix": 1795663218.912305
+      },
+      "test_27": {
+        "pid": 2281888,
+        "gpu_uuid": "GPU-abd59f3c-32e3-aeca-8b87-94720edc5d25",
+        "start_ticks": 517730793,
+        "started_unix": 1795663221.8724678
+      }
+    },
+    "adopted_awaiting_receipt": [
+      "test_29"
+    ],
+    "completed_jobs": 38,
+    "total_jobs": 64,
+    "pending_jobs": 20,
+    "max_concurrent_jobs": 5,
+    "updated_unix": 1795669777.5363297
+  },
+  "source_workers_preserved": true,
+  "cpu_tests_passed": 68,
+  "gpu_extra_workers_admission": "GPU3/4/5 CLEAN_GPU_ADMITTED",
+  "generation_eta": {
+    "remaining_gpu_hours_estimate": 70.45,
+    "ideal_5_gpu_hours": 14.09,
+    "scheduled_hours_by_unknown_tail_seconds_per_row": {
+      "3": 12.13,
+      "6": 18.04,
+      "10": 25.92
+    },
+    "planning_interval_hours": [
+      18,
+      26
+    ],
+    "planning_completion_beijing": "2026-11-27 07:00 to 15:00",
+    "unknown_tail_datasets": [
+      "AgMMU",
+      "AgroMind"
+    ],
+    "cpu_scoring_included": false,
+    "caveat": "No measured speed for remaining AgroMind/AgMMU. Assumed3/6/10s per row for scenarios; load overhead300s per job; fixed ordered scheduling."
+  },
+  "remote_publication": {
+    "pushed": false,
+    "pr_created": false,
+    "reason": "GitHub HTTPS credentials unavailable"
+  },
+  "final_metrics_available": false
+}
