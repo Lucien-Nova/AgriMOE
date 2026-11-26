@@ -268,11 +268,12 @@ def run(c, path):
                     result = shared.audit_job(c, root, item["job"], receipt)
                     shared.durable_json(root / j / "audit.json", result)
                     finished[j] = receipt
+                live_adopted = {j: x for j, x in adopted.items() if states[j]["state"] != "Z"}
                 occupied = {x["gpu"] for x in active.values()} | {
-                    x["gpu_uuid"] for x in adopted.values()
+                    x["gpu_uuid"] for x in live_adopted.values()
                 }
                 for gpu in shared.GPU_UUIDS:
-                    if not pending or len(active) + len(adopted) >= 5:
+                    if not pending or len(active) + len(live_adopted) >= 5:
                         break
                     if gpu in occupied:
                         continue
@@ -336,7 +337,8 @@ def run(c, path):
                     "active": {
                         j: {"pid": x["proc"].pid, "gpu_uuid": x["gpu"]} for j, x in active.items()
                     },
-                    "adopted_active": adopted,
+                    "adopted_active": live_adopted,
+                    "adopted_awaiting_receipt": sorted(set(adopted) - set(live_adopted)),
                     "completed_jobs": len(finished),
                     "total_jobs": len(jobs),
                     "pending_jobs": len(pending),

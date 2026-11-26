@@ -333,7 +333,7 @@
     "path": "/home/remote/lichen/code/AgriMoE/.worktrees/paper-final-20261117/outputs/agrimoe_paper_final_20261117_prepared_v1/ready.json",
     "sha256": "cbbb3e9f7dcbcd5d4912e4d0e3ef1cb0369147c4f5e8c6b072a04048aacd0f94"
   },
-  "source_tree_sha256": "bac7e090ea8e59e356377a54bc6a5274dd33bdc1f9492b5fc8ba0cfeb293df15",
+  "source_tree_sha256": "0b2bd92bc652676cbc8f25af478c661912fe223de1dfa0350980e763ff005326",
   "controller_plan": "/home/remote/lichen/code/AgriMoE/autoresearch/plans/agrimoe_paper_final_20261126_v7.json",
   "model_selection_commit": "86142ec",
   "reporting": {
