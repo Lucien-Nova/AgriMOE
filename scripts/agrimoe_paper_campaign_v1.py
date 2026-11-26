@@ -91,6 +91,10 @@ def identity(record):
 
 
 def validate(c, ready=False, *, protocol=None):
+    if protocol is None and c.get("experiment_id") == "agrimoe_paper_final_20261126_v7":
+        from scripts import agrimoe_paper_campaign_v7 as recovery
+
+        return recovery.validate(c, ready)
     if protocol is None and c.get("experiment_id") == "agrimoe_paper_final_20261126_v6":
         from scripts import agrimoe_paper_campaign_v6 as recovery
 
@@ -517,7 +521,7 @@ def worker(c, path, job_id, uuid):
         and d.digest(path) == d.digest(root / "registration.json"),
         "Actual resource/config/source",
     )
-    if c.get("experiment_id") == "agrimoe_paper_final_20261126_v6":
+    if c.get("experiment_id") in {"agrimoe_paper_final_20261126_v6", "agrimoe_paper_final_20261126_v7"}:
         from scripts.agrimoe_paper_campaign_v6 import wait_for_clean_gpu
 
         wait_for_clean_gpu(uuid, out, c["resource_wait_seconds"])

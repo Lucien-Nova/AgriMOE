@@ -1,0 +1,860 @@
+{
+  "schema": "agrimoe.paper_campaign.v1",
+  "experiment_id": "agrimoe_paper_final_20261126_v7",
+  "output_dir": "outputs/agrimoe_paper_final_20261126_v7",
+  "generation": {
+    "min_new_tokens": 1,
+    "max_new_tokens": 96,
+    "batch_size": 1,
+    "do_sample": false
+  },
+  "budget": {
+    "generation_requests": 223380,
+    "generation_lm_forwards_max": 21444480,
+    "optimizer_updates": 0,
+    "backward_calls": 0,
+    "automatic_retries": 0,
+    "max_concurrent_jobs": 5,
+    "seconds_per_job": 172800,
+    "campaign_seconds": 1209600,
+    "total_gpu_seconds": 610018
+  },
+  "resource": {
+    "gpu_pool": [
+      "GPU-cda6fe81-63da-c256-362d-226bd355b6e1",
+      "GPU-abd59f3c-32e3-aeca-8b87-94720edc5d25",
+      "GPU-dbb4587e-0877-e8d9-dd1c-a1745db5d1f0",
+      "GPU-7908f748-7881-e0b3-8f8a-2072cefa1d75",
+      "GPU-a680361b-b871-e0f3-0e03-2e317749d1b6",
+      "GPU-6277c062-34f6-99c8-c94b-728ea2a63b82",
+      "GPU-fea86bbe-0cbb-b012-7030-805976d5eb9a",
+      "GPU-1de8deba-8f38-86a3-1300-f9fbf0d5527b"
+    ],
+    "allocator_cap_bytes": 21474836480,
+    "minimum_free_bytes": 25165824000,
+    "require_no_compute_apps": true
+  },
+  "scope": {
+    "retained_test": {
+      "CDDM": 1168,
+      "PlantExpertVQA": 108865,
+      "EarthVQA": 55893,
+      "AgMMU": 768,
+      "AgroMind": 22049
+    },
+    "development": 2283,
+    "parameter_updates": 0,
+    "external_model_generations": 0,
+    "independent_confirmation": false,
+    "native_private_access": false,
+    "automatic_next_stage_training": false
+  },
+  "conditions": [
+    "correct",
+    "zero_visual",
+    "wrong_visual",
+    "no_prefix",
+    "no_residual",
+    "dense_only",
+    "mask0",
+    "mask1",
+    "mask2",
+    "mask3",
+    "random_router",
+    "fixed_pair",
+    "swap01",
+    "feature_noise",
+    "feature_mask"
+  ],
+  "model_freeze": {
+    "path": "/home/remote/lichen/code/AgriMoE/.worktrees/paper-final-20261117/experiment_results/agrimoe_paper_final_20261117_model_freeze.json",
+    "sha256": "beb285de59df51151ea97411dc136519585ae1cf1138dd1255d1b05eb00a3264"
+  },
+  "test_cache": {
+    "path": "/home/remote/lichen/code/AgriMoE/AgriMoE/outputs/agrimoe_track_b_formal_test_v1/retained_test_cache.pt",
+    "sha256": "d4be117328a4d19a70fa6ed8255a421b6fed394fe08c76edb3a0e03ca7fa0fe0"
+  },
+  "test_cache_audit": {
+    "path": "/home/remote/lichen/code/AgriMoE/AgriMoE/outputs/agrimoe_track_b_formal_test_v1/cache_audit.json",
+    "sha256": "2df8e038aa3db07fdc2d03f03467e5221d44a402f555cdf44aa6c579c8023adb"
+  },
+  "metrics_resources": {
+    "bert": {
+      "path": "/home/remote/lichen/code/AgriMoE/models/baselines/runtime_dependencies/google-bert--bert-base-uncased",
+      "revision": "86b5e0934494bd15c9632b12f734a8a67f723594",
+      "files": {
+        "REVISION.txt": "3b7c0426e4c4dec3bed212a679614a8f78cdb93eaa5b0b1f699a19b89b7bba2f",
+        "config.json": "7160e1553ad2ca51d8c1cb066be533db31826e12d173824c1bb0cb1a4f187d20",
+        "pytorch_model.bin": "097417381d6c7230bd9e3557456d726de6e83245ec8b24f529f60198a67b203a",
+        "tokenizer.json": "ce64fce797c24f68df90b40a3f74f579b336a493db14bd583fd520ea0d8c9a98",
+        "tokenizer_config.json": "a025160ef0431f1a392f6f050c1310f4c5d9fb6f275932dbccba73c4d214bf10",
+        "vocab.txt": "07eced375cec144d27c900241f3e339478dec958f92fddbc551f295c992038a3"
+      }
+    },
+    "nltk": {
+      "path": "/home/remote/lichen/code/AgriMoE/models/baselines/runtime_dependencies/nltk_data",
+      "files": {
+        "wordnet.zip": "cbda5ea6eef7f36a97a43d4a75f85e07fccbb4f23657d27b4ccbc93e2646ab59",
+        "omw-1.4.zip": "3b941e664852f3297b6040236626065796a2aaf7d7f9eec8779a3beaa1096c2d"
+      }
+    }
+  },
+  "external_runs": [
+    {
+      "name": "Qwen2.5-VL-3B-Instruct",
+      "track": "B",
+      "seed": 20260911,
+      "summary": {
+        "path": "/home/remote/lichen/code/AgriMoE/AgriMoE/outputs/external_track_b_formal_test_r3/qwen/seed_20260911/formal_test_summary.json",
+        "sha256": "9787299055a8cf3dbd777e9ea906f8a6abc51423121cac63561a86a7f082ab9a"
+      },
+      "predictions": {
+        "path": "/home/remote/lichen/code/AgriMoE/AgriMoE/outputs/external_track_b_formal_test_r3/qwen/seed_20260911/predictions.jsonl",
+        "sha256": "08ea49b1f537e76f0b52c0c003a027b8563a7649a288b8a7f5ad663351c03fe9"
+      }
+    },
+    {
+      "name": "Qwen2.5-VL-3B-Instruct",
+      "track": "B",
+      "seed": 20260912,
+      "summary": {
+        "path": "/home/remote/lichen/code/AgriMoE/AgriMoE/outputs/external_track_b_gpu3_remaining_20260908_v1/qwen/seed_20260912/formal_test_summary.json",
+        "sha256": "0f8ab561b447d0153000c04becd87db05b9e1d7af81661a201e40d483e9c9dc9"
+      },
+      "predictions": {
+        "path": "/home/remote/lichen/code/AgriMoE/AgriMoE/outputs/external_track_b_gpu3_remaining_20260908_v1/qwen/seed_20260912/predictions.jsonl",
+        "sha256": "32ce60131339defe3f04476ddd80d7771f8d4019b0b5ad50ccc5e8d4aea3bafd"
+      }
+    },
+    {
+      "name": "Qwen2.5-VL-3B-Instruct",
+      "track": "B",
+      "seed": 20260913,
+      "summary": {
+        "path": "/home/remote/lichen/code/AgriMoE/AgriMoE/outputs/external_track_b_shared_test_20260908_v1/qwen/seed_20260913/formal_test_summary.json",
+        "sha256": "11989fe54d66cd85680049bc794dae06edf82dc15bc7460094125924e7e6ee7d"
+      },
+      "predictions": {
+        "path": "/home/remote/lichen/code/AgriMoE/AgriMoE/outputs/external_track_b_shared_test_20260908_v1/qwen/seed_20260913/predictions.jsonl",
+        "sha256": "1f6e8e1e9cfc61bc4856953c1596c8fd5de46c2f11ddeb68c9a2f1240d815bae"
+      }
+    },
+    {
+      "name": "LLaVA-1.5-7B",
+      "track": "B",
+      "seed": 20260911,
+      "summary": {
+        "path": "/home/remote/lichen/code/AgriMoE/AgriMoE/outputs/external_track_b_formal_test_r2/llava/seed_20260911/formal_test_summary.json",
+        "sha256": "e67ef7fa644115e017e3c0a80f00e8d3912c443dbccfd6a1106e276fe72d9da3"
+      },
+      "predictions": {
+        "path": "/home/remote/lichen/code/AgriMoE/AgriMoE/outputs/external_track_b_formal_test_r2/llava/seed_20260911/predictions.jsonl",
+        "sha256": "3d511a48b9616f3d1412f7ad1420797f8e7cf08eb3973f7a422a042f472dc59a"
+      }
+    },
+    {
+      "name": "LLaVA-1.5-7B",
+      "track": "B",
+      "seed": 20260912,
+      "summary": {
+        "path": "/home/remote/lichen/code/AgriMoE/AgriMoE/outputs/external_llava_seed12_resume_gpu4_20260914_v5/formal_test_summary.json",
+        "sha256": "138f68f22f9d4d6c2e6781a30406f08a1a4dc0f83c4e20ea020584331d46f1ad"
+      },
+      "predictions": {
+        "path": "/home/remote/lichen/code/AgriMoE/AgriMoE/outputs/external_llava_seed12_resume_gpu4_20260914_v5/predictions.jsonl",
+        "sha256": "2fc94a3719cc9ff0023f9c4e5f401702c33d1b074dd96d838b8b7fb74d0a378d"
+      }
+    },
+    {
+      "name": "LLaVA-1.5-7B",
+      "track": "B",
+      "seed": 20260913,
+      "summary": {
+        "path": "/home/remote/lichen/code/AgriMoE/AgriMoE/outputs/external_llava_seed13_resume_gpu4_20260910_v2/formal_test_summary.json",
+        "sha256": "ea0c9c1d577216019a53c2c0e22525089a7c9d598af421c8878b20c97b565e8f"
+      },
+      "predictions": {
+        "path": "/home/remote/lichen/code/AgriMoE/AgriMoE/outputs/external_llava_seed13_resume_gpu4_20260910_v2/predictions.jsonl",
+        "sha256": "2cf9e9c56734772463858fcdcc7c1561d2e947298cfd57bc77c510bf3387b289"
+      }
+    },
+    {
+      "name": "RS-LLaVA (reproduction)",
+      "track": "C",
+      "seed": 20260911,
+      "summary": {
+        "path": "/home/remote/lichen/code/AgriMoE/AgriMoE/outputs/external_track_c_rs_llava_formal_test_v1/seed_20260911/formal_test_summary.json",
+        "sha256": "c331364f4d685fbb7a2cf01816689cfc414786b4dae5657bc654dad2de91ac0e"
+      },
+      "predictions": {
+        "path": "/home/remote/lichen/code/AgriMoE/AgriMoE/outputs/external_track_c_rs_llava_formal_test_v1/seed_20260911/predictions.jsonl",
+        "sha256": "81057a7a22990c514209054e0b3638f620a36f04468ff3cfb490051591f69287"
+      }
+    },
+    {
+      "name": "RS-LLaVA (reproduction)",
+      "track": "C",
+      "seed": 20260912,
+      "summary": {
+        "path": "/home/remote/lichen/code/AgriMoE/AgriMoE/outputs/external_track_c_rs_llava_formal_test_v1/seed_20260912/formal_test_summary.json",
+        "sha256": "61a2ec49ecc292c5c1b34dcf862b3206795c5f60f7647484e1f9159010a44039"
+      },
+      "predictions": {
+        "path": "/home/remote/lichen/code/AgriMoE/AgriMoE/outputs/external_track_c_rs_llava_formal_test_v1/seed_20260912/predictions.jsonl",
+        "sha256": "ab5f984b384f9480734c98ff3b8d17f8f47131b39bfe77df60ecfa4cf2296d7e"
+      }
+    },
+    {
+      "name": "RS-LLaVA (reproduction)",
+      "track": "C",
+      "seed": 20260913,
+      "summary": {
+        "path": "/home/remote/lichen/code/AgriMoE/AgriMoE/outputs/external_track_c_rs_llava_formal_test_v1/seed_20260913/formal_test_summary.json",
+        "sha256": "745ba68b37a5070cc81feb805290e7e4bd9994fd8a008a26bae0a1cb4b58bdcd"
+      },
+      "predictions": {
+        "path": "/home/remote/lichen/code/AgriMoE/AgriMoE/outputs/external_track_c_rs_llava_formal_test_v1/seed_20260913/predictions.jsonl",
+        "sha256": "75d7d5cdbb6d595ef9ed112fffa85aa5522708bf63f17d83d02fc27bc1cb8652"
+      }
+    },
+    {
+      "name": "Agri-LLaVA (reproduction)",
+      "track": "C",
+      "seed": 20260911,
+      "summary": {
+        "path": "/home/remote/lichen/code/AgriMoE/AgriMoE/outputs/external_track_c_agrillava_formal_test_v1/seed_20260911/formal_test_summary.json",
+        "sha256": "e5065d0f2a98166cde08ffb6240836bd18c11c231c66a4116b5ab7cbeb31865f"
+      },
+      "predictions": {
+        "path": "/home/remote/lichen/code/AgriMoE/AgriMoE/outputs/external_track_c_agrillava_formal_test_v1/seed_20260911/predictions.jsonl",
+        "sha256": "382a3be6d576baa3ce3294e7b2822f79b94619d305338f41035c606053189798"
+      }
+    },
+    {
+      "name": "Agri-LLaVA (reproduction)",
+      "track": "C",
+      "seed": 20260912,
+      "summary": {
+        "path": "/home/remote/lichen/code/AgriMoE/AgriMoE/outputs/external_track_c_agrillava_formal_test_v1/seed_20260912/formal_test_summary.json",
+        "sha256": "23524622997f6ebdfe4815c176f159e854962eb14f4ee36067b7a36955abcdb4"
+      },
+      "predictions": {
+        "path": "/home/remote/lichen/code/AgriMoE/AgriMoE/outputs/external_track_c_agrillava_formal_test_v1/seed_20260912/predictions.jsonl",
+        "sha256": "451cfd51a5ce15ded49c0d7169070b51fc035f1592833cfba47934c9cea411e7"
+      }
+    },
+    {
+      "name": "Agri-LLaVA (reproduction)",
+      "track": "C",
+      "seed": 20260913,
+      "summary": {
+        "path": "/home/remote/lichen/code/AgriMoE/AgriMoE/outputs/external_track_c_agrillava_formal_test_v1/seed_20260913/formal_test_summary.json",
+        "sha256": "45fd036c7e1507db11f80d69922ac9c1d1bd8b593cf67cac6b9bfd0caef4fe11"
+      },
+      "predictions": {
+        "path": "/home/remote/lichen/code/AgriMoE/AgriMoE/outputs/external_track_c_agrillava_formal_test_v1/seed_20260913/predictions.jsonl",
+        "sha256": "9201aac23ff166f10f89c8eb9c0e948b5280297e88a7fcee78f42a862f9b9adf"
+      }
+    },
+    {
+      "name": "GeoChat-7B",
+      "track": "B-ext",
+      "seed": 20260891,
+      "summary": {
+        "path": "/home/remote/lichen/code/AgriMoE/AgriMoE/outputs/external_single_run_formal_test_v1/geochat_7b/formal_test_summary.json",
+        "sha256": "9a0f8bc12f504f8a8d43c73d9aaf9aa8d64e4483ff500ac05912dd0f384f7d1b"
+      },
+      "predictions": {
+        "path": "/home/remote/lichen/code/AgriMoE/AgriMoE/outputs/external_single_run_formal_test_v1/geochat_7b/predictions.jsonl",
+        "sha256": "e690573771c73113c2c6da4f6444bad239e5462e762dfd0bbeed9e1e59f925ea"
+      }
+    },
+    {
+      "name": "SkySenseGPT-7B",
+      "track": "B-ext",
+      "seed": 20260891,
+      "summary": {
+        "path": "/home/remote/lichen/code/AgriMoE/AgriMoE/outputs/external_single_run_formal_test_v1/skysensegpt_7b/formal_test_summary.json",
+        "sha256": "1aa96db9ddffb187dcc0ea0d1ec6e5e8ea67f6f8925a5733381729d8c3710595"
+      },
+      "predictions": {
+        "path": "/home/remote/lichen/code/AgriMoE/AgriMoE/outputs/external_single_run_formal_test_v1/skysensegpt_7b/predictions.jsonl",
+        "sha256": "dac50a389294d1f863e2d2780a72a0fa933f28f0e31236e81e47c6027690ae25"
+      }
+    },
+    {
+      "name": "AgriChat-7B",
+      "track": "C",
+      "seed": 20260891,
+      "summary": {
+        "path": "/home/remote/lichen/code/AgriMoE/AgriMoE/outputs/external_single_run_formal_test_v1/agrichat_7b/formal_test_summary.json",
+        "sha256": "98492a60a707daa71c94b5c38babb5c4345819beaa29315d6e70a4fe9097ab18"
+      },
+      "predictions": {
+        "path": "/home/remote/lichen/code/AgriMoE/AgriMoE/outputs/external_single_run_formal_test_v1/agrichat_7b/predictions.jsonl",
+        "sha256": "5519f8940cc2a52a967ef3f89c4c75ed8582f2b9ac3ef9f61b0b8ae8730ff343"
+      }
+    },
+    {
+      "name": "SkyEyeGPT",
+      "track": "C",
+      "seed": 20260891,
+      "summary": {
+        "path": "/home/remote/lichen/code/AgriMoE/AgriMoE/outputs/external_single_run_formal_test_v1/skyeyegpt/formal_test_summary.json",
+        "sha256": "98d637e7be9941666d37baf42663ac34af8e0dfa3a5a60e94bb90d650b62a5f9"
+      },
+      "predictions": {
+        "path": "/home/remote/lichen/code/AgriMoE/AgriMoE/outputs/external_single_run_formal_test_v1/skyeyegpt/predictions.jsonl",
+        "sha256": "9cfb9731ceae0bef48ab8c10055f5ab7894c883e47ad877a0f691e80cae8eee6"
+      }
+    },
+    {
+      "name": "RSGPT reproduction",
+      "track": "C/reproduction",
+      "seed": 20260891,
+      "summary": {
+        "path": "/home/remote/lichen/code/AgriMoE/AgriMoE/outputs/external_single_run_formal_test_v1/rsgpt_reproduction_track_b/formal_test_summary.json",
+        "sha256": "b3a2797a8d4ee7965ef7b4b3f2dcd1e802d2f862e11ff2de61c86fc13ec95929"
+      },
+      "predictions": {
+        "path": "/home/remote/lichen/code/AgriMoE/AgriMoE/outputs/external_single_run_formal_test_v1/rsgpt_reproduction_track_b/predictions.jsonl",
+        "sha256": "564a8e3ef612c24ed8964c962dd3a9c6a0c9c4db7f6079293587a30fec90dd77"
+      }
+    }
+  ],
+  "scorer": {
+    "path": "/home/remote/lichen/code/AgriMoE/.worktrees/paper-final-20261117/agrimoe/evaluation/formal_vlm.py",
+    "sha256": "52e0c709a428ea4580abcccf0e0e04d512bc5044b09a71438f477cc00fa977a3"
+  },
+  "execution_enabled": true,
+  "approved_by_user": true,
+  "authorization_reference": "2026-11-26 user explicitly requests adding the other two idle GPUs and estimating completion. Five concurrent workers on clean cards from original8UUIDpool,20GiB/24000MiB floor; same frozen model,data,prompt,scorer,decoding and total400GPUh envelope; preserve active worker generations via paused-dispatcher live handoff;zero automatic retries.",
+  "prepared": {
+    "path": "/home/remote/lichen/code/AgriMoE/.worktrees/paper-final-20261117/outputs/agrimoe_paper_final_20261117_prepared_v1/ready.json",
+    "sha256": "cbbb3e9f7dcbcd5d4912e4d0e3ef1cb0369147c4f5e8c6b072a04048aacd0f94"
+  },
+  "source_tree_sha256": "bac7e090ea8e59e356377a54bc6a5274dd33bdc1f9492b5fc8ba0cfeb293df15",
+  "controller_plan": "/home/remote/lichen/code/AgriMoE/autoresearch/plans/agrimoe_paper_final_20261126_v7.json",
+  "model_selection_commit": "86142ec",
+  "reporting": {
+    "bootstrap_repeats": 10000,
+    "seed": 20261117,
+    "cluster": "same cached visual hash within task",
+    "holm_families": [
+      "Dev14conditioncontrasts",
+      "external17run-by5datasetcontrasts"
+    ],
+    "external_results": "unchanged;read matching complete predictions solely for descriptive paired retained statistics",
+    "independent_confirmation": false
+  },
+  "efficiency_gate": true,
+  "resume_inheritance": {
+    "source_run": "/home/remote/lichen/code/AgriMoE/.worktrees/paper-queue-timing-20261118/outputs/agrimoe_paper_final_20261126_v6",
+    "source_registration_sha256": "27484e8c0970da4aed54f16e57a80b71ec57b32761caa5b99eee8a7a0a40e5d7",
+    "jobs": {
+      "dev_correct": {
+        "kind": "SEALED",
+        "files": {
+          "audit.json": "82ad65778ee425576fe30bdaf6107b3e61bdb8b44bd6888a27d4a98624b663a9",
+          "measurement_seal.json": "97319c568a5fcde1504bda6e663b407deeda3cbc3fababf7da50337e2367fecb",
+          "private_predictions.jsonl": "903d5909a0aad67d7ca06a4e80ba09dd78017fba7da5e32aa005b5425f650096",
+          "receipt.json": "000b8b6c392ccdc1e6f5aba58edbdab80187a115de9b5429d88bb4f25ea4a1cd",
+          "runtime.json": "83ea582f44dad4b3163be462966edef1ad14cce5165b43ca308e741c950f0d9b",
+          "setup.json": "f7f3037b852d0b2f9e9ad7e74485ecca7099a4c4bed47559fc8c3c42c31718e0"
+        }
+      },
+      "dev_dense_only": {
+        "kind": "SEALED",
+        "files": {
+          "audit.json": "11def81a181a20e9082f32934404c0521ed60d5f3e4b4a914820efc48e79c1bc",
+          "measurement_seal.json": "109aa1b56a088fdd3ca94a2adbd2c6281c2729c017b2887297ec040f9b9291c3",
+          "private_predictions.jsonl": "43e8ccc17e39ab4b8d67be627205766faa0ffa0cbc585fc103f0c80be0535643",
+          "receipt.json": "8c59270fa309f195cf6df9ae55458fe2ed8dd7c30cc50d2232375c165fe1a70b",
+          "runtime.json": "83ea582f44dad4b3163be462966edef1ad14cce5165b43ca308e741c950f0d9b",
+          "setup.json": "f7f3037b852d0b2f9e9ad7e74485ecca7099a4c4bed47559fc8c3c42c31718e0"
+        }
+      },
+      "dev_mask0": {
+        "kind": "SEALED",
+        "files": {
+          "audit.json": "b7387ec1ccf2883042d6991caf6bd1ce966a3860cce94c97a37b3408d64d6c1d",
+          "measurement_seal.json": "1e73776e2f0247af9c0527ee342aff75a7903c154dc6d7b5a03305eb30698416",
+          "private_predictions.jsonl": "bfe8b69f2927734039f502cf8582094f17883687f78117ae15fa222210b75c36",
+          "receipt.json": "fe91f9f3954068550a5844a67023bd25f2abe644cf1a19d2e9a76e23c2334826",
+          "runtime.json": "2c7565175c452c19433758863f45f2b8e60559c71b3e39d8bd5ff50e815cc8f8",
+          "setup.json": "138947fdd0275882b1479c99178654e9ad5ee656209ade6aacb739c1cc7a6cca"
+        }
+      },
+      "dev_mask1": {
+        "kind": "SEALED",
+        "files": {
+          "audit.json": "16202ea38c6f5bdf7456f9e524299fff54d3d7c7523e77e3fd619a571190b14f",
+          "measurement_seal.json": "189ab32c9f25e6d83784276ed5836f1a52598fc1c7525748028513fbea79892c",
+          "private_predictions.jsonl": "1400c6b361584d8b5130fbece4c82dfd861bbfa4b2f44407d82fc01274c1e12d",
+          "receipt.json": "e00c0ede829c37fd97892eaccab23dc3f2d0e3fc0d706344783958fd96fe0573",
+          "runtime.json": "ce54cc9786819a554ffc3e097493373454a74a1a8a03ebf12392eb94e2ff3d2a",
+          "setup.json": "44300d6612c53d1b7c8e3a3ef298bb0934de7216655fa30a1d4036ac72c36847"
+        }
+      },
+      "dev_mask2": {
+        "kind": "SEALED",
+        "files": {
+          "audit.json": "69ec01ede3fb9f08d89ae161c8476bac5c192cee40698ee2c0a89ec00f99b48c",
+          "measurement_seal.json": "ea6e447465b5233cc9723a99b7c95cc14bdff8e34c4befcc2d5d4f2a32754e5b",
+          "private_predictions.jsonl": "e6b4b74d9d978ffa9f1e9805556d52d0798dbd963066522b244fbdda5ca343ca",
+          "receipt.json": "42a336eec5b049454bdb14656a8c381ced97a5a7321b45e3e4b340219b234454",
+          "runtime.json": "2c7565175c452c19433758863f45f2b8e60559c71b3e39d8bd5ff50e815cc8f8",
+          "setup.json": "138947fdd0275882b1479c99178654e9ad5ee656209ade6aacb739c1cc7a6cca"
+        }
+      },
+      "dev_mask3": {
+        "kind": "SEALED",
+        "files": {
+          "audit.json": "4a1ffd024b7c4c38caeb8493e07cdcb3f124e4dcd6a297c2b5349ad5f6e12b05",
+          "measurement_seal.json": "5196aa0f72c2cd532ac4a379f7aa6f3d69b6fa0c9d2f57e05aca3196fd6aa8b4",
+          "private_predictions.jsonl": "8bcbecdc3124499fdbc5c373972f0aeeef45ec63b630cf83b592dd2b6937f88e",
+          "receipt.json": "125af7825212d5b21ce59ce381ee1ea0a28e2d798f6bc18915aaa5ebc4f8e222",
+          "runtime.json": "83ea582f44dad4b3163be462966edef1ad14cce5165b43ca308e741c950f0d9b",
+          "setup.json": "f7f3037b852d0b2f9e9ad7e74485ecca7099a4c4bed47559fc8c3c42c31718e0"
+        }
+      },
+      "dev_no_prefix": {
+        "kind": "SEALED",
+        "files": {
+          "audit.json": "318512b6f51813398255ceb96ec0075844b51c09e85126362dc834dcffb1d46b",
+          "measurement_seal.json": "7250d234fb62a398af230177aa17e78d701da01b266fe69e6bc1030564c1411b",
+          "private_predictions.jsonl": "9454290e3496967cd2013f877a6ddb98535d6beb1720a001b8ddf79907a28347",
+          "receipt.json": "83f47c1e6aed0a8f11096fbe08627a717fd69584ebe4e0938d30edab84fc98ac",
+          "runtime.json": "2c7565175c452c19433758863f45f2b8e60559c71b3e39d8bd5ff50e815cc8f8",
+          "setup.json": "138947fdd0275882b1479c99178654e9ad5ee656209ade6aacb739c1cc7a6cca"
+        }
+      },
+      "dev_no_residual": {
+        "kind": "SEALED",
+        "files": {
+          "audit.json": "b6b9d77ca46f9fdc820452c3450429fa84605eb236f4e2842cdf8c2b496f9b6c",
+          "measurement_seal.json": "fb9315eb9a08dfead2541ec979c92df92cea48cac8bd560ac7da543a639150d1",
+          "private_predictions.jsonl": "9bbe6109817de91897901e732f93ce60c52654ac2c281b10e185a586b0c744d2",
+          "receipt.json": "1e1fe5e1e4b8452689733c48cdcd41e40f39cb7bc87fd37719ccf8aa574712ef",
+          "runtime.json": "ce54cc9786819a554ffc3e097493373454a74a1a8a03ebf12392eb94e2ff3d2a",
+          "setup.json": "44300d6612c53d1b7c8e3a3ef298bb0934de7216655fa30a1d4036ac72c36847"
+        }
+      },
+      "dev_wrong_visual": {
+        "kind": "SEALED",
+        "files": {
+          "audit.json": "299ff83a31b660e9246b0698066726f600962335ea8b46f1087366ce1bf1c415",
+          "measurement_seal.json": "dcc3b6c99c76da4958c8f1c319439b8eac3e1913762d184f9ba8b6b5eb8f3f87",
+          "private_predictions.jsonl": "8c000d7ebbc8a69e90b85f29b9e5da0796273a5498f4434b87a8fe2e70c6636b",
+          "receipt.json": "e4ee8c595fcfea032914a3cc1d90163bedb45a3dfd29e220c0e62ac0edc104dd",
+          "runtime.json": "ce54cc9786819a554ffc3e097493373454a74a1a8a03ebf12392eb94e2ff3d2a",
+          "setup.json": "44300d6612c53d1b7c8e3a3ef298bb0934de7216655fa30a1d4036ac72c36847"
+        }
+      },
+      "dev_zero_visual": {
+        "kind": "SEALED",
+        "files": {
+          "audit.json": "a67c0439134e5dacb7fe109628d730204e3478363919999ae985a9ea6150d26b",
+          "measurement_seal.json": "2ce4b568a36cbf26ba16cf82e02dbffeb68b8e91a042e09aa4834e1f2f0d714b",
+          "private_predictions.jsonl": "107531c539b2c83d0fb718c3426408bb85121e9e1f3a808a16819cb8ff9bb8ba",
+          "receipt.json": "083668dc743ab0fe39c4267299dde50f553ff779106bdbb1cf364ef2f53573a2",
+          "runtime.json": "ce54cc9786819a554ffc3e097493373454a74a1a8a03ebf12392eb94e2ff3d2a",
+          "setup.json": "44300d6612c53d1b7c8e3a3ef298bb0934de7216655fa30a1d4036ac72c36847"
+        }
+      },
+      "efficiency": {
+        "kind": "SEALED",
+        "files": {
+          "audit.json": "df082c6f2bc764d5f9d05799b7e1a08443ac5a5eb74cacee44e6d98e5ea04c51",
+          "flops_profile.json": "45f37a7a498990e0fc0fd8c03ff7f35f56892cd51bb828d19e9b6374e9b5e2f4",
+          "measurement_seal.json": "29cf57c65fb163beb8c7c8d8fec792a1ab936a5c240d5f075b8f2b6c801af592",
+          "private_predictions.jsonl": "84ee7d3a7d5e33fce286daf1053edc12bb3cff9a59f9256f437629d2583aa4e4",
+          "receipt.json": "ca92a671b7b2f08060e2a6ab1358f4178a3bdf8c7dd74059f60839fc382b7e26",
+          "runtime.json": "a8710b7a5fce99ad35756e54df7f465af5decfdb34824b4c2350e6d61f0bd99e",
+          "setup.json": "44300d6612c53d1b7c8e3a3ef298bb0934de7216655fa30a1d4036ac72c36847"
+        }
+      },
+      "test_00": {
+        "kind": "SEALED",
+        "files": {
+          "audit.json": "b1b5db265391970bde2c7e029dead6c45fd9e235a4b6f6b2598540a9d06e0690",
+          "measurement_seal.json": "daa581d2209eeef934825c3aee27af5502b66a5b4ddb4ae0b6fc20ddb6fb1d79",
+          "private_predictions.jsonl": "737044936b5a30576f9a896776b147b7eb39dd6dfe48c849d108dbf7f7cf9b3b",
+          "receipt.json": "aa2ee9668e9da0ffe53926e4ed2cfb09d47ab7f49b396f48e3ec6ec66b3044ea",
+          "runtime.json": "28dafb0e1aa8ba23f5837aad0191333c11e4a9abc8db409b5e37975a93949d71",
+          "setup.json": "44300d6612c53d1b7c8e3a3ef298bb0934de7216655fa30a1d4036ac72c36847"
+        }
+      },
+      "test_01": {
+        "kind": "SEALED",
+        "files": {
+          "audit.json": "5ec57aa11197e6dfbace1b191b9d87d5d30895a53779d78a56a1ca6012b41c43",
+          "measurement_seal.json": "5ecd2faa81897fc06eb43f3c5e0c3a4f5286289c6297635296e1b3abf8ca847f",
+          "private_predictions.jsonl": "be2862085f4a2a50b5cf56a22840e19e506d7ea833b1fbd96d54ede0153fc6bd",
+          "receipt.json": "98ca64ee8b615c836b95677a22e382dc15ce8fef4fa2465df4459f4e7c45cfb0",
+          "runtime.json": "3b7b8c35a5de540c940ced6f9dbb9d8edf642b4ebc366734659c25adf69de1ae",
+          "setup.json": "f7f3037b852d0b2f9e9ad7e74485ecca7099a4c4bed47559fc8c3c42c31718e0"
+        }
+      },
+      "test_02": {
+        "kind": "SEALED",
+        "files": {
+          "audit.json": "087c9e0f83b6672a22eb03d6fe3634c3f374307f0281eb05a9a36f2561766ba5",
+          "measurement_seal.json": "8cfe7433d50a5276086708c8db693545ce7f2c52658f152a7152da466860a564",
+          "private_predictions.jsonl": "f89b61ac4345b038f32f48dc20b6c4949fd6485697dbad8884d9a3f9a4169266",
+          "receipt.json": "35024339dc824fb682a2941c1f7696eceb0322ec07ce910c0f5104beffcfebf3",
+          "runtime.json": "aa237a27901fbc65e2e1fae6e9602e58a0f7f35bbc09f25b67be8094966cb73c",
+          "setup.json": "55ef7ac3f13767ff54a4f5f0d06f16fad162cf5c29a356aa620a0964973e09f6"
+        }
+      },
+      "test_03": {
+        "kind": "SEALED",
+        "files": {
+          "audit.json": "f742de5b98bfccedc8ee89907470748e0d46ab354e4d758b80ca547473d9717f",
+          "measurement_seal.json": "3ce6c10724b703960e16885e3ee210c21c14199762efffe7125ffa5525b9a602",
+          "private_predictions.jsonl": "c391ca2b178d8cb2f75cee202bcf7c058fd9bb54c7095ee799758b8e01968962",
+          "receipt.json": "81ff4b65a5631a92b8f4c63f094eded1644a75fc25000798f24d6f6916faea9a",
+          "runtime.json": "e741a8ba0862c63e3a44eb5d2a017a7e1cdc1606aa59d30deeaf200e6eb08095",
+          "setup.json": "44300d6612c53d1b7c8e3a3ef298bb0934de7216655fa30a1d4036ac72c36847"
+        }
+      },
+      "test_04": {
+        "kind": "SEALED",
+        "files": {
+          "audit.json": "2629ad9af4b6e00e65bd5de94a6055af3f61d3c2fc723be8635682d3667ccf2e",
+          "measurement_seal.json": "05b5c3d6f805f160458626f0ae79b554b04438fa369e1e2f4d1dc6c370e6d4dd",
+          "private_predictions.jsonl": "32d3954bc3ef9312b93d2e64a67190c70ab8dcd4a9c410c8d1598cf8664f5e70",
+          "receipt.json": "5b44c42dae2c42ee02218f772e57ed2779e3adcc550ce2a19c1008a1eb00f960",
+          "runtime.json": "74441642353f6d78939510d047de06fa8dfd8317c2d0561840713a4542972c46",
+          "setup.json": "f7f3037b852d0b2f9e9ad7e74485ecca7099a4c4bed47559fc8c3c42c31718e0"
+        }
+      },
+      "test_05": {
+        "kind": "SEALED",
+        "files": {
+          "audit.json": "9d3992b85554f6be0f014689401d3814a97e0a60c767663c0ef9b7d1b5a47b70",
+          "measurement_seal.json": "9831d7479469c85e5cb2e72b77ca952c937960958419ba908d57fb6e688b761c",
+          "private_predictions.jsonl": "8ebb2504dd5086bde66f9d87811b3ba02bcc7fcc2b5fe6283bd21bcbb9040e0e",
+          "receipt.json": "74790d93045534a72dd1952abfc09c8eed833c46ab09b586433cbca38b58ad06",
+          "runtime.json": "8520382b61937e1b4681bcf68b721ed1b634d268a37c6d7c543bab2de9bdebfb",
+          "setup.json": "55ef7ac3f13767ff54a4f5f0d06f16fad162cf5c29a356aa620a0964973e09f6"
+        }
+      },
+      "test_06": {
+        "kind": "SEALED",
+        "files": {
+          "audit.json": "a2a11273abd861d8b1d1175c61fae282645d0e630b3b4a807546054df8c78b11",
+          "measurement_seal.json": "197c1978583dc9d30ee1803a585fba08a028d369a7c26b4d5e0ef0941deaad13",
+          "private_predictions.jsonl": "89997a7f233e3475ae38f16bb40cae2f1111b407124e6af653417c20079d0d81",
+          "receipt.json": "a2e2e9e846f2647d104d640dc6475172f43339badfd6f00b08a58098f822efa4",
+          "runtime.json": "e6f2e5d64a980450cb7098db184f51ed48fe94f2230bad64c34010f00b2a476e",
+          "setup.json": "138947fdd0275882b1479c99178654e9ad5ee656209ade6aacb739c1cc7a6cca"
+        }
+      },
+      "test_07": {
+        "kind": "SEALED",
+        "files": {
+          "audit.json": "cd870377d57909a4d1c132d98591b14ed1574642a53e06cd999cad5a5fce1ea8",
+          "measurement_seal.json": "1e4b77d88f179e3ad53d5ee6ea6515298c037e25fd226a3f8a911a509ef3a02a",
+          "private_predictions.jsonl": "eb7bb4cf97baa6ea55f73848ab0d95f06a670048edec503e6e2916cbb1d4da4e",
+          "receipt.json": "958e8d7c254a486afd1042652cf1cdb0bcd109eeea48dbce436058518ad27655",
+          "runtime.json": "f10e365b28e38f964f5d8ec8f5635cf9a073902b2dd73efdc94e110d81ad5172",
+          "setup.json": "f7f3037b852d0b2f9e9ad7e74485ecca7099a4c4bed47559fc8c3c42c31718e0"
+        }
+      },
+      "test_08": {
+        "kind": "SEALED",
+        "files": {
+          "audit.json": "bfbd05228c80937c76de30c88789a970709feec74d328142e663ef9f15a598a5",
+          "measurement_seal.json": "896e0f4d82c3764421be6b83cc3bc36ba216a6229b95da2b1802b91118bc32ad",
+          "private_predictions.jsonl": "55e0b197a7cda5e14dec464d91415670d0f95ff1f8a7a7750e3cf5609d44c46e",
+          "receipt.json": "6217c3d1ba9fd0670970b366fd6b6197249feac1c90bbc18c4879709efc87c42",
+          "runtime.json": "0ff45aeb1fb36fddca8f289443094811a0196b5ff1f349ffc4c7b623d2902a62",
+          "setup.json": "44300d6612c53d1b7c8e3a3ef298bb0934de7216655fa30a1d4036ac72c36847"
+        }
+      },
+      "test_09": {
+        "kind": "SEALED",
+        "files": {
+          "audit.json": "739eeae348f98446333bfeecdbf47e932eb704487265e85ea9c924d1c14f93ba",
+          "measurement_seal.json": "05bdd42116df07b72a9ef069d8060aca4dd611389522781e7875930ddff4a5fd",
+          "private_predictions.jsonl": "ddde00dea4e9cb01cad5ad77371f3f4965fdbf767118306baf15decda96e88a6",
+          "receipt.json": "4cf5769c0be7414dcffce20d62cdaebe6d302cde136378d4eda0d5dd282e1c56",
+          "runtime.json": "dc59b0b7bcce35d9e9d606fc7e729217398e936a4e8f479b1226b26858e2a9b9",
+          "setup.json": "44300d6612c53d1b7c8e3a3ef298bb0934de7216655fa30a1d4036ac72c36847"
+        }
+      },
+      "test_10": {
+        "kind": "SEALED",
+        "files": {
+          "audit.json": "afad9bda151aba0952c892200af65bd54c81a932c990f79de8cc6c4f8e82c16f",
+          "measurement_seal.json": "9eed0d7e514a40531049b15922786c1119237575a027cb7a16c469754dbb8ffe",
+          "private_predictions.jsonl": "9eb6db685b9b7f44c217d027c815df6a0d771a682bf43edc8682f11f86df7646",
+          "receipt.json": "9e48bc0a055ee981607d5923c84a0c8ac41b65a1d0543ed7079031efd8d2ff7b",
+          "runtime.json": "5331f56b5d1c55d1da481ce97c6e2e95335fbbb4168b5e2b4980cb58ff749f80",
+          "setup.json": "f7f3037b852d0b2f9e9ad7e74485ecca7099a4c4bed47559fc8c3c42c31718e0"
+        }
+      },
+      "test_11": {
+        "kind": "SEALED",
+        "files": {
+          "audit.json": "04f805ec32d5648b01e0a832d5187306fc0ff6564fa3738da5afe508c7719d85",
+          "measurement_seal.json": "9eae9a62bd64e76d246d7221574ed60b93b847dcd18f3ca99a091dac6523c879",
+          "private_predictions.jsonl": "467f8ac208a1662c77fd023930707a07daf1c60486e5db3c44603a196c078447",
+          "receipt.json": "ef5108c6b7db46c381edae62d3b8bc27f7d37cc1b81ca1ee4baee5a07c688c83",
+          "runtime.json": "41c634c68fa172dc5b904f6ffcb220e4f21f0de074a3da7422a10d0e63321017",
+          "setup.json": "138947fdd0275882b1479c99178654e9ad5ee656209ade6aacb739c1cc7a6cca"
+        }
+      },
+      "test_12": {
+        "kind": "SEALED",
+        "files": {
+          "audit.json": "895801635357c60488c06eef90d25b8643a0c19f7f89c0f68076ffa80470e8cc",
+          "measurement_seal.json": "7b8b2fd3b55d5033ff11c92209b97e94d9bd9fd5ee84701d5468da085acd3c7f",
+          "private_predictions.jsonl": "465de48b1494cc1cec08d9e7485e9175a78c066beb15b20d516aa070014fe92d",
+          "receipt.json": "ab0546e3c79e21f933ca9acefd5fba59379e3d1b6e8da0c686cece9bd2b72ee2",
+          "runtime.json": "3fa73e52a1e947b7cadf436e48caf79c95430f065f1c400610b4daf3a24c8b45",
+          "setup.json": "f7f3037b852d0b2f9e9ad7e74485ecca7099a4c4bed47559fc8c3c42c31718e0"
+        }
+      },
+      "test_13": {
+        "kind": "SEALED",
+        "files": {
+          "audit.json": "ea8e6a5be42dd940fe025d300e99b930fa6c36950346312663d196ee3623db53",
+          "measurement_seal.json": "39eca350e1dd77262cbc466d48b49b0f199d3bdc75648ba8f95456c7ed871448",
+          "private_predictions.jsonl": "a94c961929fd2666ed36f6df258766fb893197950ad550c25d344fdbec769d16",
+          "receipt.json": "f042a0f38bca8826483f1efe690ab1f653a34401a582cbb1c5c37707597c9009",
+          "runtime.json": "8dc0c74866e003ddfb4a1b17c4ff2a777df47bbcefd864492beee5b0d4e9596e",
+          "setup.json": "138947fdd0275882b1479c99178654e9ad5ee656209ade6aacb739c1cc7a6cca"
+        }
+      },
+      "test_14": {
+        "kind": "SEALED",
+        "files": {
+          "audit.json": "25dffabe5cf7dd0ddae0a520bccf342f1a02dff3727a107e29aa604d4a907b11",
+          "measurement_seal.json": "857fadd887f84b33e136a4070ba872857482c704010c9720c6409f08b63d5e97",
+          "private_predictions.jsonl": "1d9e69baf6182fb4e33d85abacc649e741e197442af23c6684eac4c8d167f7f5",
+          "receipt.json": "df4e1f4bba16f69ca7e883a5d8be5cfb799f1a1c50a140e911c21ae747bf9d7e",
+          "runtime.json": "86e92c72137feb0ac80a0d987d0c19b26aee307032b841ac3369aeb3c7e9ec65",
+          "setup.json": "44300d6612c53d1b7c8e3a3ef298bb0934de7216655fa30a1d4036ac72c36847"
+        }
+      },
+      "test_15": {
+        "kind": "SEALED",
+        "files": {
+          "audit.json": "d8b21e773c9346f787f839f5cae92e3ff3a5e7b36e43816ce1c3de2f79da801b",
+          "measurement_seal.json": "2e808ccbe2287e875a2568521458679d48971b9e5799d025e86837320b711afb",
+          "private_predictions.jsonl": "01970c70ca3c25c3845c23b40bcb241a4dc787056afbe870b1e23af65aae21ff",
+          "receipt.json": "500df58b79692cd9882308c68a44ee696b02adadfdb5a77b42d2956a48caf70a",
+          "runtime.json": "f5849c38b4699f25cc5df1bd7bca7871c1e6177a375a153588312d01c3531973",
+          "setup.json": "138947fdd0275882b1479c99178654e9ad5ee656209ade6aacb739c1cc7a6cca"
+        }
+      },
+      "test_16": {
+        "kind": "SEALED",
+        "files": {
+          "audit.json": "1322b68e1c6f8f74320820ed6642e57322cd07174c8daeda8eb843a3baeeee0f",
+          "measurement_seal.json": "8001289abba10ed50586cc16bfca3a4c05199101c5982369ecfc5d50d1410b55",
+          "private_predictions.jsonl": "e6bff18010ad2a9a463bc871840fc5bfb2ce12a3373a7b537e17b11fd53f4aab",
+          "receipt.json": "4ff94215c52b37a355fc5204423a76def672b25fcdce14916851cb49d6351159",
+          "runtime.json": "a78b025829a896605a30815cb417686c249b4921b1c9ad5fe7320fd434d87746",
+          "setup.json": "44300d6612c53d1b7c8e3a3ef298bb0934de7216655fa30a1d4036ac72c36847"
+        }
+      },
+      "test_17": {
+        "kind": "SEALED",
+        "files": {
+          "audit.json": "0942566a5858a47f5245444484fc2b035e48354ff560bf75db07e0919d6eb47a",
+          "measurement_seal.json": "8da04ecc759e3166c1cf37d6c920a72e8d1fc3a797d9bf0f09f352c430df1202",
+          "private_predictions.jsonl": "d9bc932713cfdc900c18c4e80ae9a04198948a770fc720e452179d02eee47842",
+          "receipt.json": "3697f86df304e5992b32fefca34d81206b10c26b55a66e19e1aba7195b4b3687",
+          "runtime.json": "66679268cbecd6fb6ee643434e1c5008f04d6f604742434647cc955f2139cb2d",
+          "setup.json": "f7f3037b852d0b2f9e9ad7e74485ecca7099a4c4bed47559fc8c3c42c31718e0"
+        }
+      },
+      "test_18": {
+        "kind": "SEALED",
+        "files": {
+          "audit.json": "01f1c6516f4bde5286623770905326531cda6f442774f1aec9c05a678756dec9",
+          "measurement_seal.json": "e545e81eb89e81e5a80700a5f02fccce3b48e4b036a6ac05a23189085d4a37f0",
+          "private_predictions.jsonl": "76ea8bfd5679c081dab167a3a024b165b1b5b57434ba3225ee588a11f8a40bfe",
+          "receipt.json": "990231c73bae7c44f8a77881a8d377b777c10997cde87e14bf80efde5ad26c89",
+          "runtime.json": "0432cfc84df2cc231586af8248840b04fc7861d051c3732747fa36a40f23824d",
+          "setup.json": "44300d6612c53d1b7c8e3a3ef298bb0934de7216655fa30a1d4036ac72c36847"
+        }
+      },
+      "test_19": {
+        "kind": "SEALED",
+        "files": {
+          "audit.json": "7469a2ba5e190ea3ccb022ea75f704b69124856b9c98dd59369488fa4e5d92c1",
+          "measurement_seal.json": "cec9c9f9cfc4314280b202b61d2a4ca1c57e5d5336f76b2a3ca0435049867e6c",
+          "private_predictions.jsonl": "7d5223846ebdeb5c768fb92dd3f240111348da6be5abe5a0885a973c7f5cee1d",
+          "receipt.json": "9c92da3df19b06ae6853532fa4935c28d6a2cd6e099d898a6204e01a41e0e4c0",
+          "runtime.json": "5174c4a3c2508ed567c4b3f3dba108800cff8fb1d7774329d2aaa4263c77f21a",
+          "setup.json": "f7f3037b852d0b2f9e9ad7e74485ecca7099a4c4bed47559fc8c3c42c31718e0"
+        }
+      },
+      "test_20": {
+        "kind": "SEALED",
+        "files": {
+          "audit.json": "dbbc7bdd53c89df0530ab5f3aba0a01fd2109c688caefe24dc2f6bcd4692e79e",
+          "measurement_seal.json": "18009aea66edd14f76e336883ce93ef63fbf43e67ff3db1616e4e9eb7e52e663",
+          "private_predictions.jsonl": "d56ffbfb37b2e7c684840d6c68d3c055937efb985aad00db073693fc7a31b07a",
+          "receipt.json": "43b913068238a90e70c9cff212bfb81e39e9787ad0cdf595ad3c6a2f147f009f",
+          "runtime.json": "9eaca19952032df11ae63ed0467125520993e839b7594de7942d1792d9b55c5c",
+          "setup.json": "138947fdd0275882b1479c99178654e9ad5ee656209ade6aacb739c1cc7a6cca"
+        }
+      },
+      "test_21": {
+        "kind": "SEALED",
+        "files": {
+          "audit.json": "2104c1c607265d5182ffded9bb08f734fc7ef5fd49f9106a2a8b3fd43dc983ef",
+          "measurement_seal.json": "534966a098d977c8f36bbcabbf2b0298fc3a99fe4bd696d8985aafb7dcce0ee4",
+          "private_predictions.jsonl": "0c4ab24918877c04356f50b6264cf9338e0da1c6e283333da60334fdb4d98e40",
+          "receipt.json": "be97baad1b60500b998e4c81e370a575002ed7eef5ecb9a4f53b71f97723ed9d",
+          "runtime.json": "903c4be4fd96cb16ba917196294612a2a87cb357f570a887c66092d8e60f39f8",
+          "setup.json": "f7f3037b852d0b2f9e9ad7e74485ecca7099a4c4bed47559fc8c3c42c31718e0"
+        }
+      },
+      "test_22": {
+        "kind": "SEALED",
+        "files": {
+          "audit.json": "d09432a40ecfa2e5460d798d70e8aa7fdf82c55084d3a054cfa0652685a7eede",
+          "measurement_seal.json": "1075da4d7466f605c1e349b3de4c469d8539c4a557e6f1fc173bd0291530deb8",
+          "private_predictions.jsonl": "ad718b09a60e78eaee555764033a57c4b7d1111c8c8baa2a4011afa73da70018",
+          "receipt.json": "38f01dd81df641d79529f87f59d67a75394992f85b9bb5cba3dc2ce41231e266",
+          "runtime.json": "ae1a395fe85bacd6e9cb36cff9620d39508b57a165de20789179ccf47bbf9372",
+          "setup.json": "138947fdd0275882b1479c99178654e9ad5ee656209ade6aacb739c1cc7a6cca"
+        }
+      },
+      "test_23": {
+        "kind": "SEALED",
+        "files": {
+          "audit.json": "253b8296899109d744a7543a7281c68c62dc8191a583815045b916a577c24e20",
+          "measurement_seal.json": "21a31b706a7a7f8cc0af1e0acf9d6e087bacc56e9511593a0f68356663c58bcd",
+          "private_predictions.jsonl": "a99719201d6532454575cacd4cc1d127eb3316282d6755e5a7fbe14651fce4af",
+          "receipt.json": "392f36b5548cfef948ab6f6fbd1ddd0e76d7bdaf32cbd43a1e4aa20f89e07666",
+          "runtime.json": "3fc64e471ff41ba8d92254d231b55629b7ea68ddbb3da8ce48fda80368c0012e",
+          "setup.json": "44300d6612c53d1b7c8e3a3ef298bb0934de7216655fa30a1d4036ac72c36847"
+        }
+      },
+      "test_24": {
+        "kind": "SEALED",
+        "files": {
+          "audit.json": "8a971dca72eb071a99e926b25bf892b96d397c98a70a8ef62880768b0d1d4eec",
+          "measurement_seal.json": "0d33101a2dd0dbde1130094a20d3af23d1c81c4c7ef546ee5582d0355684fdf6",
+          "private_predictions.jsonl": "70b344bba2861d5dec12316d22e2892fd108f143318edd4580731cc9a4c25181",
+          "receipt.json": "7edfd4c4b970291473f104c8b8cc4fa6f1f9ee2a9802bb668133d622e479d3e5",
+          "runtime.json": "3832921e788a7164f9d53f7f56d6934b15f6e46669ea86b794da65fe8cee4238",
+          "setup.json": "44300d6612c53d1b7c8e3a3ef298bb0934de7216655fa30a1d4036ac72c36847"
+        }
+      },
+      "test_25": {
+        "kind": "SEALED",
+        "files": {
+          "audit.json": "985765967a9df461eebd8e13037c83ac3ab1119267f917d996fb742b37954076",
+          "measurement_seal.json": "5a5979cef85bf272d69798a799c94b8c9ddb7ba6104f83df04b232a509d9b4c2",
+          "private_predictions.jsonl": "a1d73edd1b00ea9380e0e98d90566e6050916384f00d2a1006c25b2cbb84f919",
+          "receipt.json": "999999c23e64d1945c9e147876d4ea40d2f34d2bb04efd6d498c5385b5a7a4f6",
+          "runtime.json": "3f37aa02eb74fe578f50a9992d770d1029fb259f43ddbfe37956c440f5d300a2",
+          "setup.json": "f7f3037b852d0b2f9e9ad7e74485ecca7099a4c4bed47559fc8c3c42c31718e0"
+        }
+      },
+      "test_28": {
+        "kind": "SEALED",
+        "files": {
+          "audit.json": "26598644e552d9ac50693d6e78de07db91426e87faf2883ac6facaf173bc9b1d",
+          "measurement_seal.json": "fa8f2376170a3b3c8ddcd5b5174d5ab08aeb5ff0934a17e8691023910dfedca8",
+          "private_predictions.jsonl": "a0fcfb75e17398f89aa7ea11dc0b22c933bddfad8de57b7632daa159b8f746c3",
+          "receipt.json": "a42c2e76e841c02ba0451d03da6cb79b93567355f78b4433b633856bc36f3666",
+          "runtime.json": "cc654d8f4b3745433b932b54b9d383aba50c4fcf8684fd2e4c0b6cbdb7d1c686",
+          "setup.json": "f7f3037b852d0b2f9e9ad7e74485ecca7099a4c4bed47559fc8c3c42c31718e0"
+        }
+      },
+      "test_26": {
+        "kind": "LIVE_WORKER_HANDOFF"
+      },
+      "test_27": {
+        "kind": "LIVE_WORKER_HANDOFF"
+      },
+      "test_29": {
+        "kind": "LIVE_WORKER_HANDOFF"
+      }
+    }
+  },
+  "resource_wait_seconds": 3600,
+  "recovery_accounting": {
+    "original_gpu_seconds": 1440000,
+    "v6_prior_worker_seconds_upper_bound": 826848,
+    "prior_worker_seconds_upper_bound": 829982,
+    "remaining_gpu_seconds": 610018
+  },
+  "initial_completed_jobs": [
+    "dev_correct",
+    "dev_dense_only",
+    "dev_mask0",
+    "dev_mask1",
+    "dev_mask2",
+    "dev_mask3",
+    "dev_no_prefix",
+    "dev_no_residual",
+    "dev_wrong_visual",
+    "dev_zero_visual",
+    "efficiency",
+    "test_00",
+    "test_01",
+    "test_02",
+    "test_03",
+    "test_04",
+    "test_05",
+    "test_06",
+    "test_07",
+    "test_08",
+    "test_09",
+    "test_10",
+    "test_11",
+    "test_12",
+    "test_13",
+    "test_14",
+    "test_15",
+    "test_16",
+    "test_17",
+    "test_18",
+    "test_19",
+    "test_20",
+    "test_21",
+    "test_22",
+    "test_23",
+    "test_24",
+    "test_25",
+    "test_28"
+  ],
+  "source_tree_before_handoff": "616a513fdef499a738bdf9cb539bfd44f8e933871bb13e6bcf19af9d89c761d0",
+  "live_handoff": {
+    "controller": {
+      "pid": 2270059,
+      "start_ticks": 517720432
+    },
+    "active": {
+      "test_26": {
+        "pid": 2281637,
+        "gpu_uuid": "GPU-cda6fe81-63da-c256-362d-226bd355b6e1",
+        "start_ticks": 517730497,
+        "started_unix": 1795663218.912305
+      },
+      "test_27": {
+        "pid": 2281888,
+        "gpu_uuid": "GPU-abd59f3c-32e3-aeca-8b87-94720edc5d25",
+        "start_ticks": 517730793,
+        "started_unix": 1795663221.8724678
+      },
+      "test_29": {
+        "pid": 2637774,
+        "gpu_uuid": "GPU-7908f748-7881-e0b3-8f8a-2072cefa1d75",
+        "start_ticks": 518044565,
+        "started_unix": 1795666359.5925975
+      }
+    },
+    "policy": "Source dispatcher SIGSTOP at sleep boundary; preserve worker source and in-flight generation. Once all source workers exit0, SIGTERM then SIGCONT parent to obtain original receipts. Never relaunch active source jobs."
+  }
+}

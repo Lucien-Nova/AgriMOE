@@ -101,7 +101,10 @@ def aggregate(c, path):
 
             verify_inheritance(c, path, out, receipt)
         if resumed:
-            from scripts.agrimoe_paper_campaign_v3 import verify_inherited_job
+            if c.get("experiment_id") == "agrimoe_paper_final_20261126_v7":
+                from scripts.agrimoe_paper_campaign_v7 import verify_inherited_job
+            else:
+                from scripts.agrimoe_paper_campaign_v3 import verify_inherited_job
 
             verify_inherited_job(c, path, out, job["id"])
         d.require(
@@ -337,14 +340,14 @@ def aggregate(c, path):
         result["actual_budget"]["prior_discarded_requests_max"] = 1
         result["actual_budget"]["prior_discarded_lm_forwards_max"] = 96
         result["actual_budget"]["prior_discarded_worker_seconds_upper_bound"] = 361
-    if c.get("experiment_id") == "agrimoe_paper_final_20261126_v6":
+    if c.get("experiment_id") in {"agrimoe_paper_final_20261126_v6", "agrimoe_paper_final_20261126_v7"}:
         spec = c["resume_inheritance"]
         inherited_requests = sum(
             d.read(root / job_id / "audit.json")["requests"] for job_id in spec["jobs"]
         )
         new_seconds = sum(
             d.read(root / j["id"] / "receipt.json")["elapsed_seconds"]
-            for j in jobs if j["id"] not in spec["jobs"]
+            for j in jobs if j["id"] not in c.get("initial_completed_jobs", spec["jobs"])
         )
         ledger = c["recovery_accounting"]
         d.require(
