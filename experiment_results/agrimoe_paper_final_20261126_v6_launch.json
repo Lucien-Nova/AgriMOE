@@ -1,0 +1,93 @@
+{
+  "experiment_id": "agrimoe_paper_final_20261126_v6",
+  "status": "RUNNING",
+  "launch": {
+    "started_at": "2026-11-26T11:18:38.258617+08:00",
+    "watcher_pid": 2270058,
+    "controller_pid": 2270059,
+    "config_sha256": "27484e8c0970da4aed54f16e57a80b71ec57b32761caa5b99eee8a7a0a40e5d7",
+    "watcher_sha256": "9711f53d1a4b442a3fedf82a684768b9de188f02da55a6b54fb4451a758f8aa0",
+    "project_commit": "79f4b6fc792a82f07c674a50308d7368679143d3",
+    "controller_commit": "638679da084979bd4836fb56b08d5f33de526a01",
+    "command": [
+      "/home/remote/anaconda3/envs/GFM/bin/python",
+      "-u",
+      "-m",
+      "scripts.agrimoe_paper_campaign_v6",
+      "--mode",
+      "run",
+      "--config",
+      "/home/remote/lichen/code/AgriMoE/.worktrees/paper-queue-timing-20261118/configs/development/agrimoe_paper_final_20261126_v6.json",
+      "--config-sha256",
+      "27484e8c0970da4aed54f16e57a80b71ec57b32761caa5b99eee8a7a0a40e5d7"
+    ]
+  },
+  "preflight": {
+    "config_sha256": "27484e8c0970da4aed54f16e57a80b71ec57b32761caa5b99eee8a7a0a40e5d7",
+    "controller_commit": "638679da084979bd4836fb56b08d5f33de526a01",
+    "controller_plan_sha256": "fd450af48c3a4e7c6b8129e9064bcb191ef404d03bc843674f7ec73661a4f408",
+    "cuda_initialized": false,
+    "inherited_jobs": 37,
+    "project_commit": "79f4b6fc792a82f07c674a50308d7368679143d3",
+    "remaining_jobs": 27,
+    "source_tree_sha256": "616a513fdef499a738bdf9cb539bfd44f8e933871bb13e6bcf19af9d89c761d0",
+    "status": "CPU_PREFLIGHT_PASS"
+  },
+  "progress_snapshot": {
+    "controller_pid": 2270059,
+    "status": "RUNNING",
+    "active": {
+      "test_26": {
+        "pid": 2281637,
+        "gpu_uuid": "GPU-cda6fe81-63da-c256-362d-226bd355b6e1"
+      },
+      "test_27": {
+        "pid": 2281888,
+        "gpu_uuid": "GPU-abd59f3c-32e3-aeca-8b87-94720edc5d25"
+      },
+      "test_28": {
+        "pid": 2281899,
+        "gpu_uuid": "GPU-7908f748-7881-e0b3-8f8a-2072cefa1d75"
+      }
+    },
+    "completed_jobs": 37,
+    "total_jobs": 64,
+    "pending_jobs": 24,
+    "inherited_jobs": 37,
+    "baseline_passed": true,
+    "updated_unix": 1795663322.67244
+  },
+  "cpu_tests": {
+    "passed": 76,
+    "failed": 0
+  },
+  "all_37_inherited_job_cpu_audits": "PASS",
+  "remaining_new_jobs": 27,
+  "resource_wait_seconds": 3600,
+  "budget": {
+    "generation_requests": 223380,
+    "generation_lm_forwards_max": 21444480,
+    "optimizer_updates": 0,
+    "backward_calls": 0,
+    "automatic_retries": 0,
+    "max_concurrent_jobs": 3,
+    "seconds_per_job": 172800,
+    "campaign_seconds": 1209600,
+    "total_gpu_seconds": 613152
+  },
+  "cumulative_accounting": {
+    "original_gpu_seconds": 1440000,
+    "prior_worker_seconds": 826847.1507858755,
+    "prior_worker_seconds_upper_bound": 826848,
+    "remaining_gpu_seconds": 613152,
+    "model_requests_retried_automatically": 0
+  },
+  "old_failure_preserved": true,
+  "test_result_selection": false,
+  "final_metrics_available": false,
+  "remote_publication": {
+    "pushed": false,
+    "pr_created": false,
+    "reason": "GitHub HTTPS credentials unavailable"
+  }
+}

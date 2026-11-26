@@ -24,3 +24,7 @@ CUDA_VISIBLE_DEVICES='' OMP_NUM_THREADS=1 MKL_NUM_THREADS=1 HF_HUB_OFFLINE=1 TRA
 ```
 
 代码使用独立恢复分支，不自动合并。全部指标及审计结果待队列完成；当前不宣称 SOTA，推理干预仍不替代重训消融、三 seed 和人工评价。
+
+## 实际启动
+
+v6 于北京时间 2026-11-26 11:18:38 启动；watcher PID 2270058、controller PID 2270059，绑定源码提交 `79f4b6f` 和控制计划提交 `638679d`。37 个继承 job 已重新 CPU 审计通过；当前 test_26/27/28 分别使用 GPU0/1/3，worker 均已通过 CLEAN_GPU_ADMITTED。剩余 24 个 job 等待自动调度。当前非最终结果，后续需全量 seal 和 CPU aggregate。独立分支 `fix/paper-clean-gpu-recovery-20261126` 的 GitHub 推送因认证不可用失败，未声称已创建新 PR。
