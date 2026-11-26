@@ -337,6 +337,33 @@ def aggregate(c, path):
         result["actual_budget"]["prior_discarded_requests_max"] = 1
         result["actual_budget"]["prior_discarded_lm_forwards_max"] = 96
         result["actual_budget"]["prior_discarded_worker_seconds_upper_bound"] = 361
+    if c.get("experiment_id") == "agrimoe_paper_final_20261126_v6":
+        spec = c["resume_inheritance"]
+        inherited_requests = sum(
+            d.read(root / job_id / "audit.json")["requests"] for job_id in spec["jobs"]
+        )
+        new_seconds = sum(
+            d.read(root / j["id"] / "receipt.json")["elapsed_seconds"]
+            for j in jobs if j["id"] not in spec["jobs"]
+        )
+        ledger = c["recovery_accounting"]
+        d.require(
+            new_seconds <= c["budget"]["total_gpu_seconds"]
+            and new_seconds + ledger["prior_worker_seconds_upper_bound"] <= ledger["original_gpu_seconds"],
+            "Cumulative recovery budget audit",
+        )
+        result["resume_inheritance"] = {
+            "source_run": spec["source_run"],
+            "source_registration_sha256": spec["source_registration_sha256"],
+            "inherited_jobs": len(spec["jobs"]),
+        }
+        result["actual_budget"].update(
+            inherited_generation_requests=inherited_requests,
+            new_generation_requests=requests - inherited_requests,
+            new_worker_wall_seconds=new_seconds,
+            cumulative_worker_wall_seconds_upper_bound=new_seconds + ledger["prior_worker_seconds_upper_bound"],
+            prior_failed_and_interrupted_work_included=True,
+        )
     durable_json(root / "audit_summary.json", result)
     # Publish scalar evidence without raw answers or predictions.
     lines = [

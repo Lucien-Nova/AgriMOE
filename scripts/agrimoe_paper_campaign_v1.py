@@ -91,6 +91,10 @@ def identity(record):
 
 
 def validate(c, ready=False, *, protocol=None):
+    if protocol is None and c.get("experiment_id") == "agrimoe_paper_final_20261126_v6":
+        from scripts import agrimoe_paper_campaign_v6 as recovery
+
+        return recovery.validate(c, ready)
     if protocol is None and c.get("experiment_id") == "agrimoe_paper_final_20261118_v2":
         from scripts import agrimoe_paper_campaign_v2 as recovery
 
@@ -513,13 +517,18 @@ def worker(c, path, job_id, uuid):
         and d.digest(path) == d.digest(root / "registration.json"),
         "Actual resource/config/source",
     )
-    check_gpu_resource(
-        {
-            "gpu_uuid": uuid,
-            "min_free_bytes": RESOURCE["minimum_free_bytes"],
-            "require_no_compute_apps": True,
-        }
-    )
+    if c.get("experiment_id") == "agrimoe_paper_final_20261126_v6":
+        from scripts.agrimoe_paper_campaign_v6 import wait_for_clean_gpu
+
+        wait_for_clean_gpu(uuid, out, c["resource_wait_seconds"])
+    else:
+        check_gpu_resource(
+            {
+                "gpu_uuid": uuid,
+                "min_free_bytes": RESOURCE["minimum_free_bytes"],
+                "require_no_compute_apps": True,
+            }
+        )
     props = torch.cuda.get_device_properties(0)
     d.require(
         torch.cuda.device_count() == 1 and normalized_uuid(props.uuid) == uuid, "Bound GPU UUID"
