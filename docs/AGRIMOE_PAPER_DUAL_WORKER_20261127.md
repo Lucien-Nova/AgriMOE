@@ -11,3 +11,7 @@
 82项CPU测试通过，包括同卡双worker、未知PID/复用PID/第三worker/显存和UUID拒绝、资源等待与封存admission、三张卡各两个真实子进程的完整控制循环、来源凭据及继承proof篡改拒绝。新代码Ruff及语法检查通过。
 
 代码文件：scripts/agrimoe_paper_campaign_v1.py、scripts/agrimoe_paper_campaign_v3.py、scripts/agrimoe_paper_campaign_v9.py、scripts/aggregate_agrimoe_paper_campaign_v1.py、tests/test_paper_campaign_v9.py；注册configs/development/agrimoe_paper_final_20261127_v9.json。最终评分与效果尚未产生。
+
+## 实际启动
+
+v9于北京时间2026-11-27 11:01:14启动，watcher/controller PID3311311/3311312，源码01050b5、控制计划c211762。48个job继承复审通过，GPU1/3/4/6/7各2个worker，共10个活跃、6个待调度；10个worker均CAMPAIGN_GPU_ADMITTED，正在加载模型/数据，当前无failure文件。物理GPU2属于其他用户任务，未占用。启动记录见experiment_results对应v9_launch.json。GitHub推送因认证缺失失败，代码/注册/记录已本地提交，未声称已更新PR。

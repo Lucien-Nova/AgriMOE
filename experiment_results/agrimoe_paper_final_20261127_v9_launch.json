@@ -1,0 +1,143 @@
+{
+  "experiment_id": "agrimoe_paper_final_20261127_v9",
+  "status": "RUNNING",
+  "checked_at": "2026-11-27T11:05:20.332633+08:00",
+  "launch": {
+    "started_at": "2026-11-27T11:01:14.148015+08:00",
+    "watcher_pid": 3311311,
+    "controller_pid": 3311312,
+    "config_sha256": "048513cc6f27924407a7807d13b5d39e3f3741c19b079947d44f455e37464eca",
+    "watcher_sha256": "ac1a403ac54cd8cfe574fde13a6b35462cc7b52201d53a475d9a49c7a0174afe",
+    "project_commit": "01050b53918d3660b39bf28f75572a2203bef530",
+    "controller_commit": "c2117626b58dbce185b75b19beb3c5f69b85fac7",
+    "command": [
+      "/home/remote/anaconda3/envs/GFM/bin/python",
+      "-u",
+      "-m",
+      "scripts.agrimoe_paper_campaign_v9",
+      "--mode",
+      "run",
+      "--config",
+      "/home/remote/lichen/code/AgriMoE/.worktrees/paper-dual-worker-20261127/configs/development/agrimoe_paper_final_20261127_v9.json",
+      "--config-sha256",
+      "048513cc6f27924407a7807d13b5d39e3f3741c19b079947d44f455e37464eca"
+    ]
+  },
+  "progress_snapshot": {
+    "controller_pid": 3311312,
+    "status": "RUNNING",
+    "active": {
+      "dev_fixed_pair": {
+        "pid": 3326310,
+        "gpu_uuid": "GPU-abd59f3c-32e3-aeca-8b87-94720edc5d25"
+      },
+      "dev_swap01": {
+        "pid": 3326545,
+        "gpu_uuid": "GPU-7908f748-7881-e0b3-8f8a-2072cefa1d75"
+      },
+      "test_36": {
+        "pid": 3326551,
+        "gpu_uuid": "GPU-a680361b-b871-e0f3-0e03-2e317749d1b6"
+      },
+      "test_37": {
+        "pid": 3326692,
+        "gpu_uuid": "GPU-fea86bbe-0cbb-b012-7030-805976d5eb9a"
+      },
+      "test_38": {
+        "pid": 3326960,
+        "gpu_uuid": "GPU-1de8deba-8f38-86a3-1300-f9fbf0d5527b"
+      },
+      "dev_feature_noise": {
+        "pid": 3328172,
+        "gpu_uuid": "GPU-abd59f3c-32e3-aeca-8b87-94720edc5d25"
+      },
+      "test_39": {
+        "pid": 3328303,
+        "gpu_uuid": "GPU-7908f748-7881-e0b3-8f8a-2072cefa1d75"
+      },
+      "test_40": {
+        "pid": 3328311,
+        "gpu_uuid": "GPU-a680361b-b871-e0f3-0e03-2e317749d1b6"
+      },
+      "test_41": {
+        "pid": 3328627,
+        "gpu_uuid": "GPU-fea86bbe-0cbb-b012-7030-805976d5eb9a"
+      },
+      "dev_feature_mask": {
+        "pid": 3328635,
+        "gpu_uuid": "GPU-1de8deba-8f38-86a3-1300-f9fbf0d5527b"
+      }
+    },
+    "completed_jobs": 48,
+    "total_jobs": 64,
+    "pending_jobs": 6,
+    "inherited_jobs": 48,
+    "baseline_passed": true,
+    "updated_unix": 1795748717.4674542
+  },
+  "resource_admission": {
+    "dev_fixed_pair": {
+      "status": "CAMPAIGN_GPU_ADMITTED",
+      "gpu_uuid": "GPU-abd59f3c-32e3-aeca-8b87-94720edc5d25",
+      "updated_unix": 1795748613.003605
+    },
+    "dev_swap01": {
+      "status": "CAMPAIGN_GPU_ADMITTED",
+      "gpu_uuid": "GPU-7908f748-7881-e0b3-8f8a-2072cefa1d75",
+      "updated_unix": 1795748613.6527948
+    },
+    "test_36": {
+      "status": "CAMPAIGN_GPU_ADMITTED",
+      "gpu_uuid": "GPU-a680361b-b871-e0f3-0e03-2e317749d1b6",
+      "updated_unix": 1795748616.938169
+    },
+    "test_37": {
+      "status": "CAMPAIGN_GPU_ADMITTED",
+      "gpu_uuid": "GPU-fea86bbe-0cbb-b012-7030-805976d5eb9a",
+      "updated_unix": 1795748616.9592772
+    },
+    "test_38": {
+      "status": "CAMPAIGN_GPU_ADMITTED",
+      "gpu_uuid": "GPU-1de8deba-8f38-86a3-1300-f9fbf0d5527b",
+      "updated_unix": 1795748620.329133
+    },
+    "dev_feature_noise": {
+      "status": "CAMPAIGN_GPU_ADMITTED",
+      "gpu_uuid": "GPU-abd59f3c-32e3-aeca-8b87-94720edc5d25",
+      "updated_unix": 1795748630.4868991
+    },
+    "test_39": {
+      "status": "CAMPAIGN_GPU_ADMITTED",
+      "gpu_uuid": "GPU-7908f748-7881-e0b3-8f8a-2072cefa1d75",
+      "updated_unix": 1795748630.5004344
+    },
+    "test_40": {
+      "status": "CAMPAIGN_GPU_ADMITTED",
+      "gpu_uuid": "GPU-a680361b-b871-e0f3-0e03-2e317749d1b6",
+      "updated_unix": 1795748630.6182003
+    },
+    "test_41": {
+      "status": "CAMPAIGN_GPU_ADMITTED",
+      "gpu_uuid": "GPU-fea86bbe-0cbb-b012-7030-805976d5eb9a",
+      "updated_unix": 1795748633.87128
+    },
+    "dev_feature_mask": {
+      "status": "CAMPAIGN_GPU_ADMITTED",
+      "gpu_uuid": "GPU-1de8deba-8f38-86a3-1300-f9fbf0d5527b",
+      "updated_unix": 1795748633.8824553
+    }
+  },
+  "cpu_tests_passed": 82,
+  "workers_per_card": 2,
+  "active_workers": 10,
+  "same_campaign_sharing_only": true,
+  "source_switch_cost_seconds": 4170.44018352218,
+  "remaining_worker_seconds": 499326,
+  "source_handoff_used": false,
+  "final_metrics_available": false,
+  "remote_publication": {
+    "pushed": false,
+    "pr_created": false,
+    "reason": "GitHub HTTPS credentials unavailable"
+  }
+}
