@@ -30,6 +30,10 @@ def _source_job_ids(c):
 
 
 def validate(c, ready=False):
+    if c.get("experiment_id") == "agrimoe_paper_final_20261127_v8":
+        from scripts import agrimoe_paper_campaign_v8 as recovery
+
+        return recovery.validate(c, ready)
     if c.get("experiment_id") == "agrimoe_paper_final_20261126_v6":
         from scripts import agrimoe_paper_campaign_v6 as recovery
 
@@ -75,6 +79,10 @@ def validate(c, ready=False):
 
 
 def verify_inherited_job(c, path, out, job_id):
+    if c.get("experiment_id") == "agrimoe_paper_final_20261127_v8":
+        from scripts import agrimoe_paper_campaign_v8 as recovery
+
+        return recovery.verify_inherited_job(c, path, out, job_id)
     if c.get("experiment_id") == "agrimoe_paper_final_20261126_v6":
         from scripts import agrimoe_paper_campaign_v6 as recovery
 
@@ -105,6 +113,10 @@ def verify_inherited_job(c, path, out, job_id):
 
 
 def inherit_job(c, path, root, job):
+    if c.get("experiment_id") == "agrimoe_paper_final_20261127_v8":
+        from scripts import agrimoe_paper_campaign_v8 as recovery
+
+        return recovery.inherit_job(c, path, root, job)
     if c.get("experiment_id") == "agrimoe_paper_final_20261126_v6":
         from scripts import agrimoe_paper_campaign_v6 as recovery
 

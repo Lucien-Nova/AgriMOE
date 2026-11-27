@@ -340,7 +340,7 @@ def aggregate(c, path):
         result["actual_budget"]["prior_discarded_requests_max"] = 1
         result["actual_budget"]["prior_discarded_lm_forwards_max"] = 96
         result["actual_budget"]["prior_discarded_worker_seconds_upper_bound"] = 361
-    if c.get("experiment_id") in {"agrimoe_paper_final_20261126_v6", "agrimoe_paper_final_20261126_v7"}:
+    if c.get("experiment_id") in {"agrimoe_paper_final_20261126_v6", "agrimoe_paper_final_20261126_v7", "agrimoe_paper_final_20261127_v8"}:
         spec = c["resume_inheritance"]
         inherited_requests = sum(
             d.read(root / job_id / "audit.json")["requests"] for job_id in spec["jobs"]
