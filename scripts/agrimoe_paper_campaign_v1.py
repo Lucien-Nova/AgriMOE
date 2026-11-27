@@ -91,6 +91,10 @@ def identity(record):
 
 
 def validate(c, ready=False, *, protocol=None):
+    if protocol is None and c.get("experiment_id") == "agrimoe_paper_final_20261127_v9":
+        from scripts import agrimoe_paper_campaign_v9 as recovery
+
+        return recovery.validate(c, ready)
     if protocol is None and c.get("experiment_id") == "agrimoe_paper_final_20261127_v8":
         from scripts import agrimoe_paper_campaign_v8 as recovery
 
@@ -129,7 +133,7 @@ def validate(c, ready=False, *, protocol=None):
         "output_dir": "outputs/" + trial,
         "generation": GENERATION,
         "budget": protocol.BUDGET,
-        "resource": RESOURCE,
+        "resource": getattr(protocol, "RESOURCE", RESOURCE),
         "scope": SCOPE,
         "conditions": list(CONDITIONS),
     }.items():
@@ -525,7 +529,11 @@ def worker(c, path, job_id, uuid):
         and d.digest(path) == d.digest(root / "registration.json"),
         "Actual resource/config/source",
     )
-    if c.get("experiment_id") in {"agrimoe_paper_final_20261126_v6", "agrimoe_paper_final_20261126_v7", "agrimoe_paper_final_20261127_v8"}:
+    if c.get("experiment_id") == "agrimoe_paper_final_20261127_v9":
+        from scripts.agrimoe_paper_campaign_v9 import wait_for_campaign_gpu
+
+        wait_for_campaign_gpu(c, path, out, uuid)
+    elif c.get("experiment_id") in {"agrimoe_paper_final_20261126_v6", "agrimoe_paper_final_20261126_v7", "agrimoe_paper_final_20261127_v8"}:
         from scripts.agrimoe_paper_campaign_v6 import wait_for_clean_gpu
 
         wait_for_clean_gpu(uuid, out, c["resource_wait_seconds"])
@@ -725,7 +733,8 @@ def worker(c, path, job_id, uuid):
             out,
             "measurement_seal.json",
             ["setup.json", "private_predictions.jsonl", "runtime.json"]
-            + (["flops_profile.json"] if job_id == "efficiency" else []),
+            + (["flops_profile.json"] if job_id == "efficiency" else [])
+            + (["resource_admission.json"] if c.get("experiment_id") == "agrimoe_paper_final_20261127_v9" else []),
         )
 
 
@@ -749,10 +758,15 @@ def audit_job(c, root, job, receipt):
         out,
         "measurement_seal.json",
         {"setup.json", "private_predictions.jsonl", "runtime.json"}
-        | ({"flops_profile.json"} if job["id"] == "efficiency" else set()),
+        | ({"flops_profile.json"} if job["id"] == "efficiency" else set())
+        | ({"resource_admission.json"} if c.get("experiment_id") == "agrimoe_paper_final_20261127_v9" and job["id"] not in c["resume_inheritance"]["jobs"] else set()),
     )
     runtime = d.read(out / "runtime.json")
     setup = d.read(out / "setup.json")
+    if c.get("experiment_id") == "agrimoe_paper_final_20261127_v9" and job["id"] not in c["resume_inheritance"]["jobs"]:
+        from scripts.agrimoe_paper_campaign_v9 import audit_admission
+
+        audit_admission(c, root, out, receipt)
     d.require(
         runtime["gpu_uuid"] == setup["gpu_uuid"] == receipt["gpu_uuid"]
         and runtime["gpu_uuid"] in GPU_UUIDS
@@ -855,7 +869,7 @@ def preflight(c, path):
         and p["execution_enabled"] is True
         and p["runtime_registration_sha256"] == d.digest(path)
         and p["budget"] == c["budget"]
-        and p["resource"] == RESOURCE
+        and p["resource"] == c["resource"]
         and p["source_tree_sha256"] == c["source_tree_sha256"],
         "Committed controller plan",
     )

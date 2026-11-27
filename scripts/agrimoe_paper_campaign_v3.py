@@ -30,6 +30,10 @@ def _source_job_ids(c):
 
 
 def validate(c, ready=False):
+    if c.get("experiment_id") == "agrimoe_paper_final_20261127_v9":
+        from scripts import agrimoe_paper_campaign_v9 as recovery
+
+        return recovery.validate(c, ready)
     if c.get("experiment_id") == "agrimoe_paper_final_20261127_v8":
         from scripts import agrimoe_paper_campaign_v8 as recovery
 
@@ -79,6 +83,10 @@ def validate(c, ready=False):
 
 
 def verify_inherited_job(c, path, out, job_id):
+    if c.get("experiment_id") == "agrimoe_paper_final_20261127_v9":
+        from scripts import agrimoe_paper_campaign_v9 as recovery
+
+        return recovery.verify_inherited_job(c, path, out, job_id)
     if c.get("experiment_id") == "agrimoe_paper_final_20261127_v8":
         from scripts import agrimoe_paper_campaign_v8 as recovery
 
@@ -113,6 +121,10 @@ def verify_inherited_job(c, path, out, job_id):
 
 
 def inherit_job(c, path, root, job):
+    if c.get("experiment_id") == "agrimoe_paper_final_20261127_v9":
+        from scripts import agrimoe_paper_campaign_v9 as recovery
+
+        return recovery.inherit_job(c, path, root, job)
     if c.get("experiment_id") == "agrimoe_paper_final_20261127_v8":
         from scripts import agrimoe_paper_campaign_v8 as recovery
 
@@ -232,20 +244,28 @@ def run(c, path):
                         d.require(proc.returncode == 0 and seal.exists(), "Job failed; no retry")
                         result = shared.audit_job(c, root, item["job"], receipt)
                         shared.durable_json(root / job_id / "audit.json", result)
+                sharing = c.get("experiment_id") == "agrimoe_paper_final_20261127_v9"
+                if sharing:
+                    from scripts import agrimoe_paper_campaign_v9 as shared_gpu
+
+                    shared_gpu.publish_registry(c, path, root, active)
                 occupied = {x["gpu"] for x in active.values()}
                 for gpu in shared.GPU_UUIDS:
                     if not pending or len(active) >= c["budget"]["max_concurrent_jobs"]:
                         break
-                    if gpu in occupied:
+                    if gpu in occupied and not sharing:
                         continue
                     try:
-                        check_gpu_resource(
-                            {
-                                "gpu_uuid": gpu,
-                                "min_free_bytes": shared.RESOURCE["minimum_free_bytes"],
-                                "require_no_compute_apps": True,
-                            }
-                        )
+                        if sharing:
+                            shared_gpu.check_launch(c, path, root, gpu, active)
+                        else:
+                            check_gpu_resource(
+                                {
+                                    "gpu_uuid": gpu,
+                                    "min_free_bytes": shared.RESOURCE["minimum_free_bytes"],
+                                    "require_no_compute_apps": True,
+                                }
+                            )
                     except (ValueError, RuntimeError, subprocess.SubprocessError):
                         continue
                     job = pending.pop(0)
@@ -279,6 +299,8 @@ def run(c, path):
                     )
                     active[job["id"]] = {"proc": proc, "gpu": gpu, "job": job, "log": log, "started": time.monotonic()}
                     occupied.add(gpu)
+                    if sharing:
+                        shared_gpu.publish_registry(c, path, root, active)
                 atomic_write_json(
                     root / "progress.json",
                     {
