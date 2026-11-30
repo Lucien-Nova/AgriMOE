@@ -25,7 +25,7 @@
 
 ## Development 干预
 
-每个条件 2,283 条。Primary：生成用 Token F1，结构化或短答案用 Task Correct；Δ 为干预减正确视觉基线。
+每个条件 2,283 条。Primary：生成用 Token F1，结构化或短答案用 Task Correct；Δ 为干预减正确视觉基线。 原始 JSON 的 `dev_cluster_statistics` 使用反方向（正确视觉基线减干预）；置信区间也按这一方向报告。Holm 校正 p 值为双侧，换方向不改变它。
 
 | 条件 | Primary 宏分 (%) | Δ | CDDM micro (%) | PlantExpertVQA micro (%) | Holm p |
 |---|---:|---:|---:|---:|---:|
