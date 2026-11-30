@@ -56,3 +56,27 @@ def test_gate_requires_targeted_gain_and_protects_plant_and_diseased_sensitivity
     assert not s.checks(m, degraded)["protection"]["plant_short_retained"]
     degraded["candidate"]["diseased"] = 0.91
     assert not s.checks(m, degraded)["protection"]["diseased_retained"]
+
+
+def test_only_v3_candidate_gpu4_allows_existing_compute_processes():
+    import pytest
+
+    from scripts import train_agrimoe_lora_scale_v1 as worker
+    from scripts.tune_agrimoe_regularizer_lifecycle_v1 import check_gpu_resource
+
+    c = {"schema": s.SCHEMA, "experiment_id": s.SHARED_RUN}
+    for arm, gpu in s.registered_gpus(c).items():
+        resource = {
+            "gpu_uuid": gpu,
+            "min_free_bytes": 24000 * 1024**2,
+            "require_no_compute_apps": worker.requires_idle_gpu(c, arm),
+        }
+        info = {"uuid": gpu, "free_bytes": 44000 * 1024**2, "compute_apps": ["123"]}
+        if arm == "control":
+            with pytest.raises(RuntimeError, match="compute applications"):
+                check_gpu_resource(resource, query=lambda: info)
+        else:
+            check_gpu_resource(resource, query=lambda: info)
+        with pytest.raises(RuntimeError, match="below floor"):
+            check_gpu_resource(resource, query=lambda: {**info, "free_bytes": 1})
+    assert worker.requires_idle_gpu({**c, "experiment_id": s.TRIAL}, "candidate")

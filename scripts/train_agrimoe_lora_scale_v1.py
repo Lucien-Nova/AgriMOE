@@ -65,6 +65,14 @@ def registered_gpus(c):
     return GPU_UUIDS
 
 
+def requires_idle_gpu(c, arm):
+    """GPU sharing is scoped to the explicitly registered GPU4 candidate only."""
+    if c.get("schema") == "agrimoe.cddm_sampling.v1":
+        protocol = continuation_protocol(c)
+        return not (c["experiment_id"] == protocol.SHARED_RUN and arm == "candidate")
+    return c["resource"]["require_no_compute_apps"]
+
+
 def validate(c, ready=False):
     if c["schema"] == "agrimoe.cddm_sampling.v1":
         return continuation_protocol(c).validate(c, ready)
@@ -436,7 +444,7 @@ def worker(c, path, arm):
             {
                 "gpu_uuid": gpus[arm],
                 "min_free_bytes": c["resource"]["minimum_free_bytes"],
-                "require_no_compute_apps": True,
+                "require_no_compute_apps": requires_idle_gpu(c, arm),
             }
         )
     props = torch.cuda.get_device_properties(0)

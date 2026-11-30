@@ -1,0 +1,8 @@
+{
+  "status": "CANCELLED_WHILE_WAITING",
+  "reason": "User requested GPU3 and GPU4",
+  "watcher_pid": 3808300,
+  "controller_started": false,
+  "worker_started": false,
+  "experiment_id": "agrimoe_cddm_within_crop_20261130_v2"
+}

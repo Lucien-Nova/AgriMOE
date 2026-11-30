@@ -98,7 +98,7 @@ def preflight(c, path):
             {
                 "gpu_uuid": uuid,
                 "min_free_bytes": c["resource"]["minimum_free_bytes"],
-                "require_no_compute_apps": c["resource"]["require_no_compute_apps"],
+                "require_no_compute_apps": worker.requires_idle_gpu(c, arm),
             }
         )
     return {

@@ -21,7 +21,9 @@ GPU_UUIDS = {
     "control": "GPU-7908f748-7881-e0b3-8f8a-2072cefa1d75",
     "candidate": "GPU-a680361b-b871-e0f3-0e03-2e317749d1b6",
 }
+SHARED_RUN = "agrimoe_cddm_within_crop_20261130_v3"
 RUNTIME_GPUS = {
+    SHARED_RUN: GPU_UUIDS,
     TRIAL: GPU_UUIDS,
     "agrimoe_cddm_within_crop_20261130_v2": {
         "control": "GPU-7908f748-7881-e0b3-8f8a-2072cefa1d75",
@@ -124,7 +126,7 @@ def validate(c, ready=False):
             "gpu_uuids": registered_gpus(c),
             "allocator_cap_bytes": 20 * 1024**3,
             "minimum_free_bytes": 24000 * 1024**2,
-            "require_no_compute_apps": True,
+            "require_no_compute_apps": c["experiment_id"] != SHARED_RUN,
         },
     }.items():
         exact(c[key], val, key)
