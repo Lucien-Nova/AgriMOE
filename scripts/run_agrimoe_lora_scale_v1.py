@@ -52,11 +52,10 @@ def baseline_barrier(root, c, config_sha, expected_inputs):
             values[arm]["baseline_inputs.json"] == expected_inputs,
             "Original Development inference inputs",
         )
-    if c.get("schema") in {"agrimoe.plant_name_sampling.v1", "agrimoe.plant_species_loss.v1"}:
-        from scripts import agrimoe_plant_name_sampling_v1 as names
-
+    protocol = worker.continuation_protocol(c)
+    if protocol is not None:
         for value in values.values():
-            names.verify_parent_baseline(c, value)
+            protocol.verify_parent_baseline(c, value)
     first, second = (values[a] for a in data.ARMS)
     d.require(
         first["setup.json"]["initial_full"] == second["setup.json"]["initial_full"]
@@ -410,10 +409,9 @@ def audit(c, path, *, migration=None):
     parent = torch.load(
         d.checked(Path(c["asset_root"]), c["checkpoint"]), map_location="cpu", weights_only=False
     )["trainable_model"]
-    if c["schema"] in {"agrimoe.plant_name_sampling.v1", "agrimoe.plant_species_loss.v1"}:
-        from scripts import agrimoe_plant_name_sampling_v1 as names
-
-        parent = names.parent_bank(c)
+    protocol = worker.continuation_protocol(c)
+    if protocol is not None:
+        parent = protocol.parent_bank(c)
     _, _, original, _, _, original_refs = data.base_inputs(c)
     d.require(
         refs == original_refs and d.digest(path) == d.digest(root / "registration.json"),
@@ -548,7 +546,11 @@ def audit(c, path, *, migration=None):
         )
         for key, rows in raw.items()
     }
-    if c["schema"] == "agrimoe.plant_species_loss.v1":
+    diagnostic = None
+    if c["schema"] == "agrimoe.cddm_sampling.v1":
+        diagnostic = protocol.diagnostics(c, refs, raw)
+        gates = protocol.checks(metrics, diagnostic)
+    elif c["schema"] == "agrimoe.plant_species_loss.v1":
         from scripts import agrimoe_plant_species_loss_v1 as species
 
         gates = species.checks(metrics)
@@ -603,6 +605,9 @@ def audit(c, path, *, migration=None):
         summary["name_slices"] = names.name_slices(c, records, refs, raw)
         summary["continuation_parent"] = c["continuation_parent"]
         summary["training_order_seed"] = names.ORDER_SEED
+    if diagnostic is not None:
+        summary["cddm_diagnostic"] = diagnostic
+        summary["continuation_parent"] = c["continuation_parent"]
     evidence.durable_json(root / "audit_summary.json", summary)
     atomic_write_json(
         root / "supervisor_state.json",

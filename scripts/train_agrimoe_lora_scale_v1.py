@@ -35,7 +35,21 @@ GPU_UUIDS = {
 }
 
 
+def continuation_protocol(c):
+    if c.get("schema") == "agrimoe.cddm_sampling.v1":
+        from scripts import agrimoe_cddm_sampling_v1 as sampling
+
+        return sampling
+    if c.get("schema") in {"agrimoe.plant_name_sampling.v1", "agrimoe.plant_species_loss.v1"}:
+        from scripts import agrimoe_plant_name_sampling_v1 as names
+
+        return names
+    return None
+
+
 def registered_gpus(c):
+    if c["schema"] == "agrimoe.cddm_sampling.v1":
+        return continuation_protocol(c).GPU_UUIDS
     if c["schema"] == "agrimoe.plant_species_loss.v1":
         from scripts import agrimoe_plant_species_loss_v1 as species
 
@@ -52,6 +66,8 @@ def registered_gpus(c):
 
 
 def validate(c, ready=False):
+    if c["schema"] == "agrimoe.cddm_sampling.v1":
+        return continuation_protocol(c).validate(c, ready)
     if c["schema"] == "agrimoe.plant_species_loss.v1":
         from scripts import agrimoe_plant_species_loss_v1 as species
 
@@ -413,7 +429,7 @@ def worker(c, path, arm):
         and d.digest(path) == d.digest(root / "registration.json"),
         "Lease/config/source identity",
     )
-    if c["schema"] == "agrimoe.plant_species_loss.v1":
+    if c["schema"] in {"agrimoe.plant_species_loss.v1", "agrimoe.cddm_sampling.v1"}:
         from scripts.tune_agrimoe_regularizer_lifecycle_v1 import check_gpu_resource
 
         check_gpu_resource(
@@ -440,9 +456,8 @@ def worker(c, path, arm):
         parent = torch.load(
             d.checked(assets, c["checkpoint"]), map_location="cpu", weights_only=False
         )["trainable_model"]
-        if c["schema"] in {"agrimoe.plant_name_sampling.v1", "agrimoe.plant_species_loss.v1"}:
-            from scripts import agrimoe_plant_name_sampling_v1 as protocol
-
+        protocol = continuation_protocol(c)
+        if protocol is not None:
             parent = protocol.restore_parent(c, model)
         pc = d.read(d.checked(assets, original["parent_registration"]))
         roles = d.read(d.checked(assets, pc["bindings"]["optimizer_audit"]))["trainable_names"]
@@ -524,8 +539,7 @@ def worker(c, path, arm):
                                 else {}
                             ),
                         }
-                        if c["schema"]
-                        in {"agrimoe.plant_name_sampling.v1", "agrimoe.plant_species_loss.v1"}
+                        if protocol is not None
                         else {}
                     ),
                 },
