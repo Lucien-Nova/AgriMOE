@@ -21,6 +21,20 @@ GPU_UUIDS = {
     "control": "GPU-7908f748-7881-e0b3-8f8a-2072cefa1d75",
     "candidate": "GPU-a680361b-b871-e0f3-0e03-2e317749d1b6",
 }
+RUNTIME_GPUS = {
+    TRIAL: GPU_UUIDS,
+    "agrimoe_cddm_within_crop_20261130_v2": {
+        "control": "GPU-7908f748-7881-e0b3-8f8a-2072cefa1d75",
+        "candidate": "GPU-abd59f3c-32e3-aeca-8b87-94720edc5d25",
+    },
+}
+
+
+def registered_gpus(c):
+    d.require(c["experiment_id"] in RUNTIME_GPUS, "Registered CDDM deployment")
+    return RUNTIME_GPUS[c["experiment_id"]]
+
+
 BUDGET = {
     "controller_seconds": 43200,
     "seconds_per_worker": 43200,
@@ -97,8 +111,8 @@ def validate(c, ready=False):
     training.update(updates_per_arm=UPDATES, exposures_per_arm=UPDATES * 32, last_accumulation=32)
     for key, val in {
         "schema": SCHEMA,
-        "experiment_id": TRIAL,
-        "output_dir": "outputs/" + TRIAL,
+        "experiment_id": c["experiment_id"],
+        "output_dir": "outputs/" + c["experiment_id"],
         "training": training,
         "budget": BUDGET,
         "sampling": SAMPLING,
@@ -107,7 +121,7 @@ def validate(c, ready=False):
         "execution": {"mode": "parallel_arms", "order": ["control", "candidate"]},
         "checkpoint_interval_updates": 256,
         "resource": {
-            "gpu_uuids": GPU_UUIDS,
+            "gpu_uuids": registered_gpus(c),
             "allocator_cap_bytes": 20 * 1024**3,
             "minimum_free_bytes": 24000 * 1024**2,
             "require_no_compute_apps": True,

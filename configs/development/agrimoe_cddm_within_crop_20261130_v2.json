@@ -1,0 +1,138 @@
+{
+  "asset_root": "/home/remote/lichen/code/AgriMoE/AgriMoE",
+  "checkpoint": {
+    "path": "outputs/agrimoe_direct_residual_formal_full_20261026_v2/agrimoe_direct_residual_formal_full_20261027_seed20261052_gpu5_v1/candidate.pt",
+    "sha256": "1c43d3dddaf6361e0c691ad176ec01e4c43fbf95beb06d3048fb5cf7309240ae"
+  },
+  "semantic_targets": {
+    "path": "outputs/agrimoe_direct_residual_formal_full_20261026_v2/agrimoe_direct_residual_formal_full_20261027_seed20261052_gpu5_v1/private_semantic_targets.pt",
+    "sha256": "d827ca05e7eacf66d087de0036719c6d761dd614420bcf742a7c12bc2eef007f"
+  },
+  "scorer": {
+    "path": "scripts/evaluate_uft_r2s_w24_development_answer_modes.py",
+    "sha256": "f8abedcd0ef674726284c246178549a80d565ec6f8050b66f44f6670705115ba"
+  },
+  "reference_registration": {
+    "path": "/home/remote/lichen/code/AgriMoE/.worktrees/uniform-sft-gpu7-transfer-20261102/configs/development/agrimoe_uniform_sft_gpu7_transfer_20261102_v1.json",
+    "sha256": "dc8dd481ca53fd8022b249611804bc692da064c131644bd73fdd2f2a5a56eb40"
+  },
+  "generation": {
+    "batch_size": 1,
+    "do_sample": false,
+    "max_new_tokens": 96,
+    "min_new_tokens": 1
+  },
+  "seed": 20261052,
+  "schema": "agrimoe.cddm_sampling.v1",
+  "experiment_id": "agrimoe_cddm_within_crop_20261130_v2",
+  "output_dir": "outputs/agrimoe_cddm_within_crop_20261130_v2",
+  "training": {
+    "accumulation": 32,
+    "active_parameter_count": 3686400,
+    "answer_contract": "original full answers, max256 tokens plus EOS; unchanged packing and loss; no answer rewriting",
+    "betas": [
+      0.9,
+      0.999
+    ],
+    "checkpoint": "fixed_final",
+    "clip_norm": 1.0,
+    "eps": 1e-08,
+    "execution_policy": "strict-v1",
+    "exposures_per_arm": 8192,
+    "frozen_roles": [
+      "bridge",
+      "cached_visual_residual",
+      "all_non_lora_parameters"
+    ],
+    "last_accumulation": 32,
+    "lr": 1e-05,
+    "micro_batch": 1,
+    "optimizer": "fresh_adamw_each_arm",
+    "precision": "eval_with_grad_bf16",
+    "roles": [
+      "lora"
+    ],
+    "semantic_weight": 0.1,
+    "updates_per_arm": 256,
+    "weight_decay": 0.01
+  },
+  "budget": {
+    "controller_seconds": 43200,
+    "seconds_per_worker": 43200,
+    "total_gpu_seconds": 86400,
+    "max_concurrent_jobs": 2,
+    "automatic_retries": 0,
+    "automatic_next_stage": false,
+    "additional_seeds": 0,
+    "optimizer_updates": 512,
+    "training_exposures": 16384,
+    "backward_calls": 16384,
+    "training_lm_forwards": 16384,
+    "generation_requests": 9132,
+    "generation_lm_forwards_max": 876672,
+    "stage2_forwards": 25516
+  },
+  "sampling": {
+    "seed": 20261130,
+    "control": "first 256 batches of original 25:75 candidate",
+    "candidate": "balance observed diseases or health states by crop and task in Train",
+    "unchanged": "crop/task at every slot; all Plant and other CDDM indices"
+  },
+  "evaluation_gates": {
+    "minimum_disease_gain": 0.02,
+    "maximum_retention_drop": 0.02
+  },
+  "scope": {
+    "train": 23999,
+    "development": 2283,
+    "test_access": false,
+    "native_access": false,
+    "independent_confirmation": false
+  },
+  "resource": {
+    "gpu_uuids": {
+      "control": "GPU-7908f748-7881-e0b3-8f8a-2072cefa1d75",
+      "candidate": "GPU-abd59f3c-32e3-aeca-8b87-94720edc5d25"
+    },
+    "allocator_cap_bytes": 21474836480,
+    "minimum_free_bytes": 25165824000,
+    "require_no_compute_apps": true
+  },
+  "model_freeze": {
+    "path": "/home/remote/lichen/code/AgriMoE/.worktrees/paper-final-20261117/experiment_results/agrimoe_paper_final_20261117_model_freeze.json",
+    "sha256": "beb285de59df51151ea97411dc136519585ae1cf1138dd1255d1b05eb00a3264"
+  },
+  "balance_registration": {
+    "path": "/home/remote/lichen/code/AgriMoE/.worktrees/lora-checkpoint-migration-20261108/configs/development/agrimoe_lora_dataset_balance_20261108_gpu56_v2.json",
+    "sha256": "1b135f1551f490d81348cd22372d0da98f287fc2528c9568d4a6c160ee8de152"
+  },
+  "continuation_parent": {
+    "path": "/home/remote/lichen/code/AgriMoE/.worktrees/lora-checkpoint-migration-20261108/outputs/agrimoe_lora_dataset_balance_20261108_gpu56_v2/candidate/final.pt",
+    "sha256": "89b9ed76e4d87aaf0652762f3f7c41fc81236c8629a13abeaabc950b940a6f2e"
+  },
+  "execution": {
+    "mode": "parallel_arms",
+    "order": [
+      "control",
+      "candidate"
+    ]
+  },
+  "checkpoint_interval_updates": 256,
+  "execution_enabled": true,
+  "approved_by_user": true,
+  "authorization_reference": "2026-11-30 same approved paired pilot. v1 preflight found GPU4 occupied before any worker or model call. Separate v2 registration uses clean GPU3/1, unchanged data, budgets and gates; preserve failure; zero training retries.",
+  "source_tree_sha256": "97217c9c061619ad00b1164122925169bf4a448766c69f1c10ff926046ec8493",
+  "prepared_data": {
+    "path": "/home/remote/lichen/code/AgriMoE/.worktrees/cddm-within-crop-20261130/outputs/agrimoe_cddm_within_crop_20261130_data_v1/ready.json",
+    "sha256": "c972996ed774f9e058d04c9db7f8b9723cbab50059db293f3362fe8fee1a623c"
+  },
+  "controller_plan": "/home/remote/lichen/code/AgriMoE/autoresearch/plans/agrimoe_cddm_within_crop_20261130_v2.json",
+  "cddm_train": {
+    "path": "/home/remote/lichen/code/AgriMoE/AgriMoE/outputs/uft_data_audit_v2/uft_cddm_train.json",
+    "sha256": "9a3e1a73eb5e1727ea346d20a76c75333b7f1cb61a6983c12bbac4e88e63d0ed"
+  },
+  "cddm_dev": {
+    "path": "/home/remote/lichen/code/AgriMoE/AgriMoE/outputs/stage4_data_v1/manifests_retained/cddm_development.json",
+    "sha256": "27a541ea665cf708bf0e5250f0f30e69b6c0c120604d3455e303dc232676f07b"
+  }
+}

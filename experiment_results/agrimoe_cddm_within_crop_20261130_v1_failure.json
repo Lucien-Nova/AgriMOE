@@ -1,0 +1,14 @@
+{
+  "experiment_id": "agrimoe_cddm_within_crop_20261130_v1",
+  "status": "PREFLIGHT_FAILED_GPU_OCCUPIED",
+  "controller_receipt": {
+    "exit_code": 1,
+    "controller_pid": 3752164,
+    "finished_at": "2026-11-30T14:11:48.085440+08:00",
+    "elapsed_seconds": 87.90464147459716
+  },
+  "log_sha256": "416ec22f40e1224db23a8ac77353cb9bb022d60e224a8de0d240ff7cc531f4fb",
+  "workers_launched": 0,
+  "model_calls": 0,
+  "optimizer_updates": 0
+}

@@ -49,7 +49,7 @@ def continuation_protocol(c):
 
 def registered_gpus(c):
     if c["schema"] == "agrimoe.cddm_sampling.v1":
-        return continuation_protocol(c).GPU_UUIDS
+        return continuation_protocol(c).registered_gpus(c)
     if c["schema"] == "agrimoe.plant_species_loss.v1":
         from scripts import agrimoe_plant_species_loss_v1 as species
 
