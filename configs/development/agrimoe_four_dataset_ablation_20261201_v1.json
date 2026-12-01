@@ -56,10 +56,7 @@
     ],
     "allocator_cap_bytes": 21474836480,
     "minimum_free_bytes": 25165824000,
-    "require_no_compute_apps": false,
-    "sharing_policy": "only_live_registered_campaign_peers",
-    "max_workers_per_gpu": 2,
-    "max_gpus": 5
+    "require_no_compute_apps": true
   },
   "metrics_resources": {
     "bert": {
