@@ -35,3 +35,17 @@ def test_donors_are_bijective_and_preserve_task_even_with_repeated_images():
     )
     with pytest.raises(ValueError, match="bijection"):
         a.wrong_image_map(meta[:3])
+
+
+def test_subset_is_fixed_by_task_and_never_reads_answers():
+    names = ("a", "b", "a", "b", "a", "b")
+    meta = [dict(dataset="CDDM", sample_id=f"CDDM::test::{i}") for i in range(6)]
+    rows = [dict(question_id=i, task_category=t, answer="unused") for i, t in enumerate(names)]
+    base = a.subset_cohort(meta, [("CDDM", "test", rows)], quota=2)
+    assert Counter(t for _, _, t, _ in base) == {"a": 2, "b": 2}
+    alternate = [dict(x, answer="changed") for x in reversed(rows)]
+    assert base == a.subset_cohort(meta, [("CDDM", "test", alternate)], quota=2)
+    for c in a.CONDITIONS:
+        assert [j["indices"] for j in a.subset_jobs(base) if j["condition"] == c] == [
+            [x[0] for x in base]
+        ]

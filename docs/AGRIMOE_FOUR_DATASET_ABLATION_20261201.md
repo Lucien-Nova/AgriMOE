@@ -12,3 +12,5 @@ CPU tests:
 ```bash
 CUDA_VISIBLE_DEVICES='' OMP_NUM_THREADS=1 /home/remote/anaconda3/envs/GFM/bin/python -m pytest -q tests/test_four_dataset_ablation_v1.py tests/test_paper_campaign_v1.py tests/test_paper_campaign_v9.py
 ```
+
+The full run was cancelled at the user's direction after launching one Dense-only worker, before predictions were saved. Its terminal state and interrupted receipt remain in the v1 output. V2 uses a fixed subset of 64 records per original registered task, selected by hash of sample identity from the verified retained manifests (no answers or prediction outcomes). It spans 28 strata: CDDM 64, PlantExpertVQA 576, AgMMU 320, AgroMind 832. All 14 conditions use the same 1,792 inputs, for 25,088 calls across 84 shards. The wrong-image bijection is within each selected registered task. The v9 reference is restricted to the same identities. Equal task sampling changes sample prevalence; AgMMU subset micro accuracy is not full-benchmark accuracy. All figures are exploratory paired inference ablations, not replacement benchmark scores. V2 keeps the clean-card gate and at most five workers, with a 7-day / 100 worker-hour cap and zero retries.

@@ -2,8 +2,9 @@
 
 from __future__ import annotations
 
+import hashlib
 import os
-from collections import defaultdict
+from collections import Counter, defaultdict
 from functools import lru_cache
 from types import SimpleNamespace
 
@@ -11,6 +12,8 @@ from scripts import agrimoe_paper_campaign_v1 as shared
 from scripts import agrimoe_paper_campaign_v3 as controller
 
 TRIAL = "agrimoe_four_dataset_ablation_20261201_v1"
+SUBSET_TRIAL = "agrimoe_four_dataset_ablation_20261201_v2"
+TRIALS = (TRIAL, SUBSET_TRIAL)
 SOURCE = shared.ROOT.parent / "paper-dual-worker-20261127/outputs/agrimoe_paper_final_20261127_v9"
 COUNTS = {k: v for k, v in shared.COUNTS.items() if k != "EarthVQA"}
 CONDITIONS = ("dense_only",) + tuple(k for k in shared.CONDITIONS[1:] if k != "dense_only")
@@ -26,11 +29,35 @@ BUDGET = {
 SCOPE = {**shared.SCOPE, "retained_test": COUNTS, "development": 0}
 
 
+SUBSET_COUNTS = dict(
+    zip(("CDDM", "PlantExpertVQA", "AgMMU", "AgroMind"), (64, 9 * 64, 5 * 64, 13 * 64))
+)
+SUBSET_TOTAL = sum(SUBSET_COUNTS.values()) * len(CONDITIONS)
+SUBSET_BUDGET = {
+    **BUDGET,
+    "generation_requests": SUBSET_TOTAL,
+    "generation_lm_forwards_max": SUBSET_TOTAL * 96,
+    "campaign_seconds": 7 * 86400,
+    "total_gpu_seconds": 100 * 3600,
+}
+SUBSET_SCOPE = {**SCOPE, "retained_test": SUBSET_COUNTS}
+
+
+def settings(trial):
+    if trial == SUBSET_TRIAL:
+        return SUBSET_SCOPE, SUBSET_BUDGET
+    shared.d.require(trial == TRIAL, "Registered four-dataset ablation version")
+    return SCOPE, BUDGET
+
+
 def validate(c, ready=False):
     d = shared.d
+    scope, budget = settings(c["experiment_id"])
     root = shared.validate(
-        c, ready, protocol=SimpleNamespace(TRIAL=TRIAL, BUDGET=BUDGET, SCOPE=SCOPE)
+        c, ready, protocol=SimpleNamespace(TRIAL=c["experiment_id"], BUDGET=budget, SCOPE=scope)
     )
+    if c["experiment_id"] == SUBSET_TRIAL:
+        shared.d.require(d.sha(c["cohort_sha256"]), "Fixed subset selection digest")
     d.require(
         c["resource_wait_seconds"] == 3600,
         "Frozen four-dataset scope and admission timeout",
@@ -77,12 +104,16 @@ def jobs_for(metadata, original_jobs):
     ]
 
 
-def wrong_image_map(metadata):
+def wrong_image_map(metadata, cohort=None):
     """One-to-one within dataset/task, without consulting answers or predictions."""
     groups = defaultdict(list)
-    for i, m in enumerate(metadata):
-        if m["dataset"] in COUNTS:
-            groups[m["dataset"], m["task"]].append(i)
+    if cohort is None:
+        for i, m in enumerate(metadata):
+            if m["dataset"] in COUNTS:
+                groups[m["dataset"], m["task"]].append(i)
+    else:
+        for i, dataset, task, _ in cohort:
+            groups[dataset, task].append(i)
     result = {}
     for indices in groups.values():
         sizes = defaultdict(int)
@@ -105,29 +136,113 @@ def wrong_image_map(metadata):
     return result
 
 
-@lru_cache(maxsize=1)
-def _inputs(path, digest):
-    from collections import Counter
+def subset_cohort(meta, manifests, quota=64):
+    """Hash sample identity without using references or previous predictions."""
+    d = shared.d
+    indices = {m["sample_id"]: i for i, m in enumerate(meta) if m["dataset"] in COUNTS}
+    groups = defaultdict(list)
+    seen = set()
+    for dataset, split, records in manifests:
+        if dataset not in COUNTS:
+            continue
+        for r in records:
+            sample_id = f"{dataset}::{split}::{r['question_id']}"
+            d.require(sample_id not in seen and sample_id in indices, "Frozen retained identity")
+            groups[dataset, r["task_category"]].append(sample_id)
+            seen.add(sample_id)
+    d.require(seen == set(indices), "Complete registered task assignments")
+    pairs = []
+    for (dataset, task), ids in sorted(groups.items()):
+        d.require(len(ids) >= quota, "Task too small for frozen quota")
+        for sample_id in sorted(
+            ids,
+            key=lambda x: hashlib.sha256(
+                ("agrimoe-fixed-ablation-20261201/" + x).encode()
+            ).hexdigest(),
+        )[:quota]:
+            pairs.append((indices[sample_id], dataset, task, sample_id))
+    return sorted(pairs)
 
+
+def cohort_digest(cohort):
+    import json
+
+    return hashlib.sha256(
+        json.dumps(cohort, ensure_ascii=False, separators=(",", ":")).encode()
+    ).hexdigest()
+
+
+def subset_jobs(cohort):
+    # One job per condition/dataset; split the 832-record AgroMind group in two.
+    groups = defaultdict(list)
+    for i, dataset, _, _ in cohort:
+        groups[dataset].append(i)
+    return [
+        dict(
+            id=f"{condition}_{ds.lower()}_{i // 448:02d}",
+            partition="test",
+            condition=condition,
+            indices=rows[i : i + 448],
+        )
+        for condition in CONDITIONS
+        for ds, rows in groups.items()
+        for i in range(0, len(rows), 448)
+    ]
+
+
+@lru_cache(maxsize=1)
+def _inputs(path, digest, trial, audit_path=None, audit_digest=None):
     d = shared.d
     ready = d.checked(shared.ROOT, {"path": path, "sha256": digest})
     r = d.read(ready)
     for n in ("metadata.json", "jobs.json"):
         d.require(d.digest(ready.parent / n) == r["evidence"][n], "Frozen v9 manifest")
     meta = d.read(ready.parent / "metadata.json")["test"]
-    jobs = jobs_for(meta, d.read(ready.parent / "jobs.json"))
+    cohort = None
+    if trial == SUBSET_TRIAL:
+        audit = d.checked(shared.ROOT, {"path": audit_path, "sha256": audit_digest})
+        sources = []
+        for m in d.read(audit)["provenance"]["manifests"]:
+            if m["name"].startswith("earthvqa"):
+                continue
+            manifest = d.read(d.checked(shared.ROOT, {"path": m["path"], "sha256": m["sha256"]}))
+            sources.append((manifest["dataset"], manifest["split"], manifest["records"]))
+        cohort = subset_cohort(meta, sources)
+        d.require(
+            Counter(dataset for _, dataset, _, _ in cohort) == SUBSET_COUNTS,
+            "Frozen 28 task strata",
+        )
+        jobs = subset_jobs(cohort)
+    else:
+        jobs = jobs_for(meta, d.read(ready.parent / "jobs.json"))
+    scope, _ = settings(trial)
     d.require(
         Counter(
             {k: sum(len(j["indices"]) for j in jobs if j["condition"] == k) for k in CONDITIONS}
         )
-        == {k: sum(COUNTS.values()) for k in CONDITIONS},
+        == {k: sum(scope["retained_test"].values()) for k in CONDITIONS},
         "Complete per-condition coverage",
     )
-    return ready.parent, jobs, wrong_image_map(meta), meta
+    donors = wrong_image_map(meta, cohort)
+    return ready.parent, jobs, donors, meta, cohort
+
+
+def planned_inputs(c):
+    audit = c.get("test_cache_audit", {})
+    return _inputs(
+        c["prepared"]["path"],
+        c["prepared"]["sha256"],
+        c.get("experiment_id", TRIAL),
+        audit.get("path"),
+        audit.get("sha256"),
+    )
 
 
 def inputs(c):
-    return _inputs(c["prepared"]["path"], c["prepared"]["sha256"])
+    directory, jobs, donors, meta, cohort = planned_inputs(c)
+    if cohort is not None:
+        shared.d.require(c["cohort_sha256"] == cohort_digest(cohort), "Registered subset selection")
+    return directory, jobs, donors, meta
 
 
 @lru_cache(maxsize=1)
@@ -155,7 +270,9 @@ def aggregate(c, path):
     seal = verify_seal(root, "measurement_seal.json")
     d.require(d.digest(path) == seal["registration.json"], "Final registration binding")
     _, jobs, _, meta = inputs(c)
-    chosen = {i for i, m in enumerate(meta) if m["dataset"] in COUNTS}
+    scope, budget = settings(c["experiment_id"])
+    counts = scope["retained_test"]
+    chosen = {i for j in jobs if j["condition"] == CONDITIONS[0] for i in j["indices"]}
     cache = load_private_mmap_cache(d.checked(shared.ROOT, c["test_cache"]))
 
     def collect_predictions(out, names, outer_seal, expected):
@@ -219,13 +336,14 @@ def aggregate(c, path):
                 }
                 for i in positions
             ]
-            d.require(Counter(r["dataset"] for r in rows) == {ds: COUNTS[ds]}, "Cache dataset")
+            d.require(Counter(r["dataset"] for r in rows) == {ds: counts[ds]}, "Cache dataset")
             scored = score_prediction_rows(for_scoring_rows(rows))
             metrics[condition][ds] = compact_metrics(scored)
             values = [native_value(ds, r) for r in scored["per_sample"]]
             if condition == "correct":
                 d.require(
-                    all(
+                    c["experiment_id"] == SUBSET_TRIAL
+                    or all(
                         metrics[condition][ds][k] == history[ds][k]
                         for k in ("micro", "macro_task", "bbox")
                     ),
@@ -247,16 +365,18 @@ def aggregate(c, path):
     forwards = sum(d.read(root / j["id"] / "audit.json")["generation_lm_forwards"] for j in jobs)
     elapsed = sum(d.read(root / j["id"] / "receipt.json")["elapsed_seconds"] for j in jobs)
     d.require(
-        audit_requests == TOTAL
-        and forwards <= BUDGET["generation_lm_forwards_max"]
-        and elapsed <= BUDGET["total_gpu_seconds"],
+        audit_requests == budget["generation_requests"]
+        and forwards <= budget["generation_lm_forwards_max"]
+        and elapsed <= budget["total_gpu_seconds"],
         "Final budget",
     )
     shared.durable_json(
         root / "audit_summary.json",
         {
             "status": "CPU_EVIDENCE_AUDIT_PASS",
-            "experiment_id": TRIAL,
+            "experiment_id": c["experiment_id"],
+            "cohort": scope,
+            "cohort_sha256": c.get("cohort_sha256"),
             "metrics": metrics,
             "paired_intervention_minus_correct": comparisons,
             "holm": holm,
@@ -274,6 +394,9 @@ def aggregate(c, path):
         "# 四数据集固定 v9 权重推理消融",
         "",
         "差值为干预减正确图像基线；不是重训消融。",
+        "每任务 64 条分层子集，分数不替换全量主表。"
+        if c["experiment_id"] == SUBSET_TRIAL
+        else "完整四数据集。",
         "",
         "| 条件 | 数据集 | N | 主指标 (%) | 差值 (pp) | 95% CI (pp) | Holm p |",
         "|---|---|---:|---:|---:|---|---:|",

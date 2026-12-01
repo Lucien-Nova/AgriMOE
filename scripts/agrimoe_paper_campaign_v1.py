@@ -91,7 +91,7 @@ def identity(record):
 
 
 def validate(c, ready=False, *, protocol=None):
-    if protocol is None and c.get("experiment_id") == "agrimoe_four_dataset_ablation_20261201_v1":
+    if protocol is None and c.get("experiment_id") in {"agrimoe_four_dataset_ablation_20261201_v1", "agrimoe_four_dataset_ablation_20261201_v2"}:
         from scripts import agrimoe_four_dataset_ablation_v1 as ablation
 
         return ablation.validate(c, ready)
@@ -350,7 +350,7 @@ def prepare(c, directory):
 
 
 def prepared(c):
-    if c.get("experiment_id") == "agrimoe_four_dataset_ablation_20261201_v1":
+    if c.get("experiment_id") in {"agrimoe_four_dataset_ablation_20261201_v1", "agrimoe_four_dataset_ablation_20261201_v2"}:
         from scripts import agrimoe_four_dataset_ablation_v1 as ablation
 
         directory, jobs, _, _ = ablation.inputs(c)
@@ -542,7 +542,7 @@ def worker(c, path, job_id, uuid):
         from scripts.agrimoe_paper_campaign_v9 import wait_for_campaign_gpu
 
         wait_for_campaign_gpu(c, path, out, uuid)
-    elif c.get("experiment_id") in {"agrimoe_paper_final_20261126_v6", "agrimoe_paper_final_20261126_v7", "agrimoe_paper_final_20261127_v8", "agrimoe_four_dataset_ablation_20261201_v1"}:
+    elif c.get("experiment_id") in {"agrimoe_paper_final_20261126_v6", "agrimoe_paper_final_20261126_v7", "agrimoe_paper_final_20261127_v8", "agrimoe_four_dataset_ablation_20261201_v1", "agrimoe_four_dataset_ablation_20261201_v2"}:
         from scripts.agrimoe_paper_campaign_v6 import wait_for_clean_gpu
 
         wait_for_clean_gpu(uuid, out, c["resource_wait_seconds"])
@@ -588,7 +588,7 @@ def worker(c, path, job_id, uuid):
             else torch.load(directory / "private_dev.pt", map_location="cpu", weights_only=False)
         )
         samples = packed["samples"]
-        if c.get("experiment_id") == "agrimoe_four_dataset_ablation_20261201_v1":
+        if c.get("experiment_id") in {"agrimoe_four_dataset_ablation_20261201_v1", "agrimoe_four_dataset_ablation_20261201_v2"}:
             from scripts import agrimoe_four_dataset_ablation_v1 as ablation
 
             _, _, donors, metadata = ablation.inputs(c)
@@ -797,7 +797,7 @@ def audit_job(c, root, job, receipt):
     strict.require_strict_snapshot(runtime["execution"])
     rows = read_rows(out / "private_predictions.jsonl")
     d.require(len(rows) == len(job["indices"]), "Complete job prediction count")
-    full_ablation = c.get("experiment_id") == "agrimoe_four_dataset_ablation_20261201_v1"
+    full_ablation = c.get("experiment_id") in {"agrimoe_four_dataset_ablation_20261201_v1", "agrimoe_four_dataset_ablation_20261201_v2"}
     if full_ablation:
         from scripts import agrimoe_four_dataset_ablation_v1 as ablation
 
