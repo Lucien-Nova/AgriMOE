@@ -66,6 +66,11 @@ def native_value(dataset, scored):
 
 
 def aggregate(c, path):
+    if c.get("experiment_id") == "agrimoe_four_dataset_ablation_20261201_v1":
+        from scripts import agrimoe_four_dataset_ablation_v1 as ablation
+
+        return ablation.aggregate(c, path)
+
     import os
 
     import torch

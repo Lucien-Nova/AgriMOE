@@ -91,6 +91,10 @@ def identity(record):
 
 
 def validate(c, ready=False, *, protocol=None):
+    if protocol is None and c.get("experiment_id") == "agrimoe_four_dataset_ablation_20261201_v1":
+        from scripts import agrimoe_four_dataset_ablation_v1 as ablation
+
+        return ablation.validate(c, ready)
     if protocol is None and c.get("experiment_id") == "agrimoe_paper_final_20261127_v9":
         from scripts import agrimoe_paper_campaign_v9 as recovery
 
@@ -134,7 +138,7 @@ def validate(c, ready=False, *, protocol=None):
         "generation": GENERATION,
         "budget": protocol.BUDGET,
         "resource": getattr(protocol, "RESOURCE", RESOURCE),
-        "scope": SCOPE,
+        "scope": getattr(protocol, "SCOPE", SCOPE),
         "conditions": list(CONDITIONS),
     }.items():
         exact(c[k], v, k)
@@ -346,6 +350,11 @@ def prepare(c, directory):
 
 
 def prepared(c):
+    if c.get("experiment_id") == "agrimoe_four_dataset_ablation_20261201_v1":
+        from scripts import agrimoe_four_dataset_ablation_v1 as ablation
+
+        directory, jobs, _, _ = ablation.inputs(c)
+        return directory, jobs
     p = d.checked(ROOT, c["prepared"])
     r = d.read(p)
     d.require(
@@ -533,7 +542,7 @@ def worker(c, path, job_id, uuid):
         from scripts.agrimoe_paper_campaign_v9 import wait_for_campaign_gpu
 
         wait_for_campaign_gpu(c, path, out, uuid)
-    elif c.get("experiment_id") in {"agrimoe_paper_final_20261126_v6", "agrimoe_paper_final_20261126_v7", "agrimoe_paper_final_20261127_v8"}:
+    elif c.get("experiment_id") in {"agrimoe_paper_final_20261126_v6", "agrimoe_paper_final_20261126_v7", "agrimoe_paper_final_20261127_v8", "agrimoe_four_dataset_ablation_20261201_v1"}:
         from scripts.agrimoe_paper_campaign_v6 import wait_for_clean_gpu
 
         wait_for_clean_gpu(uuid, out, c["resource_wait_seconds"])
@@ -579,8 +588,13 @@ def worker(c, path, job_id, uuid):
             else torch.load(directory / "private_dev.pt", map_location="cpu", weights_only=False)
         )
         samples = packed["samples"]
-        donors = d.read(directory / "donors.json")
-        metadata = d.read(directory / "metadata.json")[job["partition"]]
+        if c.get("experiment_id") == "agrimoe_four_dataset_ablation_20261201_v1":
+            from scripts import agrimoe_four_dataset_ablation_v1 as ablation
+
+            _, _, donors, metadata = ablation.inputs(c)
+        else:
+            donors = d.read(directory / "donors.json")
+            metadata = d.read(directory / "metadata.json")[job["partition"]]
         durable_json(
             out / "setup.json",
             {
@@ -783,16 +797,25 @@ def audit_job(c, root, job, receipt):
     strict.require_strict_snapshot(runtime["execution"])
     rows = read_rows(out / "private_predictions.jsonl")
     d.require(len(rows) == len(job["indices"]), "Complete job prediction count")
-    meta = d.read(directory / "metadata.json")[job["partition"]]
+    full_ablation = c.get("experiment_id") == "agrimoe_four_dataset_ablation_20261201_v1"
+    if full_ablation:
+        from scripts import agrimoe_four_dataset_ablation_v1 as ablation
+
+        _, _, donors, meta = ablation.inputs(c)
+    else:
+        meta = d.read(directory / "metadata.json")[job["partition"]]
     if job["condition"] in {"zero_visual", "wrong_visual", "feature_noise", "feature_mask"}:
         import torch
 
         from scripts.agrimoe_plant_answer_pack_v1 import visual_sha
 
-        samples = torch.load(directory / "private_dev.pt", map_location="cpu", weights_only=False)[
-            "samples"
-        ]
-        donors = d.read(directory / "donors.json")
+        if full_ablation:
+            samples = ablation.test_samples(c["test_cache"]["path"], c["test_cache"]["sha256"])
+        else:
+            samples = torch.load(
+                directory / "private_dev.pt", map_location="cpu", weights_only=False
+            )["samples"]
+            donors = d.read(directory / "donors.json")
         visual_hashes = {
             i: visual_sha(
                 transform(

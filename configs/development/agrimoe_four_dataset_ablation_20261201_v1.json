@@ -1,0 +1,127 @@
+{
+  "schema": "agrimoe.paper_campaign.v1",
+  "model_freeze": {
+    "path": "/home/remote/lichen/code/AgriMoE/.worktrees/paper-final-20261117/experiment_results/agrimoe_paper_final_20261117_model_freeze.json",
+    "sha256": "beb285de59df51151ea97411dc136519585ae1cf1138dd1255d1b05eb00a3264"
+  },
+  "test_cache": {
+    "path": "/home/remote/lichen/code/AgriMoE/AgriMoE/outputs/agrimoe_track_b_formal_test_v1/retained_test_cache.pt",
+    "sha256": "d4be117328a4d19a70fa6ed8255a421b6fed394fe08c76edb3a0e03ca7fa0fe0"
+  },
+  "test_cache_audit": {
+    "path": "/home/remote/lichen/code/AgriMoE/AgriMoE/outputs/agrimoe_track_b_formal_test_v1/cache_audit.json",
+    "sha256": "2df8e038aa3db07fdc2d03f03467e5221d44a402f555cdf44aa6c579c8023adb"
+  },
+  "prepared": {
+    "path": "/home/remote/lichen/code/AgriMoE/.worktrees/paper-final-20261117/outputs/agrimoe_paper_final_20261117_prepared_v1/ready.json",
+    "sha256": "cbbb3e9f7dcbcd5d4912e4d0e3ef1cb0369147c4f5e8c6b072a04048aacd0f94"
+  },
+  "scorer": {
+    "path": "/home/remote/lichen/code/AgriMoE/.worktrees/paper-final-20261117/agrimoe/evaluation/formal_vlm.py",
+    "sha256": "52e0c709a428ea4580abcccf0e0e04d512bc5044b09a71438f477cc00fa977a3"
+  },
+  "generation": {
+    "min_new_tokens": 1,
+    "max_new_tokens": 96,
+    "batch_size": 1,
+    "do_sample": false
+  },
+  "conditions": [
+    "correct",
+    "zero_visual",
+    "wrong_visual",
+    "no_prefix",
+    "no_residual",
+    "dense_only",
+    "mask0",
+    "mask1",
+    "mask2",
+    "mask3",
+    "random_router",
+    "fixed_pair",
+    "swap01",
+    "feature_noise",
+    "feature_mask"
+  ],
+  "resource": {
+    "gpu_pool": [
+      "GPU-cda6fe81-63da-c256-362d-226bd355b6e1",
+      "GPU-abd59f3c-32e3-aeca-8b87-94720edc5d25",
+      "GPU-dbb4587e-0877-e8d9-dd1c-a1745db5d1f0",
+      "GPU-7908f748-7881-e0b3-8f8a-2072cefa1d75",
+      "GPU-a680361b-b871-e0f3-0e03-2e317749d1b6",
+      "GPU-6277c062-34f6-99c8-c94b-728ea2a63b82",
+      "GPU-fea86bbe-0cbb-b012-7030-805976d5eb9a",
+      "GPU-1de8deba-8f38-86a3-1300-f9fbf0d5527b"
+    ],
+    "allocator_cap_bytes": 21474836480,
+    "minimum_free_bytes": 25165824000,
+    "require_no_compute_apps": false,
+    "sharing_policy": "only_live_registered_campaign_peers",
+    "max_workers_per_gpu": 2,
+    "max_gpus": 5
+  },
+  "metrics_resources": {
+    "bert": {
+      "path": "/home/remote/lichen/code/AgriMoE/models/baselines/runtime_dependencies/google-bert--bert-base-uncased",
+      "revision": "86b5e0934494bd15c9632b12f734a8a67f723594",
+      "files": {
+        "REVISION.txt": "3b7c0426e4c4dec3bed212a679614a8f78cdb93eaa5b0b1f699a19b89b7bba2f",
+        "config.json": "7160e1553ad2ca51d8c1cb066be533db31826e12d173824c1bb0cb1a4f187d20",
+        "pytorch_model.bin": "097417381d6c7230bd9e3557456d726de6e83245ec8b24f529f60198a67b203a",
+        "tokenizer.json": "ce64fce797c24f68df90b40a3f74f579b336a493db14bd583fd520ea0d8c9a98",
+        "tokenizer_config.json": "a025160ef0431f1a392f6f050c1310f4c5d9fb6f275932dbccba73c4d214bf10",
+        "vocab.txt": "07eced375cec144d27c900241f3e339478dec958f92fddbc551f295c992038a3"
+      }
+    },
+    "nltk": {
+      "path": "/home/remote/lichen/code/AgriMoE/models/baselines/runtime_dependencies/nltk_data",
+      "files": {
+        "wordnet.zip": "cbda5ea6eef7f36a97a43d4a75f85e07fccbb4f23657d27b4ccbc93e2646ab59",
+        "omw-1.4.zip": "3b941e664852f3297b6040236626065796a2aaf7d7f9eec8779a3beaa1096c2d"
+      }
+    }
+  },
+  "experiment_id": "agrimoe_four_dataset_ablation_20261201_v1",
+  "output_dir": "outputs/agrimoe_four_dataset_ablation_20261201_v1",
+  "scope": {
+    "retained_test": {
+      "CDDM": 1168,
+      "PlantExpertVQA": 108865,
+      "AgMMU": 768,
+      "AgroMind": 22049
+    },
+    "development": 0,
+    "parameter_updates": 0,
+    "external_model_generations": 0,
+    "independent_confirmation": false,
+    "native_private_access": false,
+    "automatic_next_stage_training": false
+  },
+  "budget": {
+    "generation_requests": 1859900,
+    "generation_lm_forwards_max": 178550400,
+    "optimizer_updates": 0,
+    "backward_calls": 0,
+    "automatic_retries": 0,
+    "max_concurrent_jobs": 5,
+    "seconds_per_job": 172800,
+    "campaign_seconds": 5184000,
+    "total_gpu_seconds": 18720000
+  },
+  "baseline_files": {
+    "registration.json": "048513cc6f27924407a7807d13b5d39e3f3741c19b079947d44f455e37464eca",
+    "measurement_seal.json": "9f88929639716efd6b73dc617bbfc23e3c63a3ef760ae6829baaf4888a3d7cfc",
+    "audit_summary.json": "62daebeea183745b5ce7e64924b2166e5a2a3a575cb6a794cf5491b2d6d82671"
+  },
+  "external_runs": [],
+  "resume_inheritance": {
+    "jobs": {}
+  },
+  "resource_wait_seconds": 3600,
+  "source_tree_sha256": "5384f5ced33a880cbac328838ff489e818a414c82f4abbfbf51707f3c838b190",
+  "controller_plan": "/home/remote/lichen/code/AgriMoE/autoresearch/plans/agrimoe_four_dataset_ablation_20261201_v1.json",
+  "execution_enabled": true,
+  "approved_by_user": true,
+  "authorization_reference": "2026-12-01 user requests a complete fixed-current-checkpoint ablation; four manuscript datasets only, no training or Test-based recipe selection, use clean GPUs and retain v9 results."
+}

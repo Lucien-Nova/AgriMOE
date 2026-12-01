@@ -30,6 +30,10 @@ def _source_job_ids(c):
 
 
 def validate(c, ready=False):
+    if c.get("experiment_id") == "agrimoe_four_dataset_ablation_20261201_v1":
+        from scripts import agrimoe_four_dataset_ablation_v1 as ablation
+
+        return ablation.validate(c, ready)
     if c.get("experiment_id") == "agrimoe_paper_final_20261127_v9":
         from scripts import agrimoe_paper_campaign_v9 as recovery
 

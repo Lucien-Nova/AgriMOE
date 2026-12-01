@@ -1,0 +1,303 @@
+"""Full retained-cohort inference interventions at the frozen v9 checkpoint."""
+
+from __future__ import annotations
+
+import os
+from collections import defaultdict
+from functools import lru_cache
+from types import SimpleNamespace
+
+from scripts import agrimoe_paper_campaign_v1 as shared
+from scripts import agrimoe_paper_campaign_v3 as controller
+
+TRIAL = "agrimoe_four_dataset_ablation_20261201_v1"
+SOURCE = shared.ROOT.parent / "paper-dual-worker-20261127/outputs/agrimoe_paper_final_20261127_v9"
+COUNTS = {k: v for k, v in shared.COUNTS.items() if k != "EarthVQA"}
+CONDITIONS = ("dense_only",) + tuple(k for k in shared.CONDITIONS[1:] if k != "dense_only")
+TOTAL = sum(COUNTS.values()) * len(CONDITIONS)
+BUDGET = {
+    **shared.BUDGET,
+    "generation_requests": TOTAL,
+    "generation_lm_forwards_max": TOTAL * 96,
+    "max_concurrent_jobs": 5,
+    "campaign_seconds": 60 * 86400,
+    "total_gpu_seconds": 5200 * 3600,
+}
+SCOPE = {**shared.SCOPE, "retained_test": COUNTS, "development": 0}
+
+
+def validate(c, ready=False):
+    d = shared.d
+    root = shared.validate(
+        c, ready, protocol=SimpleNamespace(TRIAL=TRIAL, BUDGET=BUDGET, SCOPE=SCOPE)
+    )
+    d.require(
+        c["resource_wait_seconds"] == 3600,
+        "Frozen four-dataset scope and admission timeout",
+    )
+    d.require(c["resume_inheritance"] == {"jobs": {}}, "Baseline is referenced, not copied")
+    for name in ("registration.json", "measurement_seal.json", "audit_summary.json"):
+        d.require(d.digest(SOURCE / name) == c["baseline_files"][name], "Pinned v9 evidence")
+    old = d.read(SOURCE / "registration.json")
+    for k in ("model_freeze", "test_cache", "test_cache_audit", "prepared", "scorer", "generation"):
+        d.require(c[k] == old[k], "Identical v9 asset: " + k)
+    receipt = SOURCE.with_name("agrimoe_paper_final_20261127_setup_v9") / "controller_receipt.json"
+    ran = d.read(receipt)
+    d.require(
+        d.read(SOURCE / "progress.json")["status"] == "COMPLETE_CPU_EVIDENCE_AUDIT_PASS"
+        and ran["exit_code"] == 0
+        and ran["config_sha256"] == c["baseline_files"]["registration.json"]
+        and d.read(SOURCE / "audit_summary.json")["measurement_seal_sha256"]
+        == c["baseline_files"]["measurement_seal.json"],
+        "Original v9 completed successfully",
+    )
+    d.require(
+        d.digest(shared.ROOT / "agrimoe/evaluation/formal_vlm.py") == c["scorer"]["sha256"],
+        "Scorer imported by the audit matches frozen implementation",
+    )
+    return root
+
+
+def jobs_for(metadata, original_jobs):
+    tests = [j for j in original_jobs if j["partition"] == "test"]
+    indices = [i for j in tests for i in j["indices"]]
+    shared.d.require(indices == list(range(len(metadata))), "Original contiguous Test ledger")
+    for dataset, n in COUNTS.items():
+        shared.d.require(sum(m["dataset"] == dataset for m in metadata) == n, "Dataset count")
+    return [
+        {
+            "id": condition + "_" + job["id"],
+            "partition": "test",
+            "condition": condition,
+            "indices": selected,
+        }
+        for condition in CONDITIONS
+        for job in tests
+        if (selected := [i for i in job["indices"] if metadata[i]["dataset"] in COUNTS])
+    ]
+
+
+def wrong_image_map(metadata):
+    """One-to-one within dataset/task, without consulting answers or predictions."""
+    groups = defaultdict(list)
+    for i, m in enumerate(metadata):
+        if m["dataset"] in COUNTS:
+            groups[m["dataset"], m["task"]].append(i)
+    result = {}
+    for indices in groups.values():
+        sizes = defaultdict(int)
+        for i in indices:
+            sizes[metadata[i]["visual_sha256"]] += 1
+        shift = max(sizes.values())
+        shared.d.require(2 * shift <= len(indices), "No distinct-image bijection in task")
+        order = sorted(
+            indices, key=lambda i: (metadata[i]["visual_sha256"], metadata[i]["sample_id"])
+        )
+        donors = order[shift:] + order[:shift]
+        shared.d.require(
+            all(
+                metadata[i]["visual_sha256"] != metadata[j]["visual_sha256"]
+                for i, j in zip(order, donors)
+            ),
+            "Distinct donor image",
+        )
+        result.update(zip(order, donors))
+    return result
+
+
+@lru_cache(maxsize=1)
+def _inputs(path, digest):
+    from collections import Counter
+
+    d = shared.d
+    ready = d.checked(shared.ROOT, {"path": path, "sha256": digest})
+    r = d.read(ready)
+    for n in ("metadata.json", "jobs.json"):
+        d.require(d.digest(ready.parent / n) == r["evidence"][n], "Frozen v9 manifest")
+    meta = d.read(ready.parent / "metadata.json")["test"]
+    jobs = jobs_for(meta, d.read(ready.parent / "jobs.json"))
+    d.require(
+        Counter(
+            {k: sum(len(j["indices"]) for j in jobs if j["condition"] == k) for k in CONDITIONS}
+        )
+        == {k: sum(COUNTS.values()) for k in CONDITIONS},
+        "Complete per-condition coverage",
+    )
+    return ready.parent, jobs, wrong_image_map(meta), meta
+
+
+def inputs(c):
+    return _inputs(c["prepared"]["path"], c["prepared"]["sha256"])
+
+
+@lru_cache(maxsize=1)
+def test_samples(path, digest):
+    from agrimoe.data.mmap_cache import load_private_mmap_cache
+
+    return load_private_mmap_cache(shared.d.checked(shared.ROOT, {"path": path, "sha256": digest}))[
+        "samples"
+    ]
+
+
+def aggregate(c, path):
+    from collections import Counter
+
+    from agrimoe.data.mmap_cache import load_private_mmap_cache
+    from agrimoe.evaluation.formal_vlm import holm_bonferroni, score_prediction_rows
+    from scripts.aggregate_agrimoe_direct_residual_formal_v1 import compact_metrics
+    from scripts.aggregate_agrimoe_paper_campaign_v1 import cluster_interval, native_value
+    from scripts.external_compound_identity import for_scoring_rows
+    from scripts.train_agrimoe_lora_scale_v1 import verify_seal
+
+    d = shared.d
+    d.require(os.environ.get("CUDA_VISIBLE_DEVICES", "") == "", "CPU aggregation required")
+    root = validate(c, True)
+    seal = verify_seal(root, "measurement_seal.json")
+    d.require(d.digest(path) == seal["registration.json"], "Final registration binding")
+    _, jobs, _, meta = inputs(c)
+    chosen = {i for i, m in enumerate(meta) if m["dataset"] in COUNTS}
+    cache = load_private_mmap_cache(d.checked(shared.ROOT, c["test_cache"]))
+
+    def collect_predictions(out, names, outer_seal, expected):
+        result = {}
+        for job in names:
+            folder = out / job
+            d.require(
+                d.digest(folder / "measurement_seal.json")
+                == outer_seal[job + "/measurement_seal.json"],
+                "Nested measurement seal",
+            )
+            verify_seal(folder, "measurement_seal.json")
+            receipt = d.read(folder / "receipt.json")
+            audit = d.read(folder / "audit.json")
+            d.require(
+                receipt["exit_code"] == 0
+                and audit["status"] == "JOB_EVIDENCE_AUDIT_PASS"
+                and audit["measurement_seal_sha256"] == outer_seal[job + "/measurement_seal.json"],
+                "Passed job audit",
+            )
+            rows = shared.read_rows(folder / "private_predictions.jsonl")
+            d.require(len(rows) == audit["requests"], "Audited row count")
+            if expected:
+                d.require(
+                    receipt["config_sha256"] == d.digest(path)
+                    and [r["record_index"] for r in rows] == expected[job],
+                    "New job identity",
+                )
+            for r in rows:
+                i = r["record_index"]
+                if i not in chosen:
+                    continue
+                d.require(
+                    i not in result and r["sample_id"] == meta[i]["sample_id"], "One matched row"
+                )
+                result[i] = r["prediction"]
+        d.require(set(result) == chosen, "Full four-dataset cohort")
+        return result
+
+    baseline_seal = d.read(SOURCE / "measurement_seal.json")
+    reference = collect_predictions(
+        SOURCE, [f"test_{i:02d}" for i in range(48)], baseline_seal, None
+    )
+    metrics, comparisons, baseline_rows = {}, {}, {}
+    ids = {ds: sorted(i for i in chosen if meta[i]["dataset"] == ds) for ds in COUNTS}
+    history = d.read(SOURCE / "audit_summary.json")["metrics"]
+    for condition in ("correct", *CONDITIONS):
+        schedule = {j["id"]: j["indices"] for j in jobs if j["condition"] == condition}
+        pred = (
+            reference
+            if condition == "correct"
+            else collect_predictions(root, schedule, seal, schedule)
+        )
+        metrics[condition] = {}
+        for ds, positions in ids.items():
+            rows = [
+                {
+                    **cache["records"][i],
+                    "reference": cache["samples"][i].answer,
+                    "prediction": pred[i],
+                }
+                for i in positions
+            ]
+            d.require(Counter(r["dataset"] for r in rows) == {ds: COUNTS[ds]}, "Cache dataset")
+            scored = score_prediction_rows(for_scoring_rows(rows))
+            metrics[condition][ds] = compact_metrics(scored)
+            values = [native_value(ds, r) for r in scored["per_sample"]]
+            if condition == "correct":
+                d.require(
+                    all(
+                        metrics[condition][ds][k] == history[ds][k]
+                        for k in ("micro", "macro_task", "bbox")
+                    ),
+                    "Frozen baseline recomputation",
+                )
+                baseline_rows[ds] = values
+            else:
+                comparisons[f"{condition}/{ds}"] = cluster_interval(
+                    values,
+                    baseline_rows[ds],
+                    [
+                        (r["task_category"], meta[i]["visual_sha256"])
+                        for r, i in zip(rows, positions)
+                    ],
+                    macro=ds != "AgMMU",
+                )
+    holm = holm_bonferroni({k: v["two_sided_p"] for k, v in comparisons.items()})
+    audit_requests = sum(d.read(root / j["id"] / "audit.json")["requests"] for j in jobs)
+    forwards = sum(d.read(root / j["id"] / "audit.json")["generation_lm_forwards"] for j in jobs)
+    elapsed = sum(d.read(root / j["id"] / "receipt.json")["elapsed_seconds"] for j in jobs)
+    d.require(
+        audit_requests == TOTAL
+        and forwards <= BUDGET["generation_lm_forwards_max"]
+        and elapsed <= BUDGET["total_gpu_seconds"],
+        "Final budget",
+    )
+    shared.durable_json(
+        root / "audit_summary.json",
+        {
+            "status": "CPU_EVIDENCE_AUDIT_PASS",
+            "experiment_id": TRIAL,
+            "metrics": metrics,
+            "paired_intervention_minus_correct": comparisons,
+            "holm": holm,
+            "new_requests": audit_requests,
+            "generation_lm_forwards": forwards,
+            "worker_wall_seconds": elapsed,
+            "optimizer_updates": 0,
+            "checkpoint": c["model_freeze"],
+            "baseline_v9": c["baseline_files"],
+            "independent_confirmation": False,
+            "retrained_ablation": False,
+        },
+    )
+    lines = [
+        "# 四数据集固定 v9 权重推理消融",
+        "",
+        "差值为干预减正确图像基线；不是重训消融。",
+        "",
+        "| 条件 | 数据集 | N | 主指标 (%) | 差值 (pp) | 95% CI (pp) | Holm p |",
+        "|---|---|---:|---:|---:|---|---:|",
+    ]
+    for cond, sets in metrics.items():
+        for ds, m in sets.items():
+            score = m["micro" if ds == "AgMMU" else "macro_task"][
+                "token_f1" if ds in ("CDDM", "PlantExpertVQA") else "task_correct"
+            ]
+            k = f"{cond}/{ds}"
+            x = comparisons.get(k)
+            contrast = (
+                f"{100 * x['difference']:+.2f} | "
+                f"[{100 * x['ci95_lower']:+.2f}, {100 * x['ci95_upper']:+.2f}] | "
+                f"{holm[k]['adjusted_p']:.4g}"
+                if x
+                else "— | — | —"
+            )
+            lines.append(
+                f"| {cond} | {ds} | {m['sample_count']:,} | {100 * score:.2f} | {contrast} |"
+            )
+    with (root / "paper_tables.md").open("x") as f:
+        f.write("\n".join(lines) + "\n")
+
+
+if __name__ == "__main__":
+    controller.main()
