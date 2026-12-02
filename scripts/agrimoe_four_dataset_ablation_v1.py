@@ -15,7 +15,9 @@ from scripts import agrimoe_paper_campaign_v3 as controller
 TRIAL = "agrimoe_four_dataset_ablation_20261201_v1"
 SUBSET_TRIAL = "agrimoe_four_dataset_ablation_20261201_v2"
 RECOVERY_TRIAL = "agrimoe_four_dataset_ablation_20261202_v3"
-SUBSET_TRIALS = (SUBSET_TRIAL, RECOVERY_TRIAL)
+IDLE_POOL_TRIAL = "agrimoe_four_dataset_ablation_20261202_v4"
+RECOVERY_TRIALS = (RECOVERY_TRIAL, IDLE_POOL_TRIAL)
+SUBSET_TRIALS = (SUBSET_TRIAL, *RECOVERY_TRIALS)
 TRIALS = (TRIAL, *SUBSET_TRIALS)
 DEFER_EXIT = 75
 DEFER_MARKER = "gpu_admission_deferred.json"
@@ -67,7 +69,7 @@ def validate(c, ready=False):
         c["resource_wait_seconds"] == 3600,
         "Frozen four-dataset scope and admission timeout",
     )
-    if c["experiment_id"] == RECOVERY_TRIAL:
+    if c["experiment_id"] in RECOVERY_TRIALS:
         validate_recovery(c)
     else:
         d.require(c["resume_inheritance"] == {"jobs": {}}, "Baseline is referenced, not copied")

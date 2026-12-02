@@ -30,7 +30,7 @@ def _source_job_ids(c):
 
 
 def validate(c, ready=False):
-    if c.get("experiment_id") in {"agrimoe_four_dataset_ablation_20261201_v1", "agrimoe_four_dataset_ablation_20261201_v2", "agrimoe_four_dataset_ablation_20261202_v3"}:
+    if c.get("experiment_id") in {"agrimoe_four_dataset_ablation_20261201_v1", "agrimoe_four_dataset_ablation_20261201_v2", "agrimoe_four_dataset_ablation_20261202_v3", "agrimoe_four_dataset_ablation_20261202_v4"}:
         from scripts import agrimoe_four_dataset_ablation_v1 as ablation
 
         return ablation.validate(c, ready)
@@ -175,7 +175,7 @@ def run(c, path):
     d = shared.d
     d.require(os.environ.get("CUDA_VISIBLE_DEVICES", "") == "", "CPU controller required")
     ablation_recovery = None
-    if c.get("experiment_id") == "agrimoe_four_dataset_ablation_20261202_v3":
+    if c.get("experiment_id") in {"agrimoe_four_dataset_ablation_20261202_v3", "agrimoe_four_dataset_ablation_20261202_v4"}:
         from scripts import agrimoe_four_dataset_ablation_v1 as ablation_recovery
 
     deferrals = []
