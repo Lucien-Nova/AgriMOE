@@ -16,7 +16,8 @@ TRIAL = "agrimoe_four_dataset_ablation_20261201_v1"
 SUBSET_TRIAL = "agrimoe_four_dataset_ablation_20261201_v2"
 RECOVERY_TRIAL = "agrimoe_four_dataset_ablation_20261202_v3"
 IDLE_POOL_TRIAL = "agrimoe_four_dataset_ablation_20261202_v4"
-RECOVERY_TRIALS = (RECOVERY_TRIAL, IDLE_POOL_TRIAL)
+DONOR_FIX_TRIAL = "agrimoe_four_dataset_ablation_20261202_v5"
+RECOVERY_TRIALS = (RECOVERY_TRIAL, IDLE_POOL_TRIAL, DONOR_FIX_TRIAL)
 SUBSET_TRIALS = (SUBSET_TRIAL, *RECOVERY_TRIALS)
 TRIALS = (TRIAL, *SUBSET_TRIALS)
 DEFER_EXIT = 75
@@ -98,8 +99,12 @@ def validate(c, ready=False):
 def validate_recovery(c):
     d = shared.d
     spec = c["resume_inheritance"]
-    source = shared.ROOT / "outputs" / SUBSET_TRIAL
-    d.require(str(source) == spec["source_run"], "Pinned stopped v2 run")
+    source = (
+        shared.ROOT
+        / "outputs"
+        / (IDLE_POOL_TRIAL if c["experiment_id"] == DONOR_FIX_TRIAL else SUBSET_TRIAL)
+    )
+    d.require(str(source) == spec["source_run"], "Pinned stopped source run")
     d.require(
         d.digest(source / "registration.json") == spec["source_registration_sha256"]
         and d.digest(source / "failure.json") == spec["source_failure_sha256"],
@@ -127,10 +132,12 @@ def validate_recovery(c):
         "scope",
         "cohort_sha256",
     ):
-        d.require(c[key] == old[key], "Same frozen v2 contract: " + key)
+        d.require(c[key] == old[key], "Same frozen source contract: " + key)
     audits = {f.parent.name for f in source.glob("*/audit.json")}
     d.require(
-        set(spec["jobs"]) == audits and len(audits) == 8, "Exactly eight previously audited jobs"
+        set(spec["jobs"]) == audits
+        and len(audits) == (9 if c["experiment_id"] == DONOR_FIX_TRIAL else 8),
+        "Exact set of previously audited jobs",
     )
     for job, files in spec["jobs"].items():
         d.require(set(files) == set(controller.INHERITANCE_FILES), "Complete original evidence")
@@ -140,22 +147,57 @@ def validate_recovery(c):
         audit = d.read(source / job / "audit.json")
         d.require(
             receipt["exit_code"] == 0
-            and receipt["config_sha256"] == spec["source_registration_sha256"]
+            and receipt["config_sha256"]
+            == (
+                old["resume_inheritance"]["source_registration_sha256"]
+                if job in old["resume_inheritance"]["jobs"]
+                else spec["source_registration_sha256"]
+            )
             and receipt["measurement_seal_sha256"] == files["measurement_seal.json"]
             and audit["status"] == "JOB_EVIDENCE_AUDIT_PASS"
             and audit["measurement_seal_sha256"] == files["measurement_seal.json"],
             "Only authentic audited job receipts",
         )
-    prior = {
-        str(f): d.digest(f)
-        for root in (source, source.with_name(TRIAL))
-        for f in root.glob("*/*receipt.json")
-    }
-    d.require(prior == c["prior_receipts"] and len(prior) == 12, "Charge all prior worker attempts")
+    prior = prior_receipts(c["experiment_id"])
+    d.require(prior == c["prior_receipts"], "Charge all prior worker attempts")
     d.require(
         c["prior_worker_seconds"] == math.ceil(sum(d.read(f)["elapsed_seconds"] for f in prior)),
         "Frozen cumulative worker cost",
     )
+
+
+def prior_receipts(trial):
+    d = shared.d
+    outputs = shared.ROOT / "outputs"
+    prior = {
+        str(f): d.digest(f)
+        for t in (TRIAL, SUBSET_TRIAL)
+        for f in (outputs / t).glob("*/*receipt.json")
+    }
+    if trial == DONOR_FIX_TRIAL:
+        for t in (RECOVERY_TRIAL, IDLE_POOL_TRIAL):
+            root = outputs / t
+            prior.update(
+                {
+                    str(f): d.digest(f)
+                    for f in root.glob("*/*receipt.json")
+                    if not (f.parent / "inheritance.json").exists()
+                }
+            )
+            prior.update(
+                {str(f): d.digest(f) for f in root.glob("admission_deferrals/*/receipt.json")}
+            )
+    return prior
+
+
+def inherited_registration(c, job):
+    spec = c["resume_inheritance"]
+    if c["experiment_id"] == DONOR_FIX_TRIAL:
+        old = shared.d.read(shared.ROOT / "outputs" / IDLE_POOL_TRIAL / "registration.json")
+        previous = old["resume_inheritance"]
+        if job in previous["jobs"]:
+            return previous["source_registration_sha256"]
+    return spec["source_registration_sha256"]
 
 
 def admit_or_defer(uuid, out, *, query=None):
@@ -426,7 +468,7 @@ def aggregate(c, path):
                 d.require(
                     receipt["config_sha256"]
                     == (
-                        c["resume_inheritance"]["source_registration_sha256"]
+                        inherited_registration(c, job)
                         if job in c["resume_inheritance"]["jobs"]
                         else d.digest(path)
                     )

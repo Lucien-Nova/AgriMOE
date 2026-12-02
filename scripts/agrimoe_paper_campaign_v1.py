@@ -91,7 +91,7 @@ def identity(record):
 
 
 def validate(c, ready=False, *, protocol=None):
-    if protocol is None and c.get("experiment_id") in {"agrimoe_four_dataset_ablation_20261201_v1", "agrimoe_four_dataset_ablation_20261201_v2", "agrimoe_four_dataset_ablation_20261202_v3", "agrimoe_four_dataset_ablation_20261202_v4"}:
+    if protocol is None and c.get("experiment_id") in {"agrimoe_four_dataset_ablation_20261201_v1", "agrimoe_four_dataset_ablation_20261201_v2", "agrimoe_four_dataset_ablation_20261202_v3", "agrimoe_four_dataset_ablation_20261202_v4", "agrimoe_four_dataset_ablation_20261202_v5"}:
         from scripts import agrimoe_four_dataset_ablation_v1 as ablation
 
         return ablation.validate(c, ready)
@@ -350,7 +350,7 @@ def prepare(c, directory):
 
 
 def prepared(c):
-    if c.get("experiment_id") in {"agrimoe_four_dataset_ablation_20261201_v1", "agrimoe_four_dataset_ablation_20261201_v2", "agrimoe_four_dataset_ablation_20261202_v3", "agrimoe_four_dataset_ablation_20261202_v4"}:
+    if c.get("experiment_id") in {"agrimoe_four_dataset_ablation_20261201_v1", "agrimoe_four_dataset_ablation_20261201_v2", "agrimoe_four_dataset_ablation_20261202_v3", "agrimoe_four_dataset_ablation_20261202_v4", "agrimoe_four_dataset_ablation_20261202_v5"}:
         from scripts import agrimoe_four_dataset_ablation_v1 as ablation
 
         directory, jobs, _, _ = ablation.inputs(c)
@@ -412,6 +412,11 @@ def intervention(model, condition):
         else:
             stack.enter_context(nullcontext())
         yield
+
+
+def donor_index(donors, index):
+    """Retained ablations use integer keys; historical JSON maps use strings."""
+    return int(donors[index] if index in donors else donors[str(index)])
 
 
 def transform(sample, condition, donor=None, index=0):
@@ -538,7 +543,7 @@ def worker(c, path, job_id, uuid):
         and d.digest(path) == d.digest(root / "registration.json"),
         "Actual resource/config/source",
     )
-    if c.get("experiment_id") in {"agrimoe_four_dataset_ablation_20261202_v3", "agrimoe_four_dataset_ablation_20261202_v4"}:
+    if c.get("experiment_id") in {"agrimoe_four_dataset_ablation_20261202_v3", "agrimoe_four_dataset_ablation_20261202_v4", "agrimoe_four_dataset_ablation_20261202_v5"}:
         from scripts.agrimoe_four_dataset_ablation_v1 import admit_or_defer
 
         admit_or_defer(uuid, out)
@@ -592,7 +597,7 @@ def worker(c, path, job_id, uuid):
             else torch.load(directory / "private_dev.pt", map_location="cpu", weights_only=False)
         )
         samples = packed["samples"]
-        if c.get("experiment_id") in {"agrimoe_four_dataset_ablation_20261201_v1", "agrimoe_four_dataset_ablation_20261201_v2", "agrimoe_four_dataset_ablation_20261202_v3", "agrimoe_four_dataset_ablation_20261202_v4"}:
+        if c.get("experiment_id") in {"agrimoe_four_dataset_ablation_20261201_v1", "agrimoe_four_dataset_ablation_20261201_v2", "agrimoe_four_dataset_ablation_20261202_v3", "agrimoe_four_dataset_ablation_20261202_v4", "agrimoe_four_dataset_ablation_20261202_v5"}:
             from scripts import agrimoe_four_dataset_ablation_v1 as ablation
 
             _, _, donors, metadata = ablation.inputs(c)
@@ -624,7 +629,7 @@ def worker(c, path, job_id, uuid):
                     "Actual cached input identity",
                 )
                 donor = (
-                    samples[int(donors[str(index)])] if job["condition"] == "wrong_visual" else None
+                    samples[donor_index(donors, index)] if job["condition"] == "wrong_visual" else None
                 )
                 changed = transform(sample, job["condition"], donor, index)
                 clean = dataclasses.replace(
@@ -801,7 +806,7 @@ def audit_job(c, root, job, receipt):
     strict.require_strict_snapshot(runtime["execution"])
     rows = read_rows(out / "private_predictions.jsonl")
     d.require(len(rows) == len(job["indices"]), "Complete job prediction count")
-    full_ablation = c.get("experiment_id") in {"agrimoe_four_dataset_ablation_20261201_v1", "agrimoe_four_dataset_ablation_20261201_v2", "agrimoe_four_dataset_ablation_20261202_v3", "agrimoe_four_dataset_ablation_20261202_v4"}
+    full_ablation = c.get("experiment_id") in {"agrimoe_four_dataset_ablation_20261201_v1", "agrimoe_four_dataset_ablation_20261201_v2", "agrimoe_four_dataset_ablation_20261202_v3", "agrimoe_four_dataset_ablation_20261202_v4", "agrimoe_four_dataset_ablation_20261202_v5"}
     if full_ablation:
         from scripts import agrimoe_four_dataset_ablation_v1 as ablation
 
@@ -825,7 +830,7 @@ def audit_job(c, root, job, receipt):
                 transform(
                     samples[i],
                     job["condition"],
-                    samples[int(donors[str(i)])] if job["condition"] == "wrong_visual" else None,
+                    samples[donor_index(donors, i)] if job["condition"] == "wrong_visual" else None,
                     i,
                 )
             )

@@ -128,3 +128,10 @@ def test_controller_requeues_deferral_without_cancelling_peer(tmp_path, monkeypa
     assert "admission_deferrals/00000_deferred/receipt.json" in json.loads(
         (root / "measurement_seal.json").read_text()
     )
+
+
+def test_wrong_visual_worker_and_auditor_accept_integer_and_json_keys():
+    for mapping in ({12: 34}, {"12": "34"}):
+        assert a.shared.donor_index(mapping, 12) == 34
+    with pytest.raises(KeyError):
+        a.shared.donor_index({13: 34}, 12)
