@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 import hashlib
+import math
 import os
 from collections import Counter, defaultdict
 from functools import lru_cache
@@ -13,7 +14,11 @@ from scripts import agrimoe_paper_campaign_v3 as controller
 
 TRIAL = "agrimoe_four_dataset_ablation_20261201_v1"
 SUBSET_TRIAL = "agrimoe_four_dataset_ablation_20261201_v2"
-TRIALS = (TRIAL, SUBSET_TRIAL)
+RECOVERY_TRIAL = "agrimoe_four_dataset_ablation_20261202_v3"
+SUBSET_TRIALS = (SUBSET_TRIAL, RECOVERY_TRIAL)
+TRIALS = (TRIAL, *SUBSET_TRIALS)
+DEFER_EXIT = 75
+DEFER_MARKER = "gpu_admission_deferred.json"
 SOURCE = shared.ROOT.parent / "paper-dual-worker-20261127/outputs/agrimoe_paper_final_20261127_v9"
 COUNTS = {k: v for k, v in shared.COUNTS.items() if k != "EarthVQA"}
 CONDITIONS = ("dense_only",) + tuple(k for k in shared.CONDITIONS[1:] if k != "dense_only")
@@ -44,7 +49,7 @@ SUBSET_SCOPE = {**SCOPE, "retained_test": SUBSET_COUNTS}
 
 
 def settings(trial):
-    if trial == SUBSET_TRIAL:
+    if trial in SUBSET_TRIALS:
         return SUBSET_SCOPE, SUBSET_BUDGET
     shared.d.require(trial == TRIAL, "Registered four-dataset ablation version")
     return SCOPE, BUDGET
@@ -56,13 +61,16 @@ def validate(c, ready=False):
     root = shared.validate(
         c, ready, protocol=SimpleNamespace(TRIAL=c["experiment_id"], BUDGET=budget, SCOPE=scope)
     )
-    if c["experiment_id"] == SUBSET_TRIAL:
+    if c["experiment_id"] in SUBSET_TRIALS:
         shared.d.require(d.sha(c["cohort_sha256"]), "Fixed subset selection digest")
     d.require(
         c["resource_wait_seconds"] == 3600,
         "Frozen four-dataset scope and admission timeout",
     )
-    d.require(c["resume_inheritance"] == {"jobs": {}}, "Baseline is referenced, not copied")
+    if c["experiment_id"] == RECOVERY_TRIAL:
+        validate_recovery(c)
+    else:
+        d.require(c["resume_inheritance"] == {"jobs": {}}, "Baseline is referenced, not copied")
     for name in ("registration.json", "measurement_seal.json", "audit_summary.json"):
         d.require(d.digest(SOURCE / name) == c["baseline_files"][name], "Pinned v9 evidence")
     old = d.read(SOURCE / "registration.json")
@@ -83,6 +91,111 @@ def validate(c, ready=False):
         "Scorer imported by the audit matches frozen implementation",
     )
     return root
+
+
+def validate_recovery(c):
+    d = shared.d
+    spec = c["resume_inheritance"]
+    source = shared.ROOT / "outputs" / SUBSET_TRIAL
+    d.require(str(source) == spec["source_run"], "Pinned stopped v2 run")
+    d.require(
+        d.digest(source / "registration.json") == spec["source_registration_sha256"]
+        and d.digest(source / "failure.json") == spec["source_failure_sha256"],
+        "Original registration and failure identity",
+    )
+    d.require(
+        d.read(source / "progress.json")["status"] == "FAILED"
+        and d.read(source.with_name(source.name + "_setup") / "controller_receipt.json")[
+            "exit_code"
+        ]
+        == 1,
+        "Stopped source controller",
+    )
+    old = d.read(source / "registration.json")
+    for key in (
+        "prepared",
+        "generation",
+        "conditions",
+        "budget",
+        "baseline_files",
+        "test_cache_audit",
+        "test_cache",
+        "model_freeze",
+        "scorer",
+        "scope",
+        "cohort_sha256",
+    ):
+        d.require(c[key] == old[key], "Same frozen v2 contract: " + key)
+    audits = {f.parent.name for f in source.glob("*/audit.json")}
+    d.require(
+        set(spec["jobs"]) == audits and len(audits) == 8, "Exactly eight previously audited jobs"
+    )
+    for job, files in spec["jobs"].items():
+        d.require(set(files) == set(controller.INHERITANCE_FILES), "Complete original evidence")
+        for name in ("measurement_seal.json", "audit.json", "receipt.json"):
+            d.require(d.digest(source / job / name) == files[name], "Original audited output")
+        receipt = d.read(source / job / "receipt.json")
+        audit = d.read(source / job / "audit.json")
+        d.require(
+            receipt["exit_code"] == 0
+            and receipt["config_sha256"] == spec["source_registration_sha256"]
+            and receipt["measurement_seal_sha256"] == files["measurement_seal.json"]
+            and audit["status"] == "JOB_EVIDENCE_AUDIT_PASS"
+            and audit["measurement_seal_sha256"] == files["measurement_seal.json"],
+            "Only authentic audited job receipts",
+        )
+    prior = {
+        str(f): d.digest(f)
+        for root in (source, source.with_name(TRIAL))
+        for f in root.glob("*/*receipt.json")
+    }
+    d.require(prior == c["prior_receipts"] and len(prior) == 12, "Charge all prior worker attempts")
+    d.require(
+        c["prior_worker_seconds"] == math.ceil(sum(d.read(f)["elapsed_seconds"] for f in prior)),
+        "Frozen cumulative worker cost",
+    )
+
+
+def admit_or_defer(uuid, out, *, query=None):
+    from scripts.tune_agrimoe_regularizer_lifecycle_v1 import _nvidia_info, check_gpu_resource
+
+    info = dict((query or (lambda: _nvidia_info(uuid)))())
+    info["compute_apps"] = [p for p in info.get("compute_apps", ()) if str(p) != str(os.getpid())]
+    try:
+        check_gpu_resource(
+            {
+                "gpu_uuid": uuid,
+                "min_free_bytes": shared.RESOURCE["minimum_free_bytes"],
+                "require_no_compute_apps": True,
+            },
+            query=lambda: info,
+        )
+    except RuntimeError as exc:
+        if str(exc) not in {"GPU has compute applications", "GPU free memory below floor"}:
+            raise
+        shared.durable_json(
+            out / DEFER_MARKER,
+            {
+                "phase": "before_model_load",
+                "reason": str(exc),
+                "model_requests": 0,
+                "gpu_uuid": uuid,
+            },
+        )
+        raise SystemExit(DEFER_EXIT) from exc
+
+
+def deferred_before_model(out, receipt):
+    marker = out / DEFER_MARKER
+    if receipt["exit_code"] != DEFER_EXIT or not marker.is_file():
+        return False
+    packet = shared.d.read(marker)
+    return (
+        packet.get("phase") == "before_model_load"
+        and packet.get("model_requests") == 0
+        and packet.get("gpu_uuid") == receipt["gpu_uuid"]
+        and {p.name for p in out.iterdir()} <= {DEFER_MARKER, "run.log"}
+    )
 
 
 def jobs_for(metadata, original_jobs):
@@ -199,7 +312,7 @@ def _inputs(path, digest, trial, audit_path=None, audit_digest=None):
         d.require(d.digest(ready.parent / n) == r["evidence"][n], "Frozen v9 manifest")
     meta = d.read(ready.parent / "metadata.json")["test"]
     cohort = None
-    if trial == SUBSET_TRIAL:
+    if trial in SUBSET_TRIALS:
         audit = d.checked(shared.ROOT, {"path": audit_path, "sha256": audit_digest})
         sources = []
         for m in d.read(audit)["provenance"]["manifests"]:
@@ -296,8 +409,25 @@ def aggregate(c, path):
             rows = shared.read_rows(folder / "private_predictions.jsonl")
             d.require(len(rows) == audit["requests"], "Audited row count")
             if expected:
+                if job in c["resume_inheritance"]["jobs"]:
+                    d.require(
+                        d.digest(folder / "inheritance.json")
+                        == outer_seal[job + "/inheritance.json"],
+                        "Jointly sealed inheritance",
+                    )
+                    controller.verify_inherited_job(c, path, folder, job)
+                for name in ("audit.json", "receipt.json"):
+                    d.require(
+                        d.digest(folder / name) == outer_seal[job + "/" + name],
+                        "Jointly sealed job evidence",
+                    )
                 d.require(
-                    receipt["config_sha256"] == d.digest(path)
+                    receipt["config_sha256"]
+                    == (
+                        c["resume_inheritance"]["source_registration_sha256"]
+                        if job in c["resume_inheritance"]["jobs"]
+                        else d.digest(path)
+                    )
                     and [r["record_index"] for r in rows] == expected[job],
                     "New job identity",
                 )
@@ -342,7 +472,7 @@ def aggregate(c, path):
             values = [native_value(ds, r) for r in scored["per_sample"]]
             if condition == "correct":
                 d.require(
-                    c["experiment_id"] == SUBSET_TRIAL
+                    c["experiment_id"] in SUBSET_TRIALS
                     or all(
                         metrics[condition][ds][k] == history[ds][k]
                         for k in ("micro", "macro_task", "bbox")
@@ -363,7 +493,16 @@ def aggregate(c, path):
     holm = holm_bonferroni({k: v["two_sided_p"] for k, v in comparisons.items()})
     audit_requests = sum(d.read(root / j["id"] / "audit.json")["requests"] for j in jobs)
     forwards = sum(d.read(root / j["id"] / "audit.json")["generation_lm_forwards"] for j in jobs)
-    elapsed = sum(d.read(root / j["id"] / "receipt.json")["elapsed_seconds"] for j in jobs)
+    inherited = c["resume_inheritance"]["jobs"]
+    elapsed = c.get("prior_worker_seconds", 0) + sum(
+        d.read(root / j["id"] / "receipt.json")["elapsed_seconds"]
+        for j in jobs
+        if j["id"] not in inherited
+    )
+    for filename, digest in seal.items():
+        if filename.startswith("admission_deferrals/"):
+            elapsed += d.read(root / filename)["elapsed_seconds"]
+    reused = sum(d.read(root / j / "audit.json")["requests"] for j in inherited)
     d.require(
         audit_requests == budget["generation_requests"]
         and forwards <= budget["generation_lm_forwards_max"]
@@ -380,7 +519,9 @@ def aggregate(c, path):
             "metrics": metrics,
             "paired_intervention_minus_correct": comparisons,
             "holm": holm,
-            "new_requests": audit_requests,
+            "new_requests": audit_requests - reused,
+            "inherited_requests": reused,
+            "audited_requests": audit_requests,
             "generation_lm_forwards": forwards,
             "worker_wall_seconds": elapsed,
             "optimizer_updates": 0,
@@ -395,7 +536,7 @@ def aggregate(c, path):
         "",
         "差值为干预减正确图像基线；不是重训消融。",
         "每任务 64 条分层子集，分数不替换全量主表。"
-        if c["experiment_id"] == SUBSET_TRIAL
+        if c["experiment_id"] in SUBSET_TRIALS
         else "完整四数据集。",
         "",
         "| 条件 | 数据集 | N | 主指标 (%) | 差值 (pp) | 95% CI (pp) | Holm p |",

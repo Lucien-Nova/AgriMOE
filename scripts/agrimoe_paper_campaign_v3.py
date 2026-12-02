@@ -30,7 +30,7 @@ def _source_job_ids(c):
 
 
 def validate(c, ready=False):
-    if c.get("experiment_id") in {"agrimoe_four_dataset_ablation_20261201_v1", "agrimoe_four_dataset_ablation_20261201_v2"}:
+    if c.get("experiment_id") in {"agrimoe_four_dataset_ablation_20261201_v1", "agrimoe_four_dataset_ablation_20261201_v2", "agrimoe_four_dataset_ablation_20261202_v3"}:
         from scripts import agrimoe_four_dataset_ablation_v1 as ablation
 
         return ablation.validate(c, ready)
@@ -174,6 +174,12 @@ def run(c, path):
 
     d = shared.d
     d.require(os.environ.get("CUDA_VISIBLE_DEVICES", "") == "", "CPU controller required")
+    ablation_recovery = None
+    if c.get("experiment_id") == "agrimoe_four_dataset_ablation_20261202_v3":
+        from scripts import agrimoe_four_dataset_ablation_v1 as ablation_recovery
+
+    deferrals = []
+    cooldown = {}
     root = validate(c, True)
     d.require(not root.exists(), "Fresh recovery run; no automatic retry")
     provenance = preflight(c, path)
@@ -227,6 +233,8 @@ def run(c, path):
                     if job_id not in inherited_ids
                 )
                 spent += sum(now - item["started"] for item in active.values())
+                if ablation_recovery is not None:
+                    spent += c["prior_worker_seconds"] + sum(r["elapsed_seconds"] for _, r in deferrals)
                 d.require(spent <= c["budget"]["total_gpu_seconds"], "Remaining GPU-wall budget")
                 for job_id, item in list(active.items()):
                     proc = item["proc"]
@@ -242,7 +250,19 @@ def run(c, path):
                             "config_sha256": d.digest(path),
                             "measurement_seal_sha256": d.digest(seal) if seal.exists() else None,
                         }
-                        shared.durable_json(root / job_id / "receipt.json", receipt)
+                        out = root / job_id
+                        if ablation_recovery is not None and ablation_recovery.deferred_before_model(out, receipt):
+                            archive = root / "admission_deferrals" / f"{len(deferrals):05d}_{job_id}"
+                            archive.parent.mkdir(exist_ok=True)
+                            out.rename(archive)
+                            archive_receipt = archive / "receipt.json"
+                            shared.durable_json(archive_receipt, receipt)
+                            deferrals.append((str(archive_receipt.relative_to(root)), receipt))
+                            pending.append(item["job"])
+                            cooldown[item["gpu"]] = now + 60
+                            del active[job_id]
+                            continue
+                        shared.durable_json(out / "receipt.json", receipt)
                         finished[job_id] = receipt
                         del active[job_id]
                         d.require(proc.returncode == 0 and seal.exists(), "Job failed; no retry")
@@ -257,7 +277,7 @@ def run(c, path):
                 for gpu in shared.GPU_UUIDS:
                     if not pending or len(active) >= c["budget"]["max_concurrent_jobs"]:
                         break
-                    if gpu in occupied and not sharing:
+                    if (gpu in occupied and not sharing) or now < cooldown.get(gpu, 0):
                         continue
                     try:
                         if sharing:
@@ -315,6 +335,7 @@ def run(c, path):
                         "total_jobs": len(jobs),
                         "pending_jobs": len(pending),
                         "inherited_jobs": len(inherited_ids),
+                        **({"pre_model_deferrals": len(deferrals)} if ablation_recovery is not None else {}),
                         "baseline_passed": True,
                         "updated_unix": time.time(),
                     },
@@ -361,7 +382,8 @@ def run(c, path):
         "measurement_seal.json",
         ["registration.json", "provenance.json"]
         + [j["id"] + "/" + n for j in jobs for n in ("measurement_seal.json", "receipt.json", "audit.json")]
-        + [job_id + "/inheritance.json" for job_id in sorted(inherited_ids)],
+        + [job_id + "/inheritance.json" for job_id in sorted(inherited_ids)]
+        + [name for name, _ in deferrals],
     )
     atomic_write_json(root / "progress.json", {"status": "ALL_MEASUREMENTS_SEALED_CPU_AUDIT_RUNNING", "completed_jobs": len(jobs), "total_jobs": len(jobs), "active": {}})
     try:

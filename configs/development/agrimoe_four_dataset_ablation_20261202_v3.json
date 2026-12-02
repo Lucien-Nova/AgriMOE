@@ -1,0 +1,208 @@
+{
+  "schema": "agrimoe.paper_campaign.v1",
+  "model_freeze": {
+    "path": "/home/remote/lichen/code/AgriMoE/.worktrees/paper-final-20261117/experiment_results/agrimoe_paper_final_20261117_model_freeze.json",
+    "sha256": "beb285de59df51151ea97411dc136519585ae1cf1138dd1255d1b05eb00a3264"
+  },
+  "test_cache": {
+    "path": "/home/remote/lichen/code/AgriMoE/AgriMoE/outputs/agrimoe_track_b_formal_test_v1/retained_test_cache.pt",
+    "sha256": "d4be117328a4d19a70fa6ed8255a421b6fed394fe08c76edb3a0e03ca7fa0fe0"
+  },
+  "test_cache_audit": {
+    "path": "/home/remote/lichen/code/AgriMoE/AgriMoE/outputs/agrimoe_track_b_formal_test_v1/cache_audit.json",
+    "sha256": "2df8e038aa3db07fdc2d03f03467e5221d44a402f555cdf44aa6c579c8023adb"
+  },
+  "prepared": {
+    "path": "/home/remote/lichen/code/AgriMoE/.worktrees/paper-final-20261117/outputs/agrimoe_paper_final_20261117_prepared_v1/ready.json",
+    "sha256": "cbbb3e9f7dcbcd5d4912e4d0e3ef1cb0369147c4f5e8c6b072a04048aacd0f94"
+  },
+  "scorer": {
+    "path": "/home/remote/lichen/code/AgriMoE/.worktrees/paper-final-20261117/agrimoe/evaluation/formal_vlm.py",
+    "sha256": "52e0c709a428ea4580abcccf0e0e04d512bc5044b09a71438f477cc00fa977a3"
+  },
+  "generation": {
+    "min_new_tokens": 1,
+    "max_new_tokens": 96,
+    "batch_size": 1,
+    "do_sample": false
+  },
+  "conditions": [
+    "correct",
+    "zero_visual",
+    "wrong_visual",
+    "no_prefix",
+    "no_residual",
+    "dense_only",
+    "mask0",
+    "mask1",
+    "mask2",
+    "mask3",
+    "random_router",
+    "fixed_pair",
+    "swap01",
+    "feature_noise",
+    "feature_mask"
+  ],
+  "resource": {
+    "gpu_pool": [
+      "GPU-cda6fe81-63da-c256-362d-226bd355b6e1",
+      "GPU-abd59f3c-32e3-aeca-8b87-94720edc5d25",
+      "GPU-dbb4587e-0877-e8d9-dd1c-a1745db5d1f0",
+      "GPU-7908f748-7881-e0b3-8f8a-2072cefa1d75",
+      "GPU-a680361b-b871-e0f3-0e03-2e317749d1b6",
+      "GPU-6277c062-34f6-99c8-c94b-728ea2a63b82",
+      "GPU-fea86bbe-0cbb-b012-7030-805976d5eb9a",
+      "GPU-1de8deba-8f38-86a3-1300-f9fbf0d5527b"
+    ],
+    "allocator_cap_bytes": 21474836480,
+    "minimum_free_bytes": 25165824000,
+    "require_no_compute_apps": true
+  },
+  "metrics_resources": {
+    "bert": {
+      "path": "/home/remote/lichen/code/AgriMoE/models/baselines/runtime_dependencies/google-bert--bert-base-uncased",
+      "revision": "86b5e0934494bd15c9632b12f734a8a67f723594",
+      "files": {
+        "REVISION.txt": "3b7c0426e4c4dec3bed212a679614a8f78cdb93eaa5b0b1f699a19b89b7bba2f",
+        "config.json": "7160e1553ad2ca51d8c1cb066be533db31826e12d173824c1bb0cb1a4f187d20",
+        "pytorch_model.bin": "097417381d6c7230bd9e3557456d726de6e83245ec8b24f529f60198a67b203a",
+        "tokenizer.json": "ce64fce797c24f68df90b40a3f74f579b336a493db14bd583fd520ea0d8c9a98",
+        "tokenizer_config.json": "a025160ef0431f1a392f6f050c1310f4c5d9fb6f275932dbccba73c4d214bf10",
+        "vocab.txt": "07eced375cec144d27c900241f3e339478dec958f92fddbc551f295c992038a3"
+      }
+    },
+    "nltk": {
+      "path": "/home/remote/lichen/code/AgriMoE/models/baselines/runtime_dependencies/nltk_data",
+      "files": {
+        "wordnet.zip": "cbda5ea6eef7f36a97a43d4a75f85e07fccbb4f23657d27b4ccbc93e2646ab59",
+        "omw-1.4.zip": "3b941e664852f3297b6040236626065796a2aaf7d7f9eec8779a3beaa1096c2d"
+      }
+    }
+  },
+  "experiment_id": "agrimoe_four_dataset_ablation_20261202_v3",
+  "output_dir": "outputs/agrimoe_four_dataset_ablation_20261202_v3",
+  "scope": {
+    "retained_test": {
+      "CDDM": 64,
+      "PlantExpertVQA": 576,
+      "AgMMU": 320,
+      "AgroMind": 832
+    },
+    "development": 0,
+    "parameter_updates": 0,
+    "external_model_generations": 0,
+    "independent_confirmation": false,
+    "native_private_access": false,
+    "automatic_next_stage_training": false
+  },
+  "budget": {
+    "generation_requests": 25088,
+    "generation_lm_forwards_max": 2408448,
+    "optimizer_updates": 0,
+    "backward_calls": 0,
+    "automatic_retries": 0,
+    "max_concurrent_jobs": 5,
+    "seconds_per_job": 172800,
+    "campaign_seconds": 604800,
+    "total_gpu_seconds": 360000
+  },
+  "baseline_files": {
+    "registration.json": "048513cc6f27924407a7807d13b5d39e3f3741c19b079947d44f455e37464eca",
+    "measurement_seal.json": "9f88929639716efd6b73dc617bbfc23e3c63a3ef760ae6829baaf4888a3d7cfc",
+    "audit_summary.json": "62daebeea183745b5ce7e64924b2166e5a2a3a575cb6a794cf5491b2d6d82671"
+  },
+  "external_runs": [],
+  "resume_inheritance": {
+    "source_run": "/home/remote/lichen/code/AgriMoE/.worktrees/four-dataset-ablation-20261201/outputs/agrimoe_four_dataset_ablation_20261201_v2",
+    "source_registration_sha256": "5380fac6db7fb0afe552ea4c3addfa1a18110e42a8e7f06aee29606c24153f48",
+    "source_failure_sha256": "d507d5d72b9fd38d852536d683fba3ffa982147a3e684cf69310fa50021df0f1",
+    "jobs": {
+      "dense_only_cddm_00": {
+        "setup.json": "55ef7ac3f13767ff54a4f5f0d06f16fad162cf5c29a356aa620a0964973e09f6",
+        "private_predictions.jsonl": "d7cbee7a59c36ebb54fea07ef0821b8b08a27f2da3c424b4c0e16ae8e1f6a8b8",
+        "runtime.json": "2cce192747fea40a1811bb4bf76c6131d05596cf25396336503d5243fa46bbd2",
+        "measurement_seal.json": "f3087b9efb08a8b5734a08fd1b3742663b477c56785d19c216b3c84c8b5b9c03",
+        "receipt.json": "fcebd23c052343d777219688330260bed82309e3eea457fd927fd6ba51efa7d1",
+        "audit.json": "a69964b90c54b7efd7761643d7fa9047fc79879b458693e71c58ff40aa69c6f8"
+      },
+      "dense_only_plantexpertvqa_01": {
+        "setup.json": "55ef7ac3f13767ff54a4f5f0d06f16fad162cf5c29a356aa620a0964973e09f6",
+        "private_predictions.jsonl": "1762617bca5624b098d3dea9e9e41ee68a8aa097c517d511d0381a221c3e2f6c",
+        "runtime.json": "46b002ad1f7f3b70b0f06ec78352a9146496b091357ceff1b6f5e097f8dc1b53",
+        "measurement_seal.json": "ef8ba4f53f5722f2ff14bdba393c9106c40cbd9b22124450bc6f7881bef59290",
+        "receipt.json": "dd37b95c5c5faa256778b4ff149643fa27de8ac4169f2ea40fc14c2b89b0cdf1",
+        "audit.json": "3405971e75926377560e4be0e8184881b1e1e20ac47258b0453b520d3e247f0f"
+      },
+      "dense_only_agmmu_00": {
+        "setup.json": "55ef7ac3f13767ff54a4f5f0d06f16fad162cf5c29a356aa620a0964973e09f6",
+        "private_predictions.jsonl": "62ff1b1771bc382c97a02928bdf80e06dbe18bd6115c24c2700ec4c2498a253a",
+        "runtime.json": "9c1bad0b3a7f0cde89dfd57c849ef9ae42ad97e02245a62148c2f265b3206438",
+        "measurement_seal.json": "664b3411c834cb46a096cd9cd43e075bc24576e6395e8d964471fffe9e0fcb71",
+        "receipt.json": "82ee092d97208afb1b19b9cbb762f612b9ce51788c8191996f2b1c070b892e5a",
+        "audit.json": "652ba814e6d7c15c81f9ae5dff320bdd5b140f5679ed193db90c7a6fc6c074a3"
+      },
+      "dense_only_plantexpertvqa_00": {
+        "setup.json": "44300d6612c53d1b7c8e3a3ef298bb0934de7216655fa30a1d4036ac72c36847",
+        "private_predictions.jsonl": "246b0707abeb02b9f5d24a713d0ed116c7f5186952c6763a94227713ba48b73c",
+        "runtime.json": "0f949966ccf291fda3b89e5f69aa71e3a1fb5d344375de07ab26e779d4f3f0ff",
+        "measurement_seal.json": "ba7dc578b1983f842c1fa62af65cd267cd559ebfb1a7f491973d57fb18a2cf8d",
+        "receipt.json": "8c467f5f6fb1ca0eff83d682534222f3ad9817277fdeaf16edc90e38fbdc69b2",
+        "audit.json": "b9932415cdae7f515ccdb73088c2793d0f7b815b4a1ec8c88129bec20d9f8ed6"
+      },
+      "zero_visual_cddm_00": {
+        "setup.json": "44300d6612c53d1b7c8e3a3ef298bb0934de7216655fa30a1d4036ac72c36847",
+        "private_predictions.jsonl": "75430718ea003a7c7a9a1ffb4b002ad3e521141a56dea409fe1af7f13edcccc9",
+        "runtime.json": "09facd0b88c47d9508c85765509d721301d470ab57031de072ce41d327a11f78",
+        "measurement_seal.json": "d1cde31fe61b697d4733805a6ad8f162ab22d45a92061c40de101d9ba1c8bfda",
+        "receipt.json": "a0ba8745c3effd418c103853642b39ea6f9e0271681e3ef7363921b78b20e3c9",
+        "audit.json": "62b2af968fa9fbe56354a9c95f799059fde4bbc7ca84aaa4776ab86fd1ac994c"
+      },
+      "dense_only_agromind_01": {
+        "setup.json": "44300d6612c53d1b7c8e3a3ef298bb0934de7216655fa30a1d4036ac72c36847",
+        "private_predictions.jsonl": "ad14faaa2017489b1bd05aeacfce1d634b583a50d79357348342a7dbd735afa9",
+        "runtime.json": "fc059a2bf1b103ed8b2031bd84850a82b45e9f1c2ad8f0bc77ead4d1bb0222e3",
+        "measurement_seal.json": "b828b842e32b04466d7fb4d6a3271367cb62608d26bde53b71dad3acfed9bff6",
+        "receipt.json": "05b8bdd3e4396873a58de0de52e2947215849bad0447c4107de2b5a985c4cc16",
+        "audit.json": "dba0f9f1f305e8c129b54a68a8cdff1b24a877c5e6f989a99c12ee0cedb7bddd"
+      },
+      "dense_only_agromind_00": {
+        "setup.json": "44300d6612c53d1b7c8e3a3ef298bb0934de7216655fa30a1d4036ac72c36847",
+        "private_predictions.jsonl": "8aa80ba7e7fc23345763ef127ade1870c0748ee2e59ed0d6abab36596933acc9",
+        "runtime.json": "2c2caad8d4e192b58426ad7b96ef05f12cdd5936fdecaabeffc9f7c3a8686e98",
+        "measurement_seal.json": "a868d26d494050b05801e5a956ba5ae24347b32ec90ad8f46808dbdf593710fa",
+        "receipt.json": "e4ed854a83356fecc78428fb2fbce7ca3d905968a4dd814389a7ae00eae24261",
+        "audit.json": "1637aae8cd3cc3b2f0136bd3f41abcbc0699e35dd57230c5fb75e9f39895e551"
+      },
+      "zero_visual_plantexpertvqa_00": {
+        "setup.json": "44300d6612c53d1b7c8e3a3ef298bb0934de7216655fa30a1d4036ac72c36847",
+        "private_predictions.jsonl": "b2677f077c93e27b6187512bd328dce97b00d6106c0fa483a5d9a9db6792aaff",
+        "runtime.json": "0f949966ccf291fda3b89e5f69aa71e3a1fb5d344375de07ab26e779d4f3f0ff",
+        "measurement_seal.json": "b1109b4c4fbfe35afbce217d446279f3ba9806b2839640aba0e14c2bae2424e8",
+        "receipt.json": "00dc6a758d86e2cf9951cdfc5d3ed393d195a4bfb1b153230709d14f5da064ad",
+        "audit.json": "657f510bc65294b7a90580305bd99c230f11fe9406729dd76d89979220e5d817"
+      }
+    }
+  },
+  "resource_wait_seconds": 3600,
+  "source_tree_sha256": "32d692610294fa6240306dfae3088ecb58ae9b9ffff805af620d5d71925051a5",
+  "controller_plan": "/home/remote/lichen/code/AgriMoE/autoresearch/plans/agrimoe_four_dataset_ablation_20261202_v3.json",
+  "execution_enabled": true,
+  "approved_by_user": true,
+  "authorization_reference": "2026-12-02 user directs continuation of the interrupted stratified fixed-v9 ablation; inherit eight audited jobs and preserve original receipts; allow requeue only on pre-model GPU admission conflict, with unchanged cumulative worker budget and no model retry.",
+  "cohort_sha256": "82de99abee02cdbf180af2017aa4fd6eae3049cce9cda364e674cad41d7e853b",
+  "prior_receipts": {
+    "/home/remote/lichen/code/AgriMoE/.worktrees/four-dataset-ablation-20261201/outputs/agrimoe_four_dataset_ablation_20261201_v2/dense_only_cddm_00/receipt.json": "fcebd23c052343d777219688330260bed82309e3eea457fd927fd6ba51efa7d1",
+    "/home/remote/lichen/code/AgriMoE/.worktrees/four-dataset-ablation-20261201/outputs/agrimoe_four_dataset_ablation_20261201_v2/dense_only_plantexpertvqa_01/receipt.json": "dd37b95c5c5faa256778b4ff149643fa27de8ac4169f2ea40fc14c2b89b0cdf1",
+    "/home/remote/lichen/code/AgriMoE/.worktrees/four-dataset-ablation-20261201/outputs/agrimoe_four_dataset_ablation_20261201_v2/dense_only_agmmu_00/receipt.json": "82ee092d97208afb1b19b9cbb762f612b9ce51788c8191996f2b1c070b892e5a",
+    "/home/remote/lichen/code/AgriMoE/.worktrees/four-dataset-ablation-20261201/outputs/agrimoe_four_dataset_ablation_20261201_v2/dense_only_plantexpertvqa_00/receipt.json": "8c467f5f6fb1ca0eff83d682534222f3ad9817277fdeaf16edc90e38fbdc69b2",
+    "/home/remote/lichen/code/AgriMoE/.worktrees/four-dataset-ablation-20261201/outputs/agrimoe_four_dataset_ablation_20261201_v2/zero_visual_agromind_00/interrupted_receipt.json": "a2660559936cc981acf7110257c87cd693d14a1983fb72ea1da6da06a4b193d0",
+    "/home/remote/lichen/code/AgriMoE/.worktrees/four-dataset-ablation-20261201/outputs/agrimoe_four_dataset_ablation_20261201_v2/zero_visual_plantexpertvqa_01/receipt.json": "3700f280a846478b3de2943dad0292a5beecb140715a81e315ee2699d3497ad9",
+    "/home/remote/lichen/code/AgriMoE/.worktrees/four-dataset-ablation-20261201/outputs/agrimoe_four_dataset_ablation_20261201_v2/zero_visual_cddm_00/receipt.json": "a0ba8745c3effd418c103853642b39ea6f9e0271681e3ef7363921b78b20e3c9",
+    "/home/remote/lichen/code/AgriMoE/.worktrees/four-dataset-ablation-20261201/outputs/agrimoe_four_dataset_ablation_20261201_v2/zero_visual_agmmu_00/interrupted_receipt.json": "1f17b1f8fea84177c00a066ed61d42f4f3d79515dc9ab9ddc3b24b737969da95",
+    "/home/remote/lichen/code/AgriMoE/.worktrees/four-dataset-ablation-20261201/outputs/agrimoe_four_dataset_ablation_20261201_v2/dense_only_agromind_01/receipt.json": "05b8bdd3e4396873a58de0de52e2947215849bad0447c4107de2b5a985c4cc16",
+    "/home/remote/lichen/code/AgriMoE/.worktrees/four-dataset-ablation-20261201/outputs/agrimoe_four_dataset_ablation_20261201_v2/dense_only_agromind_00/receipt.json": "e4ed854a83356fecc78428fb2fbce7ca3d905968a4dd814389a7ae00eae24261",
+    "/home/remote/lichen/code/AgriMoE/.worktrees/four-dataset-ablation-20261201/outputs/agrimoe_four_dataset_ablation_20261201_v2/zero_visual_plantexpertvqa_00/receipt.json": "00dc6a758d86e2cf9951cdfc5d3ed393d195a4bfb1b153230709d14f5da064ad",
+    "/home/remote/lichen/code/AgriMoE/.worktrees/four-dataset-ablation-20261201/outputs/agrimoe_four_dataset_ablation_20261201_v1/dense_only_test_00/interrupted_receipt.json": "29918d8addb544962648c1d9f22593262f5688fb23bd97b9a59c5f523624543d"
+  },
+  "prior_worker_seconds": 32388
+}
