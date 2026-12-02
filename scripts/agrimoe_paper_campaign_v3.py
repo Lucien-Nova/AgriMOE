@@ -30,7 +30,7 @@ def _source_job_ids(c):
 
 
 def validate(c, ready=False):
-    if c.get("experiment_id") in {"agrimoe_four_dataset_ablation_20261201_v1", "agrimoe_four_dataset_ablation_20261201_v2", "agrimoe_four_dataset_ablation_20261202_v3", "agrimoe_four_dataset_ablation_20261202_v4", "agrimoe_four_dataset_ablation_20261202_v5"}:
+    if c.get("experiment_id") in {"agrimoe_four_dataset_ablation_20261201_v1", "agrimoe_four_dataset_ablation_20261201_v2", "agrimoe_four_dataset_ablation_20261202_v3", "agrimoe_four_dataset_ablation_20261202_v4", "agrimoe_four_dataset_ablation_20261202_v5", "agrimoe_four_dataset_ablation_20261202_v6"}:
         from scripts import agrimoe_four_dataset_ablation_v1 as ablation
 
         return ablation.validate(c, ready)
@@ -175,7 +175,7 @@ def run(c, path):
     d = shared.d
     d.require(os.environ.get("CUDA_VISIBLE_DEVICES", "") == "", "CPU controller required")
     ablation_recovery = None
-    if c.get("experiment_id") in {"agrimoe_four_dataset_ablation_20261202_v3", "agrimoe_four_dataset_ablation_20261202_v4", "agrimoe_four_dataset_ablation_20261202_v5"}:
+    if c.get("experiment_id") in {"agrimoe_four_dataset_ablation_20261202_v3", "agrimoe_four_dataset_ablation_20261202_v4", "agrimoe_four_dataset_ablation_20261202_v5", "agrimoe_four_dataset_ablation_20261202_v6"}:
         from scripts import agrimoe_four_dataset_ablation_v1 as ablation_recovery
 
     deferrals = []
@@ -275,7 +275,7 @@ def run(c, path):
                     shared_gpu.publish_registry(c, path, root, active)
                 occupied = {x["gpu"] for x in active.values()}
                 pool = shared.GPU_UUIDS
-                if c.get("experiment_id") == "agrimoe_four_dataset_ablation_20261202_v5":
+                if c.get("experiment_id") in {"agrimoe_four_dataset_ablation_20261202_v5", "agrimoe_four_dataset_ablation_20261202_v6"}:
                     pool = [pool[i] for i in (3, 4, 0, 1, 2, 5, 6, 7)]
                 for gpu in pool:
                     if not pending or len(active) >= c["budget"]["max_concurrent_jobs"]:
@@ -290,7 +290,7 @@ def run(c, path):
                                 {
                                     "gpu_uuid": gpu,
                                     "min_free_bytes": shared.RESOURCE["minimum_free_bytes"],
-                                    "require_no_compute_apps": True,
+                                    "require_no_compute_apps": (ablation_recovery.requires_idle_gpu(c["experiment_id"], gpu) if ablation_recovery is not None else True),
                                 }
                             )
                     except (ValueError, RuntimeError, subprocess.SubprocessError):

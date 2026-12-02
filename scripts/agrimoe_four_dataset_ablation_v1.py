@@ -17,7 +17,11 @@ SUBSET_TRIAL = "agrimoe_four_dataset_ablation_20261201_v2"
 RECOVERY_TRIAL = "agrimoe_four_dataset_ablation_20261202_v3"
 IDLE_POOL_TRIAL = "agrimoe_four_dataset_ablation_20261202_v4"
 DONOR_FIX_TRIAL = "agrimoe_four_dataset_ablation_20261202_v5"
-RECOVERY_TRIALS = (RECOVERY_TRIAL, IDLE_POOL_TRIAL, DONOR_FIX_TRIAL)
+SHARED_TRIAL = "agrimoe_four_dataset_ablation_20261202_v6"
+DONOR_FIX_TRIALS = (DONOR_FIX_TRIAL, SHARED_TRIAL)
+RECOVERY_TRIALS = (RECOVERY_TRIAL, IDLE_POOL_TRIAL, *DONOR_FIX_TRIALS)
+SHARED_GPUS = tuple(shared.GPU_UUIDS[i] for i in (3, 4))
+SHARED_RESOURCE = {**shared.RESOURCE, "shared_gpu_uuids": list(SHARED_GPUS)}
 SUBSET_TRIALS = (SUBSET_TRIAL, *RECOVERY_TRIALS)
 TRIALS = (TRIAL, *SUBSET_TRIALS)
 DEFER_EXIT = 75
@@ -62,7 +66,14 @@ def validate(c, ready=False):
     d = shared.d
     scope, budget = settings(c["experiment_id"])
     root = shared.validate(
-        c, ready, protocol=SimpleNamespace(TRIAL=c["experiment_id"], BUDGET=budget, SCOPE=scope)
+        c,
+        ready,
+        protocol=SimpleNamespace(
+            TRIAL=c["experiment_id"],
+            BUDGET=budget,
+            SCOPE=scope,
+            RESOURCE=SHARED_RESOURCE if c["experiment_id"] == SHARED_TRIAL else shared.RESOURCE,
+        ),
     )
     if c["experiment_id"] in SUBSET_TRIALS:
         shared.d.require(d.sha(c["cohort_sha256"]), "Fixed subset selection digest")
@@ -102,7 +113,7 @@ def validate_recovery(c):
     source = (
         shared.ROOT
         / "outputs"
-        / (IDLE_POOL_TRIAL if c["experiment_id"] == DONOR_FIX_TRIAL else SUBSET_TRIAL)
+        / (IDLE_POOL_TRIAL if c["experiment_id"] in DONOR_FIX_TRIALS else SUBSET_TRIAL)
     )
     d.require(str(source) == spec["source_run"], "Pinned stopped source run")
     d.require(
@@ -136,7 +147,7 @@ def validate_recovery(c):
     audits = {f.parent.name for f in source.glob("*/audit.json")}
     d.require(
         set(spec["jobs"]) == audits
-        and len(audits) == (9 if c["experiment_id"] == DONOR_FIX_TRIAL else 8),
+        and len(audits) == (9 if c["experiment_id"] in DONOR_FIX_TRIALS else 8),
         "Exact set of previously audited jobs",
     )
     for job, files in spec["jobs"].items():
@@ -174,8 +185,12 @@ def prior_receipts(trial):
         for t in (TRIAL, SUBSET_TRIAL)
         for f in (outputs / t).glob("*/*receipt.json")
     }
-    if trial == DONOR_FIX_TRIAL:
-        for t in (RECOVERY_TRIAL, IDLE_POOL_TRIAL):
+    if trial in DONOR_FIX_TRIALS:
+        for t in (
+            RECOVERY_TRIAL,
+            IDLE_POOL_TRIAL,
+            *((DONOR_FIX_TRIAL,) if trial == SHARED_TRIAL else ()),
+        ):
             root = outputs / t
             prior.update(
                 {
@@ -192,7 +207,7 @@ def prior_receipts(trial):
 
 def inherited_registration(c, job):
     spec = c["resume_inheritance"]
-    if c["experiment_id"] == DONOR_FIX_TRIAL:
+    if c["experiment_id"] in DONOR_FIX_TRIALS:
         old = shared.d.read(shared.ROOT / "outputs" / IDLE_POOL_TRIAL / "registration.json")
         previous = old["resume_inheritance"]
         if job in previous["jobs"]:
@@ -200,7 +215,11 @@ def inherited_registration(c, job):
     return spec["source_registration_sha256"]
 
 
-def admit_or_defer(uuid, out, *, query=None):
+def requires_idle_gpu(trial, uuid):
+    return not (trial == SHARED_TRIAL and uuid in SHARED_GPUS)
+
+
+def admit_or_defer(uuid, out, *, trial=None, query=None):
     from scripts.tune_agrimoe_regularizer_lifecycle_v1 import _nvidia_info, check_gpu_resource
 
     info = dict((query or (lambda: _nvidia_info(uuid)))())
@@ -210,7 +229,7 @@ def admit_or_defer(uuid, out, *, query=None):
             {
                 "gpu_uuid": uuid,
                 "min_free_bytes": shared.RESOURCE["minimum_free_bytes"],
-                "require_no_compute_apps": True,
+                "require_no_compute_apps": requires_idle_gpu(trial, uuid),
             },
             query=lambda: info,
         )

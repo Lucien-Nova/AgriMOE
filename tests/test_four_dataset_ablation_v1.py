@@ -135,3 +135,18 @@ def test_wrong_visual_worker_and_auditor_accept_integer_and_json_keys():
         assert a.shared.donor_index(mapping, 12) == 34
     with pytest.raises(KeyError):
         a.shared.donor_index({13: 34}, 12)
+
+
+def test_shared_registration_allows_only_gpu3_and_gpu4_and_keeps_floor(tmp_path):
+    for i, uuid in enumerate(a.shared.GPU_UUIDS):
+        assert a.requires_idle_gpu(a.SHARED_TRIAL, uuid) == (i not in (3, 4))
+        assert a.requires_idle_gpu(a.DONOR_FIX_TRIAL, uuid)
+    uuid = a.SHARED_GPUS[0]
+    info = {"uuid": uuid, "free_bytes": 40 * 1024**3, "compute_apps": ["other"]}
+    a.admit_or_defer(uuid, tmp_path, trial=a.SHARED_TRIAL, query=lambda: info)
+    assert not (tmp_path / a.DEFER_MARKER).exists()
+    with pytest.raises(SystemExit) as stop:
+        a.admit_or_defer(
+            uuid, tmp_path, trial=a.SHARED_TRIAL, query=lambda: {**info, "free_bytes": 1024**3}
+        )
+    assert stop.value.code == a.DEFER_EXIT
