@@ -1,0 +1,17 @@
+{
+  "experiment_id": "agrimoe_plant_prefill_routes_20261203_v1",
+  "output_dir": "outputs/agrimoe_plant_prefill_routes_20261203_v1",
+  "prefills": 576,
+  "maximum_seconds": 3600,
+  "gpu_uuid": "GPU-dbb4587e-0877-e8d9-dd1c-a1745db5d1f0",
+  "source_tree_sha256": "db6b4721058068e3b75c3f550a7eca26abc9d1fcb3a7455f6850f9678d4aa0cf",
+  "ablation_registration": {
+    "path": "/home/remote/lichen/code/AgriMoE/.worktrees/four-dataset-ablation-20261201/configs/development/agrimoe_four_dataset_ablation_20261202_v6.json",
+    "sha256": "156ba53ddf16fa659f6003282a8014573e618593e6046ad4c813a52dc3f18b74"
+  },
+  "ablation_audit": {
+    "path": "/home/remote/lichen/code/AgriMoE/.worktrees/four-dataset-ablation-20261201/outputs/agrimoe_four_dataset_ablation_20261202_v6/audit_summary.json",
+    "sha256": "717186d3e7a700bb87e4296e16a732c3f976e921dea7d6ca69e49b9e49fb2fd6"
+  },
+  "authorization": "User requested supplementing the PlantExpertVQA route heatmap on the same 576 records, zero training and no scoring."
+}
