@@ -1,0 +1,28 @@
+{
+  "experiment_id": "sickle_paired_spectral_internal_pilot_20261203_v1",
+  "output_dir": "outputs/sickle_paired_spectral_internal_pilot_20261203_v1",
+  "steps": 128,
+  "batch": 8,
+  "source_tree_sha256": "df721b4f11dc8f46ebc6e1355e04099e14dd0c2caf2a1efba9e2c466243b3630",
+  "paired_cache_audit": {
+    "path": "/home/remote/lichen/code/AgriMoE/AgriMoE/outputs/stage3_sickle_temporal_expanded_v1/sickle_temporal_vlm_cache_audit.json",
+    "sha256": "04b3739528e1d6df625dd6af6b63b54ccfa1f2e1086c6d95714c469e93f2d566"
+  },
+  "model_freeze": {
+    "path": "/home/remote/lichen/code/AgriMoE/.worktrees/paper-final-20261117/experiment_results/agrimoe_paper_final_20261117_model_freeze.json",
+    "sha256": "beb285de59df51151ea97411dc136519585ae1cf1138dd1255d1b05eb00a3264"
+  },
+  "encoder_audit": {
+    "path": "/home/remote/lichen/code/AgriMoE/AgriMoE/outputs/agrimoe_track_b_formal_test_v1/cache_audit.json",
+    "sha256": "2df8e038aa3db07fdc2d03f03467e5221d44a402f555cdf44aa6c579c8023adb"
+  },
+  "sickle_root": "/home/remote/lichen/code/AgriMoE/datasets/SICKLE/selected",
+  "dofa_source_root": "/home/remote/lichen/code/AgriMoE/DOFA",
+  "gpu": {
+    "prepare": "GPU-7908f748-7881-e0b3-8f8a-2072cefa1d75",
+    "rgb": "GPU-dbb4587e-0877-e8d9-dd1c-a1745db5d1f0",
+    "msi": "GPU-7908f748-7881-e0b3-8f8a-2072cefa1d75"
+  },
+  "independent_confirmation": false,
+  "authorization": "User approved two matched arms on historical plot-separated SICKLE Train/Val and same-checkpoint mismatch diagnostics."
+}

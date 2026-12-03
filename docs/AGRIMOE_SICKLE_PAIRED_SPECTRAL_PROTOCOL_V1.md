@@ -48,3 +48,11 @@ CUDA_VISIBLE_DEVICES='' OMP_NUM_THREADS=2 /home/remote/anaconda3/envs/GFM/bin/py
   --smoke-cache-audit ../../AgriMoE/outputs/stage3_sickle_temporal_expanded_v1/sickle_temporal_vlm_cache_audit.json \
   --output outputs/sickle_paired_spectral_20261203_v1/holdout_audit_final.json
 ```
+
+## 内部验证先导
+
+另行批准的 `sickle_paired_spectral_internal_pilot_20261203_v1` 复用已审计的 240 条历史 Train 和 24 条历史 Val，均按 `PLOT_ID` 隔离。两臂从同一个冻结 v9 恢复，只更新同一组 3,686,400 个 LoRA 参数，各训练 128 步，单步累积 8 条（4 个作物题、4 个移栽日题）。冻结 Stage 1 以同一 optical 路径对可见波段和全 12 波段分别编码，两臂均保留同样数量的 DOFA 空间 token 和时序位置，Stage 2 使用相同的 token 类型和任务 ID。显式分波段 token 在本先导中均不输入 Stage 2。作物三分类使用同样的 A/B/C 选项和评分器，移栽日要求单个整数。
+
+错配施加在额外光谱通道，且只修改目标和供体的共同地块支持范围。候选需覆盖至少一半的目标归一化地块足迹。每题记录实际替换的日期槽数，错配对比分母限于有实质替换的题目；不同匹配覆盖分别列报。固定末步评估，内部结果不参与独立确认。
+
+逐样本重新核对历史探针实际监督范围后，作物三分类探针的 Train 拟合覆盖 1,452 条、280 个地块，Val 的逐样本正确率覆盖 225 条、全部 36 个地块。四项数值任务的有效标签地块没有超出这一并集。Train 的其余 35 个地块未参与这组探针拟合，现有记录也没有本实验两任务的有效标签，且历史 UFT 训练配额覆盖了官方 Train。Val 的 36 个地块均有标签驱动的历史结果参与任务筛选；完成本先导仍需另找独立确认集。
