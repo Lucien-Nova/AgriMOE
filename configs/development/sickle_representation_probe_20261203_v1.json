@@ -1,0 +1,28 @@
+{
+  "experiment_id": "sickle_representation_probe_20261203_v1",
+  "output_dir": "outputs/sickle_representation_probe_20261203_v1",
+  "source_tree_sha256": "2e4ed491f072a4297ce5c7c70b549fd88a4a969f10d1640eb4c78536dd3c8525",
+  "pilot_dir": "/home/remote/lichen/code/AgriMoE/.worktrees/four-dataset-ablation-20261201/outputs/sickle_paired_spectral_internal_pilot_20261203_v2",
+  "prepared_sha256": "b3e030cdb1c9ddb9d1c00e51f6306055e82a4f21df4518706e3eb83f440917fb",
+  "gpu_uuid": "GPU-abd59f3c-32e3-aeca-8b87-94720edc5d25",
+  "paired_audit": {
+    "path": "/home/remote/lichen/code/AgriMoE/AgriMoE/outputs/stage3_sickle_temporal_expanded_v1/sickle_temporal_vlm_cache_audit.json",
+    "sha256": "04b3739528e1d6df625dd6af6b63b54ccfa1f2e1086c6d95714c469e93f2d566"
+  },
+  "table": {
+    "path": "/home/remote/lichen/code/AgriMoE/datasets/SICKLE/selected/sickle_dataset_tabular.csv",
+    "sha256": "6f414d88aa53b13845ef4b44a9da651a13705b2335435275ad41b659a524913c"
+  },
+  "features": {
+    "path": "/home/remote/lichen/code/AgriMoE/AgriMoE/outputs/sickle_spectral_dependency_v1/sickle_s2_plot_features.npz",
+    "sha256": "81ced00acc51e6a7892d7bf57b0bc4579cc335d2b0c615bbbc715603206044d4"
+  },
+  "forwards": 528,
+  "optimizer_updates": 0,
+  "pca_components": 8,
+  "outer_folds": 5,
+  "inner_folds": 4,
+  "independent_confirmation": false,
+  "maximum_seconds": 5400,
+  "authorization": "User requested the controlled layer-wise diagnostic before additional language-model training."
+}
