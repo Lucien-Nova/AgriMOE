@@ -156,3 +156,28 @@ def test_frozen_dofa_stage1_tokenizer_stays_in_evaluation_mode() -> None:
     assert all(not module.training for module in tokenizer.modules())
     tokenizer.eval()
     assert not tokenizer.training
+
+
+def test_dofa_rgb_metadata_fills_multiple_missing_rows() -> None:
+    rgb = torch.zeros(3, 8, 8)
+    explicit = torch.tensor([0.70, 0.60, 0.50])
+    batch = MultimodalCollator(variable_bands="pad")(
+        [
+            UnifiedAgriSample(sample_id="missing_a", rgb=rgb),
+            UnifiedAgriSample(sample_id="explicit", rgb=rgb, wavelengths={"rgb": explicit}),
+            UnifiedAgriSample(sample_id="missing_b", rgb=rgb),
+        ]
+    )
+    tokenizer = DOFAStage1VisualTokenizer(
+        DummyDOFA(),
+        WavelengthAwareBandTokenizer(output_dim=6, wavelength_frequencies=4),
+        nn.Linear(8, 6),
+        feature_dim=6,
+        freeze=False,
+    )
+    wavelengths, padding = tokenizer._metadata(
+        batch, "rgb", torch.ones(3, dtype=torch.bool), 3, rgb.device
+    )
+    defaults = torch.tensor(tokenizer.RGB_WAVELENGTHS_UM)
+    torch.testing.assert_close(wavelengths, torch.stack([defaults, explicit, defaults]))
+    assert not padding.any()

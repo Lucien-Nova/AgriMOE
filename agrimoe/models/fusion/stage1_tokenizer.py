@@ -252,8 +252,9 @@ class DOFAStage1VisualTokenizer(nn.Module):
             padding_mask = padding_mask | selected_wavelength_padding
             missing_rows = padding_mask.all(dim=1)
             if modality == "rgb" and channels == 3 and missing_rows.any():
-                wavelengths[missing_rows] = wavelengths.new_tensor(self.RGB_WAVELENGTHS_UM)
-                padding_mask[missing_rows] = False
+                default_rgb = wavelengths.new_tensor(self.RGB_WAVELENGTHS_UM)
+                wavelengths = torch.where(missing_rows[:, None], default_rgb, wavelengths)
+                padding_mask = padding_mask & ~missing_rows[:, None]
             elif missing_rows.any():
                 raise ValueError(f"{modality} samples require explicit wavelengths")
         elif modality == "rgb" and channels == 3:
