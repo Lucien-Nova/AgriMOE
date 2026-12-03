@@ -1,0 +1,96 @@
+{
+  "status": "NO_AUDITED_INDEPENDENT_HOLDOUT",
+  "historical_probe_sha256": "81ced00acc51e6a7892d7bf57b0bc4579cc335d2b0c615bbbc715603206044d4",
+  "tabular_metadata_sha256": "6f414d88aa53b13845ef4b44a9da651a13705b2335435275ad41b659a524913c",
+  "smoke_cache_audit_sha256": "04b3739528e1d6df625dd6af6b63b54ccfa1f2e1086c6d95714c469e93f2d566",
+  "by_split": {
+    "train": {
+      "records": 1937,
+      "valid_plot_ids": 315,
+      "historical_records": 1937,
+      "historical_plots": 315,
+      "records_with_10m_masks": 1937,
+      "records_with_major_crop_label": 1452,
+      "records_with_positive_transplant_day": 282,
+      "eligible_unseen_records": {
+        "crop": 0,
+        "transplant": 0
+      },
+      "eligible_unseen_plots": {
+        "crop": 0,
+        "transplant": 0
+      }
+    },
+    "val": {
+      "records": 227,
+      "valid_plot_ids": 36,
+      "historical_records": 227,
+      "historical_plots": 36,
+      "records_with_10m_masks": 227,
+      "records_with_major_crop_label": 225,
+      "records_with_positive_transplant_day": 37,
+      "eligible_unseen_records": {
+        "crop": 0,
+        "transplant": 0
+      },
+      "eligible_unseen_plots": {
+        "crop": 0,
+        "transplant": 0
+      }
+    },
+    "test": {
+      "records": 206,
+      "valid_plot_ids": 0,
+      "historical_records": 0,
+      "historical_plots": 0,
+      "records_with_10m_masks": 0,
+      "records_with_major_crop_label": 0,
+      "records_with_positive_transplant_day": 0,
+      "eligible_unseen_records": {
+        "crop": 0,
+        "transplant": 0
+      },
+      "eligible_unseen_plots": {
+        "crop": 0,
+        "transplant": 0
+      }
+    }
+  },
+  "historical_development_donor_smoke": {
+    "different_plot_same_date": {
+      "crop": {
+        "samples": 12,
+        "acquisition_slots": 95,
+        "matched_slots": 20,
+        "samples_with_any_match": 7,
+        "samples_with_full_match": 0
+      },
+      "transplant": {
+        "samples": 12,
+        "acquisition_slots": 96,
+        "matched_slots": 60,
+        "samples_with_any_match": 11,
+        "samples_with_full_match": 1
+      }
+    },
+    "same_plot_different_date": {
+      "crop": {
+        "samples": 12,
+        "acquisition_slots": 95,
+        "matched_slots": 86,
+        "samples_with_any_match": 12,
+        "samples_with_full_match": 5
+      },
+      "transplant": {
+        "samples": 12,
+        "acquisition_slots": 96,
+        "matched_slots": 88,
+        "samples_with_any_match": 12,
+        "samples_with_full_match": 7
+      }
+    },
+    "raw_band_swap_preserved_rgb": true
+  },
+  "formal_training_launched": false,
+  "formal_scoring_performed": false
+}
