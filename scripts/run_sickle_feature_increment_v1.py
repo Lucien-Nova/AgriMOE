@@ -141,7 +141,7 @@ def fit_views(data, task):
             estimator = LogisticRegression(max_iter=3000, random_state=SEED)
             parameter, objective = "model__C", "accuracy"
         else:
-            estimator = Ridge()
+            estimator = Ridge(solver="svd")
             parameter, objective = "model__alpha", "neg_mean_absolute_error"
         search = GridSearchCV(
             Pipeline([("preprocess", preprocessor), ("model", estimator)]),
