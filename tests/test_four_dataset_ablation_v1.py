@@ -150,3 +150,17 @@ def test_shared_registration_allows_only_gpu3_and_gpu4_and_keeps_floor(tmp_path)
             uuid, tmp_path, trial=a.SHARED_TRIAL, query=lambda: {**info, "free_bytes": 1024**3}
         )
     assert stop.value.code == a.DEFER_EXIT
+
+
+def test_agromind_recheck_excludes_v6_visuals_and_samples_unique_images():
+    meta = [
+        {"dataset": "AgroMind", "sample_id": f"AgroMind::test::{i}", "visual_sha256": image}
+        for i, image in enumerate(("old", "old", "a", "a", "b"))
+    ]
+    rows = [{"question_id": i, "task_category": "CO"} for i in range(len(meta))]
+    previous = [(0, "AgroMind", "CO", meta[0]["sample_id"])]
+    result = a.recheck_cohort(meta, [("AgroMind", "test", rows)], previous, quota=2)
+    assert {meta[i]["visual_sha256"] for i, _, _, _ in result} == {"a", "b"}
+    assert result == a.recheck_cohort(meta, [("AgroMind", "test", rows[::-1])], previous, quota=2)
+    with pytest.raises(ValueError, match="Sufficient disjoint cached images"):
+        a.recheck_cohort(meta, [("AgroMind", "test", rows)], previous, quota=3)

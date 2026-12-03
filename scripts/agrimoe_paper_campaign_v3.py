@@ -30,7 +30,7 @@ def _source_job_ids(c):
 
 
 def validate(c, ready=False):
-    if c.get("experiment_id") in {"agrimoe_four_dataset_ablation_20261201_v1", "agrimoe_four_dataset_ablation_20261201_v2", "agrimoe_four_dataset_ablation_20261202_v3", "agrimoe_four_dataset_ablation_20261202_v4", "agrimoe_four_dataset_ablation_20261202_v5", "agrimoe_four_dataset_ablation_20261202_v6"}:
+    if c.get("experiment_id") in {"agrimoe_four_dataset_ablation_20261201_v1", "agrimoe_four_dataset_ablation_20261201_v2", "agrimoe_four_dataset_ablation_20261202_v3", "agrimoe_four_dataset_ablation_20261202_v4", "agrimoe_four_dataset_ablation_20261202_v5", "agrimoe_four_dataset_ablation_20261202_v6", "agrimoe_agromind_prefix_recheck_20261203_v1"}:
         from scripts import agrimoe_four_dataset_ablation_v1 as ablation
 
         return ablation.validate(c, ready)
@@ -275,6 +275,8 @@ def run(c, path):
                     shared_gpu.publish_registry(c, path, root, active)
                 occupied = {x["gpu"] for x in active.values()}
                 pool = shared.GPU_UUIDS
+                if c["experiment_id"] == "agrimoe_agromind_prefix_recheck_20261203_v1":
+                    pool = c["resource"]["gpu_pool"]
                 if c.get("experiment_id") in {"agrimoe_four_dataset_ablation_20261202_v5", "agrimoe_four_dataset_ablation_20261202_v6"}:
                     pool = [pool[i] for i in (3, 4, 0, 1, 2, 5, 6, 7)]
                 for gpu in pool:

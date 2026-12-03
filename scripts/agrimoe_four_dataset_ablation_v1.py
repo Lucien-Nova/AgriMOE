@@ -23,7 +23,8 @@ RECOVERY_TRIALS = (RECOVERY_TRIAL, IDLE_POOL_TRIAL, *DONOR_FIX_TRIALS)
 SHARED_GPUS = tuple(shared.GPU_UUIDS[i] for i in (3, 4))
 SHARED_RESOURCE = {**shared.RESOURCE, "shared_gpu_uuids": list(SHARED_GPUS)}
 SUBSET_TRIALS = (SUBSET_TRIAL, *RECOVERY_TRIALS)
-TRIALS = (TRIAL, *SUBSET_TRIALS)
+RECHECK = "agrimoe_agromind_prefix_recheck_20261203_v1"
+TRIALS = (TRIAL, *SUBSET_TRIALS, RECHECK)
 DEFER_EXIT = 75
 DEFER_MARKER = "gpu_admission_deferred.json"
 SOURCE = shared.ROOT.parent / "paper-dual-worker-20261127/outputs/agrimoe_paper_final_20261127_v9"
@@ -53,9 +54,25 @@ SUBSET_BUDGET = {
     "total_gpu_seconds": 100 * 3600,
 }
 SUBSET_SCOPE = {**SCOPE, "retained_test": SUBSET_COUNTS}
+RECHECK_CONDITIONS = ("no_prefix", "zero_visual")
+RECHECK_SCOPE = {**SCOPE, "retained_test": {"AgroMind": 13 * 32}}
+RECHECK_TOTAL = 13 * 32 * len(RECHECK_CONDITIONS)
+RECHECK_BUDGET = {
+    **BUDGET,
+    "generation_requests": RECHECK_TOTAL,
+    "generation_lm_forwards_max": RECHECK_TOTAL * 96,
+    "max_concurrent_jobs": 1,
+    "seconds_per_job": 7200,
+    "campaign_seconds": 18000,
+    "total_gpu_seconds": 14400,
+}
+RECHECK_RESOURCE = {**shared.RESOURCE, "gpu_pool": [shared.GPU_UUIDS[4]]}
+
 
 
 def settings(trial):
+    if trial == RECHECK:
+        return RECHECK_SCOPE, RECHECK_BUDGET
     if trial in SUBSET_TRIALS:
         return SUBSET_SCOPE, SUBSET_BUDGET
     shared.d.require(trial == TRIAL, "Registered four-dataset ablation version")
@@ -72,7 +89,9 @@ def validate(c, ready=False):
             TRIAL=c["experiment_id"],
             BUDGET=budget,
             SCOPE=scope,
-            RESOURCE=SHARED_RESOURCE if c["experiment_id"] == SHARED_TRIAL else shared.RESOURCE,
+            RESOURCE={SHARED_TRIAL: SHARED_RESOURCE, RECHECK: RECHECK_RESOURCE}.get(
+                c["experiment_id"], shared.RESOURCE
+            ),
         ),
     )
     if c["experiment_id"] in SUBSET_TRIALS:
@@ -348,6 +367,34 @@ def cohort_digest(cohort):
     ).hexdigest()
 
 
+def recheck_cohort(meta, manifests, previous, quota=32):
+    """Choose one row per cached image within each task and exclude v6 images."""
+    excluded = {meta[i]["visual_sha256"] for i, ds, _, _ in previous if ds == "AgroMind"}
+    indices = {m["sample_id"]: i for i, m in enumerate(meta) if m["dataset"] == "AgroMind"}
+    groups = defaultdict(list)
+    for dataset, split, rows in manifests:
+        if dataset == "AgroMind":
+            for row in rows:
+                sample_id = f"{dataset}::{split}::{row['question_id']}"
+                groups[row["task_category"]].append((indices[sample_id], sample_id))
+    result = []
+    for task, rows in sorted(groups.items()):
+        seen = set(excluded)
+        chosen = []
+        for index, sample_id in sorted(
+            rows, key=lambda row: hashlib.sha256(f"{RECHECK}/{row[1]}".encode()).digest()
+        ):
+            visual = meta[index]["visual_sha256"]
+            if visual not in seen:
+                chosen.append((index, "AgroMind", task, sample_id))
+                seen.add(visual)
+                if len(chosen) == quota:
+                    break
+        shared.d.require(len(chosen) == quota, f"Sufficient disjoint cached images for {task}")
+        result.extend(chosen)
+    return sorted(result)
+
+
 def subset_jobs(cohort):
     # One job per condition/dataset; split the 832-record AgroMind group in two.
     groups = defaultdict(list)
@@ -375,7 +422,7 @@ def _inputs(path, digest, trial, audit_path=None, audit_digest=None):
         d.require(d.digest(ready.parent / n) == r["evidence"][n], "Frozen v9 manifest")
     meta = d.read(ready.parent / "metadata.json")["test"]
     cohort = None
-    if trial in SUBSET_TRIALS:
+    if trial in (*SUBSET_TRIALS, RECHECK):
         audit = d.checked(shared.ROOT, {"path": audit_path, "sha256": audit_digest})
         sources = []
         for m in d.read(audit)["provenance"]["manifests"]:
@@ -388,6 +435,15 @@ def _inputs(path, digest, trial, audit_path=None, audit_digest=None):
             Counter(dataset for _, dataset, _, _ in cohort) == SUBSET_COUNTS,
             "Frozen 28 task strata",
         )
+        if trial == RECHECK:
+            cohort = recheck_cohort(meta, sources, cohort)
+            jobs = [
+                dict(id=condition, partition="test", condition=condition,
+                     indices=[i for i, _, _, _ in cohort])
+                for condition in RECHECK_CONDITIONS
+            ]
+            d.require(len(cohort) == RECHECK_SCOPE["retained_test"]["AgroMind"], "Fixed recheck count")
+            return ready.parent, jobs, {}, meta, cohort
         jobs = subset_jobs(cohort)
     else:
         jobs = jobs_for(meta, d.read(ready.parent / "jobs.json"))
@@ -448,7 +504,8 @@ def aggregate(c, path):
     _, jobs, _, meta = inputs(c)
     scope, budget = settings(c["experiment_id"])
     counts = scope["retained_test"]
-    chosen = {i for j in jobs if j["condition"] == CONDITIONS[0] for i in j["indices"]}
+    conditions = RECHECK_CONDITIONS if c["experiment_id"] == RECHECK else CONDITIONS
+    chosen = {i for j in jobs if j["condition"] == conditions[0] for i in j["indices"]}
     cache = load_private_mmap_cache(d.checked(shared.ROOT, c["test_cache"]))
 
     def collect_predictions(out, names, outer_seal, expected):
@@ -510,9 +567,9 @@ def aggregate(c, path):
         SOURCE, [f"test_{i:02d}" for i in range(48)], baseline_seal, None
     )
     metrics, comparisons, baseline_rows = {}, {}, {}
-    ids = {ds: sorted(i for i in chosen if meta[i]["dataset"] == ds) for ds in COUNTS}
+    ids = {ds: sorted(i for i in chosen if meta[i]["dataset"] == ds) for ds in counts}
     history = d.read(SOURCE / "audit_summary.json")["metrics"]
-    for condition in ("correct", *CONDITIONS):
+    for condition in ("correct", *conditions):
         schedule = {j["id"]: j["indices"] for j in jobs if j["condition"] == condition}
         pred = (
             reference
@@ -535,7 +592,7 @@ def aggregate(c, path):
             values = [native_value(ds, r) for r in scored["per_sample"]]
             if condition == "correct":
                 d.require(
-                    c["experiment_id"] in SUBSET_TRIALS
+                    c["experiment_id"] in (*SUBSET_TRIALS, RECHECK)
                     or all(
                         metrics[condition][ds][k] == history[ds][k]
                         for k in ("micro", "macro_task", "bbox")
@@ -595,10 +652,12 @@ def aggregate(c, path):
         },
     )
     lines = [
-        "# 四数据集固定 v9 权重推理消融",
+        "# AgroMind 固定 v9 权重视觉前缀复查" if c["experiment_id"] == RECHECK
+        else "# 四数据集固定 v9 权重推理消融",
         "",
         "差值为干预减正确图像基线；不是重训消融。",
-        "每任务 64 条分层子集，分数不替换全量主表。"
+        "每任务 32 条保留集样本，排除 v6 的缓存图像，仅用于复查。"
+        if c["experiment_id"] == RECHECK else "每任务 64 条分层子集，分数不替换全量主表。"
         if c["experiment_id"] in SUBSET_TRIALS
         else "完整四数据集。",
         "",
@@ -622,6 +681,18 @@ def aggregate(c, path):
             lines.append(
                 f"| {cond} | {ds} | {m['sample_count']:,} | {100 * score:.2f} | {contrast} |"
             )
+    if c["experiment_id"] == RECHECK:
+        lines.extend([
+            "", "| 任务 | N | 完整前缀 (%) | 视觉置零 (%) | 移除前缀 (%) |",
+            "|---|---:|---:|---:|---:|",
+        ])
+        task_metrics = {k: m["AgroMind"]["per_task"] for k, m in metrics.items()}
+        for task, row in sorted(task_metrics["correct"].items()):
+            scores = [
+                f"{100 * task_metrics[k][task]['task_correct']:.2f}"
+                for k in ("correct", "zero_visual", "no_prefix")
+            ]
+            lines.append(f"| {task} | {row['sample_count']} | " + " | ".join(scores) + " |")
     with (root / "paper_tables.md").open("x") as f:
         f.write("\n".join(lines) + "\n")
 

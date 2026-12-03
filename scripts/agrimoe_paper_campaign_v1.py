@@ -91,7 +91,7 @@ def identity(record):
 
 
 def validate(c, ready=False, *, protocol=None):
-    if protocol is None and c.get("experiment_id") in {"agrimoe_four_dataset_ablation_20261201_v1", "agrimoe_four_dataset_ablation_20261201_v2", "agrimoe_four_dataset_ablation_20261202_v3", "agrimoe_four_dataset_ablation_20261202_v4", "agrimoe_four_dataset_ablation_20261202_v5", "agrimoe_four_dataset_ablation_20261202_v6"}:
+    if protocol is None and c.get("experiment_id") in {"agrimoe_four_dataset_ablation_20261201_v1", "agrimoe_four_dataset_ablation_20261201_v2", "agrimoe_four_dataset_ablation_20261202_v3", "agrimoe_four_dataset_ablation_20261202_v4", "agrimoe_four_dataset_ablation_20261202_v5", "agrimoe_four_dataset_ablation_20261202_v6", "agrimoe_agromind_prefix_recheck_20261203_v1"}:
         from scripts import agrimoe_four_dataset_ablation_v1 as ablation
 
         return ablation.validate(c, ready)
@@ -350,7 +350,7 @@ def prepare(c, directory):
 
 
 def prepared(c):
-    if c.get("experiment_id") in {"agrimoe_four_dataset_ablation_20261201_v1", "agrimoe_four_dataset_ablation_20261201_v2", "agrimoe_four_dataset_ablation_20261202_v3", "agrimoe_four_dataset_ablation_20261202_v4", "agrimoe_four_dataset_ablation_20261202_v5", "agrimoe_four_dataset_ablation_20261202_v6"}:
+    if c.get("experiment_id") in {"agrimoe_four_dataset_ablation_20261201_v1", "agrimoe_four_dataset_ablation_20261201_v2", "agrimoe_four_dataset_ablation_20261202_v3", "agrimoe_four_dataset_ablation_20261202_v4", "agrimoe_four_dataset_ablation_20261202_v5", "agrimoe_four_dataset_ablation_20261202_v6", "agrimoe_agromind_prefix_recheck_20261203_v1"}:
         from scripts import agrimoe_four_dataset_ablation_v1 as ablation
 
         directory, jobs, _, _ = ablation.inputs(c)
@@ -597,7 +597,7 @@ def worker(c, path, job_id, uuid):
             else torch.load(directory / "private_dev.pt", map_location="cpu", weights_only=False)
         )
         samples = packed["samples"]
-        if c.get("experiment_id") in {"agrimoe_four_dataset_ablation_20261201_v1", "agrimoe_four_dataset_ablation_20261201_v2", "agrimoe_four_dataset_ablation_20261202_v3", "agrimoe_four_dataset_ablation_20261202_v4", "agrimoe_four_dataset_ablation_20261202_v5", "agrimoe_four_dataset_ablation_20261202_v6"}:
+        if c.get("experiment_id") in {"agrimoe_four_dataset_ablation_20261201_v1", "agrimoe_four_dataset_ablation_20261201_v2", "agrimoe_four_dataset_ablation_20261202_v3", "agrimoe_four_dataset_ablation_20261202_v4", "agrimoe_four_dataset_ablation_20261202_v5", "agrimoe_four_dataset_ablation_20261202_v6", "agrimoe_agromind_prefix_recheck_20261203_v1"}:
             from scripts import agrimoe_four_dataset_ablation_v1 as ablation
 
             _, _, donors, metadata = ablation.inputs(c)
@@ -806,7 +806,7 @@ def audit_job(c, root, job, receipt):
     strict.require_strict_snapshot(runtime["execution"])
     rows = read_rows(out / "private_predictions.jsonl")
     d.require(len(rows) == len(job["indices"]), "Complete job prediction count")
-    full_ablation = c.get("experiment_id") in {"agrimoe_four_dataset_ablation_20261201_v1", "agrimoe_four_dataset_ablation_20261201_v2", "agrimoe_four_dataset_ablation_20261202_v3", "agrimoe_four_dataset_ablation_20261202_v4", "agrimoe_four_dataset_ablation_20261202_v5", "agrimoe_four_dataset_ablation_20261202_v6"}
+    full_ablation = c.get("experiment_id") in {"agrimoe_four_dataset_ablation_20261201_v1", "agrimoe_four_dataset_ablation_20261201_v2", "agrimoe_four_dataset_ablation_20261202_v3", "agrimoe_four_dataset_ablation_20261202_v4", "agrimoe_four_dataset_ablation_20261202_v5", "agrimoe_four_dataset_ablation_20261202_v6", "agrimoe_agromind_prefix_recheck_20261203_v1"}
     if full_ablation:
         from scripts import agrimoe_four_dataset_ablation_v1 as ablation
 
