@@ -1,0 +1,184 @@
+{
+  "status": "COMPLETE_INTERNAL_FEATURE_PROBE",
+  "independent_confirmation": false,
+  "plots": {
+    "train": 150,
+    "val": 18
+  },
+  "features": {
+    "metadata": 10,
+    "rgb": 48,
+    "additional_msi": 144
+  },
+  "task_results": {
+    "crop": {
+      "samples": 12,
+      "plots": 10,
+      "views": {
+        "metadata": {
+          "accuracy": 0.75,
+          "correct": 9,
+          "macro_f1": 0.7367724867724869
+        },
+        "metadata_rgb": {
+          "accuracy": 0.8333333333333334,
+          "correct": 10,
+          "macro_f1": 0.832010582010582
+        },
+        "metadata_rgb_msi": {
+          "accuracy": 0.6666666666666666,
+          "correct": 8,
+          "macro_f1": 0.6551226551226551
+        }
+      },
+      "paired": {
+        "metadata_rgb_vs_metadata": {
+          "gain": 0.08333333333333333,
+          "ci95": [
+            -0.16666666666666666,
+            0.3636363636363636
+          ],
+          "unit": "accuracy_fraction"
+        },
+        "metadata_rgb_msi_vs_metadata_rgb": {
+          "gain": -0.16666666666666666,
+          "ci95": [
+            -0.4166666666666667,
+            0.0
+          ],
+          "unit": "accuracy_fraction"
+        }
+      }
+    },
+    "transplant": {
+      "samples": 12,
+      "plots": 9,
+      "views": {
+        "metadata": {
+          "mae_days": 6.770990491533087,
+          "within_7_days": 7
+        },
+        "metadata_rgb": {
+          "mae_days": 6.152909930410175,
+          "within_7_days": 9
+        },
+        "metadata_rgb_msi": {
+          "mae_days": 4.428812198063895,
+          "within_7_days": 8
+        }
+      },
+      "paired": {
+        "metadata_rgb_vs_metadata": {
+          "gain": 0.6180805611229125,
+          "ci95": [
+            -0.33407574504686705,
+            1.5056884841048443
+          ],
+          "unit": "days_of_mae_reduction"
+        },
+        "metadata_rgb_msi_vs_metadata_rgb": {
+          "gain": 1.7240977323462807,
+          "ci95": [
+            0.10260929670088637,
+            3.3957412768365876
+          ],
+          "unit": "days_of_mae_reduction"
+        }
+      }
+    }
+  },
+  "run": "sickle_feature_increment_20261203_v2",
+  "source_summary_sha256": "5290f2afd80491bc580e23c1b92bd1966a73fce271f1224060f7ceb9a2a1fe00",
+  "training_selection": {
+    "crop": {
+      "metadata": {
+        "parameters": {
+          "model__C": 1.0
+        },
+        "train_cv_best_score": 0.5833333333333333,
+        "train_cv_objective": "accuracy",
+        "candidate_scores": [
+          0.3416666666666667,
+          0.5416666666666666,
+          0.5833333333333333,
+          0.5499999999999999,
+          0.575
+        ]
+      },
+      "metadata_rgb": {
+        "parameters": {
+          "model__C": 0.1
+        },
+        "train_cv_best_score": 0.625,
+        "train_cv_objective": "accuracy",
+        "candidate_scores": [
+          0.55,
+          0.625,
+          0.575,
+          0.5583333333333333,
+          0.5166666666666667
+        ]
+      },
+      "metadata_rgb_msi": {
+        "parameters": {
+          "model__C": 0.1
+        },
+        "train_cv_best_score": 0.5916666666666667,
+        "train_cv_objective": "accuracy",
+        "candidate_scores": [
+          0.5833333333333333,
+          0.5916666666666667,
+          0.575,
+          0.5916666666666667,
+          0.5916666666666667
+        ]
+      }
+    },
+    "transplant": {
+      "metadata": {
+        "parameters": {
+          "model__alpha": 10.0
+        },
+        "train_cv_best_score": -6.334038140855329,
+        "train_cv_objective": "neg_mean_absolute_error",
+        "candidate_scores": [
+          -8.514731799500796,
+          -7.229131282716646,
+          -6.350761862537733,
+          -6.334038140855329,
+          -6.384752130289026
+        ]
+      },
+      "metadata_rgb": {
+        "parameters": {
+          "model__alpha": 100.0
+        },
+        "train_cv_best_score": -6.535808063796063,
+        "train_cv_objective": "neg_mean_absolute_error",
+        "candidate_scores": [
+          -13.402180194208958,
+          -9.441813199014385,
+          -8.12015008817188,
+          -7.031030224874007,
+          -6.535808063796063
+        ]
+      },
+      "metadata_rgb_msi": {
+        "parameters": {
+          "model__alpha": 100.0
+        },
+        "train_cv_best_score": -6.821653786421535,
+        "train_cv_objective": "neg_mean_absolute_error",
+        "candidate_scores": [
+          -14.948619478373695,
+          -14.246180158239094,
+          -11.777118995022821,
+          -8.441793931123476,
+          -6.821653786421535
+        ]
+      }
+    }
+  },
+  "registration_sha256": "b62998b7f5088cb4023b23161764b2df61501c4d1ddf61715c55c59eb1dc09d6",
+  "optimizer_compatibility": "First attempt stopped during training-fold ridge fitting; the completed run used SVD for the same ridge objective. Validation had not yet been scored."
+}
