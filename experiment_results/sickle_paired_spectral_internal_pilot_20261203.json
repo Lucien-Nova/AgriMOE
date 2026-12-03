@@ -1,0 +1,226 @@
+{
+  "status": "COMPLETE_INTERNAL_PILOT",
+  "independent_confirmation": false,
+  "training_updates_per_arm": 128,
+  "training_exposures_per_arm": 1024,
+  "plot_counts": {
+    "train": 150,
+    "val": 18
+  },
+  "metrics": {
+    "crop": {
+      "rgb": {
+        "samples": 12,
+        "correct": 3,
+        "accuracy": 0.25,
+        "parse_failures": 0,
+        "macro_f1": 0.2222222222222222
+      },
+      "msi": {
+        "samples": 12,
+        "correct": 2,
+        "accuracy": 0.16666666666666666,
+        "parse_failures": 0,
+        "macro_f1": 0.14814814814814814
+      },
+      "msi_minus_rgb": {
+        "difference": -0.08333333333333333,
+        "ci95": [
+          -0.4000000000000001,
+          0.1818181818181818
+        ],
+        "plots": 10
+      },
+      "mismatch": {
+        "different_plot_same_date": {
+          "matched_samples": 7,
+          "all_slots": 95,
+          "replaced_slots": 20,
+          "eligible_slots": 55,
+          "wrong": {
+            "samples": 7,
+            "correct": 2,
+            "accuracy": 0.2857142857142857,
+            "parse_failures": 0
+          },
+          "correct_on_same_items": {
+            "samples": 7,
+            "correct": 1,
+            "accuracy": 0.14285714285714285,
+            "parse_failures": 0
+          },
+          "correct_minus_wrong": {
+            "difference": -0.14285714285714285,
+            "ci95": [
+              -0.5,
+              0.0
+            ],
+            "plots": 6
+          }
+        },
+        "same_plot_different_date": {
+          "matched_samples": 12,
+          "all_slots": 95,
+          "replaced_slots": 86,
+          "eligible_slots": 95,
+          "wrong": {
+            "samples": 12,
+            "correct": 2,
+            "accuracy": 0.16666666666666666,
+            "parse_failures": 0
+          },
+          "correct_on_same_items": {
+            "samples": 12,
+            "correct": 2,
+            "accuracy": 0.16666666666666666,
+            "parse_failures": 0
+          },
+          "correct_minus_wrong": {
+            "difference": 0.0,
+            "ci95": [
+              -0.25,
+              0.25
+            ],
+            "plots": 10
+          }
+        }
+      }
+    },
+    "transplant": {
+      "rgb": {
+        "samples": 12,
+        "parsed": 12,
+        "parse_failures": 0,
+        "parse_failure_rate": 0.0,
+        "valid_mae_days": 10.25,
+        "within_7_days_count": 7,
+        "within_7_days_rate": 0.5833333333333334
+      },
+      "msi": {
+        "samples": 12,
+        "parsed": 12,
+        "parse_failures": 0,
+        "parse_failure_rate": 0.0,
+        "valid_mae_days": 6.25,
+        "within_7_days_count": 8,
+        "within_7_days_rate": 0.6666666666666666
+      },
+      "msi_minus_rgb": {
+        "difference": 0.08333333333333333,
+        "ci95": [
+          -0.2222222222222222,
+          0.3076923076923077
+        ],
+        "plots": 9
+      },
+      "mismatch": {
+        "different_plot_same_date": {
+          "matched_samples": 11,
+          "all_slots": 96,
+          "replaced_slots": 60,
+          "eligible_slots": 88,
+          "wrong": {
+            "samples": 11,
+            "parsed": 11,
+            "parse_failures": 0,
+            "parse_failure_rate": 0.0,
+            "valid_mae_days": 5.636363636363637,
+            "within_7_days_count": 8,
+            "within_7_days_rate": 0.7272727272727273
+          },
+          "correct_on_same_items": {
+            "samples": 11,
+            "parsed": 11,
+            "parse_failures": 0,
+            "parse_failure_rate": 0.0,
+            "valid_mae_days": 6.2727272727272725,
+            "within_7_days_count": 7,
+            "within_7_days_rate": 0.6363636363636364
+          },
+          "correct_minus_wrong": {
+            "difference": -0.09090909090909091,
+            "ci95": [
+              -0.3333333333333333,
+              0.0
+            ],
+            "plots": 8
+          }
+        },
+        "same_plot_different_date": {
+          "matched_samples": 12,
+          "all_slots": 96,
+          "replaced_slots": 88,
+          "eligible_slots": 96,
+          "wrong": {
+            "samples": 12,
+            "parsed": 12,
+            "parse_failures": 0,
+            "parse_failure_rate": 0.0,
+            "valid_mae_days": 6.25,
+            "within_7_days_count": 8,
+            "within_7_days_rate": 0.6666666666666666
+          },
+          "correct_on_same_items": {
+            "samples": 12,
+            "parsed": 12,
+            "parse_failures": 0,
+            "parse_failure_rate": 0.0,
+            "valid_mae_days": 6.25,
+            "within_7_days_count": 8,
+            "within_7_days_rate": 0.6666666666666666
+          },
+          "correct_minus_wrong": {
+            "difference": 0.0,
+            "ci95": [
+              0.0,
+              0.0
+            ],
+            "plots": 9
+          }
+        }
+      }
+    }
+  },
+  "run": "sickle_paired_spectral_internal_pilot_20261203_v2",
+  "source_summary_sha256": "7a26256989431c4f44949b8c0a650127e558d74ace2e8ed2a7e2857be18fcb2e",
+  "controller_exit": 0,
+  "discarded_initial_attempt": "Both v1 arms exited while writing the first loss. V2 reused the verified image cache and restarted each arm from v9.",
+  "diagnostics": {
+    "crop": {
+      "wrong_view_prediction_change": {
+        "different_plot_same_date": {
+          "matched_samples": 7,
+          "changed_parsed_answers": 2
+        },
+        "same_plot_different_date": {
+          "matched_samples": 12,
+          "changed_parsed_answers": 4
+        }
+      },
+      "correct_input_prediction_class_counts": {
+        "rgb": {
+          "B": 8,
+          "A": 2,
+          "C": 2
+        },
+        "msi": {
+          "A": 5,
+          "B": 5,
+          "C": 2
+        }
+      }
+    },
+    "transplant": {
+      "wrong_view_prediction_change": {
+        "different_plot_same_date": {
+          "matched_samples": 11,
+          "changed_parsed_answers": 4
+        },
+        "same_plot_different_date": {
+          "matched_samples": 12,
+          "changed_parsed_answers": 4
+        }
+      }
+    }
+  }
+}
