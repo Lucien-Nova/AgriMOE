@@ -1,0 +1,34 @@
+{
+  "experiment_id": "agrimoe_paired_count_lora_20261203_v1",
+  "output_dir": "outputs/agrimoe_paired_count_lora_20261203_v1",
+  "source_tree_sha256": "82c10b8d21caded39745071df178cba0223e84d0d40a5a51f516de9d6d75707c",
+  "gpu_uuid": "GPU-a680361b-b871-e0f3-0e03-2e317749d1b6",
+  "model_freeze": {
+    "path": "/home/remote/lichen/code/AgriMoE/.worktrees/paper-final-20261117/experiment_results/agrimoe_paper_final_20261117_model_freeze.json",
+    "sha256": "beb285de59df51151ea97411dc136519585ae1cf1138dd1255d1b05eb00a3264"
+  },
+  "encoder_audit": {
+    "path": "/home/remote/lichen/code/AgriMoE/AgriMoE/outputs/agrimoe_track_b_formal_test_v1/cache_audit.json",
+    "sha256": "2df8e038aa3db07fdc2d03f03467e5221d44a402f555cdf44aa6c579c8023adb"
+  },
+  "exclusions": {
+    "path": "/home/remote/lichen/code/AgriMoE/AgriMoE/outputs/uft_data_audit_v2/agriculture_vision_train_exclusions.json",
+    "sha256": "2d31655277e7dcda5685072afb15fb24fd9357790e9eaad7e786543f7c5a287e"
+  },
+  "manifest": {
+    "path": "/home/remote/lichen/code/AgriMoE/.worktrees/four-dataset-ablation-20261201/outputs/agrimoe_paired_count_lora_20261203_v1_data/pairs.json",
+    "sha256": "559444aa4c92b47c39bb4d3060223045e6335344bf7954ccd17a56035c5cce7b"
+  },
+  "updates": 48,
+  "train_pairs": 96,
+  "development_pairs": 32,
+  "pair_counts": [
+    0,
+    1,
+    2
+  ],
+  "lr": 1e-05,
+  "maximum_seconds": 7200,
+  "formal_test_access": false,
+  "authorization_reference": "User approved the small paired LoRA pilot on 2026-12-03. GPU4 uses one worker with a 20 GiB allocator cap and a 24 GiB free-memory floor."
+}
