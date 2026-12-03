@@ -1,0 +1,24 @@
+{
+  "experiment_id": "sickle_feature_increment_20261203_v1",
+  "output_dir": "outputs/sickle_feature_increment_20261203_v1",
+  "code_sha256": "25093b9bff81d974f1c305fecfd19e740c167e7764955e5b0945049409e7756d",
+  "table": {
+    "path": "/home/remote/lichen/code/AgriMoE/datasets/SICKLE/selected/sickle_dataset_tabular.csv",
+    "sha256": "6f414d88aa53b13845ef4b44a9da651a13705b2335435275ad41b659a524913c"
+  },
+  "paired_audit": {
+    "path": "/home/remote/lichen/code/AgriMoE/AgriMoE/outputs/stage3_sickle_temporal_expanded_v1/sickle_temporal_vlm_cache_audit.json",
+    "sha256": "04b3739528e1d6df625dd6af6b63b54ccfa1f2e1086c6d95714c469e93f2d566"
+  },
+  "features": {
+    "path": "/home/remote/lichen/code/AgriMoE/AgriMoE/outputs/sickle_spectral_dependency_v1/sickle_s2_plot_features.npz",
+    "sha256": "81ced00acc51e6a7892d7bf57b0bc4579cc335d2b0c615bbbc715603206044d4"
+  },
+  "views": [
+    "metadata",
+    "metadata_rgb",
+    "metadata_rgb_msi"
+  ],
+  "cv": "5 GroupKFold on training PLOT_ID",
+  "independent_confirmation": false
+}
