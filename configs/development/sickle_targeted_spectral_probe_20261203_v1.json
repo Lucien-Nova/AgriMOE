@@ -1,0 +1,14 @@
+{
+  "experiment_id": "sickle_targeted_spectral_probe_20261203_v1",
+  "output_dir": "outputs/sickle_targeted_spectral_probe_20261203_v1",
+  "pilot_dir": "/home/remote/lichen/code/AgriMoE/.worktrees/four-dataset-ablation-20261201/outputs/sickle_paired_spectral_internal_pilot_20261203_v2",
+  "pilot_summary_sha256": "7a26256989431c4f44949b8c0a650127e558d74ace2e8ed2a7e2857be18fcb2e",
+  "checkpoint_sha256": "e3d7d947b0cdff787f1df9afdf39b5ed1c873eb54b4a6a6d3bba73354e99b30f",
+  "source_tree_sha256": "117d872bb5caaa134ca3b9e8db7a96d89c31a5d4770d4b448bc5d8a1379a4a5e",
+  "gpu_uuid": "GPU-7908f748-7881-e0b3-8f8a-2072cefa1d75",
+  "samples": 24,
+  "optimizer_updates": 0,
+  "maximum_seconds": 7200,
+  "scope": "Historically used SICKLE validation only; no training or independent confirmation",
+  "authorization": "User requested input trace and task-targeted mismatch first."
+}
