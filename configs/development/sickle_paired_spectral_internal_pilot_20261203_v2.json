@@ -1,0 +1,35 @@
+{
+  "experiment_id": "sickle_paired_spectral_internal_pilot_20261203_v2",
+  "output_dir": "outputs/sickle_paired_spectral_internal_pilot_20261203_v2",
+  "steps": 128,
+  "batch": 8,
+  "source_tree_sha256": "56399a1dde4ca403e9fc14bd2ff8c213cde9cabac4a267831d7b74474f3b2000",
+  "paired_cache_audit": {
+    "path": "/home/remote/lichen/code/AgriMoE/AgriMoE/outputs/stage3_sickle_temporal_expanded_v1/sickle_temporal_vlm_cache_audit.json",
+    "sha256": "04b3739528e1d6df625dd6af6b63b54ccfa1f2e1086c6d95714c469e93f2d566"
+  },
+  "model_freeze": {
+    "path": "/home/remote/lichen/code/AgriMoE/.worktrees/paper-final-20261117/experiment_results/agrimoe_paper_final_20261117_model_freeze.json",
+    "sha256": "beb285de59df51151ea97411dc136519585ae1cf1138dd1255d1b05eb00a3264"
+  },
+  "encoder_audit": {
+    "path": "/home/remote/lichen/code/AgriMoE/AgriMoE/outputs/agrimoe_track_b_formal_test_v1/cache_audit.json",
+    "sha256": "2df8e038aa3db07fdc2d03f03467e5221d44a402f555cdf44aa6c579c8023adb"
+  },
+  "sickle_root": "/home/remote/lichen/code/AgriMoE/datasets/SICKLE/selected",
+  "dofa_source_root": "/home/remote/lichen/code/AgriMoE/DOFA",
+  "gpu": {
+    "prepare": "GPU-7908f748-7881-e0b3-8f8a-2072cefa1d75",
+    "rgb": "GPU-dbb4587e-0877-e8d9-dd1c-a1745db5d1f0",
+    "msi": "GPU-7908f748-7881-e0b3-8f8a-2072cefa1d75"
+  },
+  "independent_confirmation": false,
+  "authorization": "User approved two matched arms on historical plot-separated SICKLE Train/Val and same-checkpoint mismatch diagnostics.",
+  "reused_preparation": {
+    "experiment": "sickle_paired_spectral_internal_pilot_20261203_v1",
+    "prepared_sha256": "b3e030cdb1c9ddb9d1c00e51f6306055e82a4f21df4518706e3eb83f440917fb",
+    "cache_sha256": "3c49f336c28c514f5c51cfc04150ee037994840c7f7f26660322f7c753dcca28",
+    "prior_receipt_sha256": "fba8ab572f022a342e3ea1fae4df3e7aae89557efe1d503a2caf263996b24558"
+  },
+  "revision": "Import json before writing losses; discard both failed first updates and start from v9. Reuse verified paired features."
+}
