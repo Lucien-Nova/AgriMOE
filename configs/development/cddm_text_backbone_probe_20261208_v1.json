@@ -1,0 +1,11 @@
+{
+  "output": "outputs/cddm_text_backbone_probe_20261208_v1",
+  "max_cases": 48,
+  "gpu": "GPU-abd59f3c-32e3-aeca-8b87-94720edc5d25",
+  "manifest": "/home/remote/lichen/code/AgriMoE/AgriMoE/outputs/stage4_data_v1/manifests_retained/cddm_development.json",
+  "annotations": "/home/remote/lichen/code/AgriMoE/datasets/CDDM/Crop_Disease_train_llava/Crop_Disease_train_llava.json",
+  "models": {
+    "qwen_3b": "/home/remote/lichen/code/AgriMoE/models/Qwen2.5-3B-Instruct",
+    "vicuna_13b": "/home/remote/lichen/code/AgriMoE/models/baselines/runtime_dependencies/lmsys--vicuna-13b-v1.5"
+  }
+}
