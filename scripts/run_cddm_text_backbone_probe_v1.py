@@ -116,11 +116,12 @@ def prompt(case, choice):
 
 def run_model(path, cases, output, vicuna):
     import torch
-    from transformers import AutoModelForCausalLM, AutoTokenizer
+    from transformers import AutoTokenizer, LlamaForCausalLM, Qwen2ForCausalLM
 
     tokenizer = AutoTokenizer.from_pretrained(path, local_files_only=True)
     model = (
-        AutoModelForCausalLM.from_pretrained(
+        (LlamaForCausalLM if vicuna else Qwen2ForCausalLM)
+        .from_pretrained(
             path,
             local_files_only=True,
             torch_dtype=torch.bfloat16,
