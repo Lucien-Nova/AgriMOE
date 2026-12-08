@@ -21,3 +21,14 @@ def test_box_metrics_separate_format_from_correctness():
         "mean_iou": 1 / 3,
         "accuracy_iou_0_5": 1 / 3,
     }
+
+
+def test_candidate_replaces_old_format_instruction():
+    from scripts.run_agromind_bbox_prompt_probe_v1 import (
+        ORIGINAL_FORMAT,
+        decimal_prompt,
+    )
+
+    prompt = decimal_prompt("Locate the object.\n\n" + ORIGINAL_FORMAT)
+    assert prompt.startswith("Locate the object.\n\n")
+    assert ORIGINAL_FORMAT not in prompt and "without brackets" in prompt

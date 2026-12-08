@@ -11,12 +11,21 @@ from scripts import agrimoe_four_dataset_ablation_v1 as ablation
 from scripts import compare_agrimoe_short_decode_v1 as d
 
 ROOT = Path(__file__).resolve().parents[1]
-SUFFIX = (
-    "\n\nOutput exactly four decimal numbers separated by commas, without brackets, "
+ORIGINAL_FORMAT = (
+    "Answer with only [xmin, ymin, xmax, ymax] using normalized coordinates."
+)
+DECIMAL_FORMAT = (
+    "Output exactly four decimal numbers separated by commas, without brackets, "
     "labels, units, or explanation. Use fractions from 0 to 1, not pixels or percentages. "
     "Give the left edge, top edge, right edge, and bottom edge in that order. "
     "The left edge must be smaller than the right edge, and the top edge smaller than the bottom edge."
 )
+
+
+def decimal_prompt(question):
+    if not question.endswith(ORIGINAL_FORMAT):
+        raise ValueError("Expected the frozen bounding-box format instruction")
+    return question[: -len(ORIGINAL_FORMAT)] + DECIMAL_FORMAT
 
 
 def box_metrics(rows):
@@ -122,7 +131,7 @@ def run(registration, digest):
             )
             for condition in predictions:
                 question = (
-                    clean.question + SUFFIX
+                    decimal_prompt(clean.question)
                     if condition == "explicit_decimal"
                     else clean.question
                 )

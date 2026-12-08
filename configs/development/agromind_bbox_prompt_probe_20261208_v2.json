@@ -1,0 +1,15 @@
+{
+  "experiment_id": "agromind_bbox_prompt_probe_20261208_v2",
+  "output_dir": "outputs/agromind_bbox_prompt_probe_20261208_v2",
+  "source_tree_sha256": "de630edd0da9fa38ca70418606c9d77d781212a7e3d5aec77305b1e56a0d32f8",
+  "ablation_registration": {
+    "path": "/home/remote/lichen/code/AgriMoE/.worktrees/four-dataset-ablation-20261201/configs/development/agrimoe_four_dataset_ablation_20261202_v6.json",
+    "sha256": "156ba53ddf16fa659f6003282a8014573e618593e6046ad4c813a52dc3f18b74"
+  },
+  "gpu_uuid": "GPU-7908f748-7881-e0b3-8f8a-2072cefa1d75",
+  "requests": 40,
+  "optimizer_updates": 0,
+  "scope": "Previously evaluated 20 AgroMind BD bbox records; exploratory format intervention",
+  "maximum_seconds": 2400,
+  "revision": "Replace the original bracket instruction so the candidate has one coordinate format."
+}
