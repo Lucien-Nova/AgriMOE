@@ -1,0 +1,26 @@
+{
+  "status": "COMPLETE_INTERNAL_TEXT_DIAGNOSTIC",
+  "samples": 32,
+  "text_evidence": "CDDM same-image annotation clauses with disease names removed; no images",
+  "results": {
+    "qwen_3b": {
+      "disease_choice_correct": 23,
+      "mean_name_token_f1": 0.24583333333333332
+    },
+    "vicuna_13b": {
+      "disease_choice_correct": 19,
+      "mean_name_token_f1": 0.1365079365079365
+    }
+  },
+  "qwen_only_correct": 8,
+  "vicuna_only_correct": 4,
+  "run": "cddm_text_backbone_probe_20261208_v3",
+  "exit_code": 0,
+  "paired_exact_mcnemar_p": 0.3876953125,
+  "case_sha256": "7f7a0e1f4625b6c6970f9902883ef2c3a8a806253e9bf4788d8d4e7a78ce0a32",
+  "limitations": [
+    "Reused development subset with annotation-derived descriptions and lexical disease-name filtering.",
+    "Compares checkpoint families and native templates using text only.",
+    "Free-answer Token F1 uses only the canonical disease name as reference."
+  ]
+}
