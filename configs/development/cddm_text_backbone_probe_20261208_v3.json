@@ -1,0 +1,13 @@
+{
+  "output": "outputs/cddm_text_backbone_probe_20261208_v3",
+  "max_cases": 48,
+  "gpu": "GPU-7908f748-7881-e0b3-8f8a-2072cefa1d75",
+  "manifest": "/home/remote/lichen/code/AgriMoE/AgriMoE/outputs/stage4_data_v1/manifests_retained/cddm_development.json",
+  "annotations": "/home/remote/lichen/code/AgriMoE/datasets/CDDM/Crop_Disease_train_llava/Crop_Disease_train_llava.json",
+  "models": {
+    "qwen_3b": "/home/remote/lichen/code/AgriMoE/models/Qwen2.5-3B-Instruct",
+    "vicuna_13b": "/home/remote/lichen/code/AgriMoE/models/baselines/runtime_dependencies/lmsys--vicuna-13b-v1.5"
+  },
+  "revision": "Reuse the 32 complete Qwen results; run unchanged Vicuna in BF16 on GPU3 after a shared GPU1 OOM.",
+  "inherited_qwen_sha256": "0e745f1a8e30a168f0f964fca1921004d3e035ec98d190b8a89f5862dce3506e"
+}

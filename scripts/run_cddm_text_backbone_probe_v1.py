@@ -216,12 +216,27 @@ def main():
     if (root / "registration.json").read_bytes() != args.config.read_bytes():
         raise ValueError("Registration changed after case selection")
     cases = json.loads((root / "private_cases.json").read_text())
-    results = {
-        name: run_model(
-            path, cases, root / f"private_{name}.jsonl", name == "vicuna_13b"
-        )
-        for name, path in c["models"].items()
-    }
+    results = {}
+    for name, path in c["models"].items():
+        output = root / f"private_{name}.jsonl"
+        if name == "qwen_3b" and c.get("inherited_qwen_sha256"):
+            if (
+                hashlib.sha256(output.read_bytes()).hexdigest()
+                != c["inherited_qwen_sha256"]
+            ):
+                raise ValueError("Inherited Qwen rows differ from the recorded digest")
+            rows = [json.loads(line) for line in output.read_text().splitlines()]
+            if [row["id"] for row in rows] != [case["id"] for case in cases]:
+                raise ValueError(
+                    "Inherited Qwen rows differ from the matched case ledger"
+                )
+            results[name] = rows
+            continue
+        import torch
+
+        props = torch.cuda.get_device_properties(0)
+        torch.cuda.set_per_process_memory_fraction(27 * 1024 ** 3 / props.total_memory)
+        results[name] = run_model(path, cases, output, name == "vicuna_13b")
     a, b = results["qwen_3b"], results["vicuna_13b"]
     summary = dict(
         status="COMPLETE_INTERNAL_TEXT_DIAGNOSTIC",
