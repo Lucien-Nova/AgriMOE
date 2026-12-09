@@ -1,0 +1,197 @@
+{
+  "status": "COMPLETE",
+  "schema_version": 1,
+  "path_base": "/home/remote/lichen/code/AgriMoE",
+  "question_inputs": [
+    "question",
+    "visual_inputs"
+  ],
+  "supervision_only": [
+    "answer",
+    "label_source"
+  ],
+  "formal_test_used": false,
+  "independent_confirmation": false,
+  "model_generated_labels": 0,
+  "Agriculture-Vision-2021": {
+    "splits": {
+      "train": {
+        "file": "agriculture_vision_train.jsonl",
+        "records": 56285,
+        "source_items": 56285,
+        "groups": 1948,
+        "task_counts": {
+          "weed_cluster_presence": 56285
+        },
+        "answer_counts": {
+          "weed_cluster_presence:no": 45775,
+          "weed_cluster_presence:yes": 10510
+        },
+        "sha256": "cf28a4a466c0bbc599ffd461cb80a597e0ae16e253097cecda9f4ce9228f254d",
+        "official_records": 56944,
+        "prior_train_exclusions": 659,
+        "exclusions": {},
+        "source_manifest_sha256": "0e6253dff7a63098e17af511e58a8bda8e9e676b30e533c956bf42d6adae2565"
+      },
+      "development": {
+        "file": "agriculture_vision_development.jsonl",
+        "records": 18334,
+        "source_items": 18334,
+        "groups": 656,
+        "task_counts": {
+          "weed_cluster_presence": 18334
+        },
+        "answer_counts": {
+          "weed_cluster_presence:no": 15500,
+          "weed_cluster_presence:yes": 2834
+        },
+        "sha256": "e50fba55e66a6f87e1c47fc5fa9773ec0fd2705b8745903bd64459902568ab27",
+        "official_records": 18334,
+        "prior_train_exclusions": 0,
+        "exclusions": {},
+        "source_manifest_sha256": "a0b8047df745467a51dced9477ef80319fcdf3d4f4e9b331b848b7222ea9b658"
+      }
+    },
+    "group_definition": "Source-image prefix; farm-level independence unaudited",
+    "observations": "Aligned RGB/NIR files; source center wavelength unspecified.",
+    "prior_train_allowlist": {
+      "report": "AgriMoE/outputs/uft_data_finalization_v1/agriculture_vision_train_report.json",
+      "sha256": "6f1c12851bbd1ace077a9dac33c9b7f4379ed1212ad0139efd08081d51d3c43d"
+    },
+    "train_development_group_overlap": 0
+  },
+  "SICKLE": {
+    "splits": {
+      "train": {
+        "file": "sickle_train.jsonl",
+        "records": 1734,
+        "source_items": 1452,
+        "groups": 280,
+        "task_counts": {
+          "crop_identification": 1452,
+          "paddy_transplant_day": 282
+        },
+        "answer_counts": {
+          "crop_identification:banana": 430,
+          "crop_identification:coconut": 223,
+          "crop_identification:paddy": 799,
+          "paddy_transplant_day:10": 1,
+          "paddy_transplant_day:11": 1,
+          "paddy_transplant_day:12": 2,
+          "paddy_transplant_day:14": 2,
+          "paddy_transplant_day:15": 6,
+          "paddy_transplant_day:20": 1,
+          "paddy_transplant_day:29": 1,
+          "paddy_transplant_day:32": 4,
+          "paddy_transplant_day:33": 43,
+          "paddy_transplant_day:34": 45,
+          "paddy_transplant_day:35": 4,
+          "paddy_transplant_day:36": 2,
+          "paddy_transplant_day:37": 4,
+          "paddy_transplant_day:38": 15,
+          "paddy_transplant_day:39": 13,
+          "paddy_transplant_day:40": 25,
+          "paddy_transplant_day:41": 38,
+          "paddy_transplant_day:42": 12,
+          "paddy_transplant_day:43": 9,
+          "paddy_transplant_day:44": 11,
+          "paddy_transplant_day:45": 10,
+          "paddy_transplant_day:46": 4,
+          "paddy_transplant_day:47": 3,
+          "paddy_transplant_day:48": 1,
+          "paddy_transplant_day:50": 3,
+          "paddy_transplant_day:51": 2,
+          "paddy_transplant_day:53": 3,
+          "paddy_transplant_day:60": 3,
+          "paddy_transplant_day:61": 1,
+          "paddy_transplant_day:64": 2,
+          "paddy_transplant_day:65": 1,
+          "paddy_transplant_day:68": 1,
+          "paddy_transplant_day:69": 4,
+          "paddy_transplant_day:73": 2,
+          "paddy_transplant_day:74": 1,
+          "paddy_transplant_day:8": 1,
+          "paddy_transplant_day:9": 1
+        },
+        "sha256": "547c2f2a226a22e1a990d7b710b07e8671dc041a0e6052c3cd68db556d6013bf",
+        "official_records": 1937,
+        "exclusions": {
+          "unsupported_crop": 485
+        }
+      },
+      "development": {
+        "file": "sickle_development.jsonl",
+        "records": 262,
+        "source_items": 225,
+        "groups": 36,
+        "task_counts": {
+          "crop_identification": 225,
+          "paddy_transplant_day": 37
+        },
+        "answer_counts": {
+          "crop_identification:banana": 69,
+          "crop_identification:coconut": 48,
+          "crop_identification:paddy": 108,
+          "paddy_transplant_day:15": 1,
+          "paddy_transplant_day:17": 1,
+          "paddy_transplant_day:33": 6,
+          "paddy_transplant_day:34": 8,
+          "paddy_transplant_day:35": 1,
+          "paddy_transplant_day:36": 1,
+          "paddy_transplant_day:38": 2,
+          "paddy_transplant_day:40": 3,
+          "paddy_transplant_day:41": 2,
+          "paddy_transplant_day:42": 3,
+          "paddy_transplant_day:43": 1,
+          "paddy_transplant_day:44": 1,
+          "paddy_transplant_day:45": 1,
+          "paddy_transplant_day:46": 2,
+          "paddy_transplant_day:47": 1,
+          "paddy_transplant_day:57": 1,
+          "paddy_transplant_day:58": 1,
+          "paddy_transplant_day:60": 1
+        },
+        "sha256": "a0244ee98566b09bb0b197185871e180150f03fc27440aa6697fe89bb0e8996a",
+        "official_records": 227,
+        "exclusions": {
+          "unsupported_crop": 2
+        }
+      }
+    },
+    "group_definition": "Official PLOT_ID across all seasons and dates",
+    "train_development_group_overlap": 0,
+    "csv": {
+      "path": "datasets/SICKLE/selected/sickle_dataset_tabular.csv",
+      "sha256": "6f414d88aa53b13845ef4b44a9da651a13705b2335435275ad41b659a524913c"
+    },
+    "holdout_audit": {
+      "path": ".worktrees/four-dataset-ablation-20261201/experiment_results/sickle_paired_spectral_holdout_audit_20261203.json",
+      "status": "NO_AUDITED_INDEPENDENT_HOLDOUT"
+    },
+    "observation_selection": {
+      "candidate_limit": 24,
+      "max_observations": 8,
+      "min_clear_plot_fraction": 0.25,
+      "transplant_min_observations": 2,
+      "scl_rejected_classes": [
+        0,
+        1,
+        3,
+        8,
+        9,
+        10,
+        11
+      ],
+      "cloud_probability_lt": 65,
+      "spatial_alignment": "Nearest for QA and plot IDs; align bands during loading.",
+      "duplicate_dates": "Highest clear plot fraction, then first sorted path."
+    }
+  },
+  "verification": {
+    "all_manifest_hashes_match": true,
+    "all_record_input_paths_exist": true,
+    "labels_rechecked_on_av_class_examples_and_all_sickle_rows": true,
+    "sample_pair_decode_checked": true,
+    "generator_commit": "b85a24d"
+  }
+}
