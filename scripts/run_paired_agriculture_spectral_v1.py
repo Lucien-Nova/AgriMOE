@@ -373,7 +373,7 @@ def queue(config, root, config_path, config_hash):
         raise SystemExit(1)
     d.write(
         root / "summary.json",
-        {dataset: d.read(root / dataset / "summary.json") for dataset in DATASETS},
+        {dataset: d.read(root / dataset / "summary.json") for dataset in datasets},
     )
 
 
