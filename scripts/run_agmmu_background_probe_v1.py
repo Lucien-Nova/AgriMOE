@@ -20,6 +20,11 @@ def read_jsonl(path):
 
 
 def prepare(config, root):
+    if config.get("per_image"):
+        from scripts import agrimoe_agmmu_per_image_v1
+
+        agrimoe_agmmu_per_image_v1.prepare(config, root)
+        return
     source = Path(config["paper_run"])
     seal = d.read(d.checked(ROOT, config["paper_seal"]))
     registration = d.read(
@@ -182,6 +187,15 @@ def run_worker(config, root, shard):
             before == expected["after_model"] and controls["runtime"] == expected["after_controls"],
             "Exact selected full checkpoint and runtime",
         )
+        visual_encoder = None
+        if config.get("per_image"):
+            from scripts.agrimoe_agmmu_per_image_v1 import PerImageEncoder
+
+            d.require(before == prepared["background_model_sha256"], "Same model as paired arm")
+            progress("visual_encoder")
+            visual_encoder = PerImageEncoder(
+                config, registration["test_cache_audit"], torch.device("cuda:0")
+            )
         progress("generating")
         predictions = output / "private_predictions.jsonl"
         with predictions.open("x", buffering=1) as stream:
@@ -196,6 +210,13 @@ def run_worker(config, root, shard):
                     "Exact sealed baseline input",
                 )
                 question = f"Background: {case['background']}\n\n{sample.question}"
+                if visual_encoder is not None:
+                    d.require(
+                        d.prompt_hash(question) == case["background_prompt_sha256"]
+                        and sample.answer.strip() == case["source_answer"],
+                        "Identical background prompt and reference",
+                    )
+                    sample = visual_encoder.encode(sample, record, case)
                 clean = replace(
                     sanitize_sample(sample, format_question=False),
                     question=question,
@@ -221,6 +242,8 @@ def run_worker(config, root, shard):
                     for value in (sample.answer, case["baseline"], answer)
                 ]
                 reference, baseline, candidate = parsed
+                if visual_encoder is not None:
+                    reference = case["reference_letter"]
                 d.require(bool(reference and baseline), "Frozen choice and reference parse")
                 row = dict(
                     sample_id=case["sample_id"],
@@ -231,12 +254,20 @@ def run_worker(config, root, shard):
                     prediction=answer,
                     prompt_sha256=d.prompt_hash(question),
                 )
+                if visual_encoder is not None:
+                    row.update(
+                        images=len(case["image_paths"]),
+                        visual_tokens=len(sample.stage2.visual_tokens),
+                        visual_sha256=visual_sha(sample),
+                    )
                 stream.write(json.dumps(row, ensure_ascii=False) + "\n")
                 progress("generating", position)
         d.require(
             fingerprint(model.state_dict()) == before and plain_controls(model) == controls,
             "Frozen model and runtime",
         )
+        if visual_encoder is not None:
+            visual_encoder.verify_frozen()
     d.write(
         output / "receipt.json",
         dict(
@@ -244,6 +275,11 @@ def run_worker(config, root, shard):
             sample_count=total,
             prediction_sha256=d.digest(predictions),
             model_sha256=before,
+            **(
+                {"stage1_sha256": visual_encoder.initial_sha256}
+                if visual_encoder is not None
+                else {}
+            ),
         ),
     )
     progress("complete", total)
@@ -254,10 +290,13 @@ def summarize(config, root):
     tasks = defaultdict(Counter)
     overall = Counter()
     model_hashes = set()
+    stage1_hashes = set()
     for shard in range(len(config["gpu_uuids"])):
         folder = root / f"worker_{shard}"
         receipt = d.read(folder / "receipt.json")
         model_hashes.add(receipt["model_sha256"])
+        if config.get("per_image"):
+            stage1_hashes.add(receipt["stage1_sha256"])
         predictions = read_jsonl(
             d.checked(
                 folder,
@@ -287,7 +326,11 @@ def summarize(config, root):
     d.require(
         len(model_hashes) == 1
         and overall["samples"] == config["sample_count"]
-        and overall["baseline_correct"] == 333,
+        and (
+            len(stage1_hashes) == 1
+            if config.get("per_image")
+            else overall["baseline_correct"] == 333
+        ),
         "Known official baseline and frozen model",
     )
 
@@ -307,6 +350,14 @@ def summarize(config, root):
         overall=metrics(overall),
         by_task={k: metrics(v) for k, v in sorted(tasks.items())},
     )
+    if config.get("per_image"):
+        summary["condition"] = "per_image_tokens_vs_contact_sheet_with_identical_background"
+        summary["scoring"] = (
+            "source reference option mapped by exact text; frozen prediction parser"
+        )
+        summary["projected_full_retained_correct"] = config["full_baseline_correct"] + (
+            overall["background_correct"] - overall["baseline_correct"]
+        )
     d.write(root / "summary.json", summary)
     print(json.dumps(summary, indent=2), flush=True)
 
