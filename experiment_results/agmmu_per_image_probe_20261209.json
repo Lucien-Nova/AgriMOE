@@ -1,0 +1,144 @@
+{
+  "by_image_count": {
+    "1": {
+      "baseline_correct": 162,
+      "candidate_correct": 162,
+      "samples": 277
+    },
+    "2": {
+      "baseline_correct": 124,
+      "candidate_correct": 119,
+      "samples": 209
+    },
+    "3": {
+      "baseline_correct": 140,
+      "candidate_correct": 135,
+      "samples": 245
+    },
+    "4": {
+      "baseline_correct": 9,
+      "candidate_correct": 9,
+      "samples": 14
+    },
+    "5": {
+      "baseline_correct": 7,
+      "candidate_correct": 7,
+      "samples": 9
+    },
+    "6": {
+      "baseline_correct": 4,
+      "candidate_correct": 4,
+      "samples": 6
+    },
+    "7": {
+      "baseline_correct": 3,
+      "candidate_correct": 3,
+      "samples": 4
+    },
+    "8": {
+      "baseline_correct": 1,
+      "candidate_correct": 1,
+      "samples": 1
+    },
+    "9": {
+      "baseline_correct": 2,
+      "candidate_correct": 2,
+      "samples": 2
+    },
+    "10": {
+      "baseline_correct": 1,
+      "candidate_correct": 1,
+      "samples": 1
+    }
+  },
+  "condition": "per_image_tokens_vs_contact_sheet_with_identical_background",
+  "full_cohort_with_single_images_reused": {
+    "baseline_correct": 453,
+    "candidate_correct": 443,
+    "samples": 768
+  },
+  "multi_image_by_task": {
+    "disease/issue identification": {
+      "baseline_accuracy": 0.54,
+      "baseline_correct": 54,
+      "difference_pp": -2.0,
+      "per_image_accuracy": 0.52,
+      "per_image_correct": 52,
+      "per_image_parse_failures": 0,
+      "right_to_wrong": 4,
+      "samples": 100,
+      "wrong_to_right": 2
+    },
+    "insect/pest": {
+      "baseline_accuracy": 0.6333333333333333,
+      "baseline_correct": 57,
+      "difference_pp": -1.1111111111111112,
+      "per_image_accuracy": 0.6222222222222222,
+      "per_image_correct": 56,
+      "per_image_parse_failures": 0,
+      "right_to_wrong": 3,
+      "samples": 90,
+      "wrong_to_right": 2
+    },
+    "management instructions": {
+      "baseline_accuracy": 0.8272727272727273,
+      "baseline_correct": 91,
+      "difference_pp": 0.0,
+      "per_image_accuracy": 0.8272727272727273,
+      "per_image_correct": 91,
+      "per_image_parse_failures": 0,
+      "right_to_wrong": 4,
+      "samples": 110,
+      "wrong_to_right": 4
+    },
+    "species": {
+      "baseline_accuracy": 0.4246575342465753,
+      "baseline_correct": 31,
+      "difference_pp": -2.73972602739726,
+      "per_image_accuracy": 0.3972602739726027,
+      "per_image_correct": 29,
+      "per_image_parse_failures": 0,
+      "right_to_wrong": 5,
+      "samples": 73,
+      "wrong_to_right": 3
+    },
+    "symptom/visual description": {
+      "baseline_accuracy": 0.4915254237288136,
+      "baseline_correct": 58,
+      "difference_pp": -4.237288135593221,
+      "per_image_accuracy": 0.4491525423728814,
+      "per_image_correct": 53,
+      "per_image_parse_failures": 0,
+      "right_to_wrong": 7,
+      "samples": 118,
+      "wrong_to_right": 2
+    }
+  },
+  "multi_image_exact_mcnemar_p": 0.13249816396273673,
+  "multi_image_overall": {
+    "baseline_accuracy": 0.5926680244399185,
+    "baseline_correct": 291,
+    "difference_pp": -2.0366598778004072,
+    "per_image_accuracy": 0.5723014256619144,
+    "per_image_correct": 281,
+    "per_image_parse_failures": 0,
+    "right_to_wrong": 23,
+    "samples": 491,
+    "wrong_to_right": 13
+  },
+  "optimizer_updates": 0,
+  "provenance": {
+    "generation_commit": "301026f",
+    "initial_attempt": "Aborted after one case when CUDA rejected the batched missing-wavelength fallback. The completed attempt supplies the same default RGB wavelengths explicitly.",
+    "model_sha256": "2dcbea8a049f3f52e510d91590da14a3ff23f3a6ef1b35ec4a61f6a5e2beffa7",
+    "registration_sha256": "a6263fbdc56c2182fd8419ab11dadb5d79655dce863f8becd61cd0b3a04a0190",
+    "stage1_sha256": "62d9c437a36f1dc474318730b6266693bcf3d67f5c72b5412e74e3eb8feadca9",
+    "worker_receipt_sha256": [
+      "db574f69c01084996dd8c310ad70b866c89e20857ff20ebb30ebc592ce8df055",
+      "4a1ddcc436c2351b0d8464c1ef4ba46ab350207d7e73f692ab17b3b9953099f6"
+    ]
+  },
+  "scope": "All 491 multi-image retained AgMMU cases, per-image encoding and concatenation with frozen v9, paired against the completed background-input contact-sheet arm",
+  "scoring": "source reference option mapped by exact text; frozen prediction parser",
+  "status": "COMPLETE"
+}
