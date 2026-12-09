@@ -8,6 +8,7 @@ import os
 import subprocess
 import sys
 import time
+from collections import Counter
 from dataclasses import replace
 from pathlib import Path
 
@@ -294,6 +295,8 @@ def queue(config, root, config_path, config_hash):
     datasets = tuple(config.get("datasets", DATASETS))
     pending = {(dataset, "prepare") for dataset in datasets}
     running, done, failed = {}, set(), []
+    attempts = Counter()
+    cooldown = {}
     while pending or running:
         for key, (gpu, process, stream) in list(running.items()):
             code = process.poll()
@@ -302,8 +305,16 @@ def queue(config, root, config_path, config_hash):
             del running[key]
             stream.close()
             dataset, phase = key
-            d.write(root / f"{dataset}_{phase}_receipt.json", {"exit_code": code, "gpu": gpu})
+            attempt = attempts[key]
+            stem = f"{dataset}_{phase}_attempt_{attempt}"
+            d.write(root / f"{stem}_receipt.json", {"exit_code": code, "gpu": gpu})
             if code:
+                log = (root / f"{stem}.log").read_text()
+                retry_preparation = phase == "prepare" and "CUDA out of memory" in log
+                if code == 75 or retry_preparation:
+                    cooldown[gpu] = time.monotonic() + 90
+                    pending.add(key)
+                    continue
                 failed.append({"dataset": dataset, "phase": phase, "exit_code": code})
                 continue
             done.add(key)
@@ -318,7 +329,9 @@ def queue(config, root, config_path, config_hash):
             (
                 x
                 for x in gpu_inventory()
-                if x[1] not in occupied and x[2] >= config["minimum_free_mib"]
+                if x[1] not in occupied
+                and time.monotonic() >= cooldown.get(x[1], 0)
+                and x[2] >= config["minimum_free_mib"]
             ),
             key=lambda x: (x[3], -x[2], x[0]),
         )
@@ -333,7 +346,8 @@ def queue(config, root, config_path, config_hash):
                 CUBLAS_WORKSPACE_CONFIG=":4096:8",
                 PYTHONUNBUFFERED="1",
             )
-            stream = (root / f"{dataset}_{phase}.log").open("x")
+            attempts[key] += 1
+            stream = (root / f"{dataset}_{phase}_attempt_{attempts[key]}.log").open("x")
             process = subprocess.Popen(
                 [
                     sys.executable,
@@ -365,6 +379,7 @@ def queue(config, root, config_path, config_hash):
                 ],
                 complete=sorted(done),
                 failed=failed,
+                attempts={f"{k[0]}/{k[1]}": n for k, n in attempts.items()},
             ),
         )
         if pending or running:
@@ -409,13 +424,19 @@ def main():
         "Worker matches controller registration",
     )
     gpu = os.environ["CUDA_VISIBLE_DEVICES"]
-    check_gpu_resource(
-        dict(
-            gpu_uuid=gpu,
-            min_free_bytes=c["minimum_free_mib"] * 1024**2,
-            require_no_compute_apps=False,
+    try:
+        check_gpu_resource(
+            dict(
+                gpu_uuid=gpu,
+                min_free_bytes=c["minimum_free_mib"] * 1024**2,
+                require_no_compute_apps=False,
+            )
         )
-    )
+    except RuntimeError as error:
+        if str(error) != "GPU free memory below floor":
+            raise
+        print("GPU allocation changed before worker initialization; defer admission.", flush=True)
+        raise SystemExit(75) from error
     props = torch.cuda.get_device_properties(0)
     d.require(torch.cuda.device_count() == 1 and normalized_uuid(props.uuid) == gpu, "Bound GPU")
     torch.cuda.set_per_process_memory_fraction(c["allocator_gib"] * 1024**3 / props.total_memory)
