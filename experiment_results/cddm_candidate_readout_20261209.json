@@ -1,0 +1,134 @@
+{
+  "by_crop": {
+    "apple": {
+      "free_generation": 25,
+      "name_with_image": 4,
+      "samples": 54,
+      "sentence_no_prefix": 1,
+      "sentence_with_image": 8
+    },
+    "corn": {
+      "free_generation": 4,
+      "name_with_image": 3,
+      "samples": 4,
+      "sentence_no_prefix": 3,
+      "sentence_with_image": 4
+    },
+    "grape": {
+      "free_generation": 1,
+      "name_with_image": 1,
+      "samples": 2,
+      "sentence_no_prefix": 0,
+      "sentence_with_image": 1
+    },
+    "potato": {
+      "free_generation": 2,
+      "name_with_image": 1,
+      "samples": 3,
+      "sentence_no_prefix": 1,
+      "sentence_with_image": 1
+    },
+    "rice": {
+      "free_generation": 1,
+      "name_with_image": 1,
+      "samples": 6,
+      "sentence_no_prefix": 2,
+      "sentence_with_image": 1
+    },
+    "tomato": {
+      "free_generation": 32,
+      "name_with_image": 8,
+      "samples": 53,
+      "sentence_no_prefix": 6,
+      "sentence_with_image": 22
+    },
+    "wheat": {
+      "free_generation": 1,
+      "name_with_image": 0,
+      "samples": 5,
+      "sentence_no_prefix": 1,
+      "sentence_with_image": 0
+    }
+  },
+  "candidate_labels_from": "CDDM Train disease-only labels grouped by known crop",
+  "candidate_rank_diagnostics": {
+    "name_with_image": {
+      "exact_top_score_ties": 0,
+      "top_2_correct": 35,
+      "top_3_correct": 50
+    },
+    "sentence_no_prefix": {
+      "exact_top_score_ties": 0,
+      "top_2_correct": 27,
+      "top_3_correct": 42
+    },
+    "sentence_with_image": {
+      "exact_top_score_ties": 0,
+      "top_2_correct": 66,
+      "top_3_correct": 84
+    }
+  },
+  "candidate_scoring_forwards": 3462,
+  "contrasts": {
+    "name_with_image_vs_free_generation": {
+      "difference_pp": -37.79527559055118,
+      "exact_mcnemar_p": 5.562672242319724e-10,
+      "paired_95_ci_pp": [
+        -48.031496062992126,
+        -27.559055118110237
+      ],
+      "right_to_wrong": 56,
+      "wrong_to_right": 8
+    },
+    "sentence_with_image_vs_free_generation": {
+      "difference_pp": -22.83464566929134,
+      "exact_mcnemar_p": 3.845911694355664e-05,
+      "paired_95_ci_pp": [
+        -33.07086614173228,
+        -12.598425196850394
+      ],
+      "right_to_wrong": 39,
+      "wrong_to_right": 10
+    },
+    "sentence_with_image_vs_sentence_no_prefix": {
+      "difference_pp": 18.11023622047244,
+      "exact_mcnemar_p": 6.618769839406013e-05,
+      "paired_95_ci_pp": [
+        10.236220472440944,
+        25.984251968503937
+      ],
+      "right_to_wrong": 5,
+      "wrong_to_right": 28
+    }
+  },
+  "metrics": {
+    "free_generation": {
+      "accuracy": 0.5196850393700787,
+      "correct": 66
+    },
+    "name_with_image": {
+      "accuracy": 0.14173228346456693,
+      "correct": 18
+    },
+    "sentence_no_prefix": {
+      "accuracy": 0.11023622047244094,
+      "correct": 14
+    },
+    "sentence_with_image": {
+      "accuracy": 0.29133858267716534,
+      "correct": 37
+    }
+  },
+  "model_sha256": "2dcbea8a049f3f52e510d91590da14a3ff23f3a6ef1b35ec4a61f6a5e2beffa7",
+  "optimizer_updates": 0,
+  "provenance": {
+    "measurement_seal_sha256": "3efe3f63aa4514bac164850c9f758e01b4ca131c299bffededcd880b6df9d812",
+    "registration_sha256": "0f4489939c04f9469d66d5242834ff94d135d72c2f8c025446d781149773723a",
+    "scope": "Reused CDDM Development, known crop and Train-derived disease lists; no formal Test scoring.",
+    "scoring_commit": "32ed3ae"
+  },
+  "rank_metric": "Mean answer token log-likelihood including EOS",
+  "samples": 127,
+  "sentence_template_from": "Most frequent exact canonical-name template in CDDM Train per crop",
+  "status": "COMPLETE_DEVELOPMENT_DIAGNOSTIC"
+}
