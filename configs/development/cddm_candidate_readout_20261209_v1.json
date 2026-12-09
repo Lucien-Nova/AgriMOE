@@ -1,0 +1,19 @@
+{
+  "output_dir": "outputs/cddm_candidate_readout_20261209_v1",
+  "layer_registration": {
+    "path": "/home/remote/lichen/code/AgriMoE/.worktrees/four-dataset-ablation-20261201/configs/development/cddm_layer_probe_20261209_v1.json",
+    "sha256": "a47673818ff4c3053700bc62896ac1d3cbfb5e3eee4e6555d3d52058dc011f75"
+  },
+  "free_generation_seal": {
+    "path": "/home/remote/lichen/code/AgriMoE/.worktrees/cddm-within-crop-20261130/outputs/agrimoe_cddm_within_crop_20261130_v3/control/baseline_seal.json",
+    "sha256": "cad055e9f10d319915302a7774903125ea3d5f1e057ae01c57a9b80d90614007"
+  },
+  "disease_matcher": {
+    "path": "/home/remote/lichen/code/AgriMoE/.worktrees/cddm-within-crop-20261130/scripts/agrimoe_cddm_sampling_v1.py",
+    "sha256": "cd5deeba7e7a8208b710683564ce4e74b7c2ba094ca062e5968fab7d9683c391"
+  },
+  "samples": 127,
+  "gpu_uuid": "GPU-a680361b-b871-e0f3-0e03-2e317749d1b6",
+  "cap_gib": 12,
+  "seed": 20261209
+}
