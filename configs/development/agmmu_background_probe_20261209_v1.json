@@ -1,0 +1,23 @@
+{
+  "output_dir": "outputs/agmmu_background_probe_20261209_v1",
+  "scope": "AgMMU retained 768-question prompt-only rerun using the source question_background; prior v9 result remains the sealed comparison",
+  "paper_run": "/home/remote/lichen/code/AgriMoE/.worktrees/paper-dual-worker-20261127/outputs/agrimoe_paper_final_20261127_v9",
+  "paper_seal": {
+    "path": "/home/remote/lichen/code/AgriMoE/.worktrees/paper-dual-worker-20261127/outputs/agrimoe_paper_final_20261127_v9/measurement_seal.json",
+    "sha256": "9f88929639716efd6b73dc617bbfc23e3c63a3ef760ae6829baaf4888a3d7cfc"
+  },
+  "annotations": {
+    "path": "/home/remote/lichen/code/EarthGPT-main/Agri_model-main/dataset/AgMMU/agmmu_e_filtered_hf1.json",
+    "sha256": "01601079adfaafb7b1334e444d6303085bb01e529329698693e1a3b5190382c2"
+  },
+  "retained_manifest": {
+    "path": "/home/remote/lichen/code/AgriMoE/AgriMoE/outputs/formal_suite_v1/retained/agmmu_decodable_eval_retained.json",
+    "sha256": "7c47362bf2ef1fb34d61b510959b1680aa27667d6f76a42585e2ab83f68b41fa"
+  },
+  "gpu_uuids": [
+    "GPU-7908f748-7881-e0b3-8f8a-2072cefa1d75",
+    "GPU-a680361b-b871-e0f3-0e03-2e317749d1b6",
+    "GPU-1de8deba-8f38-86a3-1300-f9fbf0d5527b"
+  ],
+  "sample_count": 768
+}
