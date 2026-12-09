@@ -1,0 +1,274 @@
+{
+  "feature_summary": "masked mean and standard deviation, Train-only scaling and matched PCA",
+  "frozen_model_updates": 0,
+  "latent_dimensions": 64,
+  "primary_disease_only": {
+    "by_crop": {
+      "apple": {
+        "count": 54,
+        "majority": 15,
+        "pre_attention_projection": 33,
+        "query_former": 34,
+        "stage1": 35
+      },
+      "corn": {
+        "count": 4,
+        "majority": 1,
+        "pre_attention_projection": 4,
+        "query_former": 4,
+        "stage1": 4
+      },
+      "grape": {
+        "count": 2,
+        "majority": 2,
+        "pre_attention_projection": 1,
+        "query_former": 2,
+        "stage1": 2
+      },
+      "potato": {
+        "count": 3,
+        "majority": 2,
+        "pre_attention_projection": 3,
+        "query_former": 3,
+        "stage1": 3
+      },
+      "rice": {
+        "count": 6,
+        "majority": 1,
+        "pre_attention_projection": 4,
+        "query_former": 2,
+        "stage1": 3
+      },
+      "tomato": {
+        "count": 53,
+        "majority": 11,
+        "pre_attention_projection": 30,
+        "query_former": 31,
+        "stage1": 35
+      },
+      "wheat": {
+        "count": 5,
+        "majority": 4,
+        "pre_attention_projection": 1,
+        "query_former": 3,
+        "stage1": 0
+      }
+    },
+    "development_candidates": 144,
+    "development_crop_disease_classes": 28,
+    "development_images": 127,
+    "metrics": {
+      "majority": {
+        "accuracy": 0.28346456692913385,
+        "correct": 36,
+        "macro_crop_disease_accuracy": 0.25
+      },
+      "pre_attention_projection": {
+        "accuracy": 0.5984251968503937,
+        "correct": 76,
+        "macro_crop_disease_accuracy": 0.5619318181818181
+      },
+      "query_former": {
+        "accuracy": 0.6220472440944882,
+        "correct": 79,
+        "macro_crop_disease_accuracy": 0.6307810245310245
+      },
+      "stage1": {
+        "accuracy": 0.6456692913385826,
+        "correct": 82,
+        "macro_crop_disease_accuracy": 0.6459866522366522
+      }
+    },
+    "query_minus_stage1": {
+      "difference_pp": -2.3622047244094486,
+      "exact_mcnemar_p": 0.7358788008568808,
+      "paired_bootstrap_ci_pp": [
+        -11.023622047244094,
+        6.299212598425197
+      ],
+      "right_to_wrong": 19,
+      "wrong_to_right": 16
+    },
+    "train_images": 1418
+  },
+  "provenance": {
+    "cpu_float32": true,
+    "extraction_commit": "a2ee84a",
+    "registration_sha256": "a47673818ff4c3053700bc62896ac1d3cbfb5e3eee4e6555d3d52058dc011f75",
+    "same_crop_label_set_known_to_probes": true
+  },
+  "query_model_sha256": "a63b8b0b30ea7a5aec84df0ab53b71b9083bcc3441e3b6323f3b393de491f498",
+  "secondary_including_healthy": {
+    "by_crop": {
+      "apple": {
+        "count": 63,
+        "majority": 15,
+        "pre_attention_projection": 33,
+        "query_former": 36,
+        "stage1": 39
+      },
+      "bell pepper": {
+        "count": 3,
+        "majority": 2,
+        "pre_attention_projection": 3,
+        "query_former": 2,
+        "stage1": 3
+      },
+      "cherry": {
+        "count": 3,
+        "majority": 1,
+        "pre_attention_projection": 3,
+        "query_former": 3,
+        "stage1": 3
+      },
+      "corn": {
+        "count": 8,
+        "majority": 4,
+        "pre_attention_projection": 8,
+        "query_former": 8,
+        "stage1": 8
+      },
+      "grape": {
+        "count": 5,
+        "majority": 2,
+        "pre_attention_projection": 4,
+        "query_former": 5,
+        "stage1": 5
+      },
+      "peach": {
+        "count": 2,
+        "majority": 2,
+        "pre_attention_projection": 2,
+        "query_former": 2,
+        "stage1": 2
+      },
+      "potato": {
+        "count": 3,
+        "majority": 2,
+        "pre_attention_projection": 3,
+        "query_former": 3,
+        "stage1": 3
+      },
+      "rice": {
+        "count": 6,
+        "majority": 1,
+        "pre_attention_projection": 4,
+        "query_former": 3,
+        "stage1": 3
+      },
+      "strawberry": {
+        "count": 1,
+        "majority": 1,
+        "pre_attention_projection": 0,
+        "query_former": 0,
+        "stage1": 0
+      },
+      "tomato": {
+        "count": 60,
+        "majority": 11,
+        "pre_attention_projection": 30,
+        "query_former": 28,
+        "stage1": 35
+      },
+      "wheat": {
+        "count": 8,
+        "majority": 4,
+        "pre_attention_projection": 2,
+        "query_former": 3,
+        "stage1": 1
+      }
+    },
+    "development_candidates": 189,
+    "development_crop_disease_classes": 39,
+    "development_images": 162,
+    "metrics": {
+      "majority": {
+        "accuracy": 0.2777777777777778,
+        "correct": 45,
+        "macro_crop_disease_accuracy": 0.28205128205128205
+      },
+      "pre_attention_projection": {
+        "accuracy": 0.5679012345679012,
+        "correct": 92,
+        "macro_crop_disease_accuracy": 0.5848688348688349
+      },
+      "query_former": {
+        "accuracy": 0.5740740740740741,
+        "correct": 93,
+        "macro_crop_disease_accuracy": 0.6006095756095755
+      },
+      "stage1": {
+        "accuracy": 0.6296296296296297,
+        "correct": 102,
+        "macro_crop_disease_accuracy": 0.6595626595626596
+      }
+    },
+    "query_minus_stage1": {
+      "difference_pp": -5.555555555555555,
+      "exact_mcnemar_p": 0.16275565745308995,
+      "paired_bootstrap_ci_pp": [
+        -12.345679012345679,
+        1.2345679012345678
+      ],
+      "right_to_wrong": 21,
+      "wrong_to_right": 12
+    },
+    "train_images": 1775
+  },
+  "status": "COMPLETE_DEVELOPMENT_DIAGNOSTIC",
+  "train_development_image_overlap": 0,
+  "v9_same_primary_images": {
+    "by_crop": {
+      "apple": {
+        "correct": 25,
+        "correct_if_reference_mentions_label": 25,
+        "count": 54,
+        "reference_mentions_label": 54
+      },
+      "corn": {
+        "correct": 4,
+        "correct_if_reference_mentions_label": 4,
+        "count": 4,
+        "reference_mentions_label": 4
+      },
+      "grape": {
+        "correct": 1,
+        "correct_if_reference_mentions_label": 1,
+        "count": 2,
+        "reference_mentions_label": 2
+      },
+      "potato": {
+        "correct": 2,
+        "correct_if_reference_mentions_label": 2,
+        "count": 3,
+        "reference_mentions_label": 3
+      },
+      "rice": {
+        "correct": 1,
+        "correct_if_reference_mentions_label": 1,
+        "count": 6,
+        "reference_mentions_label": 6
+      },
+      "tomato": {
+        "correct": 32,
+        "correct_if_reference_mentions_label": 32,
+        "count": 53,
+        "reference_mentions_label": 53
+      },
+      "wheat": {
+        "correct": 1,
+        "correct_if_reference_mentions_label": 1,
+        "count": 5,
+        "reference_mentions_label": 5
+      }
+    },
+    "overall": {
+      "correct": 66,
+      "correct_if_reference_mentions_label": 66,
+      "count": 127,
+      "reference_mentions_label": 127
+    },
+    "scope": "Same disease-only 127 images as the layer probe; v9 free-text output scored against the source image class with the pre-existing literal matcher",
+    "v9_baseline_predictions_sha256": "102c8e55bbdc578a1de39235f5af32ae655a0c0a3e7d271263f45020f50f8509"
+  }
+}
