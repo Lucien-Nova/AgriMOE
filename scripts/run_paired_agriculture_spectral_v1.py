@@ -291,7 +291,8 @@ def gpu_inventory():
 def queue(config, root, config_path, config_hash):
     from agrimoe.data.stage4_cache import atomic_write_json
 
-    pending = {(dataset, "prepare") for dataset in DATASETS}
+    datasets = tuple(config.get("datasets", DATASETS))
+    pending = {(dataset, "prepare") for dataset in datasets}
     running, done, failed = {}, set(), []
     while pending or running:
         for key, (gpu, process, stream) in list(running.items()):
@@ -311,6 +312,8 @@ def queue(config, root, config_path, config_hash):
             elif all((dataset, arm) in done for arm in ARMS):
                 evaluate(config, root / dataset)
         occupied = {job[0] for job in running.values()}
+        if companion := config.get("companion_queue"):
+            occupied.update(job["gpu"] for job in d.read(ROOT / companion)["running"])
         devices = sorted(
             (
                 x
@@ -397,7 +400,7 @@ def main():
     if args.phase == "queue":
         root.mkdir(exist_ok=False)
         (root / "registration.json").write_bytes(path.read_bytes())
-        for dataset in DATASETS:
+        for dataset in c.get("datasets", DATASETS):
             (root / dataset).mkdir()
         queue(c, root, path, args.config_sha256)
         return
