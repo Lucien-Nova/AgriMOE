@@ -1,0 +1,89 @@
+{
+  "by_task": {
+    "disease/issue identification": {
+      "background_accuracy": 0.5142857142857142,
+      "background_correct": 72,
+      "background_parse_failures": 0,
+      "baseline_accuracy": 0.2642857142857143,
+      "baseline_correct": 37,
+      "difference_pp": 25.0,
+      "right_to_wrong": 9,
+      "samples": 140,
+      "wrong_to_right": 44
+    },
+    "insect/pest": {
+      "background_accuracy": 0.6573426573426573,
+      "background_correct": 94,
+      "background_parse_failures": 0,
+      "baseline_accuracy": 0.3076923076923077,
+      "baseline_correct": 44,
+      "difference_pp": 34.96503496503497,
+      "right_to_wrong": 8,
+      "samples": 143,
+      "wrong_to_right": 58
+    },
+    "management instructions": {
+      "background_accuracy": 0.8385093167701864,
+      "background_correct": 135,
+      "background_parse_failures": 0,
+      "baseline_accuracy": 0.7888198757763976,
+      "baseline_correct": 127,
+      "difference_pp": 4.968944099378882,
+      "right_to_wrong": 7,
+      "samples": 161,
+      "wrong_to_right": 15
+    },
+    "species": {
+      "background_accuracy": 0.4206896551724138,
+      "background_correct": 61,
+      "background_parse_failures": 0,
+      "baseline_accuracy": 0.296551724137931,
+      "baseline_correct": 43,
+      "difference_pp": 12.413793103448276,
+      "right_to_wrong": 13,
+      "samples": 145,
+      "wrong_to_right": 31
+    },
+    "symptom/visual description": {
+      "background_accuracy": 0.49162011173184356,
+      "background_correct": 88,
+      "background_parse_failures": 0,
+      "baseline_accuracy": 0.4581005586592179,
+      "baseline_correct": 82,
+      "difference_pp": 3.35195530726257,
+      "right_to_wrong": 8,
+      "samples": 179,
+      "wrong_to_right": 14
+    }
+  },
+  "optimizer_updates": 0,
+  "overall": {
+    "background_accuracy": 0.5859375,
+    "background_correct": 450,
+    "background_parse_failures": 0,
+    "baseline_accuracy": 0.43359375,
+    "baseline_correct": 333,
+    "difference_pp": 15.234375,
+    "right_to_wrong": 45,
+    "samples": 768,
+    "wrong_to_right": 162
+  },
+  "provenance": {
+    "external_reference_background_rerun": false,
+    "generation_commit": "790ef4d",
+    "prepared_sha256": "2aae38b66455ea0ffdd0d68b7c623c6b11a62af1c4b3598fc2200d61b39d2579",
+    "registration_sha256": "9b9d7a51eedbbbb1fa3aff3e42ebbaac5c45dfa6ba13b2c6486eb13a95033cef",
+    "worker_exit_codes": [
+      0,
+      0,
+      0
+    ],
+    "worker_receipt_sha256": [
+      "17fb571fc1e764f8aab560e9062c7926074bfd2edc669dc634c0705d2a219ed1",
+      "afd8afb13a151e36c10258ce9d4c317ecdfc02fa679e3e146afaaf8999d9108d",
+      "fb758b21d3722bfb897e923092d0d011cd8c29e75128503ea7748d40cfe4589d"
+    ]
+  },
+  "scope": "AgMMU retained 768-question prompt-only rerun using the source question_background; prior v9 result remains the sealed comparison",
+  "status": "COMPLETE"
+}
