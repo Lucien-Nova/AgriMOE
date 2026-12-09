@@ -125,10 +125,12 @@ class PerImageEncoder:
         from agrimoe.data import UnifiedAgriSample
         from scripts.build_agrimoe_track_b_formal_test_cache import _contact_sheet
 
+        wavelengths = torch.tensor(self.tokenizer.RGB_WAVELENGTHS_UM, dtype=torch.float32)
         images = [
             UnifiedAgriSample(
                 sample_id=f"{case['sample_id']}/image/{index}",
                 rgb=_contact_sheet((Path(path),)),
+                wavelengths={"rgb": wavelengths},
                 sensor_id=f"{record['dataset']}-RGB-contact-sheet",
                 scale_id=record["split"],
                 pair_id=case["sample_id"],

@@ -1,0 +1,44 @@
+{
+  "output_dir": "outputs/agmmu_per_image_probe_20261209_v2",
+  "scope": "All 491 multi-image retained AgMMU cases, per-image encoding and concatenation with frozen v9, paired against the completed background-input contact-sheet arm",
+  "paper_run": "/home/remote/lichen/code/AgriMoE/.worktrees/paper-dual-worker-20261127/outputs/agrimoe_paper_final_20261127_v9",
+  "paper_seal": {
+    "path": "/home/remote/lichen/code/AgriMoE/.worktrees/paper-dual-worker-20261127/outputs/agrimoe_paper_final_20261127_v9/measurement_seal.json",
+    "sha256": "9f88929639716efd6b73dc617bbfc23e3c63a3ef760ae6829baaf4888a3d7cfc"
+  },
+  "annotations": {
+    "path": "/home/remote/lichen/code/EarthGPT-main/Agri_model-main/dataset/AgMMU/agmmu_e_filtered_hf1.json",
+    "sha256": "01601079adfaafb7b1334e444d6303085bb01e529329698693e1a3b5190382c2"
+  },
+  "retained_manifest": {
+    "path": "/home/remote/lichen/code/AgriMoE/AgriMoE/outputs/formal_suite_v1/retained/agmmu_decodable_eval_retained.json",
+    "sha256": "7c47362bf2ef1fb34d61b510959b1680aa27667d6f76a42585e2ab83f68b41fa"
+  },
+  "gpu_uuids": [
+    "GPU-7908f748-7881-e0b3-8f8a-2072cefa1d75",
+    "GPU-a680361b-b871-e0f3-0e03-2e317749d1b6"
+  ],
+  "sample_count": 491,
+  "per_image": true,
+  "dofa_source_root": "/home/remote/lichen/code/AgriMoE/DOFA",
+  "background_prepared": {
+    "path": "/home/remote/lichen/code/AgriMoE/.worktrees/four-dataset-ablation-20261201/outputs/agmmu_background_probe_20261209_v1/prepared.json",
+    "sha256": "2aae38b66455ea0ffdd0d68b7c623c6b11a62af1c4b3598fc2200d61b39d2579"
+  },
+  "background_receipts": [
+    {
+      "path": "/home/remote/lichen/code/AgriMoE/.worktrees/four-dataset-ablation-20261201/outputs/agmmu_background_probe_20261209_v1/worker_0/receipt.json",
+      "sha256": "17fb571fc1e764f8aab560e9062c7926074bfd2edc669dc634c0705d2a219ed1"
+    },
+    {
+      "path": "/home/remote/lichen/code/AgriMoE/.worktrees/four-dataset-ablation-20261201/outputs/agmmu_background_probe_20261209_v1/worker_1/receipt.json",
+      "sha256": "afd8afb13a151e36c10258ce9d4c317ecdfc02fa679e3e146afaaf8999d9108d"
+    },
+    {
+      "path": "/home/remote/lichen/code/AgriMoE/.worktrees/four-dataset-ablation-20261201/outputs/agmmu_background_probe_20261209_v1/worker_2/receipt.json",
+      "sha256": "fb758b21d3722bfb897e923092d0d011cd8c29e75128503ea7748d40cfe4589d"
+    }
+  ],
+  "full_baseline_correct": 453,
+  "revision": "Provide the exact frozen default RGB wavelengths explicitly to avoid the batched masked-fill fallback on CUDA."
+}
