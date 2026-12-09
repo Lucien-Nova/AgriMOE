@@ -1,0 +1,60 @@
+{
+  "model_freeze": {
+    "path": "/home/remote/lichen/code/AgriMoE/.worktrees/paper-final-20261117/experiment_results/agrimoe_paper_final_20261117_model_freeze.json",
+    "sha256": "beb285de59df51151ea97411dc136519585ae1cf1138dd1255d1b05eb00a3264"
+  },
+  "encoder_audit": {
+    "path": "/home/remote/lichen/code/AgriMoE/AgriMoE/outputs/agrimoe_track_b_formal_test_v1/cache_audit.json",
+    "sha256": "2df8e038aa3db07fdc2d03f03467e5221d44a402f555cdf44aa6c579c8023adb"
+  },
+  "dofa_source_root": "/home/remote/lichen/code/AgriMoE/DOFA",
+  "output_dir": "outputs/paired_agriculture_spectral_training_av_retry_20261209_v4",
+  "workspace": "/home/remote/lichen/code/AgriMoE",
+  "manifests": {
+    "agriculture_vision": {
+      "train": {
+        "path": "/home/remote/lichen/code/AgriMoE/.worktrees/four-dataset-ablation-20261201/outputs/paired_agriculture_spectral_qa_20261209_v1/agriculture_vision_train.jsonl",
+        "sha256": "cf28a4a466c0bbc599ffd461cb80a597e0ae16e253097cecda9f4ce9228f254d",
+        "count": 56285
+      },
+      "development": {
+        "path": "/home/remote/lichen/code/AgriMoE/.worktrees/four-dataset-ablation-20261201/outputs/paired_agriculture_spectral_qa_20261209_v1/agriculture_vision_development.jsonl",
+        "sha256": "e50fba55e66a6f87e1c47fc5fa9773ec0fd2705b8745903bd64459902568ab27",
+        "count": 18334
+      }
+    },
+    "sickle": {
+      "train": {
+        "path": "/home/remote/lichen/code/AgriMoE/.worktrees/four-dataset-ablation-20261201/outputs/paired_agriculture_spectral_qa_20261209_v1/sickle_train.jsonl",
+        "sha256": "547c2f2a226a22e1a990d7b710b07e8671dc041a0e6052c3cd68db556d6013bf",
+        "count": 1734
+      },
+      "development": {
+        "path": "/home/remote/lichen/code/AgriMoE/.worktrees/four-dataset-ablation-20261201/outputs/paired_agriculture_spectral_qa_20261209_v1/sickle_development.jsonl",
+        "sha256": "a0244ee98566b09bb0b197185871e180150f03fc27440aa6697fe89bb0e8996a",
+        "count": 262
+      }
+    }
+  },
+  "steps": 128,
+  "batch": 8,
+  "seed": 20261209,
+  "learning_rate": 1e-05,
+  "development_counts": {
+    "agriculture_vision": 512,
+    "sickle": 262
+  },
+  "minimum_free_mib": 14336,
+  "allocator_gib": 10,
+  "datasets": [
+    "agriculture_vision"
+  ],
+  "inherited_rgb": {
+    "agriculture_vision": "outputs/paired_agriculture_spectral_training_20261209_v1/agriculture_vision"
+  },
+  "companion_queues": [
+    "outputs/paired_agriculture_spectral_training_20261209_v1/queue_progress.json",
+    "outputs/paired_agriculture_spectral_training_sickle_retry_20261209_v3/queue_progress.json"
+  ],
+  "revision": "Reuse sealed full Agriculture-Vision pair cache and the v1 RGB arm. Requeue spectral arm after memory admission deferred it before training."
+}

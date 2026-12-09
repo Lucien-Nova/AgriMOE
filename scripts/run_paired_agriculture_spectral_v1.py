@@ -5,6 +5,7 @@ from __future__ import annotations
 import argparse
 import json
 import os
+import shutil
 import subprocess
 import sys
 import time
@@ -295,9 +296,40 @@ def queue(config, root, config_path, config_hash):
     datasets = tuple(config.get("datasets", DATASETS))
     pending = {(dataset, "prepare") for dataset in datasets}
     running, done, failed = {}, set(), []
+    inherited = dict(config.get("inherited_rgb", {}))
+    for dataset, previous in inherited.items():
+        source = ROOT / previous
+        ready = d.read(source / "prepared.json")
+        d.require(
+            ready["updates"] == config["steps"]
+            and ready["exposures"] == config["steps"] * config["batch"],
+            "Reusable matched cache",
+        )
+        cache = d.checked(source, {"path": "private_cache.pt", "sha256": ready["cache_sha256"]})
+        os.link(cache, root / dataset / "private_cache.pt")
+        os.link(source / "prepared.json", root / dataset / "prepared.json")
+        pending.remove((dataset, "prepare"))
+        pending.add((dataset, "spectral"))
+        done.add((dataset, "prepare"))
     attempts = Counter()
     cooldown = {}
-    while pending or running:
+    while pending or running or inherited:
+        for dataset, previous in list(inherited.items()):
+            source = ROOT / previous
+            receipt_path = source.parent / f"{dataset}_rgb_receipt.json"
+            if not receipt_path.is_file():
+                continue
+            if d.read(receipt_path)["exit_code"] == 0:
+                from scripts.train_agrimoe_lora_scale_v1 import verify_seal
+
+                verify_seal(source / "rgb", "measurement_seal.json")
+                shutil.copytree(source / "rgb", root / dataset / "rgb", copy_function=os.link)
+                done.add((dataset, "rgb"))
+                if (dataset, "spectral") in done:
+                    evaluate(config, root / dataset)
+            else:
+                pending.add((dataset, "rgb"))
+            del inherited[dataset]
         for key, (gpu, process, stream) in list(running.items()):
             code = process.poll()
             if code is None:
@@ -323,7 +355,10 @@ def queue(config, root, config_path, config_hash):
             elif all((dataset, arm) in done for arm in ARMS):
                 evaluate(config, root / dataset)
         occupied = {job[0] for job in running.values()}
+        companions = config.get("companion_queues", [])
         if companion := config.get("companion_queue"):
+            companions = [*companions, companion]
+        for companion in companions:
             occupied.update(job["gpu"] for job in d.read(ROOT / companion)["running"])
         devices = sorted(
             (
@@ -380,9 +415,10 @@ def queue(config, root, config_path, config_hash):
                 complete=sorted(done),
                 failed=failed,
                 attempts={f"{k[0]}/{k[1]}": n for k, n in attempts.items()},
+                awaiting_inherited_rgb=sorted(inherited),
             ),
         )
-        if pending or running:
+        if pending or running or inherited:
             time.sleep(15)
     if failed:
         raise SystemExit(1)
