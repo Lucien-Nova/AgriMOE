@@ -21,6 +21,47 @@ ARMS = ("rgb", "spectral")
 MISMATCH = "spectral_mismatch"
 
 
+def training_budget(config, dataset):
+    if config.get("full_epoch"):
+        return config["full_epoch_steps"][dataset], config["manifests"][dataset]["train"]["count"]
+    return config["steps"], config["steps"] * config["batch"]
+
+
+def training_batches(out, packet, arm, schedule, first_step):
+    from agrimoe.data.mmap_cache import load_private_mmap_cache
+
+    shards = iter(packet.get("train_shards", []))
+    if "train_shards" not in packet:
+        for step, indices in enumerate(schedule[first_step:], first_step + 1):
+            yield step, [packet["train"][arm][index] for index in indices]
+        return
+    shard = next(shards)
+    samples = None
+    for step, indices in enumerate(schedule[first_step:], first_step + 1):
+        while indices[0] >= shard["start"] + shard["count"]:
+            shard, samples = next(shards), None
+        if samples is None:
+            path = d.checked(out, shard)
+            samples = load_private_mmap_cache(path)[arm]
+            d.require(
+                len(samples) == shard["count"]
+                and d.prompt_hash(json.dumps([sample.stage2.sample_id for sample in samples]))
+                == shard["identities_sha256"],
+                "Pinned shard sample identities",
+            )
+        d.require(
+            shard["start"] <= indices[0] <= indices[-1] < shard["start"] + shard["count"],
+            "Full update stays within one prepared shard",
+        )
+        yield step, [samples[index - shard["start"]] for index in indices]
+
+
+def minimum_free(config, phase):
+    if phase == "prepare":
+        return config.get("prepare_minimum_free_mib", config["minimum_free_mib"])
+    return config["minimum_free_mib"]
+
+
 def train(c, out, arm):
     import torch
 
@@ -36,7 +77,13 @@ def train(c, out, arm):
     from scripts.train_agrimoe_lora_scale_v1 import seal_directory
 
     destination = out / arm
-    destination.mkdir(exist_ok=False)
+    resumable = c.get("full_epoch", False)
+    destination.mkdir(exist_ok=resumable)
+    if resumable and (destination / "measurement_seal.json").is_file():
+        from scripts.train_agrimoe_lora_scale_v1 import verify_seal
+
+        verify_seal(destination, "measurement_seal.json")
+        return
 
     def progress(phase, **extra):
         atomic_write_json(destination / "progress.json", dict(phase=phase, **extra))
@@ -46,10 +93,20 @@ def train(c, out, arm):
     cache = d.checked(out, {"path": "private_cache.pt", "sha256": ready["cache_sha256"]})
     packet = load_private_mmap_cache(cache)
     schedule = packet["schedule"]
+    expected_steps, expected_exposures = training_budget(c, out.name)
     d.require(
-        len(schedule) == c["steps"] and all(len(step) == c["batch"] for step in schedule),
+        len(schedule) == expected_steps
+        and sum(map(len, schedule)) == expected_exposures
+        and all(len(step) == c["batch"] for step in schedule[:-1])
+        and 1 <= len(schedule[-1]) <= c["batch"],
         "Locked updates and exposures",
     )
+    if resumable:
+        d.require(
+            [i for step in schedule for i in step] == list(range(expected_exposures))
+            and ready["train_questions"] == expected_exposures,
+            "One exposure per full epoch record",
+        )
     d.require(
         d.prompt_hash(json.dumps(schedule)) == ready["schedule_sha256"], "Identical training order"
     )
@@ -84,25 +141,67 @@ def train(c, out, arm):
         parameter.requires_grad_(True)
     integrity = capture_arm_integrity(model, names)
     optimizer = torch.optim.AdamW(active, lr=c["learning_rate"], weight_decay=0.01)
-    samples = packet["train"][arm]
+
+    checkpoint = destination / "resume.pt"
     losses = []
-    with (destination / "loss.jsonl").open("x", buffering=1) as stream:
-        for step, indices in enumerate(schedule, 1):
+    identity = (before, ready["cache_sha256"], ready["schedule_sha256"], arm)
+    if resumable and checkpoint.is_file():
+        saved = torch.load(checkpoint, map_location="cpu", weights_only=False)
+        d.require(
+            saved["identity"] == identity and set(saved["lora"]) == set(names),
+            "Resume the same arm and schedule",
+        )
+        d.restore_bank(model, saved["lora"])
+        for parameter in active:
+            parameter.requires_grad_(True)
+        optimizer.load_state_dict(saved["optimizer"])
+        torch.set_rng_state(saved["cpu_rng"])
+        torch.cuda.set_rng_state(saved["cuda_rng"])
+        losses = saved["losses"]
+        d.require(len(losses) == saved["steps"] <= len(schedule), "Committed training progress")
+        del saved
+
+    def save_progress():
+        if not resumable:
+            return
+        temporary = checkpoint.with_suffix(".tmp")
+        torch.save(
+            dict(
+                identity=identity,
+                lora={n: parameters[n].detach().cpu() for n in names},
+                optimizer=optimizer.state_dict(),
+                losses=losses,
+                steps=len(losses),
+                cpu_rng=torch.get_rng_state(),
+                cuda_rng=torch.cuda.get_rng_state(),
+            ),
+            temporary,
+        )
+        temporary.replace(checkpoint)
+
+    first = len(losses)
+    micro_batch = c.get("micro_batch", 1)
+    with (destination / "loss.jsonl").open("w" if resumable else "x", buffering=1) as stream:
+        for step, value in enumerate(losses, 1):
+            stream.write(json.dumps({"step": step, "loss": value}) + "\n")
+        for step, samples in training_batches(out, packet, arm, schedule, first):
             optimizer.zero_grad(set_to_none=True)
             loss_sum = 0.0
-            for index in indices:
-                sample = samples[index]
-                batch = training_batch([sample], collator).to("cuda:0")
+            for start in range(0, len(samples), micro_batch):
+                micro = samples[start : start + micro_batch]
+                batch = training_batch(micro, collator).to("cuda:0")
                 with torch.autocast("cuda", dtype=torch.bfloat16):
-                    loss, _ = _ce_loss(model, batch, (sample.answer,))
+                    loss, _ = _ce_loss(model, batch, tuple(sample.answer for sample in micro))
                 d.require(bool(torch.isfinite(loss)), "Finite LoRA loss")
-                (loss / c["batch"]).backward()
-                loss_sum += float(loss.detach())
+                (loss * (len(micro) / len(samples))).backward()
+                loss_sum += float(loss.detach()) * len(micro)
             torch.nn.utils.clip_grad_norm_(active, 1.0, error_if_nonfinite=True)
             optimizer.step()
-            value = loss_sum / c["batch"]
+            value = loss_sum / len(samples)
             losses.append(value)
             stream.write(json.dumps({"step": step, "loss": value}) + "\n")
+            if resumable and (step % c["checkpoint_interval"] == 0 or step == len(schedule)):
+                save_progress()
             progress("training", completed=step, total=len(schedule), loss=value)
     assert_arm_integrity(model, integrity)
     optimizer.zero_grad(set_to_none=True)
@@ -126,8 +225,9 @@ def train(c, out, arm):
             if i % 8 == 0 or i == len(sample_list):
                 progress("evaluating", condition=condition, completed=i, total=len(sample_list))
         predictions[condition] = values
-    d.write(destination / "private_predictions.json", predictions)
-    d.write(
+    publish = atomic_write_json if resumable else d.write
+    publish(destination / "private_predictions.json", predictions)
+    publish(
         destination / "run_summary.json",
         dict(
             updates=len(schedule),
@@ -160,6 +260,7 @@ def evaluate(c, out):
     ready = d.read(out / "prepared.json")
     cache = d.checked(out, {"path": "private_cache.pt", "sha256": ready["cache_sha256"]})
     packet = load_private_mmap_cache(cache)
+    expected_steps, expected_exposures = training_budget(c, out.name)
     predictions, arm_results = {}, {}
     for arm in ARMS:
         location = out / arm
@@ -168,8 +269,8 @@ def evaluate(c, out):
         d.require(
             metrics["cache_sha256"] == ready["cache_sha256"]
             and metrics["schedule_sha256"] == ready["schedule_sha256"]
-            and metrics["updates"] == c["steps"]
-            and metrics["exposures"] == c["steps"] * c["batch"],
+            and metrics["updates"] == expected_steps
+            and metrics["exposures"] == expected_exposures,
             "Same registered data order and budgets in both arms",
         )
         predictions.update(d.read(location / "private_predictions.json"))
@@ -342,8 +443,9 @@ def queue(config, root, config_path, config_hash):
             d.write(root / f"{stem}_receipt.json", {"exit_code": code, "gpu": gpu})
             if code:
                 log = (root / f"{stem}.log").read_text()
-                retry_preparation = phase == "prepare" and "CUDA out of memory" in log
-                if code == 75 or retry_preparation:
+                memory_contention = "CUDA out of memory" in log
+                recover = memory_contention and (phase == "prepare" or config.get("full_epoch"))
+                if code == 75 or recover:
                     cooldown[gpu] = time.monotonic() + 90
                     pending.add(key)
                     continue
@@ -364,17 +466,20 @@ def queue(config, root, config_path, config_hash):
             (
                 x
                 for x in gpu_inventory()
-                if x[1] not in occupied
-                and time.monotonic() >= cooldown.get(x[1], 0)
-                and x[2] >= config["minimum_free_mib"]
+                if x[1] not in occupied and time.monotonic() >= cooldown.get(x[1], 0)
             ),
             key=lambda x: (x[3], -x[2], x[0]),
         )
         priority = {"prepare": 0, "rgb": 1, "spectral": 1}
-        for key, (_, uuid, _, _) in zip(
-            sorted(pending, key=lambda x: (priority[x[1]], x[0], x[1])), devices
-        ):
+        for key in sorted(pending, key=lambda x: (priority[x[1]], x[0], x[1])):
             dataset, phase = key
+            suitable = next(
+                (device for device in devices if device[2] >= minimum_free(config, phase)), None
+            )
+            if suitable is None:
+                continue
+            devices.remove(suitable)
+            _, uuid, _, _ = suitable
             env = dict(
                 os.environ,
                 CUDA_VISIBLE_DEVICES=uuid,
@@ -464,7 +569,7 @@ def main():
         check_gpu_resource(
             dict(
                 gpu_uuid=gpu,
-                min_free_bytes=c["minimum_free_mib"] * 1024**2,
+                min_free_bytes=minimum_free(c, args.phase) * 1024**2,
                 require_no_compute_apps=False,
             )
         )

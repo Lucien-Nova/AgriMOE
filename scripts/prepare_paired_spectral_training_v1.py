@@ -78,6 +78,15 @@ def paired_schedule(train, dataset, steps, batch, seed):
     ]
 
 
+def full_epoch_schedule(train, batch, seed):
+    """Shuffle the complete manifest once and retain the final short batch."""
+    d.require(batch > 0 and bool(train), "Positive batch and nonempty training manifest")
+    order = list(train)
+    random.Random(seed).shuffle(order)
+    indices = list(range(len(order)))
+    return order, [indices[i : i + batch] for i in range(0, len(indices), batch)]
+
+
 def development_rows(rows, dataset, limit, seed):
     if dataset == "sickle":
         d.require(len(rows) == limit, "All SICKLE Development questions")
@@ -123,6 +132,15 @@ def av_view(row, workspace, donor=None):
     valid = (image_array(workspace, paths["valid_mask_path"], "L", modes.NEAREST) > 0) & (
         image_array(workspace, paths["field_boundary_path"], "L", modes.NEAREST) > 0
     )
+    if not bool(valid.any()):
+        # Preserve very small official field supports that nearest downsampling misses.
+        with Image.open(workspace / paths["valid_mask_path"]) as mask:
+            source_valid = np.asarray(mask.convert("L")) > 0
+        with Image.open(workspace / paths["field_boundary_path"]) as boundary:
+            source_valid &= np.asarray(boundary.convert("L")) > 0
+        valid = functional.adaptive_max_pool2d(
+            torch.from_numpy(source_valid).float()[None], (224, 224)
+        ).bool()
     d.require(bool(valid.any()), "Nonempty valid field on the encoder grid")
     return [torch.cat((rgb, nir), dim=0).masked_fill(~valid, 0)], [None]
 
@@ -292,6 +310,113 @@ def encode(encoder, visual_collator, row, images, dates, dataset, arm):
     return VisionLanguageSample(merged, row["question"], answer, mode, options, letters)
 
 
+@torch.inference_mode()
+def encode_av_training_batch(encoder, collator, rows, images, arm):
+    channels = 3 if arm == "rgb" else 4
+    wavelengths = torch.tensor((0.665, 0.560, 0.490, 0.800)[:channels])
+    inputs = [
+        UnifiedAgriSample(
+            sample_id=row["sample_id"],
+            msi=image[:channels],
+            wavelengths={"msi": wavelengths},
+            pair_id=row["sample_id"],
+        )
+        for row, image in zip(rows, images)
+    ]
+    visual = encoder(collator(inputs).to("cuda:0"))
+    mask = visual.mask & (visual.token_type_ids == 0)
+    d.require(bool((mask.sum(1) == mask.sum(1)[0]).all()), "Matched spatial grids")
+    tokens = visual.tokens[mask].float().cpu().reshape(len(rows), -1, visual.tokens.shape[-1])
+    d.require(
+        tokens.shape[1] > 0 and bool(torch.isfinite(tokens).all()), "Finite new spatial cache"
+    )
+    count = tokens.shape[1]
+    zeros = torch.zeros(count, dtype=torch.long)
+    wavelengths = torch.full((count,), float("nan"))
+    return [
+        VisionLanguageSample(
+            Stage2Sample(
+                row["sample_id"],
+                values.clone(),
+                zeros,
+                AgriculturalSemantics(task_id=2),
+                pair_id=row["sample_id"],
+                token_type_ids=zeros,
+                token_wavelengths=wavelengths,
+            ),
+            row["question"],
+            row["answer"],
+            "short",
+        )
+        for row, values in zip(rows, tokens)
+    ]
+
+
+def cache_full_epoch(config, out, dataset, rows, encoder, collate, workspace, loaders, lookup):
+    count = config["cache_rows_per_shard"]
+    d.require(count > 0 and count % config["batch"] == 0, "Shard boundaries align with updates")
+    index = []
+    for start in range(0, len(rows), count):
+        chunk = rows[start : start + count]
+        key = f"private_train_{start // count:04d}"
+        path, receipt = out / f"{key}.pt", out / f"{key}.json"
+        identities = d.prompt_hash(json.dumps([r["sample_id"] for r in chunk]))
+        if receipt.is_file():
+            saved = d.read(receipt)
+            d.require(
+                saved["start"] == start
+                and saved["count"] == len(chunk)
+                and saved["identities_sha256"] == identities,
+                "Resumed cache shard identity",
+            )
+            d.checked(out, {"path": path.name, "sha256": saved["sha256"]})
+            index.append(saved)
+            continue
+        pack = {arm: [] for arm in ARMS}
+        if dataset == "agriculture_vision":
+            tile_batch = config["encoder_batch"]
+            for pos in range(0, len(chunk), tile_batch):
+                members = chunk[pos : pos + tile_batch]
+                images = [av_view(row, workspace)[0][0] for row in members]
+                for arm in ARMS:
+                    pack[arm].extend(
+                        encode_av_training_batch(encoder, collate, members, images, arm)
+                    )
+        else:
+            for row in chunk:
+                images, dates, _, _ = sickle_view(
+                    row, workspace, loaders["train"], lookup[row["source_id"]]
+                )
+                for arm in ARMS:
+                    pack[arm].append(encode(encoder, collate, row, images, dates, dataset, arm))
+        d.require(
+            len(pack["rgb"]) == len(pack["spectral"]) == len(chunk)
+            and all(
+                a.stage2.sample_id == b.stage2.sample_id
+                and a.stage2.visual_tokens.shape == b.stage2.visual_tokens.shape
+                for a, b in zip(pack["rgb"], pack["spectral"])
+            ),
+            "Matched training shard",
+        )
+        tmp = path.with_suffix(".tmp")
+        torch.save(pack, tmp)
+        tmp.replace(path)
+        saved = dict(
+            path=path.name,
+            sha256=d.digest(path),
+            start=start,
+            count=len(chunk),
+            identities_sha256=identities,
+        )
+        d.write(receipt, saved)
+        index.append(saved)
+        atomic_write_json(
+            out / "prepare_progress.json",
+            dict(phase="encoding", split="train", completed=start + len(chunk), total=len(rows)),
+        )
+    return index
+
+
 def prepare(config, out, dataset):
     workspace = Path(config["workspace"])
     train = load_rows(config, dataset, "train")
@@ -300,9 +425,15 @@ def prepare(config, out, dataset):
         {r["group_id"] for r in train}.isdisjoint(r["group_id"] for r in val),
         "Separated source groups",
     )
-    selected, schedule = paired_schedule(
-        train, dataset, config["steps"], config["batch"], config["seed"]
-    )
+    if config.get("full_epoch"):
+        selected, schedule = full_epoch_schedule(train, config["batch"], config["seed"])
+        d.require(
+            len(schedule) == config["full_epoch_steps"][dataset], "Registered full epoch length"
+        )
+    else:
+        selected, schedule = paired_schedule(
+            train, dataset, config["steps"], config["batch"], config["seed"]
+        )
     val = development_rows(val, dataset, config["development_counts"][dataset], config["seed"])
     encoder = make_encoder(config)
     collate = MultimodalCollator(variable_bands="pad")
@@ -329,7 +460,21 @@ def prepare(config, out, dataset):
         "metadata": [],
         "schedule": schedule,
     }
-    for split, rows in (("train", selected), ("development", val)):
+    splits = [("train", selected), ("development", val)]
+    if config.get("full_epoch"):
+        packet["train_shards"] = cache_full_epoch(
+            config,
+            out,
+            dataset,
+            selected,
+            encoder,
+            collate,
+            workspace,
+            loaders if dataset == "sickle" else None,
+            lookup if dataset == "sickle" else None,
+        )
+        splits = [("development", val)]
+    for split, rows in splits:
         for i, row in enumerate(rows, 1):
             if dataset == "agriculture_vision":
                 images, dates = av_view(row, workspace)
