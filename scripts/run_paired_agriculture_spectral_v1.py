@@ -391,12 +391,35 @@ def gpu_inventory():
     ]
 
 
-def queue(config, root, config_path, config_hash):
+def queue(config, root, config_path, config_hash, resume=False):
     from agrimoe.data.stage4_cache import atomic_write_json
 
     datasets = tuple(config.get("datasets", DATASETS))
-    pending = {(dataset, "prepare") for dataset in datasets}
-    running, done, failed = {}, set(), []
+    running, failed = {}, []
+    attempts = Counter()
+    if resume:
+        previous = d.read(root / "queue_progress.json")
+        done = {tuple(item) for item in previous["complete"]}
+        attempts.update(
+            {tuple(key.split("/", 1)): count for key, count in previous.get("attempts", {}).items()}
+        )
+        from scripts.train_agrimoe_lora_scale_v1 import verify_seal
+
+        for dataset, phase in done:
+            if phase == "prepare":
+                d.require((root / dataset / "prepared.json").is_file(), "Prepared cache exists")
+            else:
+                directory = root / dataset / phase
+                verify_seal(directory, "measurement_seal.json")
+                d.require(d.read(directory / "progress.json")["phase"] == "complete", "Completed arm")
+    else:
+        done = set()
+    pending = {
+        (dataset, phase)
+        for dataset in datasets
+        for phase in ("prepare", *ARMS)
+        if (dataset, phase) not in done
+    }
     inherited = dict(config.get("inherited_rgb", {}))
     for dataset, previous in inherited.items():
         source = ROOT / previous
@@ -412,7 +435,6 @@ def queue(config, root, config_path, config_hash):
         pending.remove((dataset, "prepare"))
         pending.add((dataset, "spectral"))
         done.add((dataset, "prepare"))
-    attempts = Counter()
     cooldown = {}
     while pending or running or inherited:
         for dataset, previous in list(inherited.items()):
@@ -548,17 +570,21 @@ def main():
     parser.add_argument("--dataset", choices=DATASETS)
     parser.add_argument("--config", type=Path, required=True)
     parser.add_argument("--config-sha256", required=True)
+    parser.add_argument("--resume", action="store_true")
     args = parser.parse_args()
     path = d.checked(ROOT, {"path": str(args.config.resolve()), "sha256": args.config_sha256})
     c = d.read(path)
     _clean_git(ROOT, ["scripts", "agrimoe", "configs", "tests"])
     root = ROOT / c["output_dir"]
     if args.phase == "queue":
-        root.mkdir(exist_ok=False)
-        (root / "registration.json").write_bytes(path.read_bytes())
-        for dataset in c.get("datasets", DATASETS):
-            (root / dataset).mkdir()
-        queue(c, root, path, args.config_sha256)
+        if args.resume:
+            d.require(d.digest(root / "registration.json") == args.config_sha256, "Resume registration")
+        else:
+            root.mkdir(exist_ok=False)
+            (root / "registration.json").write_bytes(path.read_bytes())
+            for dataset in c.get("datasets", DATASETS):
+                (root / dataset).mkdir()
+        queue(c, root, path, args.config_sha256, resume=args.resume)
         return
     d.require(
         args.dataset is not None and d.digest(root / "registration.json") == args.config_sha256,
