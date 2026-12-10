@@ -414,12 +414,14 @@ def queue(config, root, config_path, config_hash, resume=False):
                 d.require(d.read(directory / "progress.json")["phase"] == "complete", "Completed arm")
     else:
         done = set()
-    pending = {
-        (dataset, phase)
-        for dataset in datasets
-        for phase in ("prepare", *ARMS)
-        if (dataset, phase) not in done
-    }
+    pending = set()
+    for dataset in datasets:
+        if (dataset, "prepare") not in done:
+            pending.add((dataset, "prepare"))
+        else:
+            pending.update(
+                (dataset, arm) for arm in ARMS if (dataset, arm) not in done
+            )
     inherited = dict(config.get("inherited_rgb", {}))
     for dataset, previous in inherited.items():
         source = ROOT / previous
