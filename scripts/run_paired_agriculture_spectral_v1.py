@@ -584,6 +584,21 @@ def main():
             (root / "registration.json").write_bytes(path.read_bytes())
             for dataset in c.get("datasets", DATASETS):
                 (root / dataset).mkdir()
+            for dataset, previous in c.get("cache_shards_from", {}).items():
+                source = ROOT / previous
+                destination = root / dataset
+                for receipt_path in sorted(source.glob("private_train_*.json")):
+                    receipt = d.read(receipt_path)
+                    for filename, digest in (
+                        (receipt_path.name, d.digest(receipt_path)),
+                        (receipt["path"], receipt["sha256"]),
+                    ):
+                        source_path = d.checked(source, {"path": filename, "sha256": digest})
+                        target_path = destination / filename
+                        if target_path.exists():
+                            d.require(d.digest(target_path) == digest, "Inherited cache shard")
+                        else:
+                            os.link(source_path, target_path)
         queue(c, root, path, args.config_sha256, resume=args.resume)
         return
     d.require(
