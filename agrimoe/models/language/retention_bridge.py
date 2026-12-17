@@ -108,4 +108,3 @@ class RetentionRegularizedOnlineBridge(OnlineVisionLanguageBridge):
         if not torch.isfinite(loss):
             raise FloatingPointError("spectral retention loss is non-finite")
         return loss
-

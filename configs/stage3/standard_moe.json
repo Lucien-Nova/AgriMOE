@@ -1,7 +1,0 @@
-{
-  "mode": "standard_moe",
-  "enabled": true,
-  "use_task_condition": false,
-  "use_concept_condition": false,
-  "use_modality_condition": false
-}

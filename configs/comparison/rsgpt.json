@@ -1,0 +1,9 @@
+{
+  "model": "RSGPT",
+  "upstream_repository": "https://github.com/Linwei-Chen/RSGPT",
+  "vision_encoder": "frozen",
+  "qformer_text_input": true,
+  "query_tokens": 32,
+  "language_model": "Vicuna-13B",
+  "precision": "float16"
+}

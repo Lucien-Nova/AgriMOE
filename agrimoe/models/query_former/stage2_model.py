@@ -9,7 +9,7 @@ from agrimoe.models.fusion import MultimodalProjector
 
 from .core import FixedQueryFormer
 from .dynamic import DynamicQueryConfig, DynamicQueryGenerator
-from .r2s_adapter import (
+from .question_adapter import (
     R2SQuestionQueryAdapter,
     R2SVisualAnchor,
     R2SVisualConceptResidual,

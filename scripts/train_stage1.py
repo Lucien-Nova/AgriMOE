@@ -158,7 +158,8 @@ def parse_args() -> argparse.Namespace:
     parser.add_argument("--contrastive-weight", type=float, default=0.1)
     parser.add_argument("--no-amp", action="store_true")
     parser.add_argument("--amp-dtype", choices=("float16", "bfloat16"), default="float16")
-    return parser.parse_args()
+    from agrimoe.training.config import parse_config_arguments
+    return parse_config_arguments(parser)
 
 
 def limit_dataset(dataset: Dataset, maximum: int) -> Dataset:

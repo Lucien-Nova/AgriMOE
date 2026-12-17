@@ -1,7 +1,0 @@
-project: agrimoe
-seed: 0
-model:
-  backbone: gfm_swin_base
-  image_size: 256
-  freeze_backbone: true
-

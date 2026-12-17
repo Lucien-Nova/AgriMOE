@@ -1,0 +1,29 @@
+{
+  "arguments": {
+    "mode": "unified-real",
+    "visual_backbone": "dofa",
+    "manifest": "${DATA_ROOT}/manifests/bigearthnet.json",
+    "hsi_manifest": "${DATA_ROOT}/manifests/longkou.json",
+    "dofa_source_root": "${DOFA_ROOT}",
+    "dofa_checkpoint": "${DOFA_CHECKPOINT}",
+    "batch_size": 2,
+    "accumulation_steps": 2,
+    "workers": 4,
+    "max_samples": 0,
+    "validation": true,
+    "validation_max_samples": 0,
+    "learning_rate": 0.0001,
+    "weight_decay": 0.05,
+    "scheduler": "cosine",
+    "warmup_ratio": 0.05,
+    "min_learning_rate": 1e-06,
+    "reconstruction_weight": 1.0,
+    "spectral_angle_weight": 0.2,
+    "contrastive_weight": 0.1,
+    "amp_dtype": "bfloat16",
+    "seed": 20260727,
+    "stage1_phase": "a",
+    "epochs": 10,
+    "output_dir": "${OUTPUT_ROOT}/stage1/phase_a"
+  }
+}

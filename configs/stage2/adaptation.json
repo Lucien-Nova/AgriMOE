@@ -1,0 +1,25 @@
+{
+  "arguments": {
+    "cddm_root": "${DATA_ROOT}/CDDM",
+    "plant_root": "${DATA_ROOT}/PlantExpertVQA",
+    "stage1_checkpoint": "${STAGE1_CHECKPOINT}",
+    "dofa_checkpoint": "${DOFA_CHECKPOINT}",
+    "dofa_source_root": "${DOFA_ROOT}",
+    "qwen_model": "${MODEL_ROOT}/Qwen2.5-3B-Instruct",
+    "concept_vocabulary": "configs/concepts/agriculture.json",
+    "query_configs": [
+      "configs/stage2/query_former.json"
+    ],
+    "output_dir": "${OUTPUT_ROOT}/stage2a",
+    "cache_path": "${CACHE_ROOT}/stage2a.pt",
+    "train_per_dataset": 12000,
+    "val_per_dataset": 1200,
+    "epochs": 5,
+    "batch_size": 4,
+    "learning_rate": 0.0001,
+    "lora_learning_rate": 2e-05,
+    "seed": 20260804,
+    "full_development_generation": true,
+    "evaluate_final_only": true
+  }
+}

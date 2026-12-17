@@ -189,4 +189,3 @@ class Stage1LossComposer(nn.Module):
             start=next(iter(components.values())).new_zeros(()),
         )
         return {**components, "total": total}
-

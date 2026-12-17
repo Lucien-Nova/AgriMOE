@@ -1,0 +1,13 @@
+{
+  "model": "LLaVA-1.5-7B",
+  "model_id": "liuhaotian/llava-v1.5-7b",
+  "input_interface": "native image and text",
+  "precision": "bfloat16",
+  "lora": {
+    "rank": 16,
+    "alpha": 32,
+    "dropout": 0.05,
+    "target_modules": ["language q_proj", "language v_proj"],
+    "exclude": ["vision_tower"]
+  }
+}

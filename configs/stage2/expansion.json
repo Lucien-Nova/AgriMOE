@@ -1,0 +1,11 @@
+{
+  "seed": 20261052,
+  "exposures": 91999,
+  "cddm_ratio": 0.13042533071011642,
+  "accumulation": 32,
+  "learning_rate": 1e-05,
+  "weight_decay": 0.01,
+  "semantic_weight": 0.1,
+  "checkpoint_interval": 256,
+  "parent_checkpoint": "${CHECKPOINT_ROOT}/moe/checkpoint_last.pt"
+}
