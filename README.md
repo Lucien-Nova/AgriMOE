@@ -13,7 +13,6 @@ This repository contains the AgriMoE model implementation, dataset loaders, trai
 - `scripts/train_moe.py` trains the Qwen bridge with routed residual experts.
 - `scripts/train_stage2c.py` and `scripts/train_stage2d.py` run the two LoRA continuation recipes from the same MoE parent checkpoint. They are alternative data schedules, not sequential checkpoints.
 - `configs` contains portable model, training, and comparison-model configurations.
-- `DATA_AVAILABILITY.md` lists dataset and model source pages and access notes.
 
 ## Environment
 
@@ -38,7 +37,36 @@ export CACHE_ROOT=/path/to/cache
 export CHECKPOINT_ROOT=/path/to/checkpoints
 ```
 
-Read [DATA_AVAILABILITY.md](DATA_AVAILABILITY.md) for source links and data access conditions. Do not place downloaded data, model weights, or generated artifacts in the source tree.
+Dataset terms and access notes are summarized in the tables below. Do not place downloaded data, model weights, or generated artifacts in the source tree.
+
+## Dataset sources
+
+| Stage | Dataset | Role in the reproduction | Source |
+| --- | --- | --- | --- |
+| Stage 1 | BigEarthNet-S2 | Multispectral representation learning | [Project and download](https://bigearth.net/) |
+| Stage 1 | WHU-Hi LongKou | Hyperspectral representation learning | [RSIDEA dataset page](http://rsidea.whu.edu.cn/resource_WHUHi_sharing.htm) |
+| Stage 2 | CDDM | Agricultural VQA training | [CDDM benchmark code](https://github.com/UnicomAI/UnicomBenchmark/tree/main/CDDMBench) · [Dataset archive](https://drive.google.com/file/d/1kfB3zkittoef4BasOhwvAb8Cb66EPXst/view) · [Dataset paper](https://arxiv.org/abs/2503.06973) |
+| Stage 2 | PlantExpertVQA | Agricultural VQA training | [Hugging Face dataset](https://huggingface.co/datasets/SyedNazmusSakib/PlantExpertVQA) · [Source code](https://github.com/syed-nazmus-sakib/PlantExpertVQA) |
+| Stage 2 | Agriculture-Vision 2021 | Separate agricultural aerial-image training/evaluation workflow | [Official dataset page](https://www.agriculture-vision.com/agriculture-vision-2021/dataset-2021) · [Hugging Face dataset](https://huggingface.co/datasets/shi-labs/Agriculture-Vision) |
+| Stage 2 | SICKLE | Separate multisensor crop-monitoring training/evaluation workflow | [Project and access instructions](https://sites.google.com/iiitd.ac.in/sickle/home) · [Dataset paper](https://arxiv.org/abs/2312.00069) |
+| Stage 2 | AgMMU | Agricultural VQA generalization evaluation | [Hugging Face dataset](https://huggingface.co/datasets/AgMMU/AgMMU_v1) · [Project and code](https://github.com/AgMMU/AgMMU) |
+| Stage 2 | AgroMind | Agricultural remote-sensing VQA generalization evaluation | [Hugging Face dataset](https://huggingface.co/datasets/AgroMind/AgroMind) · [Project and code](https://github.com/rssysu/AgroMind) |
+
+Dataset access may require accepting provider terms or requesting access. The repository does not redistribute dataset files. Follow each dataset's license and citation requirements.
+
+## Model sources
+
+| Stage | Model | Use | Source |
+| --- | --- | --- | --- |
+| Stage 1 | AgriMoE Stage-1 encoder (DOFA ViT-Base) | Wavelength-conditioned visual encoder initialization | [AgriMoE code](https://github.com/Lucien-Nova/AgriMOE) · [DOFA source](https://github.com/zhu-xlab/DOFA) · [Pretrained weights](https://huggingface.co/zhu-xlab/DOFA) |
+| Stage 1 | GFM, MAE, SatMAE, SpectralGPT, HyperSIGMA | Visual-representation reference implementations | [GFM](https://github.com/boranhan/Geospatial_Foundation_Models) · [MAE](https://github.com/facebookresearch/mae) · [SatMAE](https://github.com/sustainlab-group/SatMAE) · [SpectralGPT](https://github.com/danfenghong/IEEE_TPAMI_SpectralGPT) · [HyperSIGMA](https://github.com/WHU-Sigma/HyperSIGMA) |
+| Stage 2 | AgriMoE | Main Query-Former and sparse-residual MoE model | [Source code](https://github.com/Lucien-Nova/AgriMOE) |
+| Stage 2 | Qwen2.5-3B-Instruct | AgriMoE language-model initialization | [Hugging Face model](https://huggingface.co/Qwen/Qwen2.5-3B-Instruct) |
+| Stage 2 | Qwen2.5-VL-3B-Instruct | External comparison model | [Hugging Face model](https://huggingface.co/Qwen/Qwen2.5-VL-3B-Instruct) |
+| Stage 2 | LLaVA-1.5-7B | External comparison model | [Model weights](https://huggingface.co/liuhaotian/llava-v1.5-7b) · [Source code](https://github.com/haotian-liu/LLaVA) |
+| Stage 2 | RSGPT with Vicuna-13B | External comparison model | [RSGPT source code](https://github.com/Lavender105/RSGPT) · [Vicuna-13B weights](https://huggingface.co/lmsys/vicuna-13b-v1.5) |
+
+Model weights and upstream code have separate licenses and access terms. Obtain them from their maintainers before running the comparison configurations.
 
 ## Training workflow
 
